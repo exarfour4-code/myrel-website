@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -86,8 +87,12 @@ main{padding:20px 14px 45px}
 </style>
 </head>
 <body>
+
 <header>
-<div class="brand"><img src="./file_00000000c3608211971a82191f50acf5.png" alt="MYREL Logo"><span>MYREL STORE</span></div>
+<div class="brand">
+<img src="./file_00000000c3608211971a82191f50acf5.png" alt="MYREL Logo">
+<span>MYREL STORE</span>
+</div>
 <nav>
 <a onclick="go('home')">Beranda</a>
 <a onclick="go('games')">Game</a>
@@ -99,6 +104,7 @@ main{padding:20px 14px 45px}
 <img class="banner" src="./file_00000000b8448207bc30580c82b27ef0.png" alt="MYREL Store Banner">
 
 <main>
+
 <section id="home" class="page active">
 <div class="hero">
 <h1>Welcome to MYREL STORE</h1>
@@ -120,13 +126,22 @@ main{padding:20px 14px 45px}
 <button class="back" onclick="go('games')">← Kembali ke daftar game</button>
 <div class="product-heading">
 <img id="detailImage" class="detail-logo" src="" alt="Logo Game">
-<div><h2 id="detailName">Nama Game</h2><p id="detailDesc"></p></div>
+<div>
+<h2 id="detailName">Nama Game</h2>
+<p id="detailDesc"></p>
+</div>
 </div>
 <h3 class="step-title">1. Pilih Nominal</h3>
 <div class="packages" id="packageList"></div>
 <h3 class="step-title">2. Masukkan Data Game</h3>
-<div class="field"><label for="playerId">User ID / Player ID</label><input id="playerId" placeholder="Masukkan User ID"></div>
-<div class="field"><label for="serverId">Server ID / Zone ID (jika diperlukan)</label><input id="serverId" placeholder="Masukkan Server ID (opsional)"></div>
+<div class="field">
+<label for="playerId">User ID / Player ID</label>
+<input id="playerId" placeholder="Masukkan User ID">
+</div>
+<div class="field">
+<label for="serverId">Server ID / Zone ID (jika diperlukan)</label>
+<input id="serverId" placeholder="Masukkan Server ID (opsional)">
+</div>
 <div class="summary">
 <h3>Ringkasan Pesanan</h3>
 <div class="summary-line"><span>Game</span><strong id="sumGame">-</strong></div>
@@ -139,7 +154,10 @@ main{padding:20px 14px 45px}
 
 <section id="checkout" class="page">
 <button class="back" onclick="go('detail')">← Kembali dan ubah pesanan</button>
-<div class="checkout-heading"><h2>Checkout Pesanan</h2><p>Periksa kembali detail pesanan MYREL STORE sebelum melanjutkan.</p></div>
+<div class="checkout-heading">
+<h2>Checkout Pesanan</h2>
+<p>Periksa kembali detail pesanan MYREL STORE sebelum melanjutkan.</p>
+</div>
 <div class="summary">
 <h3>Detail Pesanan</h3>
 <div class="summary-line"><span>Game</span><strong id="checkGame">-</strong></div>
@@ -174,12 +192,19 @@ main{padding:20px 14px 45px}
 </section>
 
 <section id="help" class="page">
-<div class="content-box"><h2>Pusat Bantuan</h2><p>Fitur bantuan pelanggan akan ditambahkan setelah sistem toko selesai dibuat.</p></div>
+<div class="content-box">
+<h2>Pusat Bantuan</h2>
+<p>Fitur bantuan pelanggan akan ditambahkan setelah sistem toko selesai dibuat.</p>
+</div>
 </section>
 
 <section id="policy" class="page">
-<div class="content-box"><h2>Kebijakan</h2><p>MYREL STORE belum menerima transaksi atau pembayaran. Informasi harga dan produk saat ini hanya untuk demonstrasi tampilan website.</p></div>
+<div class="content-box">
+<h2>Kebijakan</h2>
+<p>MYREL STORE belum menerima transaksi atau pembayaran. Informasi harga dan produk saat ini hanya untuk demonstrasi tampilan website.</p>
+</div>
 </section>
+
 </main>
 
 <footer>
@@ -259,10 +284,17 @@ document.getElementById("sumPrice").textContent=formatRupiah(selectedPackage[1])
 }
 
 function continueOrder(){
-if(!selectedPackage){alert("Pilih nominal terlebih dahulu.");return}
+if(!selectedPackage){
+alert("Pilih nominal terlebih dahulu.");
+return;
+}
 const player=document.getElementById("playerId").value.trim();
 const server=document.getElementById("serverId").value.trim();
-if(!player){alert("Masukkan User ID / Player ID terlebih dahulu.");document.getElementById("playerId").focus();return}
+if(!player){
+alert("Masukkan User ID / Player ID terlebih dahulu.");
+document.getElementById("playerId").focus();
+return;
+}
 orderData={game:selectedGame.name,package:selectedPackage[0],price:selectedPackage[1],player,server:server||""};
 document.getElementById("checkGame").textContent=orderData.game;
 document.getElementById("checkPackage").textContent=orderData.package;
@@ -273,8 +305,15 @@ go("checkout");
 }
 
 async function confirmOrder(){
-if(!orderData){alert("Belum ada pesanan.");go("games");return}
-if(!SUPABASE_PUBLISHABLE_KEY){alert("Koneksi database belum diatur.");return}
+if(!orderData){
+alert("Belum ada pesanan.");
+go("games");
+return;
+}
+if(!SUPABASE_PUBLISHABLE_KEY){
+alert("Koneksi database belum diatur.");
+return;
+}
 
 const button=document.getElementById("confirmButton");
 button.disabled=true;
@@ -391,10 +430,7 @@ completed:"Selesai",
 cancelled:"Dibatalkan"
 };
 const statusText=statuses[order.status]||order.status;
-
-const date=order.created_at
-?new Date(order.created_at).toLocaleString("id-ID")
-:"-";
+const date=order.created_at?new Date(order.created_at).toLocaleString("id-ID"):"-";
 
 result.innerHTML=`
 <div class="result-card">
@@ -426,4 +462,4 @@ const page=location.hash.replace("#","")||"home";
 const allowed=["home","games","detail","checkout","tracking","about","help","policy"];
 const target=allowed.includes(page)?page:"home";
 document.querySelectorAll(".page").forEach(s=>s.classList.remove("active"));
-document.getElementById(target).classList.add("active
+document.getE
