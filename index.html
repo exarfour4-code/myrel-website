@@ -7,13 +7,13 @@
 <meta name="theme-color" content="#090914">
 <title>MYREL STORE | Game Top Up</title>
 <style>
-:root{--bg:#090914;--panel:#141426;--panel2:#1b1b32;--purple:#8b5cf6;--light:#b99aff;--text:#f5f3ff;--muted:#a5a1b8;--line:#292942}
+:root{--bg:#090914;--panel:#141426;--purple:#8b5cf6;--light:#b99aff;--text:#f5f3ff;--muted:#a5a1b8;--line:#292942}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 button,input{font:inherit}
 button{cursor:pointer}
 header{height:72px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#101020;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
-.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;color:white}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}
 .brand img{width:42px;height:42px;object-fit:contain}
 nav{display:flex;gap:20px}
 nav a{color:#ddd;text-decoration:none;font-size:14px;cursor:pointer}
@@ -52,14 +52,17 @@ main{max-width:1100px;margin:auto;padding:28px 20px 60px}
 .summary{margin-top:24px;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:13px}
 .summary h3{margin:0 0 15px}
 .summary-line{display:flex;justify-content:space-between;gap:15px;margin:12px 0;color:var(--muted);font-size:14px}
-.summary-line strong{color:white;text-align:right}
+.summary-line strong{color:white;text-align:right;overflow-wrap:anywhere}
 .summary-total{border-top:1px solid var(--line);padding-top:14px;margin-top:15px;font-size:17px}
 .summary-total strong{color:var(--light)}
 .notice{padding:13px;border-radius:9px;background:#302442;color:#d8c7ff;font-size:13px;line-height:1.5;margin:16px 0}
 .primary{width:100%;border:0;border-radius:10px;padding:15px;background:linear-gradient(90deg,#7541d8,#a16bff);color:white;font-weight:bold}
 .primary:hover{filter:brightness(1.12)}
+.secondary{width:100%;border:1px solid var(--line);border-radius:10px;padding:14px;background:transparent;color:white;margin-top:10px}
 .content-box{background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:14px;line-height:1.7;color:#d0cde0}
 .content-box h2{color:white}
+.checkout-heading{margin-bottom:22px}
+.checkout-heading p{color:var(--muted);line-height:1.6}
 footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;color:var(--muted);font-size:13px}
 footer strong{color:var(--light)}
 @media(max-width:700px){
@@ -97,13 +100,14 @@ footer strong{color:var(--light)}
 <img class="banner" src="./file_00000000b8448207bc30580c82b27ef0.png" alt="MYREL Store Banner">
 
 <main>
+
 <section id="home" class="page active">
  <div class="hero">
   <h1>Welcome to MYREL STORE</h1>
   <p>Tempat top up game favoritmu. Pilih game, tentukan nominal, dan siapkan data akun game kamu.</p>
  </div>
  <h2 class="section-title">Game Populer</h2>
- <input class="search" id="homeSearch" placeholder="Cari game..." oninput="filterGames(this.value,'homeGames')">
+ <input class="search" placeholder="Cari game..." oninput="filterGames(this.value,'homeGames')">
  <div class="games" id="homeGames"></div>
  <button class="primary" style="margin-top:22px" onclick="go('games')">Lihat Semua Game</button>
 </section>
@@ -141,18 +145,31 @@ footer strong{color:var(--light)}
   <div class="summary-line summary-total"><span>Total Harga</span><strong id="sumPrice">Rp0</strong></div>
  </div>
 
- <div class="notice">
-  Harga yang tampil saat ini adalah harga contoh untuk rancangan website, bukan harga jual resmi. Sistem pemesanan dan pembayaran belum aktif.
- </div>
- <button class="primary" onclick="continueOrder()">Lanjutkan</button>
+ <div class="notice">Harga saat ini adalah harga contoh untuk rancangan website, bukan harga jual resmi.</div>
+ <button class="primary" onclick="continueOrder()">Lanjutkan ke Checkout</button>
 </section>
 
 <section id="checkout" class="page">
- <div class="content-box">
-  <h2>Pesanan</h2>
-  <p>Sistem checkout belum diaktifkan. MYREL STORE masih dalam tahap pengembangan.</p>
-  <button class="primary" onclick="go('games')">Kembali ke Game</button>
+ <button class="back" onclick="go('detail')">← Kembali dan ubah pesanan</button>
+ <div class="checkout-heading">
+  <h2>Checkout Pesanan</h2>
+  <p>Periksa kembali detail pesanan MYREL STORE sebelum melanjutkan.</p>
  </div>
+
+ <div class="summary">
+  <h3>Detail Pesanan</h3>
+  <div class="summary-line"><span>Game</span><strong id="checkGame">-</strong></div>
+  <div class="summary-line"><span>Nominal</span><strong id="checkPackage">-</strong></div>
+  <div class="summary-line"><span>User ID</span><strong id="checkPlayer">-</strong></div>
+  <div class="summary-line"><span>Server ID</span><strong id="checkServer">-</strong></div>
+  <div class="summary-line summary-total"><span>Total Pembayaran</span><strong id="checkPrice">Rp0</strong></div>
+ </div>
+
+ <div class="notice">
+  Ini masih tahap simulasi. Belum ada pembayaran, pemotongan saldo, atau pengiriman produk digital.
+ </div>
+ <button class="primary" onclick="confirmOrder()">Konfirmasi Pesanan</button>
+ <button class="secondary" onclick="go('detail')">Ubah Pesanan</button>
 </section>
 
 <section id="tracking" class="page">
@@ -165,23 +182,24 @@ footer strong{color:var(--light)}
 <section id="about" class="page">
  <div class="content-box">
   <h2>Tentang MYREL STORE</h2>
-  <p>MYREL STORE adalah rancangan toko digital yang berfokus pada layanan top up game. Kami sedang menyiapkan pengalaman belanja yang mudah, praktis, dan nyaman.</p>
+  <p>MYREL STORE adalah toko digital yang sedang dikembangkan untuk menyediakan layanan top up game dengan pengalaman belanja yang mudah dan nyaman.</p>
  </div>
 </section>
 
 <section id="help" class="page">
  <div class="content-box">
   <h2>Pusat Bantuan</h2>
-  <p>Website masih dalam tahap pengembangan. Fitur bantuan dan layanan pelanggan akan ditambahkan setelah sistem toko selesai dibuat.</p>
+  <p>Fitur bantuan pelanggan akan ditambahkan setelah sistem toko selesai dibuat.</p>
  </div>
 </section>
 
 <section id="policy" class="page">
  <div class="content-box">
   <h2>Kebijakan</h2>
-  <p>MYREL STORE belum menerima transaksi atau pembayaran. Informasi harga dan produk yang ditampilkan saat ini hanya untuk keperluan demonstrasi tampilan website.</p>
+  <p>MYREL STORE belum menerima transaksi atau pembayaran. Informasi harga dan produk saat ini hanya untuk demonstrasi tampilan website.</p>
  </div>
 </section>
+
 </main>
 
 <footer>
@@ -192,18 +210,19 @@ footer strong{color:var(--light)}
 
 <script>
 const games=[
- {name:"Mobile Legends",image:"IMG_5506806a-3ee7-4fea-a3b4-c4e45b4d3106.png",desc:"Top up Diamond Mobile Legends.",items:[["86 Diamond",20000],["172 Diamond",39000],["257 Diamond",58000],["344 Diamond",77000],["429 Diamond",96000],["514 Diamond",115000]]},
- {name:"Free Fire",image:"IMG_21cf9708-ea93-4666-9c60-d1ede959c2c3.jpg",desc:"Top up Diamond Free Fire.",items:[["70 Diamond",10000],["140 Diamond",20000],["210 Diamond",30000],["355 Diamond",50000],["720 Diamond",100000],["1450 Diamond",200000]]},
- {name:"PUBG Mobile",image:"IMG_3ebe32ed-0cf4-4bed-9757-ba706d85b815.jpg",desc:"Top up UC PUBG Mobile.",items:[["60 UC",15000],["325 UC",75000],["660 UC",150000],["1800 UC",375000],["3850 UC",750000],["8100 UC",1500000]]},
- {name:"Genshin Impact",image:"GEnshin-logo.png",desc:"Top up Genesis Crystal.",items:[["60 Crystal",16000],["300 Crystal",79000],["980 Crystal",239000],["1980 Crystal",479000],["3280 Crystal",799000],["6480 Crystal",1599000]]},
- {name:"Honor of Kings",image:"IMG_33df4de4-37d0-4a8b-8e7a-1c31aa211996.png",desc:"Top up Token Honor of Kings.",items:[["80 Tokens",15000],["240 Tokens",45000],["400 Tokens",75000],["800 Tokens",150000],["1200 Tokens",225000],["2400 Tokens",450000]]},
- {name:"Roblox",image:"IMG_3886e6ee-1ff5-4c9a-9fb5-2fd67b1c6115.png",desc:"Top up Robux Roblox.",items:[["80 Robux",16000],["160 Robux",32000],["400 Robux",79000],["800 Robux",159000],["1700 Robux",319000],["4500 Robux",799000]]},
- {name:"Valorant",image:"IMG_7d38ac54-d5c0-4515-86cb-154a5b3fe625.png",desc:"Top up Valorant Points.",items:[["125 VP",15000],["420 VP",50000],["700 VP",80000],["1375 VP",150000],["2400 VP",250000],["4000 VP",400000]]},
- {name:"Call of Duty Mobile",image:"IMG_e24f0c1f-c8d4-46db-9ab1-2db6e0e92b8b.png",desc:"Top up CP Call of Duty Mobile.",items:[["31 CP",10000],["63 CP",20000],["128 CP",40000],["321 CP",100000],["645 CP",200000],["1373 CP",400000]]}
+{name:"Mobile Legends",image:"IMG_5506806a-3ee7-4fea-a3b4-c4e45b4d3106.png",desc:"Top up Diamond Mobile Legends.",items:[["86 Diamond",20000],["172 Diamond",39000],["257 Diamond",58000],["344 Diamond",77000],["429 Diamond",96000],["514 Diamond",115000]]},
+{name:"Free Fire",image:"IMG_21cf9708-ea93-4666-9c60-d1ede959c2c3.jpg",desc:"Top up Diamond Free Fire.",items:[["70 Diamond",10000],["140 Diamond",20000],["210 Diamond",30000],["355 Diamond",50000],["720 Diamond",100000],["1450 Diamond",200000]]},
+{name:"PUBG Mobile",image:"IMG_3ebe32ed-0cf4-4bed-9757-ba706d85b815.jpg",desc:"Top up UC PUBG Mobile.",items:[["60 UC",15000],["325 UC",75000],["660 UC",150000],["1800 UC",375000],["3850 UC",750000],["8100 UC",1500000]]},
+{name:"Genshin Impact",image:"GEnshin-logo.png",desc:"Top up Genesis Crystal.",items:[["60 Crystal",16000],["300 Crystal",79000],["980 Crystal",239000],["1980 Crystal",479000],["3280 Crystal",799000],["6480 Crystal",1599000]]},
+{name:"Honor of Kings",image:"IMG_33df4de4-37d0-4a8b-8e7a-1c31aa211996.png",desc:"Top up Token Honor of Kings.",items:[["80 Tokens",15000],["240 Tokens",45000],["400 Tokens",75000],["800 Tokens",150000],["1200 Tokens",225000],["2400 Tokens",450000]]},
+{name:"Roblox",image:"IMG_3886e6ee-1ff5-4c9a-9fb5-2fd67b1c6115.png",desc:"Top up Robux Roblox.",items:[["80 Robux",16000],["160 Robux",32000],["400 Robux",79000],["800 Robux",159000],["1700 Robux",319000],["4500 Robux",799000]]},
+{name:"Valorant",image:"IMG_7d38ac54-d5c0-4515-86cb-154a5b3fe625.png",desc:"Top up Valorant Points.",items:[["125 VP",15000],["420 VP",50000],["700 VP",80000],["1375 VP",150000],["2400 VP",250000],["4000 VP",400000]]},
+{name:"Call of Duty Mobile",image:"IMG_e24f0c1f-c8d4-46db-9ab1-2db6e0e92b8b.png",desc:"Top up CP Call of Duty Mobile.",items:[["31 CP",10000],["63 CP",20000],["128 CP",40000],["321 CP",100000],["645 CP",200000],["1373 CP",400000]]}
 ];
 
 let selectedGame=null;
 let selectedPackage=null;
+let orderData=null;
 
 function formatRupiah(value){
  return "Rp"+Number(value).toLocaleString("id-ID");
@@ -211,9 +230,9 @@ function formatRupiah(value){
 
 function gameCard(game){
  return `<button class="game-card" onclick="openGame('${game.name}')">
-  <div class="game-icon"><img src="./${game.image}" alt="${game.name}" loading="lazy"></div>
-  <strong>${game.name}</strong>
-  <small>Lihat pilihan nominal →</small>
+ <div class="game-icon"><img src="./${game.image}" alt="${game.name}" loading="lazy"></div>
+ <strong>${game.name}</strong>
+ <small>Lihat pilihan nominal →</small>
  </button>`;
 }
 
@@ -230,8 +249,8 @@ function filterGames(value,target){
 function go(page){
  document.querySelectorAll(".page").forEach(section=>section.classList.remove("active"));
  const target=document.getElementById(page);
- if(target) target.classList.add("active");
- window.location.hash=page;
+ if(target)target.classList.add("active");
+ if(location.hash!=="#"+page)location.hash=page;
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -241,16 +260,14 @@ function openGame(name){
  selectedPackage=null;
 
  document.getElementById("detailImage").src="./"+selectedGame.image;
- document.getElementById("detailImage").alt=selectedGame.name;
  document.getElementById("detailName").textContent=selectedGame.name;
  document.getElementById("detailDesc").textContent=selectedGame.desc;
 
  document.getElementById("packageList").innerHTML=selectedGame.items.map((item,index)=>`
-  <button class="package" onclick="choosePackage(this,${index})">
-   <strong>${item[0]}</strong>
-   <span class="price">${formatRupiah(item[1])}</span>
-  </button>
- `).join("");
+ <button class="package" onclick="choosePackage(this,${index})">
+ <strong>${item[0]}</strong>
+ <span class="price">${formatRupiah(item[1])}</span>
+ </button>`).join("");
 
  document.getElementById("sumGame").textContent=selectedGame.name;
  document.getElementById("sumPackage").textContent="Belum dipilih";
@@ -273,11 +290,39 @@ function continueOrder(){
   alert("Pilih nominal terlebih dahulu.");
   return;
  }
- if(!document.getElementById("playerId").value.trim()){
+ const player=document.getElementById("playerId").value.trim();
+ const server=document.getElementById("serverId").value.trim();
+
+ if(!player){
   alert("Masukkan User ID / Player ID terlebih dahulu.");
+  document.getElementById("playerId").focus();
   return;
  }
- alert("Fitur pemesanan belum aktif. Ini masih merupakan tampilan demo MYREL STORE, belum menerima pesanan atau pembayaran.");
+
+ orderData={
+  game:selectedGame.name,
+  package:selectedPackage[0],
+  price:selectedPackage[1],
+  player:player,
+  server:server||"-"
+ };
+
+ document.getElementById("checkGame").textContent=orderData.game;
+ document.getElementById("checkPackage").textContent=orderData.package;
+ document.getElementById("checkPlayer").textContent=orderData.player;
+ document.getElementById("checkServer").textContent=orderData.server;
+ document.getElementById("checkPrice").textContent=formatRupiah(orderData.price);
+
+ go("checkout");
+}
+
+function confirmOrder(){
+ if(!orderData){
+  alert("Belum ada pesanan.");
+  go("games");
+  return;
+ }
+ alert("Pesanan berhasil diperiksa dalam mode demo. Sistem pembayaran MYREL STORE belum aktif, jadi belum ada transaksi yang dibuat.");
 }
 
 function route(){
@@ -293,4 +338,5 @@ route();
 window.addEventListener("hashchange",route);
 </script>
 </body>
-</html>
+ </html>
+ 
