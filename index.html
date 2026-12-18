@@ -32,22 +32,14 @@ nav a:hover{color:var(--light)}
 .menu{display:none;background:none;color:white;border:0;font-size:25px}
 
 .banner{
-width:100%;
-background:#090914;
-overflow:hidden;
-line-height:0;
+width:100%;background:#090914;overflow:hidden;line-height:0
 }
 .banner img{
-width:100%;
-height:auto;
-max-height:390px;
-object-fit:contain;
-display:block;
-margin:auto;
+width:100%;height:auto;max-height:390px;
+object-fit:contain;display:block;margin:auto
 }
 
 main{max-width:1150px;margin:auto;padding:30px 20px 70px}
-
 .hero{
 position:relative;overflow:hidden;border:1px solid #42316e;
 border-radius:22px;
@@ -84,7 +76,11 @@ border-radius:16px;padding:18px;transition:.2s;cursor:pointer
 .game-icon{
 height:105px;border-radius:12px;
 background:linear-gradient(135deg,#302052,#17142a);
-display:grid;place-items:center;font-size:48px;margin-bottom:14px
+display:grid;place-items:center;
+margin-bottom:14px;padding:10px;overflow:hidden
+}
+.game-icon img{
+width:100%;height:100%;object-fit:contain;display:block
 }
 .game h3{font-size:16px;margin:0 0 7px}
 .game p{font-size:12px;color:var(--muted);margin:0}
@@ -96,6 +92,11 @@ display:grid;place-items:center;font-size:48px;margin-bottom:14px
 .page.active{display:block}
 .back{background:none;border:0;color:#c5a9ff;padding:8px 0 20px}
 .detail-card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:24px}
+.detail-logo{
+width:100px;height:100px;object-fit:contain;
+padding:10px;border-radius:15px;
+background:#191932;margin-bottom:12px
+}
 .packages{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
 .package{
 background:#191932;border:1px solid var(--border);
@@ -156,14 +157,12 @@ main{padding:22px 15px 50px}
 </nav>
 </header>
 
-<!-- BANNER TERPISAH DARI TULISAN -->
 <div class="banner">
 <img src="./file_00000000b8448207bc30580c82b27ef0.png" alt="Banner MYREL STORE">
 </div>
 
 <main>
 <section id="home" class="page active">
-
 <div class="hero">
 <div class="hero-copy">
 <div class="tag">WELCOME TO MYREL STORE</div>
@@ -264,14 +263,14 @@ main{padding:22px 15px 50px}
 
 <script>
 const games=[
-{name:"Mobile Legends",icon:"⚔️",desc:"Diamond Mobile Legends"},
-{name:"Free Fire",icon:"🔥",desc:"Diamond Free Fire"},
-{name:"PUBG Mobile",icon:"🎯",desc:"UC PUBG Mobile"},
-{name:"Genshin Impact",icon:"✨",desc:"Genesis Crystal"},
-{name:"Honor of Kings",icon:"👑",desc:"Token Honor of Kings"},
-{name:"Roblox",icon:"🧱",desc:"Robux Roblox"},
-{name:"Valorant",icon:"🎮",desc:"Valorant Points"},
-{name:"Call of Duty Mobile",icon:"💥",desc:"CP Call of Duty Mobile"}
+{name:"Mobile Legends",image:"./IMG_5506806a-3ee7-4fea-a3b4-c4e45b4d3106.png",desc:"Diamond Mobile Legends"},
+{name:"Free Fire",image:"./IMG_21cf9708-ea93-4666-9c60-d1ede959c2c3.jpg",desc:"Diamond Free Fire"},
+{name:"PUBG Mobile",image:"./IMG_3ebe32ed-0cf4-4bed-9757-ba706d85b815.jpg",desc:"UC PUBG Mobile"},
+{name:"Genshin Impact",image:"./GEnshin-logo.png",desc:"Genesis Crystal"},
+{name:"Honor of Kings",image:"./IMG_33df4de4-37d0-4a8b-8e7a-1c31aa211996.png",desc:"Token Honor of Kings"},
+{name:"Roblox",image:"./IMG_3886e6ee-1ff5-4c9a-9fb5-2fd67b1c6115.png",desc:"Robux Roblox"},
+{name:"Valorant",image:"./IMG_7d38ac54-d5c0-4515-86cb-154a5b3fe625.png",desc:"Valorant Points"},
+{name:"Call of Duty Mobile",image:"./IMG_e24f0c1f-c8d4-46db-9ab1-2db6e0e92b8b.png",desc:"CP Call of Duty Mobile"}
 ];
 
 let selectedGame=null;
@@ -279,7 +278,9 @@ let selectedPackage=null;
 
 function gameCard(g){
 return `<article class="game" onclick="openGame('${g.name}')">
-<div class="game-icon">${g.icon}</div>
+<div class="game-icon">
+<img src="${g.image}" alt="${g.name}" loading="lazy">
+</div>
 <h3>${g.name}</h3><p>${g.desc}</p>
 </article>`;
 }
@@ -298,9 +299,10 @@ document.getElementById(target).innerHTML=filtered.length
 
 function openGame(name){
 selectedGame=games.find(g=>g.name===name);
+if(!selectedGame)return;
 selectedPackage=null;
 document.getElementById("gameDetail").innerHTML=
-`<div style="font-size:48px">${selectedGame.icon}</div>
+`<img class="detail-logo" src="${selectedGame.image}" alt="${selectedGame.name}">
 <h2>${selectedGame.name}</h2>
 <p class="muted">${selectedGame.desc}</p>`;
 
@@ -338,4 +340,4 @@ route();
 </script>
 </body>
  </html>
- 
+                        
