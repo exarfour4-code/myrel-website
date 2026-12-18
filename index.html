@@ -17,6 +17,7 @@ body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-ser
 a{color:inherit;text-decoration:none}
 button,input{font:inherit}
 button{cursor:pointer}
+
 header{
 height:76px;border-bottom:1px solid var(--border);
 display:flex;align-items:center;justify-content:space-between;
@@ -24,21 +25,37 @@ padding:0 6%;position:sticky;top:0;background:#090914f5;
 backdrop-filter:blur(15px);z-index:10
 }
 .logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900;letter-spacing:1px}
-.logo-icon{
-width:48px;height:48px;object-fit:contain;
-border-radius:10px;display:block
-}
+.logo-icon{width:48px;height:48px;object-fit:contain;border-radius:10px;display:block}
 .logo span{color:white}
 nav{display:flex;gap:24px;color:var(--muted);font-size:14px}
 nav a:hover{color:var(--light)}
 .menu{display:none;background:none;color:white;border:0;font-size:25px}
+
+.banner{
+width:100%;
+background:#090914;
+overflow:hidden;
+line-height:0;
+}
+.banner img{
+width:100%;
+height:auto;
+max-height:390px;
+object-fit:contain;
+display:block;
+margin:auto;
+}
+
 main{max-width:1150px;margin:auto;padding:30px 20px 70px}
+
 .hero{
 position:relative;overflow:hidden;border:1px solid #42316e;
-border-radius:22px;background:linear-gradient(120deg,#211044,#100d25 65%,#291354);
-min-height:240px;display:flex;align-items:center;padding:35px;margin-bottom:38px
+border-radius:22px;
+background:linear-gradient(120deg,#211044,#100d25 65%,#291354);
+min-height:240px;display:flex;align-items:center;
+padding:35px;margin-bottom:38px
 }
-.hero-copy{position:relative;z-index:2;max-width:520px}
+.hero-copy{position:relative;z-index:2;max-width:650px}
 .tag{color:#c5a9ff;font-size:12px;letter-spacing:2px;font-weight:bold}
 h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:14px 0}
 .hero p{color:#d0c9e7;line-height:1.7}
@@ -48,10 +65,7 @@ font-weight:bold;display:inline-block
 }
 .primary{background:linear-gradient(100deg,#7541e8,#a16bff);color:white}
 .secondary{background:#24213c;color:white;border:1px solid #454064}
-.hero-image{
-position:absolute;right:0;top:0;width:45%;height:100%;
-object-fit:cover;opacity:.72;mask-image:linear-gradient(90deg,transparent,#000 35%)
-}
+
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:35px 0 18px}
 h2{font-size:23px;margin:0}
 .muted{color:var(--muted);font-size:14px}
@@ -103,6 +117,7 @@ display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 }
 footer a{margin-right:14px}
 .empty{color:var(--muted);padding:25px;text-align:center}
+
 @media(max-width:750px){
 header{padding:0 17px;height:68px}
 .logo-icon{width:44px;height:44px}
@@ -113,9 +128,9 @@ border-bottom:1px solid var(--border)
 }
 nav.open{display:flex}
 .menu{display:block}
+.banner img{max-height:none;width:100%}
 main{padding:22px 15px 50px}
 .hero{padding:25px;min-height:250px}
-.hero-image{width:65%;opacity:.35}
 .games{grid-template-columns:repeat(2,1fr);gap:11px}
 .game{padding:12px}
 .game-icon{height:85px}
@@ -141,8 +156,14 @@ main{padding:22px 15px 50px}
 </nav>
 </header>
 
+<!-- BANNER TERPISAH DARI TULISAN -->
+<div class="banner">
+<img src="./file_00000000b8448207bc30580c82b27ef0.png" alt="Banner MYREL STORE">
+</div>
+
 <main>
 <section id="home" class="page active">
+
 <div class="hero">
 <div class="hero-copy">
 <div class="tag">WELCOME TO MYREL STORE</div>
@@ -150,7 +171,6 @@ main{padding:22px 15px 50px}
 <p>Temukan kebutuhan game favoritmu di MYREL STORE. Praktis, mudah, dan nyaman.</p>
 <a href="#games" class="primary">Jelajahi Game →</a>
 </div>
-<img class="hero-image" src="./file_00000000b8448207bc30580c82b27ef0.png" alt="Banner MYREL STORE">
 </div>
 
 <div class="section-head">
