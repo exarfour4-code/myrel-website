@@ -191,6 +191,7 @@ main{padding:20px 14px 45px}
 <script>
 const SUPABASE_URL="https://rwstrfuugsmsczkpuoey.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_afcByuN5moVm0LarYIYjpA_kShaGVw0";
+const ORDER_FUNCTION_URL=SUPABASE_URL+"/functions/v1/creator-order";
 
 const games=[
 {name:"Mobile Legends",image:"IMG_5506806a-3ee7-4fea-a3b4-c4e45b4d3106.png",desc:"Top up Diamond Mobile Legends.",items:[["86 Diamond",20000],["172 Diamond",39000],["257 Diamond",58000],["344 Diamond",77000],["429 Diamond",96000],["514 Diamond",115000]]},
@@ -271,51 +272,66 @@ document.getElementById("checkPrice").textContent=formatRupiah(orderData.price);
 go("checkout");
 }
 
-function makeOrderCode(){
-return "MYR-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
-}
-
 async function confirmOrder(){
 if(!orderData){alert("Belum ada pesanan.");go("games");return}
 if(!SUPABASE_PUBLISHABLE_KEY){alert("Koneksi database belum diatur.");return}
 
 const button=document.getElementById("confirmButton");
 button.disabled=true;
-button.textContent="Menyimpan pesanan...";
-const orderCode=makeOrderCode();
+button.textContent="Memeriksa dan menyimpan pesanan...";
 
 const payload={
-order_code:orderCode,
 game:orderData.game,
 package_name:orderData.package,
 player_id:orderData.player,
-server_id:orderData.server||null,
-price:orderData.price,
-status:"pending"
+server_id:orderData.server||null
 };
 
 try{
-const response=await fetch(SUPABASE_URL+"/rest/v1/orders",{
+const response=await fetch(ORDER_FUNCTION_URL,{
 method:"POST",
 headers:{
 "Content-Type":"application/json",
 "apikey":SUPABASE_PUBLISHABLE_KEY,
-"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY,
-"Prefer":"return=minimal"
+"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY
 },
 body:JSON.stringify(payload)
 });
-if(!response.ok){
-const detail=await response.text();
-throw new Error(detail||"HTTP "+response.status);
+
+const responseText=await response.text();
+let data={};
+
+try{
+data=responseText?JSON.parse(responseText):{};
+}catch(parseError){
+throw new Error("Respons server tidak terbaca. Coba lagi.");
 }
-alert("Pesanan berhasil disimpan!\nNomor pesanan: "+orderCode+"\nStatus: Menunggu diproses.");
+
+if(!response.ok){
+throw new Error(data.error||data.message||responseText||"HTTP "+response.status);
+}
+
+if(data.success!==true||!data.order_code){
+throw new Error(data.error||"Server belum mengembalikan nomor pesanan yang valid.");
+}
+
+const orderCode=data.order_code;
+const serverPrice=Number(data.price);
+
+if(!Number.isFinite(serverPrice)||serverPrice<=0){
+throw new Error("Harga dari server tidak valid. Hubungi pengelola toko.");
+}
+
+alert("Pesanan berhasil disimpan!\nNomor pesanan: "+orderCode+"\nTotal: "+formatRupiah(serverPrice)+"\nStatus: Menunggu diproses.");
+
 document.getElementById("trackingCode").value=orderCode;
+document.getElementById("trackingResult").innerHTML="";
 orderData=null;
 go("tracking");
+
 }catch(error){
 console.error(error);
-alert("Pesanan belum berhasil disimpan.\nPeriksa koneksi internet atau pengaturan Supabase.\nDetail: "+error.message);
+alert("Pesanan belum berhasil disimpan.\n\nDetail: "+error.message);
 }finally{
 button.disabled=false;
 button.textContent="Konfirmasi Pesanan";
@@ -410,12 +426,4 @@ const page=location.hash.replace("#","")||"home";
 const allowed=["home","games","detail","checkout","tracking","about","help","policy"];
 const target=allowed.includes(page)?page:"home";
 document.querySelectorAll(".page").forEach(s=>s.classList.remove("active"));
-document.getElementById(target).classList.add("active");
-}
-
-renderGames();
-route();
-window.addEventListener("hashchange",route);
-</script>
-</body>
-  </html>
+document.getElementById(target).classList.add("active
