@@ -9,7 +9,8 @@
 :root{--bg:#090914;--panel:#141426;--purple:#8b5cf6;--light:#b99aff;--text:#f5f3ff;--muted:#a5a1b8;--line:#292942}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-button,input{font:inherit}button{cursor:pointer}
+button,input{font:inherit}
+button{cursor:pointer}
 header{height:72px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#101020;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
 .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}
 .brand img{width:42px;height:42px;object-fit:contain}
@@ -30,7 +31,8 @@ main{max-width:1100px;margin:auto;padding:28px 20px 60px}
 .game-icon img{width:100%;height:100%;object-fit:contain;padding:8px}
 .game-card strong{font-size:15px}
 .game-card small{display:block;color:var(--muted);margin-top:6px}
-.page{display:none}.page.active{display:block}
+.page{display:none}
+.page.active{display:block}
 .back{background:transparent;border:1px solid var(--line);color:white;padding:10px 15px;border-radius:9px;margin-bottom:20px}
 .product-heading{display:flex;align-items:center;gap:16px;background:var(--panel);padding:18px;border:1px solid var(--line);border-radius:14px;margin-bottom:25px}
 .detail-logo{width:86px;height:86px;object-fit:contain;background:#22223a;border-radius:12px;padding:7px}
@@ -61,14 +63,20 @@ main{max-width:1100px;margin:auto;padding:28px 20px 60px}
 .content-box h2{color:white}
 .checkout-heading{margin-bottom:22px}
 .checkout-heading p{color:var(--muted);line-height:1.6}
+.result-card{background:#202039;border:1px solid #40316c;border-radius:12px;padding:16px;margin-top:18px}
+.result-card h3{color:var(--light);margin-top:0}
+.status{display:inline-block;padding:6px 12px;border-radius:20px;background:#49351b;color:#ffd58a;font-size:13px}
 footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;color:var(--muted);font-size:13px}
 footer strong{color:var(--light)}
 @media(max-width:700px){
 header{padding:0 15px;height:65px}
-nav{gap:10px}nav a{font-size:12px}
-.brand{font-size:17px}.brand img{width:35px;height:35px}
+nav{gap:10px}
+nav a{font-size:12px}
+.brand{font-size:17px}
+.brand img{width:35px;height:35px}
 main{padding:20px 14px 45px}
-.hero{padding:25px 20px}.hero h1{font-size:26px}
+.hero{padding:25px 20px}
+.hero h1{font-size:26px}
 .games{grid-template-columns:repeat(2,1fr);gap:12px}
 .game-icon{height:115px}
 .packages{grid-template-columns:repeat(2,1fr)}
@@ -87,10 +95,15 @@ main{padding:20px 14px 45px}
 <a onclick="go('about')">Tentang</a>
 </nav>
 </header>
+
 <img class="banner" src="./file_00000000b8448207bc30580c82b27ef0.png" alt="MYREL Store Banner">
+
 <main>
 <section id="home" class="page active">
-<div class="hero"><h1>Welcome to MYREL STORE</h1><p>Tempat top up game favoritmu. Pilih game, tentukan nominal, dan siapkan data akun game kamu.</p></div>
+<div class="hero">
+<h1>Welcome to MYREL STORE</h1>
+<p>Tempat top up game favoritmu. Pilih game, tentukan nominal, dan siapkan data akun game kamu.</p>
+</div>
 <h2 class="section-title">Game Populer</h2>
 <input class="search" placeholder="Cari game..." oninput="filterGames(this.value,'homeGames')">
 <div class="games" id="homeGames"></div>
@@ -135,26 +148,45 @@ main{padding:20px 14px 45px}
 <div class="summary-line"><span>Server ID</span><strong id="checkServer">-</strong></div>
 <div class="summary-line summary-total"><span>Total Pembayaran</span><strong id="checkPrice">Rp0</strong></div>
 </div>
-<div class="notice">Pemesanan akan dicatat untuk ditinjau. Pembayaran dan pengiriman diamond/produk digital belum otomatis aktif.</div>
+<div class="notice">Pemesanan akan dicatat untuk ditinjau. Pembayaran dan pengiriman produk digital belum otomatis aktif.</div>
 <button class="primary" id="confirmButton" onclick="confirmOrder()">Konfirmasi Pesanan</button>
 <button class="secondary" onclick="go('detail')">Ubah Pesanan</button>
 </section>
 
 <section id="tracking" class="page">
 <h2 class="section-title">Lacak Pesanan</h2>
-<div class="content-box"><p>Fitur pelacakan pesanan akan tersedia setelah sistem transaksi MYREL STORE selesai dibuat.</p></div>
+<div class="content-box">
+<p>Masukkan nomor pesanan MYREL untuk melihat informasi transaksi.</p>
+<div class="field">
+<label for="trackingCode">Nomor Pesanan</label>
+<input id="trackingCode" placeholder="Contoh: MYR-XXXXXXXX">
+</div>
+<button class="primary" id="trackButton" onclick="trackOrder()">Lacak Pesanan</button>
+<div id="trackingResult"></div>
+</div>
 </section>
+
 <section id="about" class="page">
-<div class="content-box"><h2>Tentang MYREL STORE</h2><p>MYREL STORE adalah toko digital yang sedang dikembangkan untuk menyediakan layanan top up game dengan pengalaman belanja yang mudah dan nyaman.</p></div>
+<div class="content-box">
+<h2>Tentang MYREL STORE</h2>
+<p>MYREL STORE adalah toko digital yang sedang dikembangkan untuk menyediakan layanan top up game dengan pengalaman belanja yang mudah dan nyaman.</p>
+</div>
 </section>
+
 <section id="help" class="page">
 <div class="content-box"><h2>Pusat Bantuan</h2><p>Fitur bantuan pelanggan akan ditambahkan setelah sistem toko selesai dibuat.</p></div>
 </section>
+
 <section id="policy" class="page">
 <div class="content-box"><h2>Kebijakan</h2><p>MYREL STORE belum menerima transaksi atau pembayaran. Informasi harga dan produk saat ini hanya untuk demonstrasi tampilan website.</p></div>
 </section>
 </main>
-<footer><strong>MYREL STORE</strong><p>Game Top Up Store</p><p>© 2026 MYREL STORE. All rights reserved.</p></footer>
+
+<footer>
+<strong>MYREL STORE</strong>
+<p>Game Top Up Store</p>
+<p>© 2026 MYREL STORE. All rights reserved.</p>
+</footer>
 
 <script>
 const SUPABASE_URL="https://rwstrfuugsmsczkpuoey.supabase.co";
@@ -171,18 +203,28 @@ const games=[
 {name:"Call of Duty Mobile",image:"IMG_e24f0c1f-c8d4-46db-9ab1-2db6e0e92b8b.png",desc:"Top up CP Call of Duty Mobile.",items:[["31 CP",10000],["63 CP",20000],["128 CP",40000],["321 CP",100000],["645 CP",200000],["1373 CP",400000]]}
 ];
 
-let selectedGame=null,selectedPackage=null,orderData=null;
+let selectedGame=null;
+let selectedPackage=null;
+let orderData=null;
 
-function formatRupiah(value){return "Rp"+Number(value).toLocaleString("id-ID")}
-function gameCard(game){return `<button class="game-card" onclick="openGame('${game.name}')"><div class="game-icon"><img src="./${game.image}" alt="${game.name}" loading="lazy"></div><strong>${game.name}</strong><small>Lihat pilihan nominal →</small></button>`}
+function formatRupiah(value){
+return "Rp"+Number(value).toLocaleString("id-ID");
+}
+
+function gameCard(game){
+return `<button class="game-card" onclick="openGame('${game.name}')"><div class="game-icon"><img src="./${game.image}" alt="${game.name}" loading="lazy"></div><strong>${game.name}</strong><small>Lihat pilihan nominal →</small></button>`;
+}
+
 function renderGames(){
 document.getElementById("homeGames").innerHTML=games.slice(0,4).map(gameCard).join("");
 document.getElementById("allGames").innerHTML=games.map(gameCard).join("");
 }
+
 function filterGames(value,target){
 const filtered=games.filter(game=>game.name.toLowerCase().includes(value.toLowerCase()));
 document.getElementById(target).innerHTML=filtered.map(gameCard).join("")||"<p>Game tidak ditemukan.</p>";
 }
+
 function go(page){
 document.querySelectorAll(".page").forEach(s=>s.classList.remove("active"));
 const target=document.getElementById(page);
@@ -190,6 +232,7 @@ if(target)target.classList.add("active");
 if(location.hash!=="#"+page)location.hash=page;
 window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function openGame(name){
 selectedGame=games.find(g=>g.name===name);
 if(!selectedGame)return;
@@ -205,6 +248,7 @@ document.getElementById("playerId").value="";
 document.getElementById("serverId").value="";
 go("detail");
 }
+
 function choosePackage(element,index){
 document.querySelectorAll(".package").forEach(c=>c.classList.remove("selected"));
 element.classList.add("selected");
@@ -212,6 +256,7 @@ selectedPackage=selectedGame.items[index];
 document.getElementById("sumPackage").textContent=selectedPackage[0];
 document.getElementById("sumPrice").textContent=formatRupiah(selectedPackage[1]);
 }
+
 function continueOrder(){
 if(!selectedPackage){alert("Pilih nominal terlebih dahulu.");return}
 const player=document.getElementById("playerId").value.trim();
@@ -225,21 +270,20 @@ document.getElementById("checkServer").textContent=orderData.server||"-";
 document.getElementById("checkPrice").textContent=formatRupiah(orderData.price);
 go("checkout");
 }
-function makeOrderCode(){return "MYR-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase()}
+
+function makeOrderCode(){
+return "MYR-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+}
 
 async function confirmOrder(){
 if(!orderData){alert("Belum ada pesanan.");go("games");return}
-
-/* Pengecekan key yang sudah diperbaiki */
-if(!SUPABASE_PUBLISHABLE_KEY){
-alert("Koneksi database belum diatur.");
-return;
-}
+if(!SUPABASE_PUBLISHABLE_KEY){alert("Koneksi database belum diatur.");return}
 
 const button=document.getElementById("confirmButton");
 button.disabled=true;
 button.textContent="Menyimpan pesanan...";
 const orderCode=makeOrderCode();
+
 const payload={
 order_code:orderCode,
 game:orderData.game,
@@ -266,8 +310,9 @@ const detail=await response.text();
 throw new Error(detail||"HTTP "+response.status);
 }
 alert("Pesanan berhasil disimpan!\nNomor pesanan: "+orderCode+"\nStatus: Menunggu diproses.");
+document.getElementById("trackingCode").value=orderCode;
 orderData=null;
-go("home");
+go("tracking");
 }catch(error){
 console.error(error);
 alert("Pesanan belum berhasil disimpan.\nPeriksa koneksi internet atau pengaturan Supabase.\nDetail: "+error.message);
@@ -277,6 +322,89 @@ button.textContent="Konfirmasi Pesanan";
 }
 }
 
+async function trackOrder(){
+const code=document.getElementById("trackingCode").value.trim().toUpperCase();
+const result=document.getElementById("trackingResult");
+const button=document.getElementById("trackButton");
+
+if(!code){
+alert("Masukkan kode pesanan terlebih dahulu.");
+return;
+}
+
+if(!/^MYR-[A-Z0-9-]+$/.test(code)){
+alert("Format kode pesanan tidak valid.");
+return;
+}
+
+button.disabled=true;
+button.textContent="Mencari pesanan...";
+result.innerHTML="";
+
+try{
+const response=await fetch(
+SUPABASE_URL+"/rest/v1/rpc/track_myrel_order",
+{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"apikey":SUPABASE_PUBLISHABLE_KEY,
+"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY
+},
+body:JSON.stringify({input_order_code:code})
+}
+);
+
+if(!response.ok){
+const detail=await response.text();
+throw new Error(detail||"Gagal mengambil data pesanan.");
+}
+
+const data=await response.json();
+
+if(!data||data.length===0){
+result.innerHTML='<div class="notice">Pesanan tidak ditemukan. Periksa kembali kode MYR yang dimasukkan.</div>';
+return;
+}
+
+const order=data[0];
+const statuses={
+pending:"Menunggu diproses",
+processing:"Sedang diproses",
+completed:"Selesai",
+cancelled:"Dibatalkan"
+};
+const statusText=statuses[order.status]||order.status;
+
+const date=order.created_at
+?new Date(order.created_at).toLocaleString("id-ID")
+:"-";
+
+result.innerHTML=`
+<div class="result-card">
+<h3>Detail Pesanan Ditemukan</h3>
+<div class="summary-line"><span>Kode Pesanan</span><strong>${escapeHTML(order.order_code)}</strong></div>
+<div class="summary-line"><span>Game</span><strong>${escapeHTML(order.game)}</strong></div>
+<div class="summary-line"><span>Nominal</span><strong>${escapeHTML(order.package_name)}</strong></div>
+<div class="summary-line"><span>Harga</span><strong>${formatRupiah(order.price)}</strong></div>
+<div class="summary-line"><span>Status</span><strong><span class="status">${escapeHTML(statusText)}</span></strong></div>
+<div class="summary-line"><span>Tanggal</span><strong>${escapeHTML(date)}</strong></div>
+</div>`;
+}catch(error){
+console.error(error);
+result.innerHTML='<div class="notice">Tidak dapat mengambil data pesanan. Coba lagi beberapa saat. Detail: '+escapeHTML(error.message)+'</div>';
+}finally{
+button.disabled=false;
+button.textContent="Lacak Pesanan";
+}
+}
+
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,function(char){
+return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char];
+});
+}
+
 function route(){
 const page=location.hash.replace("#","")||"home";
 const allowed=["home","games","detail","checkout","tracking","about","help","policy"];
@@ -284,9 +412,10 @@ const target=allowed.includes(page)?page:"home";
 document.querySelectorAll(".page").forEach(s=>s.classList.remove("active"));
 document.getElementById(target).classList.add("active");
 }
+
 renderGames();
 route();
 window.addEventListener("hashchange",route);
 </script>
 </body>
-                                            </html>
+  </html>
