@@ -1,58 +1,283 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#101014" />
-  <meta name="description" content="MYREL — toko top up game." />
-  <title>MYREL — Top Up Game</title>
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MYREL STORE - Top Up Game</title>
+<style>
+:root {
+  --bg:#090711;
+  --panel:#151020;
+  --purple:#9333ea;
+  --light:#c084fc;
+  --text:#f8f5ff;
+  --muted:#aaa0b8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:19px 7%;border-bottom:1px solid #292039;
+  background:#0d0916;
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--light)}
+nav a{
+  color:#ddd;text-decoration:none;margin-left:20px;
+  font-size:13px;
+}
+.hero{
+  padding:65px 8%;text-align:center;
+  background:radial-gradient(ellipse at top,#482078 0%,#171024 48%,#090711 85%);
+}
+.tag{
+  display:inline-block;padding:8px 15px;border-radius:30px;
+  background:#ffffff12;color:#d8b4fe;font-size:12px;
+  border:1px solid #9b4de855;
+}
+.hero h1{font-size:42px;margin:20px 0 12px}
+.hero h1 span{color:#c084fc}
+.hero p{color:#c4b9d0;line-height:1.7;max-width:500px;margin:auto}
+.btn{
+  display:inline-block;margin-top:25px;padding:14px 27px;
+  background:linear-gradient(110deg,#7e22ce,#a855f7);
+  border:0;border-radius:10px;color:white;
+  font-weight:bold;text-decoration:none;cursor:pointer;
+}
+section{padding:45px 7%}
+.heading{text-align:center;margin-bottom:28px}
+.heading h2{font-size:27px;margin-bottom:9px}
+.heading p{color:var(--muted);font-size:13px}
+.games{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
+}
+.game{
+  background:var(--panel);border:1px solid #30233f;
+  padding:20px 10px;border-radius:15px;text-align:center;
+  cursor:pointer;transition:.2s;
+}
+.game:hover,.game.active{
+  border-color:#b56aff;
+  background:#28153b;
+  transform:translateY(-3px);
+}
+.game .emoji{font-size:37px;margin-bottom:12px}
+.game h3{font-size:14px}
+.game small{color:var(--muted);display:block;margin-top:6px}
+.order{
+  max-width:650px;margin:auto;padding:25px;
+  border:1px solid #39274c;background:var(--panel);
+  border-radius:17px;
+}
+.order label{display:block;font-size:13px;margin:17px 0 8px}
+input,select{
+  width:100%;padding:14px;border-radius:9px;
+  border:1px solid #40334d;background:#0d0916;
+  color:white;outline:none;
+}
+input:focus,select:focus{border-color:#a855f7}
+.product-list{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+}
+.product{
+  background:#21162f;border:1px solid #443052;
+  color:white;padding:15px;border-radius:10px;
+  text-align:left;cursor:pointer;
+}
+.product.active{border:2px solid #bd75ff;background:#392052}
+.product b{display:block;margin-bottom:8px}
+.product span{color:#d8b4fe;font-weight:bold}
+.summary{
+  margin-top:20px;padding:15px;background:#0d0916;
+  border-radius:10px;color:#d7c8e5;font-size:14px;
+  line-height:1.9;
+}
+footer{
+  text-align:center;padding:30px 15px;
+  border-top:1px solid #292039;color:#93889e;font-size:12px;
+}
+#result{margin-top:15px;color:#d8b4fe;line-height:1.8}
+@media(max-width:600px){
+  header{padding:17px 5%}
+  nav a{margin-left:9px;font-size:11px}
+  .hero{padding:55px 6%}
+  .hero h1{font-size:32px}
+  section{padding:35px 5%}
+  .games{grid-template-columns:repeat(2,1fr)}
+  .order{padding:18px}
+}
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="MYREL beranda">
-      <span class="brand-mark">M</span><span><strong>MYREL</strong><small>TOP UP GAME</small></span>
-    </a>
-    <nav><a href="#games">Daftar Game</a><a href="#how">Cara Pesan</a><a href="#about">Tentang Kami</a></nav>
-    <a class="header-cta" href="#games">Lihat daftar game <span>↗</span></a>
-  </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="pulse"></span> TOKO TOP UP GAME</p>
-        <h1>YOUR GAME.<br><em>YOUR POWER.</em></h1>
-        <p class="hero-text">Temukan pilihan top up untuk game favoritmu. Lihat informasi produk sebelum melakukan pemesanan.</p>
-        <div class="hero-actions"><a class="button primary" href="#games">Lihat daftar game <span>→</span></a><a class="text-link" href="#how">Cara pesan</a></div>
-        <div class="hero-note"><span>✦</span> MYREL · TOKO TOP UP GAME</div>
-      </div>
-      <div class="hero-art" aria-label="Ilustrasi gaming abstrak">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="core"><span>M</span><small>MYREL</small></div>
-        <div class="float-card card-a"><span>01</span><b>TEMUKAN</b><small>Cari game pilihanmu</small></div>
-        <div class="float-card card-b"><span>02</span><b>PILIH</b><small>Pilih produkmu</small></div>
-        <div class="spark spark-a">✦</div><div class="spark spark-b">✧</div>
-      </div>
-    </section>
+<header>
+  <div class="logo">MYREL<span>.</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#games">Games</a>
+    <a href="#order">Top Up</a>
+  </nav>
+</header>
 
-    <section class="trust-strip" aria-label="Informasi toko">
-      <div><b>01</b><span>Pilih game</span></div><div><b>02</b><span>Cek katalog</span></div><div><b>03</b><span>Periksa detail</span></div><div class="prototype-label">PROTOTIPE · BELUM TERHUBUNG KE SUPPLIER</div>
-    </section>
+<div class="hero" id="home">
+  <span class="tag">✦ DIGITAL GAMING STORE</span>
+  <h1>TOP UP GAME <span>MUDAH & CEPAT</span></h1>
+  <p>Selamat datang di MYREL STORE. Temukan kebutuhan gaming favoritmu dalam satu tempat.</p>
+  <a class="btn" href="#games">MULAI TOP UP →</a>
+</div>
 
-    <section class="catalog section" id="games">
-      <div class="section-heading"><div><p class="eyebrow">PILIH GAME FAVORITMU</p><h2>Jelajahi <em>Game.</em></h2><p class="muted">Pilih game untuk melihat informasi katalog. Harga dan ketersediaan belum diaktifkan.</p></div><div class="catalog-count"><strong id="gameCount">06</strong><span>GAME</span></div></div>
-      <div class="toolbar"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari nama game..." autocomplete="off" /></label><div class="filters" id="filters"><button class="filter active" data-filter="Semua">Semua</button><button class="filter" data-filter="Mobile">Mobile</button><button class="filter" data-filter="Lainnya">Lainnya</button></div></div>
-      <div class="game-grid" id="gameGrid" aria-live="polite"></div>
-      <p class="catalog-disclaimer">Nama game dan merek dagang adalah milik pemilik masing-masing. Informasi produk, harga, dan ketersediaan akan ditampilkan setelah MYREL terhubung dengan pemasok.</p>
-    </section>
+<section id="games">
+  <div class="heading">
+    <h2>Pilih Game Favoritmu</h2>
+    <p>Pilih game untuk melihat pilihan top up.</p>
+  </div>
+  <div class="games" id="gameList"></div>
+</section>
 
-    <section class="how section" id="how"><div class="section-heading"><div><p class="eyebrow">CARA PEMESANAN</p><h2>Mulai dari <em>sini.</em></h2></div></div><div class="steps"><article><span>01</span><h3>Pilih game</h3><p>Temukan game yang kamu cari di katalog MYREL.</p></article><article><span>02</span><h3>Cek detail</h3><p>Periksa jumlah produk, harga, dan ketentuan sebelum memesan.</p></article><article><span>03</span><h3>Pemesanan segera hadir</h3><p>Fitur pemesanan dan pembayaran akan diaktifkan setelah pemasok dan sistem transaksi siap.</p></article></div></section>
+<section id="order">
+  <div class="heading">
+    <h2>Form Top Up</h2>
+    <p>Pilih nominal dan isi data akun game.</p>
+  </div>
 
-    <section class="about section" id="about"><div><p class="eyebrow">TENTANG MYREL</p><h2>Dibuat untuk<br><em>semua gamer.</em></h2></div><div class="about-copy"><p>MYREL adalah toko top up game mandiri yang sedang kami bangun. Kami memulai dengan informasi katalog yang jelas dan tampilan sederhana, lalu mengembangkan sistem pemesanan secara bertahap.</p><span class="signature">MYREL</span></div></section>
-  </main>
+  <div class="order">
+    <label>Pilih Game</label>
+    <select id="gameSelect" onchange="changeGame()"></select>
 
-  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">M</span><span><strong>MYREL</strong><small>TOP UP GAME</small></span></a><span>GAME FAVORITMU. KEKUATANMU.</span><span>© <span id="year"></span> MYREL</span></footer>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
+    <label>Player ID</label>
+    <input id="playerId" placeholder="Masukkan Player ID">
+
+    <label>Zone ID (jika diperlukan)</label>
+    <input id="zoneId" placeholder="Masukkan Zone ID">
+
+    <label>Pilih Nominal</label>
+    <div class="product-list" id="products"></div>
+
+    <div class="summary">
+      <div>Game: <b id="sumGame">-</b></div>
+      <div>Nominal: <b id="sumProduct">Belum dipilih</b></div>
+      <div>Total: <b id="sumPrice">Rp0</b></div>
+    </div>
+
+    <button class="btn" style="width:100%" onclick="orderNow()">
+      BUAT PESANAN
+    </button>
+    <div id="result"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">MYREL<span>.</span></div>
+  <p style="margin-top:12px">Your Game, Your World.</p>
+  <p style="margin-top:8px">© 2026 MYREL STORE. All Rights Reserved.</p>
+  <p style="margin-top:8px">Versi pengembangan — transaksi belum tersedia.</p>
+</footer>
+
+<script>
+const games = [
+ {name:"Free Fire",emoji:"🔥",prices:[
+  ["5 Diamonds",1500],["12 Diamonds",3000],
+  ["50 Diamonds",8000],["70 Diamonds",10000],
+  ["140 Diamonds",20000],["Membership",30000]
+ ]},
+ {name:"Mobile Legends",emoji:"⚔️",prices:[
+  ["12 Diamonds",4000],["28 Diamonds",8000],
+  ["56 Diamonds",15000],["86 Diamonds",22000],
+  ["172 Diamonds",43000],["257 Diamonds",63000]
+ ]},
+ {name:"PUBG Mobile",emoji:"🎯",prices:[
+  ["60 UC",15000],["325 UC",75000],
+  ["660 UC",145000],["1800 UC",350000]
+ ]},
+ {name:"Roblox",emoji:"🎮",prices:[
+  ["80 Robux",15000],["160 Robux",30000],
+  ["400 Robux",75000],["800 Robux",150000]
+ ]}
+];
+
+let selectedGame=0;
+let selectedProduct=null;
+
+const rupiah=n=>"Rp"+n.toLocaleString("id-ID");
+
+function renderGames(){
+ document.getElementById("gameList").innerHTML=games.map((g,i)=>`
+ <div class="game ${i===selectedGame?'active':''}" onclick="selectGame(${i})">
+ <div class="emoji">${g.emoji}</div>
+ <h3>${g.name}</h3>
+ <small>Pilih untuk top up</small>
+ </div>`).join("");
+
+ document.getElementById("gameSelect").innerHTML=
+ games.map((g,i)=>`<option value="${i}">${g.name}</option>`).join("");
+}
+
+function selectGame(i){
+ selectedGame=i;
+ selectedProduct=null;
+ renderGames();
+ renderProducts();
+}
+
+function changeGame(){
+ selectedGame=Number(document.getElementById("gameSelect").value);
+ selectedProduct=null;
+ renderGames();
+ renderProducts();
+}
+
+function renderProducts(){
+ const game=games[selectedGame];
+ document.getElementById("sumGame").textContent=game.name;
+ document.getElementById("sumProduct").textContent="Belum dipilih";
+ document.getElementById("sumPrice").textContent="Rp0";
+
+ document.getElementById("products").innerHTML=game.prices.map((p,i)=>`
+ <button class="product" onclick="chooseProduct(${i})">
+ <b>${p[0]}</b><span>${rupiah(p[1])}</span>
+ </button>`).join("");
+}
+
+function chooseProduct(i){
+ selectedProduct=i;
+ const p=games[selectedGame].prices[i];
+ document.querySelectorAll(".product").forEach((el,j)=>{
+ el.classList.toggle("active",i===j);
+ });
+ document.getElementById("sumProduct").textContent=p[0];
+ document.getElementById("sumPrice").textContent=rupiah(p[1]);
+}
+
+function orderNow(){
+ const id=document.getElementById("playerId").value.trim();
+ const zone=document.getElementById("zoneId").value.trim();
+ const result=document.getElementById("result");
+
+ if(!id){result.textContent="Masukkan Player ID terlebih dahulu.";return}
+ if(selectedProduct===null){result.textContent="Pilih nominal top up dahulu.";return}
+
+ const p=games[selectedGame].prices[selectedProduct];
+ const orderId="MYR"+Date.now().toString().slice(-9);
+
+ result.innerHTML=`
+ <b>Pesanan simulasi berhasil dibuat!</b><br>
+ Nomor: ${orderId}<br>
+ Game: ${games[selectedGame].name}<br>
+ Player ID: ${id}<br>
+ Zone ID: ${zone||"-"}<br>
+ Produk: ${p[0]}<br>
+ Total: ${rupiah(p[1])}<br><br>
+ <small>Ini hanya simulasi. Belum ada pembayaran atau pengiriman diamond sungguhan.</small>`;
+}
+
+renderGames();
+renderProducts();
+</script>
 </body>
-</html>
+  </html>
+  
