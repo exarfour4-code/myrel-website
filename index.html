@@ -3,7 +3,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090914">
 <title>MYREL STORE | Game Top Up</title>
 <style>
@@ -222,7 +222,7 @@ const games=[
 {name:"PUBG Mobile",image:"IMG_3ebe32ed-0cf4-4bed-9757-ba706d85b815.jpg",desc:"Top up UC PUBG Mobile.",items:[["60 UC",15000],["325 UC",75000],["660 UC",150000],["1800 UC",375000],["3850 UC",750000],["8100 UC",1500000]]},
 {name:"Genshin Impact",image:"GEnshin-logo.png",desc:"Top up Genesis Crystal.",items:[["60 Crystal",16000],["300 Crystal",79000],["980 Crystal",239000],["1980 Crystal",479000],["3280 Crystal",799000],["6480 Crystal",1599000]]},
 {name:"Honor of Kings",image:"IMG_33df4de4-37d0-4a8b-8e7a-1c31aa211996.png",desc:"Top up Token Honor of Kings.",items:[["80 Tokens",15000],["240 Tokens",45000],["400 Tokens",75000],["800 Tokens",150000],["1200 Tokens",225000],["2400 Tokens",450000]]},
-{name:"Roblox",image:"IMG_3886e6ee-3ee7-4fea-a3b4-c4e45b4d3106.png",desc:"Top up Robux Roblox.",items:[["80 Robux",16000],["160 Robux",32000],["400 Robux",79000],["800 Robux",159000],["1700 Robux",319000],["4500 Robux",799000]]},
+{name:"Roblox",image:"IMG_3886e6ee-1ff5-4c9a-9fb5-2fd67b1c6115.png",desc:"Top up Robux Roblox.",items:[["80 Robux",16000],["160 Robux",32000],["400 Robux",79000],["800 Robux",159000],["1700 Robux",319000],["4500 Robux",799000]]},
 {name:"Valorant",image:"IMG_7d38ac54-d5c0-4515-86cb-154a5b3fe625.png",desc:"Top up Valorant Points.",items:[["125 VP",15000],["420 VP",50000],["700 VP",80000],["1375 VP",150000],["2400 VP",250000],["4000 VP",400000]]},
 {name:"Call of Duty Mobile",image:"IMG_e24f0c1f-c8d4-46db-9ab1-2db6e0e92b8b.png",desc:"Top up CP Call of Duty Mobile.",items:[["31 CP",10000],["63 CP",20000],["128 CP",40000],["321 CP",100000],["645 CP",200000],["1373 CP",400000]]}
 ];
@@ -240,10 +240,8 @@ return `<button class="game-card" onclick="openGame('${game.name}')"><div class=
 }
 
 function renderGames(){
-const home=document.getElementById("homeGames");
-const all=document.getElementById("allGames");
-if(home)home.innerHTML=games.slice(0,4).map(gameCard).join("");
-if(all)all.innerHTML=games.map(gameCard).join("");
+document.getElementById("homeGames").innerHTML=games.slice(0,4).map(gameCard).join("");
+document.getElementById("allGames").innerHTML=games.map(gameCard).join("");
 }
 
 function filterGames(value,target){
@@ -252,10 +250,9 @@ document.getElementById(target).innerHTML=filtered.map(gameCard).join("")||"<p>G
 }
 
 function go(page){
-const target=document.getElementById(page);
-if(!target)return;
 document.querySelectorAll(".page").forEach(s=>s.classList.remove("active"));
-target.classList.add("active");
+const target=document.getElementById(page);
+if(target)target.classList.add("active");
 if(location.hash!=="#"+page)location.hash=page;
 window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -296,7 +293,7 @@ alert("Masukkan User ID / Player ID terlebih dahulu.");
 document.getElementById("playerId").focus();
 return;
 }
-orderData={game:selectedGame.name,package:selectedPackage[0],price:selectedPackage[1],player:player,server:server||""};
+orderData={game:selectedGame.name,package:selectedPackage[0],price:selectedPackage[1],player,server:server||""};
 document.getElementById("checkGame").textContent=orderData.game;
 document.getElementById("checkPackage").textContent=orderData.package;
 document.getElementById("checkPlayer").textContent=orderData.player;
@@ -311,6 +308,11 @@ alert("Belum ada pesanan.");
 go("games");
 return;
 }
+if(!SUPABASE_PUBLISHABLE_KEY){
+alert("Koneksi database belum diatur.");
+return;
+}
+
 const button=document.getElementById("confirmButton");
 button.disabled=true;
 button.textContent="Memeriksa dan menyimpan pesanan...";
@@ -332,29 +334,36 @@ headers:{
 },
 body:JSON.stringify(payload)
 });
+
 const responseText=await response.text();
 let data={};
+
 try{
 data=responseText?JSON.parse(responseText):{};
-}catch(e){
+}catch(parseError){
 throw new Error("Respons server tidak terbaca. Coba lagi.");
 }
 if(!response.ok){
 throw new Error(data.error||data.message||responseText||"HTTP "+response.status);
 }
+
 if(data.success!==true||!data.order_code){
 throw new Error(data.error||"Server belum mengembalikan nomor pesanan yang valid.");
 }
+
 const orderCode=data.order_code;
 const serverPrice=Number(data.price);
+
 if(!Number.isFinite(serverPrice)||serverPrice<=0){
 throw new Error("Harga dari server tidak valid. Hubungi pengelola toko.");
 }
 alert("Pesanan berhasil disimpan!\nNomor pesanan: "+orderCode+"\nTotal: "+formatRupiah(serverPrice)+"\nStatus: Menunggu diproses.");
+
 document.getElementById("trackingCode").value=orderCode;
 document.getElementById("trackingResult").innerHTML="";
 orderData=null;
 go("tracking");
+
 }catch(error){
 console.error(error);
 alert("Pesanan belum berhasil disimpan.\n\nDetail: "+error.message);
@@ -368,19 +377,24 @@ async function trackOrder(){
 const code=document.getElementById("trackingCode").value.trim().toUpperCase();
 const result=document.getElementById("trackingResult");
 const button=document.getElementById("trackButton");
+
 if(!code){
 alert("Masukkan kode pesanan terlebih dahulu.");
 return;
 }
+
 if(!/^MYR-[A-Z0-9-]+$/.test(code)){
 alert("Format kode pesanan tidak valid.");
 return;
 }
+
 button.disabled=true;
 button.textContent="Mencari pesanan...";
 result.innerHTML="";
 try{
-const response=await fetch(SUPABASE_URL+"/rest/v1/rpc/track_myrel_order",{
+const response=await fetch(
+SUPABASE_URL+"/rest/v1/rpc/track_myrel_order",
+{
 method:"POST",
 headers:{
 "Content-Type":"application/json",
@@ -388,18 +402,27 @@ headers:{
 "Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY
 },
 body:JSON.stringify({input_order_code:code})
-});
+}
+);
+
 if(!response.ok){
 const detail=await response.text();
 throw new Error(detail||"Gagal mengambil data pesanan.");
 }
+
 const data=await response.json();
 if(!data||data.length===0){
 result.innerHTML='<div class="notice">Pesanan tidak ditemukan. Periksa kembali kode MYR yang dimasukkan.</div>';
 return;
 }
+
 const order=data[0];
-const statuses={pending:"Menunggu diproses",processing:"Sedang diproses",completed:"Selesai",cancelled:"Dibatalkan"};
+const statuses={
+pending:"Menunggu diproses",
+processing:"Sedang diproses",
+completed:"Selesai",
+cancelled:"Dibatalkan"
+};
 const statusText=statuses[order.status]||order.status;
 const date=order.created_at?new Date(order.created_at).toLocaleString("id-ID"):"-";
 result.innerHTML=`
@@ -432,7 +455,4 @@ const page=location.hash.replace("#","")||"home";
 const allowed=["home","games","detail","checkout","tracking","about","help","policy"];
 const target=allowed.includes(page)?page:"home";
 document.querySelectorAll(".page").forEach(s=>s.classList.remove("active"));
-document.getElementById(target).classList.add("active");
-}
-
-renderGam
+document.getElementB
