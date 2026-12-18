@@ -3,78 +3,212 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090914">
-<title>MYREL STORE | Game Top Up</title>
+<title>MYREL STORE | Top Up Game</title>
 <style>
-:root{--bg:#090914;--card:#131326;--card2:#1b1b34;--purple:#8957ff;--light:#b99aff;--white:#f7f5ff;--muted:#a6a3bd;--line:#292743}
+:root {
+  --bg:#090914;
+  --card:#141426;
+  --purple:#8957ff;
+  --light:#c1a4ff;
+  --white:#f8f6ff;
+  --muted:#aaa6bf;
+  --line:#292641;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;line-height:1.6}
-a{color:inherit;text-decoration:none}
-button,input,select,textarea{font:inherit}
-header{height:70px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#090914f5;position:sticky;top:0;z-index:10}
-.logo{font-size:25px;font-weight:900;letter-spacing:1px}.logo span{color:var(--light)}
-nav{display:flex;gap:20px;font-size:13px;color:var(--muted)}
-nav a:hover,.active{color:var(--light)}
-.wrap{max-width:1150px;margin:auto;padding:35px 6% 65px}
-.hero{padding:65px 6%;background:radial-gradient(ellipse at 80% 20%,#6335b844,transparent 55%)}
-.hero-inner{max-width:1150px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
-.tag{color:var(--light);font-size:12px;letter-spacing:2px}
-h1{font-size:clamp(36px,6vw,62px);line-height:1.12;margin:15px 0}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+  line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+header{
+  min-height:72px;
+  padding:12px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  background:#090914f5;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+.logo-icon{
+  width:38px;height:38px;
+  display:grid;place-items:center;
+  border-radius:11px;
+  background:linear-gradient(135deg,#a77aff,#5425c9);
+  box-shadow:0 0 20px #8957ff66;
+  font-size:23px;
+}
+.logo span{color:var(--light)}
+nav{display:flex;gap:22px;font-size:13px;color:var(--muted)}
+nav a:hover{color:var(--light)}
+.hero{
+  padding:55px 6%;
+  background:radial-gradient(ellipse at 80% 20%,#6539b944,transparent 60%);
+}
+.hero-inner{
+  max-width:1150px;margin:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+  align-items:center;
+}
+.tag{
+  color:var(--light);
+  font-size:12px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+h1{
+  font-size:clamp(38px,6vw,65px);
+  line-height:1.12;
+  margin:17px 0;
+}
 h1 span{color:var(--light)}
 p{color:var(--muted)}
-.btn{display:inline-block;background:linear-gradient(100deg,#7040ec,#a36aff);color:white;border:0;padding:12px 19px;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:20px}
-.hero-art{background:linear-gradient(145deg,#26164a,#15152b);border:1px solid #6545a4;border-radius:24px;padding:35px;text-align:center}
-.hero-art strong{font-size:75px;color:var(--light)}
-.hero-art h2{font-size:24px}
-.section-title{margin-bottom:22px}
-.section-title h2{font-size:26px}
+.btn{
+  display:inline-block;
+  background:linear-gradient(100deg,#7040ec,#a36aff);
+  color:white;border:0;
+  padding:13px 20px;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:20px;
+}
+.btn:hover{filter:brightness(1.15)}
+.hero-image{
+  width:100%;
+  display:block;
+  border-radius:20px;
+  border:1px solid #7650b9;
+  box-shadow:0 10px 45px #6e40c933;
+}
+.wrap{
+  max-width:1150px;
+  margin:auto;
+  padding:45px 6% 65px;
+}
+.section-title{margin-bottom:23px}
+.section-title h2{font-size:27px}
 .section-title p{font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden}
-.art{height:120px;display:grid;place-items:center;font-size:45px;background:linear-gradient(140deg,#2a1a4d,#19192e)}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:15px;
+  overflow:hidden;
+  transition:.2s;
+}
+.card:hover{
+  transform:translateY(-4px);
+  border-color:var(--purple);
+}
+.art{
+  height:125px;
+  display:grid;
+  place-items:center;
+  font-size:48px;
+  background:linear-gradient(140deg,#302052,#17172d);
+}
 .info{padding:15px}
 .info h3{font-size:15px}
-.info p{font-size:12px;margin:3px 0 12px}
-.smallbtn{width:100%;background:#8957ff25;color:var(--light);border:1px solid #8957ff55;border-radius:8px;padding:9px;cursor:pointer}
+.info p{font-size:12px;margin:3px 0 13px}
+.smallbtn{
+  width:100%;
+  background:#8957ff25;
+  color:var(--light);
+  border:1px solid #8957ff66;
+  border-radius:8px;
+  padding:9px;
+  cursor:pointer;
+}
 .smallbtn:hover{background:var(--purple);color:white}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:22px;margin-bottom:16px}
-input,select,textarea{width:100%;background:#0d0d1c;color:white;border:1px solid var(--line);border-radius:9px;padding:12px;margin:7px 0 15px;outline:none}
+.panel{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:22px;
+  margin-bottom:16px;
+}
+input,select{
+  width:100%;
+  background:#0d0d1c;
+  color:white;
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:12px;
+  margin:7px 0 15px;
+}
 label{font-size:13px;color:var(--muted)}
-input:focus,select:focus,textarea:focus{border-color:var(--purple)}
 .search{max-width:400px}
-footer{border-top:1px solid var(--line);padding:30px 6%;color:var(--muted);font-size:12px}
+.notice{
+  border:1px solid #8957ff55;
+  background:#8957ff13;
+  padding:16px;
+  border-radius:12px;
+  color:var(--muted);
+  font-size:13px;
+  margin-top:18px;
+}
+footer{
+  border-top:1px solid var(--line);
+  padding:30px 6%;
+  color:var(--muted);
+  font-size:12px;
+}
 footer strong{color:white}
 footer a{margin-right:15px}
-.notice{border:1px solid #8957ff55;background:#8957ff13;padding:16px;border-radius:12px;color:var(--muted);font-size:13px;margin-top:15px}
-.hidden{display:none}
 @media(max-width:800px){
- header{padding:0 5%}nav{display:none}
- .hero-inner{grid-template-columns:1fr}
- .hero{padding:45px 6%}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
- .wrap{padding:28px 5% 50px}
+  header{padding:12px 5%}
+  nav{display:none}
+  .hero{padding:40px 5%}
+  .hero-inner{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .wrap{padding:32px 5% 50px}
 }
 </style>
 </head>
 <body>
+
 <header>
-<a class="logo" href="#home">MYREL<span>.</span></a>
+<a class="logo" href="#home">
+  <span class="logo-icon">M</span>
+  <span>MYREL</span>
+</a>
 <nav>
-<a href="#home">Beranda</a>
-<a href="#games">Game</a>
-<a href="#tracking">Cek Pesanan</a>
-<a href="#about">Tentang</a>
-<a href="#help">Bantuan</a>
+  <a href="#home">Beranda</a>
+  <a href="#games">Game</a>
+  <a href="#tracking">Cek Pesanan</a>
+  <a href="#about">Tentang</a>
+  <a href="#help">Bantuan</a>
 </nav>
 </header>
 
 <main id="app"></main>
 
 <footer>
-<strong>MYREL STORE</strong><br>
-YOUR GAME. YOUR LEVEL. YOUR EXPERIENCE.
-<p style="margin:10px 0">Platform top up game yang sedang dalam tahap pengembangan.</p>
+<strong>MYREL STORE</strong>
+<p>YOUR GAME. YOUR LEVEL. YOUR EXPERIENCE.</p>
+<p style="margin:10px 0">Platform top up game dalam tahap pengembangan.</p>
 <a href="#about">Tentang Kami</a>
 <a href="#help">Bantuan</a>
 <a href="#policy">Kebijakan</a>
@@ -82,6 +216,8 @@ YOUR GAME. YOUR LEVEL. YOUR EXPERIENCE.
 </footer>
 
 <script>
+const logoImage="file_00000000b8448207bc30580c82b27ef0.png";
+
 const games=[
 {name:"Mobile Legends",type:"Diamonds",icon:"⚔️"},
 {name:"Free Fire",type:"Diamonds",icon:"🔥"},
@@ -92,87 +228,158 @@ const games=[
 {name:"Valorant",type:"Points",icon:"💥"},
 {name:"Call of Duty Mobile",type:"CP",icon:"🎮"}
 ];
+
 let selected="";
+
 function go(page){location.hash=page}
+
 function cards(list=games){
-return `<div class="grid">${list.map(g=>`<article class="card">
-<div class="art">${g.icon}</div><div class="info">
-<h3>${g.name}</h3><p>${g.type}</p>
+return `<div class="grid">${list.map(g=>`
+<article class="card">
+<div class="art">${g.icon}</div>
+<div class="info">
+<h3>${g.name}</h3>
+<p>${g.type}</p>
 <button class="smallbtn" onclick="detail('${g.name}')">Pilih Game</button>
-</div></article>`).join("")}</div>`;
+</div>
+</article>`).join("")}</div>`;
 }
+
 function detail(name){
-selected=name;go("detail");
+selected=name;
+go("detail");
 }
+
 function page(){
 let route=location.hash.slice(1)||"home";
 let app=document.getElementById("app");
+
 if(route==="home"){
 app.innerHTML=`
-<section class="hero"><div class="hero-inner">
-<div><span class="tag">NEXT LEVEL GAMING EXPERIENCE</span>
+<section class="hero">
+<div class="hero-inner">
+<div>
+<span class="tag">NEXT LEVEL GAMING EXPERIENCE</span>
 <h1>Top Up Game<br>Lebih <span>Mudah.</span></h1>
 <p>Selamat datang di MYREL STORE. Temukan kebutuhan game favoritmu dalam satu platform dengan pengalaman modern dan praktis.</p>
-<button class="btn" onclick="go('games')">Jelajahi Game →</button></div>
-<div class="hero-art"><strong>✦</strong><h2>MYREL STORE</h2><p>YOUR GAME. YOUR LEVEL.</p></div>
-</div></section>
-<section class="wrap"><div class="section-title"><h2>Game Populer</h2><p>Pilih game favoritmu.</p></div>${cards(games.slice(0,4))}
+<button class="btn" onclick="go('games')">Jelajahi Game →</button>
+</div>
+<div>
+<img class="hero-image" src="${logoImage}" alt="Identitas visual MYREL STORE">
+</div>
+</div>
+</section>
+<section class="wrap">
+<div class="section-title">
+<h2>Game Populer</h2>
+<p>Pilih game favoritmu.</p>
+</div>
+${cards(games.slice(0,4))}
 <button class="btn" onclick="go('games')">Lihat Semua Game →</button>
 <div class="notice">MYREL STORE sedang mempersiapkan layanan top up game. Transaksi belum tersedia sampai sistem dan distributor terintegrasi.</div>
 </section>`;
 }
+
 else if(route==="games"){
-app.innerHTML=`<section class="wrap"><div class="section-title"><h2>Semua Game</h2><p>Temukan game yang ingin kamu top up.</p></div>
+app.innerHTML=`
+<section class="wrap">
+<div class="section-title">
+<h2>Semua Game</h2>
+<p>Temukan game yang ingin kamu top up.</p>
+</div>
 <input class="search" id="search" placeholder="Cari game..." oninput="filter()">
-<div id="gamecards">${cards()}</div></section>`;
+<div id="gamecards">${cards()}</div>
+</section>`;
 }
+
 else if(route==="detail"){
 let g=games.find(x=>x.name===selected);
 if(!g){go("games");return}
-app.innerHTML=`<section class="wrap"><div class="section-title"><h2>Detail Produk</h2><p>Informasi game pilihanmu.</p></div>
-<div class="panel"><div style="font-size:55px">${g.icon}</div><h2>${g.name}</h2><p>${g.type}</p>
+app.innerHTML=`
+<section class="wrap">
+<div class="section-title"><h2>Detail Produk</h2><p>Informasi game pilihanmu.</p></div>
+<div class="panel">
+<div style="font-size:55px">${g.icon}</div>
+<h2>${g.name}</h2><p>${g.type}</p>
 <div class="notice">Pilihan nominal dan harga akan ditampilkan setelah katalog produk terhubung dengan distributor.</div>
 <button class="btn" onclick="go('checkout')">Lanjut ke Checkout</button>
-<button class="btn" style="background:#292743" onclick="go('games')">Kembali</button></div></section>`;
+<button class="btn" style="background:#292743" onclick="go('games')">Kembali</button>
+</div>
+</section>`;
 }
+
 else if(route==="checkout"){
-app.innerHTML=`<section class="wrap"><div class="section-title"><h2>Checkout</h2><p>Persiapan formulir pemesanan MYREL.</p></div>
-<div class="panel"><h3>Produk dipilih</h3><p>${selected||"Belum ada game dipilih"}</p>
+app.innerHTML=`
+<section class="wrap">
+<div class="section-title"><h2>Checkout</h2><p>Persiapan formulir pemesanan MYREL.</p></div>
+<div class="panel">
+<h3>Produk dipilih</h3><p>${selected||"Belum ada game dipilih"}</p>
 <label>Player ID</label><input placeholder="Masukkan Player ID">
 <label>Server / Zone ID (jika diperlukan)</label><input placeholder="Masukkan Server ID">
-<label>Nominal produk</label><select><option>Pilihan nominal akan tersedia setelah API terhubung</option></select>
+<label>Nominal produk</label>
+<select><option>Pilihan nominal akan tersedia setelah API terhubung</option></select>
 <div class="notice">Form ini masih berupa rancangan. Jangan masukkan data akun atau melakukan pembayaran. Sistem pesanan belum aktif.</div>
 <button class="btn" onclick="alert('Sistem pemesanan belum diaktifkan.')">Lanjutkan</button>
-<button class="btn" style="background:#292743" onclick="go('games')">Kembali ke Katalog</button></div></section>`;
+<button class="btn" style="background:#292743" onclick="go('games')">Kembali ke Katalog</button>
+</div>
+</section>`;
 }
+
 else if(route==="tracking"){
-app.innerHTML=`<section class="wrap"><div class="section-title"><h2>Cek Status Pesanan</h2><p>Lacak pesanan MYREL STORE.</p></div>
-<div class="panel"><label>Nomor pesanan</label><input placeholder="Contoh: MYR-000001">
+app.innerHTML=`
+<section class="wrap">
+<div class="section-title"><h2>Cek Status Pesanan</h2><p>Lacak pesanan MYREL STORE.</p></div>
+<div class="panel">
+<label>Nomor pesanan</label>
+<input placeholder="Contoh: MYR-000001">
 <button class="btn" onclick="alert('Pelacakan pesanan akan aktif setelah backend tersedia.')">Periksa Pesanan</button>
-<div class="notice">Fitur pelacakan sedang dipersiapkan dan belum terhubung ke database.</div></div></section>`;
+<div class="notice">Fitur pelacakan sedang dipersiapkan dan belum terhubung ke database.</div>
+</div>
+</section>`;
 }
+
 else if(route==="about"){
-app.innerHTML=`<section class="wrap"><div class="section-title"><h2>Tentang MYREL STORE</h2></div>
-<div class="panel"><h3>YOUR GAME. YOUR LEVEL.</h3><p style="margin-top:12px">MYREL STORE adalah proyek platform top up game yang dikembangkan untuk menghadirkan pengalaman belanja digital yang modern, praktis, dan nyaman.</p></div></section>`;
+app.innerHTML=`
+<section class="wrap">
+<div class="section-title"><h2>Tentang MYREL STORE</h2></div>
+<div class="panel">
+<h3>YOUR GAME. YOUR LEVEL.</h3>
+<p style="margin-top:12px">MYREL STORE adalah proyek platform top up game yang dikembangkan untuk menghadirkan pengalaman belanja digital yang modern, praktis, dan nyaman.</p>
+</div>
+</section>`;
 }
+
 else if(route==="help"){
-app.innerHTML=`<section class="wrap"><div class="section-title"><h2>Pusat Bantuan</h2><p>Informasi layanan MYREL STORE.</p></div>
+app.innerHTML=`
+<section class="wrap">
+<div class="section-title"><h2>Pusat Bantuan</h2><p>Informasi layanan MYREL STORE.</p></div>
 <div class="panel"><h3>Bagaimana cara memesan?</h3><p>Pilih game, pilih produk, lalu ikuti proses checkout setelah sistem resmi aktif.</p></div>
-<div class="panel"><h3>Apakah transaksi sudah tersedia?</h3><p>Belum. Kami sedang mempersiapkan sistem pemesanan dan integrasi distributor.</p></div></section>`;
+<div class="panel"><h3>Apakah transaksi sudah tersedia?</h3><p>Belum. Kami sedang mempersiapkan sistem pemesanan dan integrasi distributor.</p></div>
+</section>`;
 }
+
 else if(route==="policy"){
-app.innerHTML=`<section class="wrap"><div class="section-title"><h2>Kebijakan Layanan</h2></div>
-<div class="panel"><h3>Informasi Pengembangan</h3><p>Website MYREL STORE masih dalam tahap pengembangan. Belum ada transaksi, pembayaran, atau pengumpulan data pelanggan melalui website ini.</p></div></section>`;
+app.innerHTML=`
+<section class="wrap">
+<div class="section-title"><h2>Kebijakan Layanan</h2></div>
+<div class="panel">
+<h3>Informasi Pengembangan</h3>
+<p>Website MYREL STORE masih dalam tahap pengembangan. Belum ada transaksi, pembayaran, atau pengumpulan data pelanggan melalui website ini.</p>
+</div>
+</section>`;
 }
+
 else{go("home")}
 }
+
 function filter(){
 let q=document.getElementById("search").value.toLowerCase();
-document.getElementById("gamecards").innerHTML=cards(games.filter(g=>g.name.toLowerCase().includes(q)));
+document.getElementById("gamecards").innerHTML=
+cards(games.filter(g=>g.name.toLowerCase().includes(q)));
 }
+
 window.addEventListener("hashchange",page);
 page();
 </script>
 </body>
-  </html>
-  
+</html>
