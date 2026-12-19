@@ -16,7 +16,7 @@ body{margin:0;background:radial-gradient(ellipse at top,#17112b 0%,var(--bg) 48%
 header{padding:20px;border-bottom:1px solid var(--border);background:rgba(17,16,32,.94);position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
 .header-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:12px}
-.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#a78bfa,#6d28d9);display:grid;place-items:center;font-weight:900;color:white;box-shadow:0 5px 22px #8b5cf644}
+.brand-logo{width:42px;height:42px;object-fit:contain;display:block;border-radius:10px}
 header h1{margin:0;color:var(--light);font-size:20px;letter-spacing:1px}
 header p{margin:5px 0 0;color:var(--muted);font-size:12px}
 main{max-width:1100px;margin:auto;padding:24px 20px 40px}
@@ -59,7 +59,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .empty{text-align:center;padding:34px 15px;color:var(--muted);border:1px dashed var(--border);border-radius:13px;margin-top:14px;font-size:13px}
 .login-wrap{max-width:430px;margin:35px auto}
 .login-mark{text-align:center;margin-bottom:20px}
-.login-mark .brand-mark{margin:auto;width:52px;height:52px;font-size:20px}
+.login-mark .brand-logo{margin:auto;width:72px;height:72px}
 .login-wrap .panel{padding:25px}
 #adminEmail{margin-top:5px}
 @media(max-width:700px){
@@ -80,7 +80,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 <header>
   <div class="header-inner">
     <div class="brand">
-      <div class="brand-mark">M</div>
+      <img class="brand-logo" src="file_00000000c3608211971a82191f50acf5.png" alt="Logo MYREL">
       <div><h1>MYREL STORE</h1><p>ADMINISTRATOR PANEL</p></div>
     </div>
     <span class="muted">Secure dashboard</span>
@@ -88,7 +88,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 </header>
 <main>
 <section id="loginPanel" class="login-wrap">
-  <div class="login-mark"><div class="brand-mark">M</div></div>
+  <div class="login-mark"><img class="brand-logo" src="file_00000000c3608211971a82191f50acf5.png" alt="Logo MYREL"></div>
   <div class="panel">
     <h2>Login Admin</h2>
     <p class="muted">Masuk menggunakan akun admin MYREL STORE.</p>
