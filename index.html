@@ -19,9 +19,14 @@ nav a{color:#ddd;text-decoration:none;font-size:14px;cursor:pointer}
 nav a:hover{color:var(--light)}
 .banner{width:100%;display:block;max-height:260px;object-fit:cover}
 main{max-width:1100px;margin:auto;padding:28px 20px 60px}
-.hero{padding:34px 28px;border:1px solid #40316c;border-radius:18px;background:linear-gradient(120deg,#21133e,#111126 70%);margin:25px 0 35px}
+.hero{padding:34px 28px;border:1px solid #40316c;border-radius:18px;background:linear-gradient(120deg,#21133e,#111126 70%);margin:25px 0 18px}
 .hero h1{font-size:32px;margin:0 0 12px}
 .hero p{color:var(--muted);line-height:1.6;margin:0}
+.trust-card{display:flex;align-items:center;gap:16px;padding:18px 20px;margin:0 0 35px;border:1px solid #44346f;border-radius:14px;background:linear-gradient(110deg,#19142b,#111120)}
+.trust-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:13px;background:#38265d;color:#d7c4ff}
+.trust-icon svg{width:27px;height:27px}
+.trust-copy strong{display:block;color:#e7dcff;font-size:15px;margin-bottom:5px}
+.trust-copy p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
 .section-title{font-size:22px;margin:32px 0 16px}
 .search{width:100%;padding:14px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:white;margin-bottom:20px;outline:none}
 .games{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -77,6 +82,8 @@ nav a{font-size:12px}
 main{padding:20px 14px 45px}
 .hero{padding:25px 20px}
 .hero h1{font-size:26px}
+.trust-card{padding:15px;gap:12px;margin-bottom:28px}
+.trust-icon{width:43px;height:43px;flex-basis:43px}
 .games{grid-template-columns:repeat(2,1fr);gap:12px}
 .game-icon{height:115px}
 .packages{grid-template-columns:repeat(2,1fr)}
@@ -104,6 +111,18 @@ main{padding:20px 14px 45px}
 <div class="hero">
 <h1>Welcome to MYREL STORE</h1>
 <p>Tempat top up game favoritmu. Pilih game, tentukan nominal, dan siapkan data akun game kamu.</p>
+</div>
+<div class="trust-card">
+  <div class="trust-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+      <path d="m9 12 2 2 4-4"/>
+    </svg>
+  </div>
+  <div class="trust-copy">
+    <strong>PESANAN TERCATAT &amp; DAPAT DILACAK</strong>
+    <p>Setiap pesanan yang berhasil dibuat mendapatkan kode transaksi MYREL untuk memantau status pesanan.</p>
+  </div>
 </div>
 <h2 class="section-title">Game Populer</h2>
 <input class="search" placeholder="Cari game..." oninput="filterGames(this.value,'homeGames')">
@@ -306,6 +325,7 @@ result.innerHTML=`
 <h3>Detail Pesanan Ditemukan</h3>
 <div class="summary-line"><span>Kode Pesanan</span><strong>${escapeHTML(order.order_code)}</strong></div>
 <div class="summary-line"><span>Game</span><strong>${escapeHTML(order.game)}</strong></div>
+<div class="summary-line"><span>Nominal</span><strong>${escapeHTML(order.package_name)}</strong></div>
 <div class="summary-line"><span>Nominal</span><strong>${escapeHTML(order.package_name)}</strong></div>
 <div class="summary-line"><span>Harga</span><strong>${formatRupiah(order.price)}</strong></div>
 <div class="summary-line"><span>Status</span><strong><span class="status">${escapeHTML(statusText)}</span></strong></div>
