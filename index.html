@@ -589,7 +589,7 @@ result.innerHTML="";
 
 try{
 const response=await fetch(
-SUPABASE_URL+"/rest/v1/rpc/track_myrel_order",
+SUPABASE_URL+"/functions/v1/melo_public_track",
 {
 method:"POST",
 headers:{
@@ -597,7 +597,7 @@ headers:{
 "apikey":SUPABASE_PUBLISHABLE_KEY,
 "Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY
 },
-body:JSON.stringify({input_order_code:code})
+body:JSON.stringify({order_code:code})
 }
 );
 
