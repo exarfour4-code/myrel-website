@@ -128,7 +128,16 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
       <div id="meloSandboxMessage" class="message"></div>
       <pre id="meloSandboxResult" class="muted" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
     </div>
-      <div><h2 class="section-title">Daftar Pesanan</h2><div class="muted">Cari pesanan dan kelola statusnya.</div></div>
+      <div class="panel" id="meloStatusPanel">
+      <h2>Cek Status Transaksi MeloStore</h2>
+      <p class="muted">Cek status transaksi sandbox yang sudah dibuat. Pengecekan tidak membuat transaksi baru.</p>
+      <label for="meloTransactionId">ID transaksi supplier atau Buyer Transaction ID</label>
+      <input id="meloTransactionId" value="8fcad9a4-3798-4e1f-a5e1-9be26fba1e49" placeholder="Masukkan ID transaksi">
+      <button id="checkMeloStatus" class="secondary" type="button">Periksa Status Transaksi</button>
+      <div id="meloStatusMessage" class="message"></div>
+      <pre id="meloStatusResult" class="muted" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+    </div>
+    <div><h2 class="section-title">Daftar Pesanan</h2><div class="muted">Cari pesanan dan kelola statusnya.</div></div>
       <button id="refreshButton" class="secondary">Muat Ulang</button>
     </div>
     <div class="toolbar">
@@ -309,8 +318,28 @@ async function runMeloSandbox(){
     showMessage("meloSandboxMessage","Uji gagal: "+error.message,"error");
   }finally{button.disabled=false;button.textContent="Jalankan Uji Sandbox";}
 }
+async function checkMeloStatus(){
+  const transactionId=$("meloTransactionId").value.trim();
+  if(!transactionId){showMessage("meloStatusMessage","Masukkan ID transaksi terlebih dahulu.","error");return;}
+  const button=$("checkMeloStatus");button.disabled=true;button.textContent="Memeriksa...";
+  $("meloStatusResult").textContent="";
+  showMessage("meloStatusMessage","Mengambil status terbaru dari MeloStore...");
+  try{
+    const data=await api("/functions/v1/melo_sandbox_order",{method:"POST",body:JSON.stringify({
+      action:"status",transaction_id:transactionId
+    })});
+    $("meloStatusResult").textContent=JSON.stringify(data,null,2);
+    const supplierData=data.supplier_result?.data;
+    const status=supplierData?.status||"tidak diketahui";
+    const sandbox=supplierData?.is_sandbox===true;
+    if(data.success)showMessage("meloStatusMessage","Status supplier: "+status+(sandbox?" • SANDBOX":""),"success");
+    else showMessage("meloStatusMessage",data.supplier_result?.message||data.error||"Status belum dapat dibaca.","error");
+  }catch(error){showMessage("meloStatusMessage","Gagal memeriksa status: "+error.message,"error");}
+  finally{button.disabled=false;button.textContent="Periksa Status Transaksi";}
+}
 $("loadMeloCatalog").addEventListener("click",loadMeloCatalog);
 $("runMeloSandbox").addEventListener("click",runMeloSandbox);
+$("checkMeloStatus").addEventListener("click",checkMeloStatus);
 
 $("refreshButton").addEventListener("click",loadOrders);
 $("searchOrders").addEventListener("input",renderOrders);
