@@ -214,6 +214,22 @@ $("loginForm").addEventListener("submit",async event=>{
   catch(error){accessToken=null;currentEmail="";sessionStorage.removeItem("myrel_admin_token");showLogin();showMessage("loginMessage",error.message,"error");}
   finally{button.disabled=false;button.textContent="Masuk ke Dashboard";}
 });
+function supplierDetails(order){
+  if(!order.supplier_name)return '';
+  const mode=order.supplier_is_sandbox===true?'SANDBOX':order.supplier_is_sandbox===false?'LIVE':'Tidak diketahui';
+  const updated=order.supplier_updated_at?new Date(order.supplier_updated_at).toLocaleString('id-ID'):'Belum tersedia';
+  return '<div style="margin:12px 0 15px;padding:13px;border:1px solid #3b345c;border-radius:11px;background:#171329">'+
+    '<div style="color:var(--light);font-weight:bold;font-size:13px;margin-bottom:10px">INFORMASI SUPPLIER • '+escapeHTML(order.supplier_name)+'</div>'+
+    '<div class="detail" style="margin:0">'+
+    '<div><small>Status Supplier</small>'+escapeHTML(order.supplier_status||'Belum tersedia')+'</div>'+
+    '<div><small>Mode Transaksi</small>'+mode+'</div>'+
+    '<div><small>SKU Supplier</small>'+escapeHTML(order.supplier_sku_code||'-')+'</div>'+
+    '<div><small>ID Transaksi Supplier</small>'+escapeHTML(order.supplier_transaction_id||'-')+'</div>'+
+    '<div><small>Buyer Transaction ID</small>'+escapeHTML(order.supplier_buyer_trx_id||'-')+'</div>'+
+    '<div><small>Serial Number</small>'+escapeHTML(order.supplier_serial_number||'-')+'</div>'+
+    '<div><small>Pembaruan Supplier</small>'+escapeHTML(updated)+'</div>'+
+    '</div></div>';
+}
 function renderOrders(){
   const query=$("searchOrders").value.trim().toLowerCase();
   const filter=$("filterStatus").value;
@@ -243,6 +259,7 @@ function renderOrders(){
           <div><small>Harga</small>${rupiah(order.price)}</div>
           <div><small>Tanggal</small>${escapeHTML(new Date(order.created_at).toLocaleString("id-ID"))}</div>
         </div>
+        ${supplierDetails(order)}
         <div class="status-row">
           <select id="status-${safeId}" aria-label="Status pesanan ${escapeHTML(order.order_code)}">
             <option value="pending" ${order.status==="pending"?"selected":""}>Menunggu diproses</option>
@@ -258,7 +275,7 @@ function renderOrders(){
 async function loadOrders(){
   $("ordersList").innerHTML='<div class="empty">Memuat pesanan...</div>';showMessage("orderMessage","");
   try{
-    allOrders=await api("/rest/v1/orders?select=id,order_code,game,package_name,player_id,server_id,price,status,created_at&order=created_at.desc");
+    allOrders=await api("/rest/v1/orders?select=id,order_code,game,package_name,player_id,server_id,price,status,created_at,supplier_name,supplier_transaction_id,supplier_buyer_trx_id,supplier_sku_code,supplier_status,supplier_serial_number,supplier_is_sandbox,supplier_updated_at&order=created_at.desc");
     $("totalOrders").textContent=allOrders.length;
     $("pendingOrders").textContent=allOrders.filter(o=>o.status==="pending").length;
     $("completedOrders").textContent=allOrders.filter(o=>o.status==="completed").length;
