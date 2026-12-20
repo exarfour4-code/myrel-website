@@ -264,10 +264,23 @@ function renderOrders(){
       </article>`;
   }).join("");
 }
+const ORDERS_QUERY="/rest/v1/orders?select=id,order_code,game,package_name,player_id,server_id,price,status,created_at,supplier_name,supplier_transaction_id,supplier_buyer_trx_id,supplier_sku_code,supplier_status,supplier_serial_number,supplier_is_sandbox,supplier_updated_at&order=created_at.desc";
+async function syncPendingSandboxOrders(){
+  const pending=allOrders.filter(order=>order.supplier_is_sandbox===true&&order.supplier_transaction_id&&["pending","processing"].includes(order.status)).slice(0,10);
+  let changed=false;
+  for(const order of pending){
+    try{
+      const result=await api("/functions/v1/melo_sandbox_order",{method:"POST",body:JSON.stringify({action:"status",transaction_id:order.supplier_transaction_id})});
+      if(result.success&&result.saved_to_myrel)changed=true;
+    }catch(error){console.warn("Sandbox status sync skipped:",order.order_code,error.message);}
+  }
+  if(changed)allOrders=await api(ORDERS_QUERY);
+}
 async function loadOrders(){
   $("ordersList").innerHTML='<div class="empty">Memuat pesanan...</div>';showMessage("orderMessage","");
   try{
-    allOrders=await api("/rest/v1/orders?select=id,order_code,game,package_name,player_id,server_id,price,status,created_at,supplier_name,supplier_transaction_id,supplier_buyer_trx_id,supplier_sku_code,supplier_status,supplier_serial_number,supplier_is_sandbox,supplier_updated_at&order=created_at.desc");
+    allOrders=await api(ORDERS_QUERY);
+    await syncPendingSandboxOrders();
     $("totalOrders").textContent=allOrders.length;
     $("pendingOrders").textContent=allOrders.filter(o=>o.status==="pending").length;
     $("completedOrders").textContent=allOrders.filter(o=>o.status==="completed").length;
