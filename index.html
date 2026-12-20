@@ -970,7 +970,7 @@ method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLI
 body:JSON.stringify({request_id:(selectedSandboxRequestId||(selectedSandboxRequestId=crypto.randomUUID())),sku_code:selectedSupplierProduct.sku_code,customer_target:values[0],customer_target_zone:values[1]||"",additional_data:additional})
 });
 const data=await response.json();
-if(data.safe_to_retry===true)selectedSandboxRequestId=null;
+if(data.safe_to_retry===true||data.success===true)selectedSandboxRequestId=null;
 if(data.order_code)document.getElementById("trackingCode").value=data.order_code;
 if(data.success){
 result.innerHTML="<strong>Pesanan SANDBOX tercatat.</strong><br>Kode MYREL: "+escapeHTML(data.order_code||"-")+"<br>Status supplier: "+escapeHTML(data.supplier_status||"-")+"<br>Status MYREL: "+escapeHTML(data.status||"-")+"<br>Biaya simulasi supplier: "+formatRupiah(data.supplier_price||0)+"<br><small>Ini simulasi, bukan transaksi atau top up sungguhan.</small>";
