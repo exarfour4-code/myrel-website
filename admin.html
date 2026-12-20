@@ -114,6 +114,20 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
       <div class="stat"><strong id="completedOrders">0</strong><span>Selesai</span></div>
     </div>
     <div class="topbar">
+    <div class="panel" id="meloSandboxPanel">
+      <h2>Uji Supplier MeloStore — Sandbox</h2>
+      <p class="muted">Mode simulasi permanen. Tidak mengirim diamond sungguhan dan tidak memotong saldo supplier.</p>
+      <button id="loadMeloCatalog" class="secondary" type="button">Muat Katalog Mobile Legends</button>
+      <label for="meloSku">Pilih produk / server</label>
+      <select id="meloSku"><option value="">Muat katalog terlebih dahulu</option></select>
+      <label for="meloPlayerId">Player ID untuk uji</label>
+      <input id="meloPlayerId" inputmode="numeric" placeholder="Masukkan ID uji Mobile Legends">
+      <label for="meloZone">Server / Zone (jika diminta supplier)</label>
+      <input id="meloZone" placeholder="Isi sesuai format akun">
+      <button id="runMeloSandbox" class="primary" type="button" disabled>Jalankan Uji Sandbox</button>
+      <div id="meloSandboxMessage" class="message"></div>
+      <pre id="meloSandboxResult" class="muted" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+    </div>
       <div><h2 class="section-title">Daftar Pesanan</h2><div class="muted">Cari pesanan dan kelola statusnya.</div></div>
       <button id="refreshButton" class="secondary">Muat Ulang</button>
     </div>
@@ -254,6 +268,50 @@ async function updateStatus(id){
   }catch(error){showMessage("orderMessage","Gagal mengubah status: "+error.message,"error");}
 }
 window.updateStatus=updateStatus;
+
+async function loadMeloCatalog(){
+  const button=$("loadMeloCatalog");button.disabled=true;button.textContent="Memuat katalog...";
+  showMessage("meloSandboxMessage","Menghubungi katalog supplier...");
+  $("meloSku").innerHTML='<option value="">Sedang memuat...</option>';
+  $("runMeloSandbox").disabled=true;
+  try{
+    const data=await api("/functions/v1/melo_sandbox_order",{method:"POST",body:JSON.stringify({action:"catalog"})});
+    if(!data.success)throw new Error(data.error||"Katalog gagal dimuat.");
+    const products=data.products||[];
+    if(!products.length)throw new Error("Belum ada produk Mobile Legends aktif dari supplier.");
+    $("meloSku").innerHTML='<option value="">Pilih paket</option>'+products.map(p=>{
+      const label=[p.name,p.server_name||p.server_code||"",rupiah(p.price)].filter(Boolean).join(" • ");
+      return '<option value="'+escapeHTML(p.sku_code)+'">'+escapeHTML(label)+'</option>';
+    }).join("");
+    $("runMeloSandbox").disabled=false;
+    showMessage("meloSandboxMessage","Katalog berhasil dimuat: "+products.length+" produk Mobile Legends.","success");
+    $("meloSandboxResult").textContent=data.notice||"Pilih produk, lalu masukkan Player ID untuk pengujian.";
+  }catch(error){
+    $("meloSku").innerHTML='<option value="">Gagal memuat katalog</option>';
+    showMessage("meloSandboxMessage",error.message,"error");
+  }finally{button.disabled=false;button.textContent="Muat Katalog Mobile Legends";}
+}
+async function runMeloSandbox(){
+  const sku=$("meloSku").value, target=$("meloPlayerId").value.trim(), zone=$("meloZone").value.trim();
+  if(!sku){showMessage("meloSandboxMessage","Pilih paket terlebih dahulu.","error");return;}
+  if(!target){showMessage("meloSandboxMessage","Isi Player ID untuk pengujian.","error");return;}
+  if(!confirm("Jalankan transaksi SIMULASI SANDBOX? Tidak ada diamond sungguhan dan saldo supplier tidak dipotong."))return;
+  const button=$("runMeloSandbox");button.disabled=true;button.textContent="Mengirim simulasi...";
+  $("meloSandboxResult").textContent="";
+  try{
+    const data=await api("/functions/v1/melo_sandbox_order",{method:"POST",body:JSON.stringify({
+      action:"test",sku_code:sku,customer_target:target,customer_target_zone:zone
+    })});
+    $("meloSandboxResult").textContent=JSON.stringify(data,null,2);
+    if(data.success&&data.sandbox_mode===true)showMessage("meloSandboxMessage","Respons supplier diterima dalam mode sandbox. Periksa detail hasil di bawah.","success");
+    else showMessage("meloSandboxMessage",data.error||"Supplier mengembalikan hasil gagal. Tidak beralih ke transaksi live.","error");
+  }catch(error){
+    showMessage("meloSandboxMessage","Uji gagal: "+error.message,"error");
+  }finally{button.disabled=false;button.textContent="Jalankan Uji Sandbox";}
+}
+$("loadMeloCatalog").addEventListener("click",loadMeloCatalog);
+$("runMeloSandbox").addEventListener("click",runMeloSandbox);
+
 $("refreshButton").addEventListener("click",loadOrders);
 $("searchOrders").addEventListener("input",renderOrders);
 $("filterStatus").addEventListener("change",renderOrders);
