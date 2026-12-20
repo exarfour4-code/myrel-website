@@ -141,6 +141,32 @@ main{max-width:1200px;padding:34px 24px 76px}.banner{display:none}
 .notice{background:#152a35;border:1px solid #315363;color:#bfeafa}.catalog-detail{background:#101b24;border:1px solid #426071;border-radius:20px}
 footer{border-color:#263945;background:#080e14}footer strong{color:#b6edff;letter-spacing:.24em}
 @media(max-width:700px){header{height:auto;min-height:68px;padding:0 14px}.brand-wordmark{font-size:16px}.brand-sub{font-size:7px}.myrel-mark{width:34px;height:34px}main{padding:20px 14px 50px}.hero{min-height:340px;padding:30px 22px}.hero h1{font-size:clamp(39px,11vw,54px)}.games{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* MYREL storefront — premium conversion layer */
+.eyebrow{display:block;color:#8de4ff;font-size:9px;font-weight:800;letter-spacing:.2em}
+.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:26px;position:relative;z-index:1}
+.hero-actions button{width:auto;min-width:165px;padding:14px 19px;border-radius:11px;font-weight:800}
+.hero-primary{background:linear-gradient(110deg,#d7f5ff,#75cde9);color:#071019;border:0}
+.hero-secondary{background:#142630;border:1px solid #527181;color:#d8f3fb}
+.hero-meta{display:flex;gap:20px;flex-wrap:wrap;margin-top:28px;color:#8fa8b6;font-size:10px;letter-spacing:.08em;text-transform:uppercase;position:relative;z-index:1}
+.hero-meta span{display:flex;align-items:center;gap:7px}
+.hero-meta i{width:5px;height:5px;border-radius:50%;background:#8de4ff;box-shadow:0 0 10px #8de4ff}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:34px 0 16px}
+.section-heading .section-title{margin:5px 0 0}
+.section-note{font-size:11px;color:#8196a3}
+footer{padding:34px 20px 28px}
+footer>strong{font-size:14px;letter-spacing:.28em}
+footer>p:first-of-type{margin:9px 0 16px;color:#9db0bb}
+.footer-links{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin:18px 0 22px}
+.footer-links a{color:#a9c0cc;font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.footer-links a:hover{color:#b6edff}
+@media(max-width:700px){
+ .hero-actions{display:grid;grid-template-columns:1fr}
+ .hero-actions button{width:100%}
+ .hero-meta{gap:11px;font-size:8px}
+ .section-heading{align-items:flex-start;flex-direction:column}
+ .footer-links{gap:15px}
+}
 </style>
 </head>
 
@@ -165,6 +191,11 @@ footer{border-color:#263945;background:#080e14}footer strong{color:#b6edff;lette
 <div class="hero">
 <h1>Everything digital.<br><em>One destination.</em></h1>
 <p>Top up game, voucher, dan kebutuhan digital dalam satu pengalaman yang cepat, jelas, dan nyaman.</p>
+<div class="hero-actions">
+<button class="hero-primary" onclick="go('games')">Jelajahi Katalog <span aria-hidden="true">↗</span></button>
+<button class="hero-secondary" onclick="go('tracking')">Lacak Pesanan</button>
+</div>
+<div class="hero-meta"><span><i></i> Katalog digital</span><span><i></i> Tracking pesanan</span><span><i></i> Satu tujuan</span></div>
 </div>
 
 <div class="trust-card">
@@ -176,11 +207,11 @@ footer{border-color:#263945;background:#080e14}footer strong{color:#b6edff;lette
 </div>
 <div class="trust-copy">
 <strong>TRANSPARAN DI SETIAP LANGKAH</strong>
-<p>Setiap pesanan yang berhasil dibuat mendapatkan kode transaksi MYREL untuk memantau status pesanan.</p>
+<p>Setiap pesanan yang berhasil dibuat mendapatkan kode transaksi MYREL yang bisa digunakan untuk memantau status pesanan.</p>
 </div>
 </div>
 
-<h2 class="section-title">Game Populer</h2>
+<div class="section-heading"><div><span class="eyebrow">DISCOVER YOUR NEXT TOP-UP</span><h2 class="section-title">Game Populer</h2></div><span class="section-note">Pilih game untuk melihat detail</span></div>
 <input class="search" placeholder="Cari game..." oninput="filterGames(this.value,'homeGames')">
 <div class="games" id="homeGames"></div>
 <button class="primary" style="margin-top:22px" onclick="go('games')">Lihat Semua Game</button>
@@ -322,7 +353,8 @@ footer{border-color:#263945;background:#080e14}footer strong{color:#b6edff;lette
 
 <footer>
 <strong>MYREL STORE</strong>
-<p>Game Top Up Store</p>
+<p>Digital goods. One destination.</p>
+<div class="footer-links"><a onclick="go('games')">Katalog</a><a onclick="go('tracking')">Lacak Pesanan</a><a onclick="go('about')">Tentang</a><a onclick="go('policy')">Kebijakan</a></div>
 <p>© 2026 MYREL. Built for the digital generation.</p>
 </footer>
 
