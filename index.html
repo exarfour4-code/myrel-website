@@ -70,6 +70,18 @@ main{max-width:1100px;margin:auto;padding:28px 20px 60px}
 .checkout-heading p{color:var(--muted);line-height:1.6}
 .result-card{background:#202039;border:1px solid #40316c;border-radius:12px;padding:16px;margin-top:18px}
 .result-card h3{color:var(--light);margin-top:0}
+.catalog-tools{display:grid;grid-template-columns:1fr 220px;gap:12px;margin:18px 0}
+.catalog-tools .search{margin:0}
+.catalog-meta{color:var(--muted);font-size:13px;margin:10px 0 16px}
+.catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.catalog-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;min-width:0}
+.catalog-item strong{display:block;line-height:1.45;overflow-wrap:anywhere}
+.catalog-item small{display:block;color:var(--muted);margin-top:7px;overflow-wrap:anywhere}
+.catalog-price{display:block;color:var(--light);font-weight:bold;margin-top:12px}
+.catalog-actions{display:flex;gap:10px;align-items:center;margin-top:18px}
+.catalog-actions button{max-width:220px}
+.catalog-empty{color:var(--muted);padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+@media(max-width:700px){.catalog-tools{grid-template-columns:1fr}.catalog-grid{grid-template-columns:1fr}.catalog-actions{display:block}.catalog-actions button{max-width:none}}
 .status{display:inline-block;padding:6px 12px;border-radius:20px;background:#49351b;color:#ffd58a;font-size:13px}
 footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;color:var(--muted);font-size:13px}
 footer strong{color:var(--light)}
@@ -133,6 +145,26 @@ main{padding:20px 14px 45px}
 <h2 class="section-title">Semua Game</h2>
 <input class="search" placeholder="Cari nama game..." oninput="filterGames(this.value,'allGames')">
 <div class="games" id="allGames"></div>
+
+<h2 class="section-title">Katalog Produk Supplier</h2>
+<p style="color:var(--muted);line-height:1.6">Daftar produk ini diambil dari katalog MeloStore melalui server MYREL. Bagian ini masih untuk melihat katalog; pemesanan supplier otomatis belum diaktifkan.</p>
+<div class="catalog-tools">
+  <input class="search" id="catalogSearch" placeholder="Cari produk supplier..." oninput="searchCatalog()">
+  <select class="search" id="catalogCategory" onchange="loadCatalog(true)" aria-label="Filter kategori">
+    <option value="">Semua kategori</option>
+    <option value="Game">Game</option>
+    <option value="Social">Social</option>
+    <option value="Gift Card">Gift Card</option>
+    <option value="Ewallet">Ewallet</option>
+    <option value="Airtime &amp; Data (Pulsa &amp; Data)">Pulsa &amp; Data</option>
+  </select>
+</div>
+<div class="catalog-meta" id="catalogMeta">Katalog belum dimuat.</div>
+<div class="catalog-grid" id="catalogProducts"></div>
+<div class="catalog-actions">
+  <button class="primary" id="catalogMore" onclick="loadCatalog(false)" style="display:none">Muat Produk Berikutnya</button>
+  <button class="secondary" id="catalogRefresh" onclick="loadCatalog(true)" style="margin-top:0">Muat / Segarkan Katalog</button>
+</div>
 </section>
 <section id="detail" class="page">
 <button class="back" onclick="go('games')">← Kembali ke daftar game</button>
@@ -193,6 +225,13 @@ main{padding:20px 14px 45px}
 const SUPABASE_URL="https://rwstrfuugsmsczkpuoey.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_afcByuN5moVm0LarYIYjpA_kShaGVw0";
 const ORDER_FUNCTION_URL=SUPABASE_URL+"/functions/v1/creator-order";
+const CATALOG_FUNCTION_URL=SUPABASE_URL+"/functions/v1/melo_catalog";
+const CATALOG_PAGE_SIZE=50;
+let catalogOffset=0;
+let catalogTotal=0;
+let catalogHasMore=false;
+let catalogSearchTimer=null;
+let catalogRequestNumber=0;
 
 const games=[
 {name:"Mobile Legends",image:"IMG_5506806a-3ee7-4fea-a3b4-c4e45b4d3106.png",desc:"Top up Diamond Mobile Legends.",items:[["86 Diamond",20000],["172 Diamond",39000],["257 Diamond",58000],["344 Diamond",77000],["429 Diamond",96000],["514 Diamond",115000]]},
@@ -229,6 +268,7 @@ function go(page){
 document.querySelectorAll(".page").forEach(s=>s.classList.remove("active"));
 const target=document.getElementById(page);
 if(target)target.classList.add("active");
+if(page==="games"&&catalogOffset===0)loadCatalog(true);
 if(location.hash!=="#"+page)location.hash=page;
 window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -283,7 +323,7 @@ const response=await fetch(ORDER_FUNCTION_URL,{method:"POST",headers:{"Content-T
 const responseText=await response.text();
 let data={};
 try{data=responseText?JSON.parse(responseText):{};}catch(parseError){throw new Error("Respons server tidak terbaca. Coba lagi.");}
-if(!response.ok)throw new Error(data.error||data.message||responseText||"HTTP "+response.status);
+if(!response.ok)row new Error(data.error||data.message||responseText||"HTTP "+response.status);
 if(data.success!==true||!data.order_code)throw new Error(data.error||"Server belum mengembalikan nomor pesanan yang valid.");
 const orderCode=data.order_code;
 const serverPrice=Number(data.price);
@@ -326,7 +366,6 @@ result.innerHTML=`
 <div class="summary-line"><span>Kode Pesanan</span><strong>${escapeHTML(order.order_code)}</strong></div>
 <div class="summary-line"><span>Game</span><strong>${escapeHTML(order.game)}</strong></div>
 <div class="summary-line"><span>Nominal</span><strong>${escapeHTML(order.package_name)}</strong></div>
-<div class="summary-line"><span>Nominal</span><strong>${escapeHTML(order.package_name)}</strong></div>
 <div class="summary-line"><span>Harga</span><strong>${formatRupiah(order.price)}</strong></div>
 <div class="summary-line"><span>Status</span><strong><span class="status">${escapeHTML(statusText)}</span></strong></div>
 <div class="summary-line"><span>Tanggal</span><strong>${escapeHTML(date)}</strong></div>
@@ -338,6 +377,103 @@ result.innerHTML='<div class="notice">Tidak dapat mengambil data pesanan. Coba l
 button.disabled=false;
 button.textContent="Lacak Pesanan";
 }
+}
+
+function searchCatalog(){
+  if(catalogSearchTimer)clearTimeout(catalogSearchTimer);
+  catalogSearchTimer=setTimeout(()=>loadCatalog(true),350);
+}
+
+async function loadCatalog(reset=true){
+  const productsEl=document.getElementById("catalogProducts");
+  const metaEl=document.getElementById("catalogMeta");
+  const moreButton=document.getElementById("catalogMore");
+  const refreshButton=document.getElementById("catalogRefresh");
+  if(!productsEl||!metaEl)return;
+
+  if(reset){
+    catalogOffset=0;
+    catalogTotal=0;
+    catalogHasMore=false;
+    productsEl.innerHTML="";
+  }
+
+  const requestNumber=++catalogRequestNumber;
+  const search=document.getElementById("catalogSearch").value.trim();
+  const category=document.getElementById("catalogCategory").value;
+  metaEl.textContent="Mengambil data katalog dari server MYREL...";
+  moreButton.style.display="none";
+  moreButton.disabled=true;
+  refreshButton.disabled=true;
+
+  try{
+    const response=await fetch(CATALOG_FUNCTION_URL,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "apikey":SUPABASE_PUBLISHABLE_KEY,
+        "Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY
+      },
+      body:JSON.stringify({
+        search,
+        category,
+        limit:CATALOG_PAGE_SIZE,
+        offset:catalogOffset
+      })
+    });
+
+    const responseText=await response.text();
+    let data={};
+    try{data=responseText?JSON.parse(responseText):{};}
+    catch(parseError){throw new Error("Respons katalog tidak terbaca.");}
+    if(!response.ok||data.success!==true){
+      throw new Error(data.error||data.message||"Gagal mengambil katalog (HTTP "+response.status+").");
+    }
+    if(requestNumber!==catalogRequestNumber)return;
+
+    const products=Array.isArray(data.products)?data.products:[];
+    catalogTotal=Number(data.total)||0;
+    catalogHasMore=Boolean(data.has_more);
+
+    const cards=products.map(product=>{
+      const name=escapeHTML(product.name||"Produk tanpa nama");
+      const categoryName=escapeHTML(product.category_name||"Kategori tidak diketahui");
+      const sku=escapeHTML(product.sku_code||"-");
+      const price=formatRupiah(product.price);
+      return `<article class="catalog-item">
+        <strong>${name}</strong>
+        <small>Kategori: ${categoryName}</small>
+        <small>SKU: ${sku}</small>
+        <span class="catalog-price">${price}</span>
+      </article>`;
+    }).join("");
+
+    if(reset)productsEl.innerHTML=cards;
+    else productsEl.insertAdjacentHTML("beforeend",cards);
+
+    if(products.length===0&&reset){
+      productsEl.innerHTML='<div class="catalog-empty">Produk tidak ditemukan. Coba kata kunci atau kategori lain.</div>';
+    }
+
+    catalogOffset+=products.length;
+    metaEl.textContent=`Menampilkan ${catalogOffset.toLocaleString("id-ID")} dari ${catalogTotal.toLocaleString("id-ID")} produk aktif.`;
+    moreButton.style.display=catalogHasMore?"block":"none";
+  }catch(error){
+    console.error(error);
+    if(requestNumber===catalogRequestNumber){
+      metaEl.textContent="Katalog belum berhasil dimuat.";
+      if(reset){
+        productsEl.innerHTML=`<div class="catalog-empty">${escapeHTML(error.message)}<br><br>Pastikan Edge Function melo_catalog sudah di-deploy dan bisa menerima permintaan POST.</div>`;
+      }else{
+        alert("Gagal memuat produk berikutnya: "+error.message);
+      }
+    }
+  }finally{
+    if(requestNumber===catalogRequestNumber){
+      moreButton.disabled=false;
+      refreshButton.disabled=false;
+    }
+  }
 }
 
 function escapeHTML(value){
@@ -353,6 +489,7 @@ const target=allowed.includes(page)?page:"home";
 document.querySelectorAll(".page").forEach(s=>s.classList.remove("active"));
 const section=document.getElementById(target);
 if(section)section.classList.add("active");
+if(target==="games"&&catalogOffset===0)loadCatalog(true);
 }
 
 renderGames();
