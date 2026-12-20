@@ -344,7 +344,7 @@ items:[["80 Tokens",15000],["240 Tokens",45000],["400 Tokens",75000],["800 Token
 },
 {
 name:"Roblox",
-image:"IMG_3886e6ee-1ff5-4c9a-9fb1-2db6e0e92b8b.png",
+image:"IMG_3886e6ee-1ff5-4c9a-9fb5-2fd67b1c6115.png",
 desc:"Top up Robux Roblox.",
 items:[["80 Robux",16000],["160 Robux",32000],["400 Robux",79000],["800 Robux",159000],["1700 Robux",319000],["4500 Robux",799000]]
 },
@@ -629,7 +629,7 @@ button.textContent="Lacak Pesanan";
 }
 
 function selectSupplierProduct(index){
-const product=supplierProducts[index];
+const product=supplierProducts[Number(index)];
 if(!product)return;
 document.getElementById("supplierDetailName").textContent=product.name||"Produk tanpa nama";
 document.getElementById("supplierDetailCategory").textContent="Kategori: "+(product.category_name||"Tidak diketahui");
@@ -644,6 +644,12 @@ if(event&&event.target!==document.getElementById("catalogDetailBackdrop"))return
 document.getElementById("catalogDetailBackdrop").classList.remove("open");
 document.body.style.overflow="";
 }
+
+document.getElementById("catalogProducts").addEventListener("click",function(event){
+const card=event.target.closest("[data-supplier-product]");
+if(!card)return;
+selectSupplierProduct(card.getAttribute("data-supplier-product"));
+});
 
 window.addEventListener("keydown",function(event){
 if(event.key==="Escape")closeSupplierDetail();
@@ -726,7 +732,7 @@ const categoryName=escapeHTML(product.category_name||"Kategori tidak diketahui")
 const sku=escapeHTML(product.sku_code||"-");
 const price=formatRupiah(product.price);
 
-return `<button type="button" class="catalog-item catalog-item-button" onclick="selectSupplierProduct(${productIndex})">
+return `<button type="button" class="catalog-item catalog-item-button" data-supplier-product="${productIndex}">
 <strong>${name}</strong>
 <small>Kategori: ${categoryName}</small>
 <small>SKU: ${sku}</small>
