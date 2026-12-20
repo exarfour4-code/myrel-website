@@ -390,7 +390,16 @@ function renderOrders(){
           <div><small>Tanggal</small>${escapeHTML(new Date(order.created_at).toLocaleString("id-ID"))}</div>
         </div>
         ${supplierDetails(order)}
-        <div class="muted" style="margin-top:10px">Status pesanan dikelola otomatis oleh sistem MYREL. Perubahan manual dinonaktifkan.</div>
+        <div class="status-row" aria-label="Kelola status pesanan">
+          <select id="order-status-${safeId}" aria-label="Status pesanan ${escapeHTML(order.order_code)}">
+            <option value="pending" ${order.status==="pending"?"selected":""}>Menunggu</option>
+            <option value="processing" ${order.status==="processing"?"selected":""}>Diproses</option>
+            <option value="completed" ${order.status==="completed"?"selected":""}>Selesai</option>
+            <option value="cancelled" ${order.status==="cancelled"?"selected":""}>Dibatalkan</option>
+          </select>
+          <button type="button" class="secondary" data-update-status="${safeId}">Simpan status</button>
+        </div>
+        <div class="muted" style="margin-top:9px">Hanya status pesanan yang diubah. Status pembayaran tidak dapat diubah dari dashboard ini.</div>
       </article>`;
   }).join("");
 }
@@ -406,6 +415,30 @@ async function loadOrders(){
   }catch(error){showMessage("orderMessage",error.message,"error");$("ordersList").innerHTML='<div class="empty">Gagal memuat pesanan.</div>';}
 }
 
+$("ordersList").addEventListener("click",async event=>{
+  const button=event.target.closest("[data-update-status]");
+  if(!button)return;
+  const id=Number(button.dataset.updateStatus);
+  const select=$("order-status-"+id);
+  const nextStatus=select?.value;
+  if(!Number.isInteger(id)||id<=0||!["pending","processing","completed","cancelled"].includes(nextStatus))return;
+  const previous=button.textContent;
+  button.disabled=true;button.textContent="Menyimpan...";
+  showMessage("orderMessage","Memperbarui status pesanan...");
+  try{
+    await api("/rest/v1/orders?id=eq."+id,{
+      method:"PATCH",
+      headers:{"Prefer":"return=minimal"},
+      body:JSON.stringify({status:nextStatus})
+    });
+    showMessage("orderMessage","Status pesanan berhasil diperbarui. Status pembayaran tetap tidak berubah.","success");
+    await loadOrders();
+  }catch(error){
+    showMessage("orderMessage","Gagal memperbarui status: "+error.message,"error");
+  }finally{
+    button.disabled=false;button.textContent=previous;
+  }
+});
 $("refreshButton").addEventListener("click",loadOrders);
 $("searchOrders").addEventListener("input",renderOrders);
 $("filterStatus").addEventListener("change",renderOrders);
