@@ -260,7 +260,7 @@ function renderOrders(){
           <div><small>Tanggal</small>${escapeHTML(new Date(order.created_at).toLocaleString("id-ID"))}</div>
         </div>
         ${supplierDetails(order)}
-        ${order.supplier_name ? '<div class="muted" style="margin-top:10px">Status pesanan supplier disinkronkan dari supplier. Perubahan manual dinonaktifkan untuk menjaga konsistensi.</div>' : '<div class="status-row"><select id="status-' + safeId + '" aria-label="Status pesanan ' + escapeHTML(order.order_code) + '"><option value="pending" ' + (order.status==="pending"?"selected":"") + '>Menunggu diproses</option><option value="processing" ' + (order.status==="processing"?"selected":"") + '>Sedang diproses</option><option value="completed" ' + (order.status==="completed"?"selected":"") + '>Selesai</option><option value="cancelled" ' + (order.status==="cancelled"?"selected":"") + '>Dibatalkan</option></select><button onclick="updateStatus(' + safeId + ')">Simpan Status</button></div>'}
+        <div class="muted" style="margin-top:10px">Status pesanan dikelola otomatis oleh sistem MYREL. Perubahan manual dinonaktifkan.</div>
       </article>`;
   }).join("");
 }
@@ -274,18 +274,6 @@ async function loadOrders(){
     renderOrders();
   }catch(error){showMessage("orderMessage",error.message,"error");$("ordersList").innerHTML='<div class="empty">Gagal memuat pesanan.</div>';}
 }
-async function updateStatus(id){
-  const select=$("status-"+id);if(!select)return;
-  const status=select.value;
-  if(!confirm("Ubah status pesanan ini menjadi "+statusName(status)+"?"))return;
-  try{
-    await api("/rest/v1/orders?id=eq."+encodeURIComponent(id),{
-      method:"PATCH",headers:{"Prefer":"return=minimal"},body:JSON.stringify({status})
-    });
-    showMessage("orderMessage","Status pesanan berhasil diperbarui.","success");await loadOrders();
-  }catch(error){showMessage("orderMessage","Gagal mengubah status: "+error.message,"error");}
-}
-window.updateStatus=updateStatus;
 
 async function loadMeloCatalog(){
   const button=$("loadMeloCatalog");button.disabled=true;button.textContent="Memuat katalog...";
