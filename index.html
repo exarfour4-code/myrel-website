@@ -298,269 +298,305 @@ const filtered=games.filter(game=>game.name.toLowerCase().includes(value.toLower
 document.getElementById(target).innerHTML=filtered.map(gameCard).join("")||"<p>Game tidak ditemukan.</p>";
 }
 
+
+function openGame(gameName){
+ const game=games.find(item=>item.name===gameName);
+ if(!game){alert("Game tidak ditemukan.");return;}
+ selectedGame=game;
+ selectedPackage=null;
+ document.getElementById("detailImage").src="./"+game.image;
+ document.getElementById("detailName").textContent=game.name;
+ document.getElementById("detailDesc").textContent=game.desc;
+ document.getElementById("playerId").value="";
+ document.getElementById("serverId").value="";
+
+ document.getElementById("packageList").innerHTML=game.items.map((item,index)=>`
+ <button class="package" onclick="selectPackage(${index})">
+ <strong>${item[0]}</strong>
+ <span class="price">${formatRupiah(item[1])}</span>
+ </button>
+ `).join("");
+
+ updateSummary();
+ document.getElementById("gameCatalogMeta").textContent="Memuat katalog supplier...";
+ document.getElementById("gameCatalogProducts").innerHTML="";
+ go("detail");
+}
+
+function selectPackage(index){
+ if(!selectedGame)return;
+ selectedPackage=selectedGame.items[index];
+ document.querySelectorAll(".package").forEach((button,i)=>{
+  button.classList.toggle("selected",i===index);
+ });
+ updateSummary();
+}
+
+function updateSummary(){
+ document.getElementById("sumGame").textContent=selectedGame?selectedGame.name:"-";
+ document.getElementById("sumPackage").textContent=selectedPackage?selectedPackage[0]:"Belum dipilih";
+ document.getElementById("sumPrice").textContent=selectedPackage?formatRupiah(selectedPackage[1]):"Rp0";
+}
+
+function continueOrder(){
+ if(!selectedGame||!selectedPackage){
+  alert("Pilih game dan nominal terlebih dahulu.");
+  return;
+ }
+
+ const playerId=document.getElementById("playerId").value.trim();
+ const serverId=document.getElementById("serverId").value.trim();
+
+ if(!playerId){
+  alert("Masukkan User ID game kamu.");
+  return;
+ }
+
+ orderData={
+  game:selectedGame.name,
+  package_name:selectedPackage[0],
+  price:selectedPackage[1],
+  player_id:playerId,
+  server_id:serverId
+ };
+
+ document.getElementById("checkGame").textContent=orderData.game;
+ document.getElementById("checkPackage").textContent=orderData.package_name;
+ document.getElementById("checkPlayer").textContent=orderData.player_id;
+ document.getElementById("checkServer").textContent=orderData.server_id||"-";
+ document.getElementById("checkPrice").textContent=formatRupiah(orderData.price);
+
+ go("checkout");
+}
+
 function go(page){
-document.querySelectorAll(".page").forEach(s=>s.classList.remove("active"));
-const target=document.getElementById(page);
-if(target)target.classList.add("active");
-if(page==="games"&&catalogOffset===0)loadCatal
-og(true);
-if(page==="detail"&&selectedGame)loadGameCatalog();
-if(location.hash!=="#"+page)location.hash=page;
-window.scrollTo({top:0,behavior:"smooth"});
+ document.querySelectorAll(".page").forEach(section=>section.classList.remove("active"));
+ const target=document.getElementById(page);
+ if(!target)return;
+ target.classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+
+ if(page==="games"&&catalogOffset===0)loadCatalog(true);
+ if(page==="detail"&&selectedGame)loadGameCatalog();
 }
 
 async function confirmOrder(){
-if(!orderData){alert("Belum ada pesanan.");go("games");return;}
-const button=document.getElementById("confirmButton");
-button.disabled=true;
-button.textContent="Menyimpan pesanan...";
-try{
-const response=await fetch(ORDER_FUNCTION_URL,{
-method:"POST",
-headers:{
-"Content-Type":"application/json",
-"apikey":SUPABASE_PUBLISHABLE_KEY,
-"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY
-},
-body:JSON.stringify({
-game:orderData.game,
-package_name:orderData.package,
-player_id:orderData.player,
-server_id:orderData.server||null
-})
-});
-const responseText=await response.text();
-let data={};
-try{data=responseText?JSON.parse(responseText):{};}
-catch(e){throw new Error("Respons server tidak terbaca.");}
-if(!response.ok)throw new Error(data.error||data.message||"Gagal menyimpan pesanan.");
-if(!data.success||!data.order_code)throw new Error(data.error||"Kode pesanan tidak diterima.");
-alert("Pesanan berhasil dicatat.\nKode: "+data.order_code+"\n\nIni masih mode uji coba, belum ada pembayaran atau pengiriman otomatis.");
-document.getElementById("trackingCode").value=data.order_code;
-orderData=null;
-go("tracking");
-}catch(error){
-alert("Gagal menyimpan pesanan: "+error.message);
-}finally{
-button.disabled=false;
-button.textContent="Konfirmasi Pesanan";
-}
-}
+ if(!orderData){
+  alert("Data pesanan tidak ditemukan.");
+  return;
+ }
 
-function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
+ const button=document.getElementById("confirmButton");
+ button.disabled=true;
+ button.textContent="Mencatat pesanan...";
+
+ try{
+  const response=await fetch(ORDER_FUNCTION_URL,{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json",
+    "apikey":SUPABASE_PUBLISHABLE_KEY,
+    "Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY
+   },
+   body:JSON.stringify(orderData)
+  });
+
+  const result=await response.json();
+  if(!response.ok||!result.success)throw new Error(result.message||"Pesanan gagal dicatat.");
+
+  document.getElementById("trackingResult").innerHTML="";
+  document.getElementById("trackingCode").value=result.order_code||"";
+
+  alert("Pesanan uji coba berhasil dicatat. Kode pesanan: "+result.order_code);
+  go("tracking");
+ }catch(error){
+  alert("Gagal mencatat pesanan: "+error.message);
+ }finally{
+  button.disabled=false;
+  button.textContent="Konfirmasi Pesanan";
+ }
 }
 
 async function trackOrder(){
-const code=document.getElementById("trackingCode").value.trim().toUpperCase();
-const result=document.getElementById("trackingResult");
-const button=document.getElementById("trackButton");
-if(!code){alert("Masukkan kode pesanan.");return;}
-button.disabled=true;
-button.textContent="Mencari...";
-result.innerHTML="";
-try{
-const response=await fetch(SUPABASE_URL+"/rest/v1/rpc/track_myrel_order",{
-method:"POST",
-headers:{
-"Content-Type":"application/json",
-"apikey":SUPABASE_PUBLISHABLE_KEY,
-"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY
-},
-body:JSON.stringify({input_order_code:code})
-});
-if(!response.ok)throw new Error("Gagal mengambil data pesanan.");
-const data=await response.json();
-if(!data||!data.length){
-result.innerHTML='<div class="notice">Pesanan tidak ditemukan.</div>';
-return;
+ const code=document.getElementById("trackingCode").value.trim();
+ const resultBox=document.getElementById("trackingResult");
+ const button=document.getElementById("trackButton");
+
+ if(!code){
+  alert("Masukkan kode pesanan.");
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent="Mencari pesanan...";
+ resultBox.innerHTML="";
+
+ try{
+  const response=await fetch(SUPABASE_URL+"/rest/v1/rpc/track_myrel_order",{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json",
+    "apikey":SUPABASE_PUBLISHABLE_KEY,
+    "Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY
+   },
+   body:JSON.stringify({input_order_code:code})
+  });
+
+  const result=await response.json();
+  if(!response.ok)throw new Error("Tidak dapat mengambil data pesanan.");
+
+  const order=Array.isArray(result)?result[0]:result;
+  if(!order){
+   resultBox.innerHTML='<div class="result-card">Pesanan tidak ditemukan.</div>';
+   return;
+  }
+
+  resultBox.innerHTML=`
+   <div class="result-card">
+    <h3>Pesanan ditemukan</h3>
+    <p>Kode: <strong>${order.order_code}</strong></p>
+    <p>Game: <strong>${order.game}</strong></p>
+    <p>Produk: <strong>${order.package_name}</strong></p>
+    <p>Harga: <strong>${formatRupiah(order.price)}</strong></p>
+    <p>Status: <span class="status">${order.status}</span></p>
+   </div>
+  `;
+ }catch(error){
+  resultBox.innerHTML='<div class="result-card">Terjadi kesalahan saat mencari pesanan.</div>';
+ }finally{
+  button.disabled=false;
+  button.textContent="Lacak Pesanan";
+ }
 }
-const order=data[0];
-const statuses={
-pending:"Menunggu diproses",
-processing:"Sedang diproses",
-completed:"Selesai",
-cancelled:"Dibatalkan"
-};
-result.innerHTML=`
-<div class="result-card">
-<h3>Detail Pesanan</h3>
-<div class="summary-line"><span>Kode</span><strong>${escapeHTML(order.order_code)}</strong></div>
-<div class="summary-line"><span>Game</span><strong>${escapeHTML(order.game)}</strong></div>
-<div class="summary-line"><span>Nominal</span><strong>${escapeHTML(order.package_name)}</strong></div>
-<div class="summary-line"><span>Harga</span><strong>${formatRupiah(order.price)}</strong></div>
-<div class="summary-line"><span>Status</span><strong><span class="status">${escapeHTML(statuses[order.status]||order.status)}</span></strong></div>
-<div class="summary-line"><span>Tanggal</span><strong>${escapeHTML(order.created_at?new Date(order.created_at).toLocaleString("id-ID"):"-")}</strong></div>
-</div>`;
-}catch(error){
-result.innerHTML='<div class="notice">Gagal melacak pesanan. Coba lagi nanti.</div>';
-console.error(error);
-}finally{
-button.disabled=false;
-button.textContent="Lacak Pesanan";
-}
+
+/* KATALOG SUPPLIER */
+async function loadCatalog(reset=true){
+ if(reset)catalogOffset=0;
+
+ const request=++catalogRequestNumber;
+ const meta=document.getElementById("catalogMeta");
+ const products=document.getElementById("catalogProducts");
+ const more=document.getElementById("catalogMore");
+
+ meta.textContent="Memuat katalog...";
+ if(reset)products.innerHTML="";
+
+ try{
+  const category=document.getElementById("catalogCategory").value;
+  const search=document.getElementById("catalogSearch").value.trim();
+
+  const response=await fetch(CATALOG_FUNCTION_URL,{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json",
+    "apikey":SUPABASE_PUBLISHABLE_KEY,
+    "Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY
+   },
+   body:JSON.stringify({
+    category:category,
+    search:search,
+    limit:CATALOG_PAGE_SIZE,
+    offset:catalogOffset
+   })
+  });
+
+  const result=await response.json();
+  if(request!==catalogRequestNumber)return;
+  if(!response.ok||!result.success)throw new Error("Katalog gagal dimuat.");
+
+  catalogTotal=result.total||0;
+  catalogHasMore=!!result.has_more;
+
+  const items=result.products||[];
+  if(items.length){
+   products.insertAdjacentHTML("beforeend",items.map(item=>`
+    <div class="catalog-item">
+     <div class="product-thumb">🎮</div>
+     <strong>${escapeHTML(item.name||item.product_name||"Produk")}</strong>
+     <small>${escapeHTML(item.category||"Produk supplier")}</small>
+     <span class="catalog-price">${formatRupiah(item.price||0)}</span>
+    </div>
+   `).join(""));
+  }
+
+  catalogOffset+=items.length;
+  meta.textContent=`Menampilkan ${catalogOffset} dari ${catalogTotal} produk.`;
+  more.style.display=catalogHasMore?"block":"none";
+
+  if(!items.length&&reset){
+   products.innerHTML='<div class="catalog-empty">Produk tidak ditemukan.</div>';
+  }
+ }catch(error){
+  if(request!==catalogRequestNumber)return;
+  meta.textContent="Katalog belum dapat dimuat. Coba segarkan kembali.";
+  more.style.display="none";
+ }
 }
 
 function searchCatalog(){
-if(catalogSearchTimer)clearTimeout(catalogSearchTimer);
-catalogSearchTimer=setTimeout(()=>loadCatalog(true),400);
-}
-
-function renderCatalogProducts(products,targetId){
-const target=document.getElementById(targetId);
-if(!target)return;
-if(!products.length){
-target.innerHTML='<div class="catalog-empty">Produk tidak ditemukan.</div>';
-return;
-}
-target.innerHTML=products.map(product=>{
-const name=escapeHTML(product.name||"Produk");
-const category=escapeHTML(product.category_name||"Game");
-const sku=escapeHTML(product.sku_code||"-");
-const price=Number(product.price)||0;
-const image=selectedGame?selectedGame.image:"";
-return `<article class="catalog-item">
-<img class="product-thumb" src="./${escapeHTML(image)}" alt="" onerror="this.style.display='none'">
-<strong>${name}</strong>
-<small>${category} · SKU: ${sku}</small>
-<span class="catalog-price">${price>0?formatRupiah(price):"Harga belum tersedia"}</span>
-</article>`;
-}).join("");
-}
-
-async function requestCatalog(search="",category="",offset=0){
-const response=await fetch(CATALOG_FUNCTION_URL,{
-method:"POST",
-headers:{
-"Content-Type":"application/json",
-"apikey":SUPABASE_PUBLISHABLE_KEY,
-"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY
-},
-body:JSON.stringify({
-search:search,
-category:category,
-limit:CATALOG_PAGE_SIZE,
-offset:offset
-})
-});
-const text=await response.text();
-let data={};
-try{data=text?JSON.parse(text):{};}
-catch(e){throw new Error("Respons katalog tidak terbaca.");}
-if(!response.ok||data.success!==true){
-throw new Error(data.error||data.message||"Katalog gagal dimuat.");
-}
-return data;
-}
-
-async function loadCatalog(reset=true){
-const meta=document.getElementById("catalogMeta");
-const productsEl=document.getElementById("catalogProducts");
-const more=document.getElementById("catalogMore");
-const refresh=document.getElementById("catalogRefresh");
-if(reset){
-catalogOffset=0;
-catalogTotal=0;
-catalogHasMore=false;
-productsEl.innerHTML="";
-}
-const request=++catalogRequestNumber;
-meta.textContent="Memuat katalog supplier...";
-more.style.display="none";
-more.disabled=true;
-refresh.disabled=true;
-try{
-const data=await requestCatalog(
-document.getElementById("catalogSearch").value.trim(),
-document.getElementById("catalogCategory").value,
-catalogOffset
-);
-if(request!==catalogRequestNumber)return;
-const products=Array.isArray(data.products)?data.products:[];
-catalogTotal=Number(data.total)||0;
-catalogHasMore=Boolean(data.has_more);
-const cards=products.map(product=>{
-const name=escapeHTML(product.name||"Produk");
-const category=escapeHTML(product.category_name||"-");
-const sku=escapeHTML(product.sku_code||"-");
-const price=Number(product.price)||0;
-return `<article class="catalog-item">
-<div class="product-thumb" style="display:grid;place-items:center;font-size:25px">🎮</div>
-<strong>${name}</strong>
-<small>${category} · SKU: ${sku}</small>
-<span class="catalog-price">${price>0?formatRupiah(price):"Harga belum tersedia"}</span>
-</article>`;
-}).join("");
-if(reset)productsEl.innerHTML=cards;
-else productsEl.insertAdjacentHTML("beforeend",cards);
-if(!productsEl.innerHTML)productsEl.innerHTML='<div class="catalog-empty">Produk tidak ditemukan.</div>';
-catalogOffset+=products.length;
-meta.textContent=`Menampilkan ${catalogOffset} dari ${catalogTotal} produk aktif.`;
-more.style.display=catalogHasMore?"block":"none";
-}catch(error){
-if(request===catalogRequestNumber){
-meta.textContent="Katalog gagal dimuat.";
-if(reset)productsEl.innerHTML=`<div class="catalog-empty">${escapeHTML(error.message)}</div>`;
-}
-}finally{
-if(request===catalogRequestNumber){
-more.disabled=false;
-refresh.disabled=false;
-}
-}
+ clearTimeout(catalogSearchTimer);
+ catalogSearchTimer=setTimeout(()=>loadCatalog(true),450);
 }
 
 async function loadGameCatalog(){
-const meta=document.getElementById("gameCatalogMeta");
-const target=document.getElementById("gameCatalogProducts");
-if(!selectedGame||!meta||!target)return;
-meta.textContent="Memuat produk supplier...";
-target.innerHTML="";
-try{
-const data=await requestCatalog(selectedGame.name,"Game",0);
-const products=Array.isArray(data.products)?data.products:[];
-const words={
-"Mobile Legends":["mobile legends","mobile legend","mlbb"],
-"Free Fire":["free fire","freefire","ff"],
-"PUBG Mobile":["pubg","pubg mobile"],
-"Genshin Impact":["genshin"],
-"Honor of Kings":["honor of kings","hok"],
-"Roblox":["roblox"],
-"Valorant":["valorant"],
-"Call of Duty Mobile":["call of duty","cod mobile","codm"]
-};
-const terms=words[selectedGame.name]||[selectedGame.name.toLowerCase()];
-const matched=products.filter(p=>{
-const name=String(p.name||"").toLowerCase();
-return terms.some(term=>name.includes(term));
-});
-if(!matched.length){
-meta.textContent="Belum ada produk yang cocok pada hasil pencarian supplier. Coba lihat katalog semua produk.";
-return;
-}
-renderCatalogProducts(matched,"gameCatalogProducts");
-meta.textContent=`Ditemukan ${matched.length} produk pada hasil pencarian supplier.`;
-}catch(error){
-meta.textContent="Produk supplier belum berhasil dimuat.";
-console.error(error);
-}
+ if(!selectedGame)return;
+ const meta=document.getElementById("gameCatalogMeta");
+ const products=document.getElementById("gameCatalogProducts");
+ meta.textContent="Memuat produk supplier...";
+ products.innerHTML="";
+
+ try{
+  const response=await fetch(CATALOG_FUNCTION_URL,{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json",
+    "apikey":SUPABASE_PUBLISHABLE_KEY,
+    "Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY
+   },
+   body:JSON.stringify({
+    search:selectedGame.name,
+    limit:50,
+    offset:0
+   })
+  });
+
+  const result=await response.json();
+  if(!response.ok||!result.success)throw new Error("Katalog gagal dimuat.");
+
+  const items=(result.products||[]).filter(item=>
+   (item.name||item.product_name||"").toLowerCase().includes(selectedGame.name.toLowerCase())
+  );
+
+  if(!items.length){
+   meta.textContent="Belum ada produk supplier yang cocok ditampilkan.";
+   return;
+  }
+
+  meta.textContent=`Ditemukan ${items.length} produk yang cocok.`;
+  products.innerHTML=items.map(item=>`
+   <div class="catalog-item">
+    <div class="product-thumb">🎮</div>
+    <strong>${escapeHTML(item.name||item.product_name||"Produk")}</strong>
+    <small>${escapeHTML(item.category||"Produk supplier")}</small>
+    <span class="catalog-price">${formatRupiah(item.price||0)}</span>
+   </div>
+  `).join("");
+ }catch(error){
+  meta.textContent="Katalog supplier belum dapat dimuat.";
+ }
 }
 
-function route(){
-const page=location.hash.replace("#","")||"home";
-const allowed=["home","games","detail","checkout","tracking","about","help","policy"];
-const target=allowed.includes(page)?page:"home";
-document.querySelectorAll(".page").forEach(s=>s.classList.remove("active"));
-document.getElementById(target).classList.add("active");
-if(target==="games"&&catalogOffset===0)loadCatalog(true);
-if(target==="detail"&&selectedGame)loadGameCatalog();
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
+ })[char]);
 }
 
 renderGames();
-route();
-window.addEventListener("hashchange",route);
 </script>
 </body>
 </html>
