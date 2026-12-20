@@ -76,6 +76,15 @@ main{max-width:1100px;margin:auto;padding:28px 20px 60px}
 .catalog-meta{color:var(--muted);font-size:13px;margin:10px 0 16px}
 .catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .catalog-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;min-width:0}
+.catalog-item-button{width:100%;color:var(--text);font:inherit;text-align:left;cursor:pointer;transition:.18s}
+.catalog-item-button:hover,.catalog-item-button:focus-visible{border-color:var(--purple);background:#1d1932;transform:translateY(-2px);outline:none}
+.catalog-detail-backdrop{position:fixed;inset:0;background:#05050bdc;display:none;align-items:center;justify-content:center;padding:18px;z-index:30}
+.catalog-detail-backdrop.open{display:flex}
+.catalog-detail{width:min(100%,480px);background:#171729;border:1px solid #514078;border-radius:16px;padding:22px;box-shadow:0 20px 70px #0009}
+.catalog-detail h2{margin:0 0 8px;overflow-wrap:anywhere}
+.catalog-detail p{color:var(--muted);line-height:1.55}
+.catalog-detail .catalog-price{font-size:22px}
+.catalog-detail-close{float:right;border:1px solid var(--line);background:#24243b;color:white;border-radius:8px;padding:7px 11px}
 .catalog-item strong{display:block;line-height:1.45;overflow-wrap:anywhere}
 .catalog-item small{display:block;color:var(--muted);margin-top:7px;overflow-wrap:anywhere}
 .catalog-price{display:block;color:var(--light);font-weight:bold;margin-top:12px}
@@ -269,6 +278,18 @@ main{padding:20px 14px 45px}
 </section>
 </main>
 
+<div class="catalog-detail-backdrop" id="catalogDetailBackdrop" onclick="closeSupplierDetail(event)" role="dialog" aria-modal="true" aria-labelledby="supplierDetailName">
+<div class="catalog-detail" onclick="event.stopPropagation()">
+<button class="catalog-detail-close" type="button" onclick="closeSupplierDetail()">Tutup ✕</button>
+<h2 id="supplierDetailName">Detail Produk</h2>
+<p id="supplierDetailCategory"></p>
+<p id="supplierDetailSku"></p>
+<span class="catalog-price" id="supplierDetailPrice"></span>
+<p>Informasi produk dari katalog supplier MYREL. Pembelian otomatis melalui supplier belum diaktifkan.</p>
+<button class="primary" type="button" onclick="closeSupplierDetail()">Mengerti</button>
+</div>
+</div>
+
 <footer>
 <strong>MYREL STORE</strong>
 <p>Game Top Up Store</p>
@@ -288,6 +309,7 @@ let catalogHasMore=false;
 let catalogSearchTimer=null;
 let catalogRequestNumber=0;
 let catalogLoading=false;
+let supplierProducts=[];
 
 const games=[
 {
@@ -606,6 +628,27 @@ button.textContent="Lacak Pesanan";
 }
 }
 
+function selectSupplierProduct(index){
+const product=supplierProducts[index];
+if(!product)return;
+document.getElementById("supplierDetailName").textContent=product.name||"Produk tanpa nama";
+document.getElementById("supplierDetailCategory").textContent="Kategori: "+(product.category_name||"Tidak diketahui");
+document.getElementById("supplierDetailSku").textContent="SKU: "+(product.sku_code||"-");
+document.getElementById("supplierDetailPrice").textContent=formatRupiah(product.price);
+document.getElementById("catalogDetailBackdrop").classList.add("open");
+document.body.style.overflow="hidden";
+}
+
+function closeSupplierDetail(event){
+if(event&&event.target!==document.getElementById("catalogDetailBackdrop"))return;
+document.getElementById("catalogDetailBackdrop").classList.remove("open");
+document.body.style.overflow="";
+}
+
+window.addEventListener("keydown",function(event){
+if(event.key==="Escape")closeSupplierDetail();
+});
+
 function searchCatalog(){
 if(catalogSearchTimer)clearTimeout(catalogSearchTimer);
 catalogSearchTimer=setTimeout(()=>loadCatalog(true),400);
@@ -626,6 +669,7 @@ catalogRequestNumber++;
 catalogOffset=0;
 catalogTotal=0;
 catalogHasMore=false;
+supplierProducts=[];
 productsEl.innerHTML="";
 }
 
@@ -675,17 +719,20 @@ catalogTotal=Number(data.total)||0;
 catalogHasMore=Boolean(data.has_more);
 
 const cards=products.map(product=>{
+const productIndex=supplierProducts.length;
+supplierProducts.push(product);
 const name=escapeHTML(product.name||"Produk tanpa nama");
 const categoryName=escapeHTML(product.category_name||"Kategori tidak diketahui");
 const sku=escapeHTML(product.sku_code||"-");
 const price=formatRupiah(product.price);
 
-return `<article class="catalog-item">
+return `<button type="button" class="catalog-item catalog-item-button" onclick="selectSupplierProduct(${productIndex})">
 <strong>${name}</strong>
 <small>Kategori: ${categoryName}</small>
 <small>SKU: ${sku}</small>
 <span class="catalog-price">${price}</span>
-</article>`;
+<small style="color:var(--light);margin-top:12px">Lihat detail produk →</small>
+</button>`;
 }).join("");
 
 if(reset)productsEl.innerHTML=cards;
