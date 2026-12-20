@@ -80,7 +80,11 @@ main{max-width:1100px;margin:auto;padding:28px 20px 60px}
 .catalog-item-button:hover,.catalog-item-button:focus-visible{border-color:var(--purple);background:#1d1932;transform:translateY(-2px);outline:none}
 .catalog-detail-backdrop{position:fixed;inset:0;background:#05050bdc;display:none;align-items:center;justify-content:center;padding:18px;z-index:30}
 .catalog-detail-backdrop.open{display:flex}
-.catalog-detail{width:min(100%,480px);background:#171729;border:1px solid #514078;border-radius:16px;padding:22px;box-shadow:0 20px 70px #0009}
+.catalog-detail{width:min(100%,480px);max-height:88vh;overflow:auto;background:#171729;border:1px solid #514078;border-radius:16px;padding:22px;box-shadow:0 20px 70px #0009}
+.supplier-form-fields{display:grid;gap:12px;margin:18px 0}
+.supplier-form-field label{display:block;font-weight:600;margin-bottom:7px}
+.supplier-form-field input,.supplier-form-field select{width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);background:#0e0e1b;color:var(--text);font:inherit}
+.supplier-sandbox-result{margin-top:14px;padding:12px;border-radius:10px;background:#211d35;border:1px solid #514078;line-height:1.6;overflow-wrap:anywhere}
 .catalog-detail h2{margin:0 0 8px;overflow-wrap:anywhere}
 .catalog-detail p{color:var(--muted);line-height:1.55}
 .catalog-detail .catalog-price{font-size:22px}
@@ -167,7 +171,7 @@ main{padding:20px 14px 45px}
 <div class="games" id="allGames"></div>
 
 <h2 class="section-title">Katalog Produk Supplier</h2>
-<p style="color:var(--muted);line-height:1.6">Daftar produk ini diambil dari katalog MeloStore melalui server MYREL. Bagian ini masih untuk melihat katalog; pemesanan supplier otomatis belum diaktifkan.</p>
+<p style="color:var(--muted);line-height:1.6">Pilih produk untuk menguji alur pemesanan supplier dalam mode SANDBOX. Simulasi tidak memotong saldo supplier, tidak menerima pembayaran, dan bukan top up sungguhan.</p>
 
 <div class="catalog-tools">
 <input class="search" id="catalogSearch" placeholder="Cari produk supplier..." oninput="searchCatalog()">
@@ -285,8 +289,11 @@ main{padding:20px 14px 45px}
 <p id="supplierDetailCategory"></p>
 <p id="supplierDetailSku"></p>
 <span class="catalog-price" id="supplierDetailPrice"></span>
-<p>Informasi produk dari katalog supplier MYREL. Pembelian otomatis melalui supplier belum diaktifkan.</p>
-<button class="primary" type="button" onclick="closeSupplierDetail()">Mengerti</button>
+<p id="supplierFormNotice">Memuat form pelanggan dari supplier...</p>
+<div class="supplier-form-fields" id="supplierFormFields"></div>
+<button class="primary" type="button" id="supplierSandboxButton" onclick="runSupplierSandboxOrder()" disabled>Uji Pesanan SANDBOX</button>
+<div class="supplier-sandbox-result" id="supplierSandboxResult" style="display:none"></div>
+<p style="font-size:12px">SANDBOX: tidak ada pembayaran dan tidak ada pengiriman produk digital sungguhan. Jangan masukkan data sensitif.</p>
 </div>
 </div>
 
@@ -301,6 +308,8 @@ const SUPABASE_URL="https://rwstrfuugsmsczkpuoey.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_afcByuN5moVm0LarYIYjpA_kShaGVw0";
 const ORDER_FUNCTION_URL=SUPABASE_URL+"/functions/v1/creator-order";
 const CATALOG_FUNCTION_URL=SUPABASE_URL+"/functions/v1/melo_catalog";
+const PRODUCT_FORM_FUNCTION_URL=SUPABASE_URL+"/functions/v1/melo_product_form";
+const SANDBOX_CHECKOUT_FUNCTION_URL=SUPABASE_URL+"/functions/v1/melo_checkout_sandbox";
 const CATALOG_PAGE_SIZE=50;
 
 let catalogOffset=0;
@@ -636,15 +645,94 @@ button.textContent="Lacak Pesanan";
 }
 }
 
+let selectedSupplierProduct=null;
+let selectedSupplierFields=[];
+
 function selectSupplierProduct(index){
 const product=supplierProducts[Number(index)];
 if(!product)return;
+selectedSupplierProduct=product;
+selectedSupplierFields=[];
 document.getElementById("supplierDetailName").textContent=product.name||"Produk tanpa nama";
 document.getElementById("supplierDetailCategory").textContent="Kategori: "+(product.category_name||"Tidak diketahui");
 document.getElementById("supplierDetailSku").textContent="SKU: "+(product.sku_code||"-");
-document.getElementById("supplierDetailPrice").textContent=formatRupiah(product.price);
+document.getElementById("supplierDetailPrice").textContent="Harga katalog: "+formatRupiah(product.price);
+document.getElementById("supplierFormNotice").textContent="Memuat form pelanggan dari supplier...";
+document.getElementById("supplierFormFields").innerHTML="";
+document.getElementById("supplierSandboxResult").style.display="none";
+document.getElementById("supplierSandboxButton").disabled=true;
 document.getElementById("catalogDetailBackdrop").classList.add("open");
 document.body.style.overflow="hidden";
+loadSupplierProductForm(product);
+}
+
+async function loadSupplierProductForm(product){
+const notice=document.getElementById("supplierFormNotice");
+const fieldsEl=document.getElementById("supplierFormFields");
+try{
+const response=await fetch(PRODUCT_FORM_FUNCTION_URL,{
+method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY},
+body:JSON.stringify({sku_code:product.sku_code})
+});
+const data=await response.json();
+if(!response.ok||data.success!==true)throw new Error(data.error||"Form produk gagal dimuat.");
+if(!selectedSupplierProduct||selectedSupplierProduct.sku_code!==product.sku_code)return;
+selectedSupplierFields=Array.isArray(data.fields)?data.fields:[];
+document.getElementById("supplierDetailPrice").textContent="Harga katalog supplier: "+formatRupiah(data.product?.price??product.price);
+if(data.notice){const note=typeof data.notice==="string"?data.notice:(data.notice.id||data.notice.en||"");if(note)notice.textContent=note;else notice.textContent="Isi data pelanggan untuk simulasi.";}
+else notice.textContent="Isi data pelanggan untuk simulasi pesanan supplier.";
+if(!selectedSupplierFields.length){
+fieldsEl.innerHTML='<div class="supplier-form-field"><label for="supplierField0">ID pelanggan</label><input id="supplierField0" data-supplier-field-index="0" required maxlength="255" placeholder="Masukkan ID pelanggan"></div>';
+}else{
+fieldsEl.innerHTML=selectedSupplierFields.map((field,index)=>{
+const id="supplierField"+index;
+const label=escapeHTML(field.label||field.name||"Data pelanggan");
+const required=field.required?"required":"";
+const placeholder=escapeHTML(field.placeholder||"Masukkan "+(field.label||field.name||"data"));
+if(Array.isArray(field.options)&&field.options.length){
+return '<div class="supplier-form-field"><label for="'+id+'">'+label+(field.required?" *":"")+'</label><select id="'+id+'" data-supplier-field-index="'+index+'" '+required+'><option value="">Pilih '+label+'</option>'+field.options.map(option=>'<option value="'+escapeHTML(option.value)+'">'+escapeHTML(option.label)+'</option>').join('')+'</select></div>';
+}
+return '<div class="supplier-form-field"><label for="'+id+'">'+label+(field.required?" *":"")+'</label><input id="'+id+'" data-supplier-field-index="'+index+'" '+required+' maxlength="255" placeholder="'+placeholder+'"></div>';
+}).join("");
+}
+document.getElementById("supplierSandboxButton").disabled=false;
+}catch(error){
+notice.textContent="Form gagal dimuat: "+error.message;
+fieldsEl.innerHTML="";
+}
+}
+
+async function runSupplierSandboxOrder(){
+if(!selectedSupplierProduct){alert("Pilih produk terlebih dahulu.");return;}
+const button=document.getElementById("supplierSandboxButton");
+const result=document.getElementById("supplierSandboxResult");
+const values=selectedSupplierFields.map((field,index)=>{
+const input=document.getElementById("supplierField"+index);
+return input?input.value.trim():"";
+});
+if(!selectedSupplierFields.length){const input=document.getElementById("supplierField0");values.push(input?input.value.trim():"");}
+if(!values[0]){alert("Data pelanggan wajib diisi.");return;}
+for(let i=0;i<selectedSupplierFields.length;i++){
+if(selectedSupplierFields[i].required&&!values[i]){alert("Lengkapi "+(selectedSupplierFields[i].label||selectedSupplierFields[i].name||"data pelanggan")+".");return;}
+}
+const additional={};
+selectedSupplierFields.slice(2).forEach((field,index)=>{const value=values[index+2]||"";if(value)additional[field.key]=value;});
+button.disabled=true;button.textContent="Mengirim simulasi...";result.style.display="block";result.textContent="Mengirim pesanan sandbox ke supplier...";
+try{
+const response=await fetch(SANDBOX_CHECKOUT_FUNCTION_URL,{
+method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY},
+body:JSON.stringify({request_id:crypto.randomUUID(),sku_code:selectedSupplierProduct.sku_code,customer_target:values[0],customer_target_zone:values[1]||"",additional_data:additional})
+});
+const data=await response.json();
+if(data.order_code)document.getElementById("trackingCode").value=data.order_code;
+if(data.success){
+result.innerHTML="<strong>Pesanan SANDBOX tercatat.</strong><br>Kode MYREL: "+escapeHTML(data.order_code||"-")+"<br>Status supplier: "+escapeHTML(data.supplier_status||"-")+"<br>Status MYREL: "+escapeHTML(data.status||"-")+"<br>Biaya simulasi supplier: "+formatRupiah(data.supplier_price||0)+"<br><small>Ini simulasi, bukan transaksi atau top up sungguhan.</small>";
+}else{
+result.innerHTML="<strong>Hasil simulasi:</strong><br>"+escapeHTML(data.error||data.message||"Belum berhasil.")+(data.order_code?"<br>Kode MYREL: "+escapeHTML(data.order_code):"")+(data.supplier_status?"<br>Status supplier: "+escapeHTML(data.supplier_status):"")+"<br><small>Jangan kirim ulang jika status belum dapat dipastikan.</small>";
+}
+}catch(error){
+result.textContent="Tidak dapat memastikan hasil simulasi. Jangan kirim ulang dengan membuat pesanan baru. "+error.message;
+}finally{button.disabled=false;button.textContent="Uji Pesanan SANDBOX";}
 }
 
 function closeSupplierDetail(event){
