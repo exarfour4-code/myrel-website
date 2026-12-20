@@ -396,7 +396,8 @@ main{width:min(100%,var(--content));margin:0 auto;padding:clamp(26px,4vw,48px) v
 footer{padding:34px 20px 28px}
 @media(min-width:1500px){main{padding-top:52px}.hero{min-height:390px}}
 @media(max-width:1100px){
-  .games{grid-template-columns:repeat(3,minmax(0,1fr))}\n  .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .games{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .catalog-quickcats{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(max-width:760px){
@@ -410,12 +411,16 @@ footer{padding:34px 20px 28px}
   .hero-actions{display:grid;grid-template-columns:1fr}
   .hero-actions button{width:100%}
   .section-heading{align-items:flex-start;flex-direction:column}
-  .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}\n  .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .game-card{padding:10px}.game-icon{margin-bottom:10px!important}
-  .catalog-quickcats{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-  .catalog-quickcat{min-height:72px;font-size:10px}
+  .catalog-quickcats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .catalog-quickcat{min-height:60px;padding:9px 10px;font-size:11px}
+  .catalog-quickcat .cat-symbol{width:34px;height:34px;flex-basis:34px}
   .catalog-tools{grid-template-columns:1fr}
-  .catalog-item-button{min-height:112px;padding:10px;grid-template-columns:52px minmax(0,1fr);column-gap:10px}\n  .catalog-art{width:52px;height:52px;border-radius:12px}\n  .catalog-art span{font-size:13px}
+  .catalog-item-button{min-height:112px;padding:10px;grid-template-columns:52px minmax(0,1fr);column-gap:10px}
+  .catalog-art{width:52px;height:52px;border-radius:12px}
+  .catalog-art span{font-size:13px}
   .packages{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .product-heading{align-items:flex-start;padding:13px}
   .detail-logo{width:68px;height:68px;flex-basis:68px}
@@ -426,11 +431,12 @@ footer{padding:34px 20px 28px}
   .brand-wordmark{font-size:15px;letter-spacing:.16em}
   .brand-sub{font-size:7px}
   .hero{padding:27px 19px}
-  .games{gap:9px}\n  .catalog-grid{grid-template-columns:1fr;gap:9px}
+  .games{gap:9px}
+  .catalog-grid{grid-template-columns:1fr;gap:9px}
   .game-card{padding:8px}
   .game-card strong{font-size:12px;min-height:36px}
   .catalog-quickcats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .catalog-quickcat{min-height:58px;flex-direction:row;justify-content:flex-start;padding:9px 12px}
+  .catalog-quickcat{min-height:58px;flex-direction:row;justify-content:flex-start;padding:9px 10px}
   .catalog-art{aspect-ratio:1/1}
   .packages{grid-template-columns:1fr}
 }
