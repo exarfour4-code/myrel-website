@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090914">
 <title>MYREL STORE | Game Top Up</title>
+
 <style>
 :root{--bg:#090914;--panel:#141426;--purple:#8b5cf6;--light:#b99aff;--text:#f5f3ff;--muted:#a5a1b8;--line:#292942}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-button,input{font:inherit}
+button,input,select{font:inherit}
 button{cursor:pointer}
 header{height:72px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#101020;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
 .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}
@@ -81,11 +82,15 @@ main{max-width:1100px;margin:auto;padding:28px 20px 60px}
 .catalog-actions{display:flex;gap:10px;align-items:center;margin-top:18px}
 .catalog-actions button{max-width:220px}
 .catalog-empty{color:var(--muted);padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
-@media(max-width:700px){.catalog-tools{grid-template-columns:1fr}.catalog-grid{grid-template-columns:1fr}.catalog-actions{display:block}.catalog-actions button{max-width:none}}
 .status{display:inline-block;padding:6px 12px;border-radius:20px;background:#49351b;color:#ffd58a;font-size:13px}
 footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;color:var(--muted);font-size:13px}
 footer strong{color:var(--light)}
+
 @media(max-width:700px){
+.catalog-tools{grid-template-columns:1fr}
+.catalog-grid{grid-template-columns:1fr}
+.catalog-actions{display:block}
+.catalog-actions button{max-width:none}
 header{padding:0 15px;height:65px}
 nav{gap:10px}
 nav a{font-size:12px}
@@ -102,41 +107,9 @@ main{padding:20px 14px 45px}
 .product-heading{padding:13px}
 .detail-logo{width:70px;height:70px}
 }
-
-/* MYREL visual upgrade */
-:root{--bg:#080812;--panel:#121222;--purple:#8b5cf6;--light:#c4a7ff;--line:#292640}
-body{background:radial-gradient(ellipse at 50% -15%,#24143d 0%,#0b0a16 42%,#080812 78%)}
-header{background:rgba(13,12,25,.94);backdrop-filter:blur(14px);box-shadow:0 8px 30px #0005}
-.banner{max-height:300px;object-fit:cover}
-.hero{position:relative;overflow:hidden;box-shadow:0 18px 50px #0004}
-.hero:after{content:"MYREL";position:absolute;right:22px;bottom:-24px;font-size:clamp(58px,12vw,130px);font-weight:900;letter-spacing:-7px;color:#ffffff08;pointer-events:none}
-.game-card{border-radius:17px;background:linear-gradient(145deg,#19172c,#10101d);padding:12px;box-shadow:0 8px 24px #0003}
-.game-icon{height:140px;background:linear-gradient(145deg,#282342,#151426);border:1px solid #ffffff0b;border-radius:13px}
-.game-card strong{display:block;font-size:15px;line-height:1.35}
-.game-card small{font-size:12px}
-.packages{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
-.package{border-radius:14px;min-height:84px;background:linear-gradient(145deg,#19182b,#11111e)}
-.package strong{font-size:14px}
-.catalog-item{position:relative;overflow:hidden;border-radius:15px;background:linear-gradient(145deg,#19182b,#10101c);padding:13px;display:grid;grid-template-columns:58px minmax(0,1fr);column-gap:12px;align-items:center}
-.catalog-item .product-thumb{width:58px;height:58px;border-radius:12px;background:#29243f;object-fit:contain;padding:5px;grid-row:span 3}
-.catalog-item strong{font-size:13px}
-.catalog-item small{font-size:11px}
-.catalog-price{font-size:15px;grid-column:2}
-.supplier-panel{margin-top:28px;padding:18px;border:1px solid #44346f;border-radius:17px;background:linear-gradient(145deg,#171329,#10101d)}
-.supplier-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-.supplier-head h3{margin:0 0 5px;font-size:17px}
-.supplier-head p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
-.live-dot{font-size:10px;letter-spacing:1px;color:#c4a7ff;border:1px solid #7250a9;padding:6px 9px;border-radius:30px;white-space:nowrap}
-.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.catalog-tools .search{margin:0}
-.search{border-radius:12px}
-.primary{border-radius:12px;box-shadow:0 8px 22px #7541d833}
-.secondary,.back{border-radius:12px}
-.content-box,.summary{border-radius:16px}
-@media(max-width:700px){.game-icon{height:112px}.catalog-grid{grid-template-columns:1fr}.supplier-panel{padding:14px}.catalog-item{grid-template-columns:52px minmax(0,1fr)}.catalog-item .product-thumb{width:52px;height:52px}}
-
 </style>
 </head>
+
 <body>
 <header>
 <div class="brand">
@@ -150,30 +123,35 @@ header{background:rgba(13,12,25,.94);backdrop-filter:blur(14px);box-shadow:0 8px
 <a onclick="go('about')">Tentang</a>
 </nav>
 </header>
+
 <img class="banner" src="./file_00000000b8448207bc30580c82b27ef0.png" alt="MYREL Store Banner">
+
 <main>
 <section id="home" class="page active">
 <div class="hero">
 <h1>Welcome to MYREL STORE</h1>
 <p>Tempat top up game favoritmu. Pilih game, tentukan nominal, dan siapkan data akun game kamu.</p>
 </div>
+
 <div class="trust-card">
-  <div class="trust-icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
-      <path d="m9 12 2 2 4-4"/>
-    </svg>
-  </div>
-  <div class="trust-copy">
-    <strong>PESANAN TERCATAT &amp; DAPAT DILACAK</strong>
-    <p>Setiap pesanan yang berhasil dibuat mendapatkan kode transaksi MYREL untuk memantau status pesanan.</p>
-  </div>
+<div class="trust-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+<path d="m9 12 2 2 4-4"/>
+</svg>
 </div>
+<div class="trust-copy">
+<strong>PESANAN TERCATAT &amp; DAPAT DILACAK</strong>
+<p>Setiap pesanan yang berhasil dibuat mendapatkan kode transaksi MYREL untuk memantau status pesanan.</p>
+</div>
+</div>
+
 <h2 class="section-title">Game Populer</h2>
 <input class="search" placeholder="Cari game..." oninput="filterGames(this.value,'homeGames')">
 <div class="games" id="homeGames"></div>
 <button class="primary" style="margin-top:22px" onclick="go('games')">Lihat Semua Game</button>
 </section>
+
 <section id="games" class="page">
 <h2 class="section-title">Semua Game</h2>
 <input class="search" placeholder="Cari nama game..." oninput="filterGames(this.value,'allGames')">
@@ -181,48 +159,69 @@ header{background:rgba(13,12,25,.94);backdrop-filter:blur(14px);box-shadow:0 8px
 
 <h2 class="section-title">Katalog Produk Supplier</h2>
 <p style="color:var(--muted);line-height:1.6">Daftar produk ini diambil dari katalog MeloStore melalui server MYREL. Bagian ini masih untuk melihat katalog; pemesanan supplier otomatis belum diaktifkan.</p>
+
 <div class="catalog-tools">
-  <input class="search" id="catalogSearch" placeholder="Cari produk supplier..." oninput="searchCatalog()">
-  <select class="search" id="catalogCategory" onchange="loadCatalog(true)" aria-label="Filter kategori">
-    <option value="">Semua kategori</option>
-    <option value="Game">Game</option>
-    <option value="Social">Social</option>
-    <option value="Gift Card">Gift Card</option>
-    <option value="Ewallet">Ewallet</option>
-    <option value="Airtime &amp; Data (Pulsa &amp; Data)">Pulsa &amp; Data</option>
-  </select>
+<input class="search" id="catalogSearch" placeholder="Cari produk supplier..." oninput="searchCatalog()">
+<select class="search" id="catalogCategory" onchange="loadCatalog(true)" aria-label="Filter kategori">
+<option value="">Semua kategori</option>
+<option value="Game">Game</option>
+<option value="Social">Social</option>
+<option value="Gift Card">Gift Card</option>
+<option value="Ewallet">Ewallet</option>
+<option value="Airtime &amp; Data (Pulsa &amp; Data)">Pulsa &amp; Data</option>
+</select>
 </div>
+
 <div class="catalog-meta" id="catalogMeta">Katalog belum dimuat.</div>
 <div class="catalog-grid" id="catalogProducts"></div>
+
 <div class="catalog-actions">
-  <button class="primary" id="catalogMore" onclick="loadCatalog(false)" style="display:none">Muat Produk Berikutnya</button>
-  <button class="secondary" id="catalogRefresh" onclick="loadCatalog(true)" style="margin-top:0">Muat / Segarkan Katalog</button>
+<button class="primary" id="catalogMore" onclick="loadCatalog(false)" style="display:none">Muat Produk Berikutnya</button>
+<button class="secondary" id="catalogRefresh" onclick="loadCatalog(true)" style="margin-top:0">Muat / Segarkan Katalog</button>
 </div>
 </section>
+
 <section id="detail" class="page">
 <button class="back" onclick="go('games')">← Kembali ke daftar game</button>
 <div class="product-heading">
 <img id="detailImage" class="detail-logo" src="" alt="Logo Game">
-<div><h2 id="detailName">Nama Game</h2><p id="detailDesc"></p></div>
+<div>
+<h2 id="detailName">Nama Game</h2>
+<p id="detailDesc"></p>
 </div>
-<h3 class="step-title">1. Pilih Nominal (contoh tampilan)</h3>
+</div>
+
+<h3 class="step-title">1. Pilih Nominal</h3>
 <div class="packages" id="packageList"></div>
-<div class="supplier-panel"><div class="supplier-head"><div><h3>Produk lain dari supplier</h3><p>Daftar nominal tambahan yang tersedia di katalog MeloStore.</p></div><span class="live-dot">KATALOG</span></div><div class="catalog-meta" id="gameCatalogMeta">Memuat produk...</div><div class="catalog-grid" id="gameCatalogProducts"></div></div>
+
 <h3 class="step-title">2. Masukkan Data Game</h3>
-<div class="field"><label for="playerId">User ID / Player ID</label><input id="playerId" placeholder="Masukkan User ID"></div>
-<div class="field"><label for="serverId">Server ID / Zone ID (jika diperlukan)</label><input id="serverId" placeholder="Masukkan Server ID (opsional)"></div>
+<div class="field">
+<label for="playerId">User ID / Player ID</label>
+<input id="playerId" placeholder="Masukkan User ID">
+</div>
+<div class="field">
+<label for="serverId">Server ID / Zone ID (jika diperlukan)</label>
+<input id="serverId" placeholder="Masukkan Server ID (opsional)">
+</div>
+
 <div class="summary">
 <h3>Ringkasan Pesanan</h3>
 <div class="summary-line"><span>Game</span><strong id="sumGame">-</strong></div>
 <div class="summary-line"><span>Nominal</span><strong id="sumPackage">Belum dipilih</strong></div>
 <div class="summary-line summary-total"><span>Total Harga</span><strong id="sumPrice">Rp0</strong></div>
 </div>
-<div class="notice">Nominal ini masih contoh tampilan. Produk supplier di atas hanya katalog informasi; checkout dan pengiriman otomatis belum diaktifkan.</div>
+
+<div class="notice">Harga saat ini adalah harga contoh untuk rancangan website, bukan harga jual resmi.</div>
 <button class="primary" onclick="continueOrder()">Lanjutkan ke Checkout</button>
 </section>
+
 <section id="checkout" class="page">
 <button class="back" onclick="go('detail')">← Kembali dan ubah pesanan</button>
-<div class="checkout-heading"><h2>Checkout Pesanan</h2><p>Periksa kembali detail pesanan MYREL STORE sebelum melanjutkan.</p></div>
+<div class="checkout-heading">
+<h2>Checkout Pesanan</h2>
+<p>Periksa kembali detail pesanan MYREL STORE sebelum melanjutkan.</p>
+</div>
+
 <div class="summary">
 <h3>Detail Pesanan</h3>
 <div class="summary-line"><span>Game</span><strong id="checkGame">-</strong></div>
@@ -231,61 +230,138 @@ header{background:rgba(13,12,25,.94);backdrop-filter:blur(14px);box-shadow:0 8px
 <div class="summary-line"><span>Server ID</span><strong id="checkServer">-</strong></div>
 <div class="summary-line summary-total"><span>Total Pembayaran</span><strong id="checkPrice">Rp0</strong></div>
 </div>
-<div class="notice">Ini masih mode uji coba. Jangan melakukan pembayaran; pesanan hanya dicatat untuk pengujian dan belum dikirim otomatis.</div>
+
+<div class="notice">Pemesanan akan dicatat untuk ditinjau. Pembayaran dan pengiriman produk digital belum otomatis aktif.</div>
 <button class="primary" id="confirmButton" onclick="confirmOrder()">Konfirmasi Pesanan</button>
 <button class="secondary" onclick="go('detail')">Ubah Pesanan</button>
-</section>
-<section id="tracking" class="page">
+</section><section id="tracking" class="page">
 <h2 class="section-title">Lacak Pesanan</h2>
 <div class="content-box">
 <p>Masukkan nomor pesanan MYREL untuk melihat informasi transaksi.</p>
-<div class="field"><label for="trackingCode">Nomor Pesanan</label><input id="trackingCode" placeholder="Contoh: MYR-XXXXXXXX"></div>
+<div class="field">
+<label for="trackingCode">Nomor Pesanan</label>
+<input id="trackingCode" placeholder="Contoh: MYR-XXXXXXXX">
+</div>
 <button class="primary" id="trackButton" onclick="trackOrder()">Lacak Pesanan</button>
 <div id="trackingResult"></div>
 </div>
 </section>
+
 <section id="about" class="page">
-<div class="content-box"><h2>Tentang MYREL STORE</h2><p>MYREL STORE adalah toko digital yang sedang dikembangkan untuk menyediakan layanan top up game dengan pengalaman belanja yang mudah dan nyaman.</p></div>
+<div class="content-box">
+<h2>Tentang MYREL STORE</h2>
+<p>MYREL STORE adalah toko digital yang sedang dikembangkan untuk menyediakan layanan top up game dengan pengalaman belanja yang mudah dan nyaman.</p>
+</div>
 </section>
+
 <section id="help" class="page">
-<div class="content-box"><h2>Pusat Bantuan</h2><p>Fitur bantuan pelanggan akan ditambahkan setelah sistem toko selesai dibuat.</p></div>
+<div class="content-box">
+<h2>Pusat Bantuan</h2>
+<p>Fitur bantuan pelanggan akan ditambahkan setelah sistem toko selesai dibuat.</p>
+</div>
 </section>
+
 <section id="policy" class="page">
-<div class="content-box"><h2>Kebijakan</h2><p>MYREL STORE belum menerima transaksi atau pembayaran. Informasi harga dan produk saat ini hanya untuk demonstrasi tampilan website.</p></div>
+<div class="content-box">
+<h2>Kebijakan</h2>
+<p>MYREL STORE belum menerima transaksi atau pembayaran. Informasi harga dan produk saat ini hanya untuk demonstrasi tampilan website.</p>
+</div>
 </section>
 </main>
-<footer><strong>MYREL STORE</strong><p>Game Top Up Store</p><p>© 2026 MYREL STORE. All rights reserved.</p></footer>
+
+<footer>
+<strong>MYREL STORE</strong>
+<p>Game Top Up Store</p>
+<p>© 2026 MYREL STORE. All rights reserved.</p>
+</footer>
+
 <script>
 const SUPABASE_URL="https://rwstrfuugsmsczkpuoey.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_afcByuN5moVm0LarYIYjpA_kShaGVw0";
 const ORDER_FUNCTION_URL=SUPABASE_URL+"/functions/v1/creator-order";
 const CATALOG_FUNCTION_URL=SUPABASE_URL+"/functions/v1/melo_catalog";
 const CATALOG_PAGE_SIZE=50;
+
 let catalogOffset=0;
 let catalogTotal=0;
 let catalogHasMore=false;
 let catalogSearchTimer=null;
 let catalogRequestNumber=0;
+let catalogLoading=false;
 
 const games=[
-{name:"Mobile Legends",image:"IMG_5506806a-3ee7-4fea-a3b4-c4e45b4d3106.png",desc:"Top up Diamond Mobile Legends.",items:[["86 Diamond",20000],["172 Diamond",39000],["257 Diamond",58000],["344 Diamond",77000],["429 Diamond",96000],["514 Diamond",115000]]},
-{name:"Free Fire",image:"IMG_21cf9708-ea93-4666-9c60-d1ede959c2c3.jpg",desc:"Top up Diamond Free Fire.",items:[["70 Diamond",10000],["140 Diamond",20000],["210 Diamond",30000],["355 Diamond",50000],["720 Diamond",100000],["1450 Diamond",200000]]},
-{name:"PUBG Mobile",image:"IMG_3ebe32ed-0cf4-4bed-9757-ba706d85b815.jpg",desc:"Top up UC PUBG Mobile.",items:[["60 UC",15000],["325 UC",75000],["660 UC",150000],["1800 UC",375000],["3850 UC",750000],["8100 UC",1500000]]},
-{name:"Genshin Impact",image:"GEnshin-logo.png",desc:"Top up Genesis Crystal.",items:[["60 Crystal",16000],["300 Crystal",79000],["980 Crystal",239000],["1980 Crystal",479000],["3280 Crystal",799000],["6480 Crystal",1599000]]},
-{name:"Honor of Kings",image:"IMG_33df4de4-37d0-4a8b-8e7a-1c31aa211996.png",desc:"Top up Token Honor of Kings.",items:[["80 Tokens",15000],["240 Tokens",45000],["400 Tokens",75000],["800 Tokens",150000],["1200 Tokens",225000],["2400 Tokens",450000]]},
-{name:"Roblox",image:"IMG_3886e6ee-1ff5-4c9a-9fb5-2fd67b1c6115.png",desc:"Top up Robux Roblox.",items:[["80 Robux",16000],["160 Robux",32000],["400 Robux",79000],["800 Robux",159000],["1700 Robux",319000],["4500 Robux",799000]]},
-{name:"Valorant",image:"IMG_7d38ac54-d5c0-4515-86cb-154a5b3fe625.png",desc:"Top up Valorant Points.",items:[["125 VP",15000],["420 VP",50000],["700 VP",80000],["1375 VP",150000],["2400 VP",250000],["4000 VP",400000]]},
-{name:"Call of Duty Mobile",image:"IMG_e24f0c1f-c8d4-46db-9ab1-2db6e0e92b8b.png",desc:"Top up CP Call of Duty Mobile.",items:[["31 CP",10000],["63 CP",20000],["128 CP",40000],["321 CP",100000],["645 CP",200000],["1373 CP",400000]]}
+{
+name:"Mobile Legends",
+image:"IMG_5506806a-3ee7-4fea-a3b4-c4e45b4d3106.png",
+desc:"Top up Diamond Mobile Legends.",
+items:[["86 Diamond",20000],["172 Diamond",39000],["257 Diamond",58000],["344 Diamond",77000],["429 Diamond",96000],["514 Diamond",115000]]
+},
+{
+name:"Free Fire",
+image:"IMG_21cf9708-ea93-4666-9c60-d1ede959c2c3.jpg",
+desc:"Top up Diamond Free Fire.",
+items:[["70 Diamond",10000],["140 Diamond",20000],["210 Diamond",30000],["355 Diamond",50000],["720 Diamond",100000],["1450 Diamond",200000]]
+},
+{
+name:"PUBG Mobile",
+image:"IMG_3ebe32ed-0cf4-4bed-9757-ba706d85b815.jpg",
+desc:"Top up UC PUBG Mobile.",
+items:[["60 UC",15000],["325 UC",75000],["660 UC",150000],["1800 UC",375000],["3850 UC",750000],["8100 UC",1500000]]
+},
+{
+name:"Genshin Impact",
+image:"GEnshin-logo.png",
+desc:"Top up Genesis Crystal.",
+items:[["60 Crystal",16000],["300 Crystal",79000],["980 Crystal",239000],["1980 Crystal",479000],["3280 Crystal",799000],["6480 Crystal",1599000]]
+},
+{
+name:"Honor of Kings",
+image:"IMG_33df4de4-37d0-4a8b-8e7a-1c31aa211996.png",
+desc:"Top up Token Honor of Kings.",
+items:[["80 Tokens",15000],["240 Tokens",45000],["400 Tokens",75000],["800 Tokens",150000],["1200 Tokens",225000],["2400 Tokens",450000]]
+},
+{
+name:"Roblox",
+image:"IMG_3886e6ee-1ff5-4c9a-9fb1-2db6e0e92b8b.png",
+desc:"Top up Robux Roblox.",
+items:[["80 Robux",16000],["160 Robux",32000],["400 Robux",79000],["800 Robux",159000],["1700 Robux",319000],["4500 Robux",799000]]
+},
+{
+name:"Valorant",
+image:"IMG_7d38ac54-d5c0-4515-86cb-154a5b3fe625.png",
+desc:"Top up Valorant Points.",
+items:[["125 VP",15000],["420 VP",50000],["700 VP",80000],["1375 VP",150000],["2400 VP",250000],["4000 VP",400000]]
+},
+{
+name:"Call of Duty Mobile",
+image:"IMG_e24f0c1f-c8d4-46db-9ab1-2db6e0e92b8b.png",
+desc:"Top up CP Call of Duty Mobile.",
+items:[["31 CP",10000],["63 CP",20000],["128 CP",40000],["321 CP",100000],["645 CP",200000],["1373 CP",400000]]
+}
 ];
 
 let selectedGame=null;
 let selectedPackage=null;
 let orderData=null;
 
-function formatRupiah(value){return "Rp"+Number(value).toLocaleString("id-ID");}
+function formatRupiah(value){
+return "Rp"+Number(value).toLocaleString("id-ID");
+}
+
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,function(char){
+return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char];
+});
+}
 
 function gameCard(game){
-return `<button class="game-card" onclick="openGame('${game.name}')"><div class="game-icon"><img src="./${game.image}" alt="${game.name}" loading="lazy"></div><strong>${game.name}</strong><small>Lihat pilihan nominal →</small></button>`;
+return `<button class="game-card" onclick="openGame('${game.name}')">
+<div class="game-icon">
+<img src="./${game.image}" alt="${game.name}" loading="lazy">
+</div>
+<strong>${game.name}</strong>
+<small>Lihat pilihan nominal →</small>
+</button>`;
 }
 
 function renderGames(){
@@ -298,305 +374,376 @@ const filtered=games.filter(game=>game.name.toLowerCase().includes(value.toLower
 document.getElementById(target).innerHTML=filtered.map(gameCard).join("")||"<p>Game tidak ditemukan.</p>";
 }
 
+function go(page){
+document.querySelectorAll(".page").forEach(s=>s.classList.remove("active"));
+const target=document.getElementById(page);
+if(target)target.classList.add("active");
 
-function openGame(gameName){
- const game=games.find(item=>item.name===gameName);
- if(!game){alert("Game tidak ditemukan.");return;}
- selectedGame=game;
- selectedPackage=null;
- document.getElementById("detailImage").src="./"+game.image;
- document.getElementById("detailName").textContent=game.name;
- document.getElementById("detailDesc").textContent=game.desc;
- document.getElementById("playerId").value="";
- document.getElementById("serverId").value="";
-
- document.getElementById("packageList").innerHTML=game.items.map((item,index)=>`
- <button class="package" onclick="selectPackage(${index})">
- <strong>${item[0]}</strong>
- <span class="price">${formatRupiah(item[1])}</span>
- </button>
- `).join("");
-
- updateSummary();
- document.getElementById("gameCatalogMeta").textContent="Memuat katalog supplier...";
- document.getElementById("gameCatalogProducts").innerHTML="";
- go("detail");
+if(page==="games"&&catalogOffset===0&&!catalogLoading){
+loadCatalog(true);
 }
 
-function selectPackage(index){
- if(!selectedGame)return;
- selectedPackage=selectedGame.items[index];
- document.querySelectorAll(".package").forEach((button,i)=>{
-  button.classList.toggle("selected",i===index);
- });
- updateSummary();
+if(location.hash!=="#"+page)location.hash=page;
+window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function updateSummary(){
- document.getElementById("sumGame").textContent=selectedGame?selectedGame.name:"-";
- document.getElementById("sumPackage").textContent=selectedPackage?selectedPackage[0]:"Belum dipilih";
- document.getElementById("sumPrice").textContent=selectedPackage?formatRupiah(selectedPackage[1]):"Rp0";
+function openGame(name){
+selectedGame=games.find(g=>g.name===name);
+if(!selectedGame)return;
+
+selectedPackage=null;
+
+document.getElementById("detailImage").src="./"+selectedGame.image;
+document.getElementById("detailName").textContent=selectedGame.name;
+document.getElementById("detailDesc").textContent=selectedGame.desc;
+
+document.getElementById("packageList").innerHTML=selectedGame.items.map((item,index)=>
+`<button class="package" onclick="choosePackage(this,${index})">
+<strong>${item[0]}</strong>
+<span class="price">${formatRupiah(item[1])}</span>
+</button>`
+).join("");
+
+document.getElementById("sumGame").textContent=selectedGame.name;
+document.getElementById("sumPackage").textContent="Belum dipilih";
+document.getElementById("sumPrice").textContent="Rp0";
+document.getElementById("playerId").value="";
+document.getElementById("serverId").value="";
+
+go("detail");
+}
+
+function choosePackage(element,index){
+document.querySelectorAll(".package").forEach(c=>c.classList.remove("selected"));
+element.classList.add("selected");
+
+selectedPackage=selectedGame.items[index];
+
+document.getElementById("sumPackage").textContent=selectedPackage[0];
+document.getElementById("sumPrice").textContent=formatRupiah(selectedPackage[1]);
 }
 
 function continueOrder(){
- if(!selectedGame||!selectedPackage){
-  alert("Pilih game dan nominal terlebih dahulu.");
-  return;
- }
-
- const playerId=document.getElementById("playerId").value.trim();
- const serverId=document.getElementById("serverId").value.trim();
-
- if(!playerId){
-  alert("Masukkan User ID game kamu.");
-  return;
- }
-
- orderData={
-  game:selectedGame.name,
-  package_name:selectedPackage[0],
-  price:selectedPackage[1],
-  player_id:playerId,
-  server_id:serverId
- };
-
- document.getElementById("checkGame").textContent=orderData.game;
- document.getElementById("checkPackage").textContent=orderData.package_name;
- document.getElementById("checkPlayer").textContent=orderData.player_id;
- document.getElementById("checkServer").textContent=orderData.server_id||"-";
- document.getElementById("checkPrice").textContent=formatRupiah(orderData.price);
-
- go("checkout");
+if(!selectedPackage){
+alert("Pilih nominal terlebih dahulu.");
+return;
 }
 
-function go(page){
- document.querySelectorAll(".page").forEach(section=>section.classList.remove("active"));
- const target=document.getElementById(page);
- if(!target)return;
- target.classList.add("active");
- window.scrollTo({top:0,behavior:"smooth"});
+const player=document.getElementById("playerId").value.trim();
+const server=document.getElementById("serverId").value.trim();
 
- if(page==="games"&&catalogOffset===0)loadCatalog(true);
- if(page==="detail"&&selectedGame)loadGameCatalog();
+if(!player){
+alert("Masukkan User ID / Player ID terlebih dahulu.");
+document.getElementById("playerId").focus();
+return;
 }
 
-async function confirmOrder(){
- if(!orderData){
-  alert("Data pesanan tidak ditemukan.");
-  return;
- }
+orderData={
+game:selectedGame.name,
+package:selectedPackage[0],
+price:selectedPackage[1],
+player,
+server:server||""
+};
 
- const button=document.getElementById("confirmButton");
- button.disabled=true;
- button.textContent="Mencatat pesanan...";
+document.getElementById("checkGame").textContent=orderData.game;
+document.getElementById("checkPackage").textContent=orderData.package;
+document.getElementById("checkPlayer").textContent=orderData.player;
+document.getElementById("checkServer").textContent=orderData.server||"-";
+document.getElementById("checkPrice").textContent=formatRupiah(orderData.price);
 
- try{
-  const response=await fetch(ORDER_FUNCTION_URL,{
-   method:"POST",
-   headers:{
-    "Content-Type":"application/json",
-    "apikey":SUPABASE_PUBLISHABLE_KEY,
-    "Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY
-   },
-   body:JSON.stringify(orderData)
-  });
+go("checkout");
+}async function confirmOrder(){
+if(!orderData){
+alert("Belum ada pesanan.");
+go("games");
+return;
+}
 
-  const result=await response.json();
-  if(!response.ok||!result.success)throw new Error(result.message||"Pesanan gagal dicatat.");
+const button=document.getElementById("confirmButton");
+button.disabled=true;
+button.textContent="Menyimpan pesanan...";
 
-  document.getElementById("trackingResult").innerHTML="";
-  document.getElementById("trackingCode").value=result.order_code||"";
+const payload={
+game:orderData.game,
+package_name:orderData.package,
+player_id:orderData.player,
+server_id:orderData.server||null
+};
 
-  alert("Pesanan uji coba berhasil dicatat. Kode pesanan: "+result.order_code);
-  go("tracking");
- }catch(error){
-  alert("Gagal mencatat pesanan: "+error.message);
- }finally{
-  button.disabled=false;
-  button.textContent="Konfirmasi Pesanan";
- }
+try{
+const response=await fetch(ORDER_FUNCTION_URL,{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"apikey":SUPABASE_PUBLISHABLE_KEY,
+"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY
+},
+body:JSON.stringify(payload)
+});
+
+const responseText=await response.text();
+let data={};
+
+try{
+data=responseText?JSON.parse(responseText):{};
+}catch(error){
+throw new Error("Respons server tidak terbaca.");
+}
+
+if(!response.ok){
+throw new Error(data.error||data.message||"HTTP "+response.status);
+}
+
+if(data.success!==true||!data.order_code){
+throw new Error(data.error||"Server belum mengembalikan nomor pesanan.");
+}
+
+const orderCode=data.order_code;
+const serverPrice=Number(data.price);
+
+if(!Number.isFinite(serverPrice)||serverPrice<=0){
+throw new Error("Harga dari server tidak valid.");
+}
+
+alert(
+"Pesanan berhasil disimpan!\n"+
+"Nomor pesanan: "+orderCode+"\n"+
+"Total: "+formatRupiah(serverPrice)+"\n"+
+"Status: Menunggu diproses."
+);
+
+document.getElementById("trackingCode").value=orderCode;
+document.getElementById("trackingResult").innerHTML="";
+orderData=null;
+go("tracking");
+
+}catch(error){
+console.error(error);
+alert("Pesanan belum berhasil disimpan.\n\nDetail: "+error.message);
+}finally{
+button.disabled=false;
+button.textContent="Konfirmasi Pesanan";
+}
 }
 
 async function trackOrder(){
- const code=document.getElementById("trackingCode").value.trim();
- const resultBox=document.getElementById("trackingResult");
- const button=document.getElementById("trackButton");
+const code=document.getElementById("trackingCode").value.trim().toUpperCase();
+const result=document.getElementById("trackingResult");
+const button=document.getElementById("trackButton");
 
- if(!code){
-  alert("Masukkan kode pesanan.");
-  return;
- }
-
- button.disabled=true;
- button.textContent="Mencari pesanan...";
- resultBox.innerHTML="";
-
- try{
-  const response=await fetch(SUPABASE_URL+"/rest/v1/rpc/track_myrel_order",{
-   method:"POST",
-   headers:{
-    "Content-Type":"application/json",
-    "apikey":SUPABASE_PUBLISHABLE_KEY,
-    "Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY
-   },
-   body:JSON.stringify({input_order_code:code})
-  });
-
-  const result=await response.json();
-  if(!response.ok)throw new Error("Tidak dapat mengambil data pesanan.");
-
-  const order=Array.isArray(result)?result[0]:result;
-  if(!order){
-   resultBox.innerHTML='<div class="result-card">Pesanan tidak ditemukan.</div>';
-   return;
-  }
-
-  resultBox.innerHTML=`
-   <div class="result-card">
-    <h3>Pesanan ditemukan</h3>
-    <p>Kode: <strong>${order.order_code}</strong></p>
-    <p>Game: <strong>${order.game}</strong></p>
-    <p>Produk: <strong>${order.package_name}</strong></p>
-    <p>Harga: <strong>${formatRupiah(order.price)}</strong></p>
-    <p>Status: <span class="status">${order.status}</span></p>
-   </div>
-  `;
- }catch(error){
-  resultBox.innerHTML='<div class="result-card">Terjadi kesalahan saat mencari pesanan.</div>';
- }finally{
-  button.disabled=false;
-  button.textContent="Lacak Pesanan";
- }
+if(!code){
+alert("Masukkan kode pesanan terlebih dahulu.");
+return;
 }
 
-/* KATALOG SUPPLIER */
-async function loadCatalog(reset=true){
- if(reset)catalogOffset=0;
+if(!/^MYR-[A-Z0-9-]+$/.test(code)){
+alert("Format kode pesanan tidak valid.");
+return;
+}
 
- const request=++catalogRequestNumber;
- const meta=document.getElementById("catalogMeta");
- const products=document.getElementById("catalogProducts");
- const more=document.getElementById("catalogMore");
+button.disabled=true;
+button.textContent="Mencari pesanan...";
+result.innerHTML="";
 
- meta.textContent="Memuat katalog...";
- if(reset)products.innerHTML="";
+try{
+const response=await fetch(
+SUPABASE_URL+"/rest/v1/rpc/track_myrel_order",
+{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"apikey":SUPABASE_PUBLISHABLE_KEY,
+"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY
+},
+body:JSON.stringify({input_order_code:code})
+}
+);
 
- try{
-  const category=document.getElementById("catalogCategory").value;
-  const search=document.getElementById("catalogSearch").value.trim();
+if(!response.ok){
+const detail=await response.text();
+throw new Error(detail||"Gagal mengambil data pesanan.");
+}
 
-  const response=await fetch(CATALOG_FUNCTION_URL,{
-   method:"POST",
-   headers:{
-    "Content-Type":"application/json",
-    "apikey":SUPABASE_PUBLISHABLE_KEY,
-    "Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY
-   },
-   body:JSON.stringify({
-    category:category,
-    search:search,
-    limit:CATALOG_PAGE_SIZE,
-    offset:catalogOffset
-   })
-  });
+const data=await response.json();
 
-  const result=await response.json();
-  if(request!==catalogRequestNumber)return;
-  if(!response.ok||!result.success)throw new Error("Katalog gagal dimuat.");
+if(!data||(Array.isArray(data)&&data.length===0)){
+result.innerHTML='<div class="notice">Pesanan tidak ditemukan. Periksa kembali kode MYR yang dimasukkan.</div>';
+return;
+}
 
-  catalogTotal=result.total||0;
-  catalogHasMore=!!result.has_more;
+const order=Array.isArray(data)?data[0]:data;
 
-  const items=result.products||[];
-  if(items.length){
-   products.insertAdjacentHTML("beforeend",items.map(item=>`
-    <div class="catalog-item">
-     <div class="product-thumb">🎮</div>
-     <strong>${escapeHTML(item.name||item.product_name||"Produk")}</strong>
-     <small>${escapeHTML(item.category||"Produk supplier")}</small>
-     <span class="catalog-price">${formatRupiah(item.price||0)}</span>
-    </div>
-   `).join(""));
-  }
+const statuses={
+pending:"Menunggu diproses",
+processing:"Sedang diproses",
+completed:"Selesai",
+cancelled:"Dibatalkan"
+};
 
-  catalogOffset+=items.length;
-  meta.textContent=`Menampilkan ${catalogOffset} dari ${catalogTotal} produk.`;
-  more.style.display=catalogHasMore?"block":"none";
+const statusText=statuses[order.status]||order.status;
+const date=order.created_at
+?new Date(order.created_at).toLocaleString("id-ID")
+:"-";
 
-  if(!items.length&&reset){
-   products.innerHTML='<div class="catalog-empty">Produk tidak ditemukan.</div>';
-  }
- }catch(error){
-  if(request!==catalogRequestNumber)return;
-  meta.textContent="Katalog belum dapat dimuat. Coba segarkan kembali.";
-  more.style.display="none";
- }
+result.innerHTML=`
+<div class="result-card">
+<h3>Detail Pesanan Ditemukan</h3>
+<div class="summary-line"><span>Kode Pesanan</span><strong>${escapeHTML(order.order_code)}</strong></div>
+<div class="summary-line"><span>Game</span><strong>${escapeHTML(order.game)}</strong></div>
+<div class="summary-line"><span>Nominal</span><strong>${escapeHTML(order.package_name)}</strong></div>
+<div class="summary-line"><span>Harga</span><strong>${formatRupiah(order.price)}</strong></div>
+<div class="summary-line"><span>Status</span><strong><span class="status">${escapeHTML(statusText)}</span></strong></div>
+<div class="summary-line"><span>Tanggal</span><strong>${escapeHTML(date)}</strong></div>
+</div>`;
+
+}catch(error){
+console.error(error);
+result.innerHTML='<div class="notice">Tidak dapat mengambil data pesanan. Detail: '+escapeHTML(error.message)+'</div>';
+}finally{
+button.disabled=false;
+button.textContent="Lacak Pesanan";
+}
 }
 
 function searchCatalog(){
- clearTimeout(catalogSearchTimer);
- catalogSearchTimer=setTimeout(()=>loadCatalog(true),450);
+if(catalogSearchTimer)clearTimeout(catalogSearchTimer);
+catalogSearchTimer=setTimeout(()=>loadCatalog(true),400);
 }
 
-async function loadGameCatalog(){
- if(!selectedGame)return;
- const meta=document.getElementById("gameCatalogMeta");
- const products=document.getElementById("gameCatalogProducts");
- meta.textContent="Memuat produk supplier...";
- products.innerHTML="";
+async function loadCatalog(reset=true){
+const productsEl=document.getElementById("catalogProducts");
+const metaEl=document.getElementById("catalogMeta");
+const moreButton=document.getElementById("catalogMore");
+const refreshButton=document.getElementById("catalogRefresh");
 
- try{
-  const response=await fetch(CATALOG_FUNCTION_URL,{
-   method:"POST",
-   headers:{
-    "Content-Type":"application/json",
-    "apikey":SUPABASE_PUBLISHABLE_KEY,
-    "Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY
-   },
-   body:JSON.stringify({
-    search:selectedGame.name,
-    limit:50,
-    offset:0
-   })
-  });
+if(!productsEl||!metaEl)return;
 
-  const result=await response.json();
-  if(!response.ok||!result.success)throw new Error("Katalog gagal dimuat.");
+if(!reset&&catalogLoading)return;
 
-  const items=(result.products||[]).filter(item=>
-   (item.name||item.product_name||"").toLowerCase().includes(selectedGame.name.toLowerCase())
-  );
-
-  if(!items.length){
-   meta.textContent="Belum ada produk supplier yang cocok ditampilkan.";
-   return;
-  }
-
-  meta.textContent=`Ditemukan ${items.length} produk yang cocok.`;
-  products.innerHTML=items.map(item=>`
-   <div class="catalog-item">
-    <div class="product-thumb">🎮</div>
-    <strong>${escapeHTML(item.name||item.product_name||"Produk")}</strong>
-    <small>${escapeHTML(item.category||"Produk supplier")}</small>
-    <span class="catalog-price">${formatRupiah(item.price||0)}</span>
-   </div>
-  `).join("");
- }catch(error){
-  meta.textContent="Katalog supplier belum dapat dimuat.";
- }
+if(reset){
+catalogRequestNumber++;
+catalogOffset=0;
+catalogTotal=0;
+catalogHasMore=false;
+productsEl.innerHTML="";
 }
 
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,char=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#039;"
- })[char]);
+const requestNumber=catalogRequestNumber;
+const search=document.getElementById("catalogSearch").value.trim();
+const category=document.getElementById("catalogCategory").value;
+
+catalogLoading=true;
+metaEl.textContent="Mengambil data katalog dari server MYREL...";
+moreButton.style.display="none";
+moreButton.disabled=true;
+refreshButton.disabled=true;
+
+try{
+const response=await fetch(CATALOG_FUNCTION_URL,{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"apikey":SUPABASE_PUBLISHABLE_KEY,
+"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY
+},
+body:JSON.stringify({
+search,
+category,
+limit:CATALOG_PAGE_SIZE,
+offset:catalogOffset
+})
+});
+
+const responseText=await response.text();
+let data={};
+
+try{
+data=responseText?JSON.parse(responseText):{};
+}catch(error){
+throw new Error("Respons katalog tidak terbaca.");
+}
+
+if(!response.ok||data.success!==true){
+throw new Error(data.error||data.message||"Gagal mengambil katalog (HTTP "+response.status+").");
+}
+
+if(requestNumber!==catalogRequestNumber)return;
+
+const products=Array.isArray(data.products)?data.products:[];
+catalogTotal=Number(data.total)||0;
+catalogHasMore=Boolean(data.has_more);
+
+const cards=products.map(product=>{
+const name=escapeHTML(product.name||"Produk tanpa nama");
+const categoryName=escapeHTML(product.category_name||"Kategori tidak diketahui");
+const sku=escapeHTML(product.sku_code||"-");
+const price=formatRupiah(product.price);
+
+return `<article class="catalog-item">
+<strong>${name}</strong>
+<small>Kategori: ${categoryName}</small>
+<small>SKU: ${sku}</small>
+<span class="catalog-price">${price}</span>
+</article>`;
+}).join("");
+
+if(reset)productsEl.innerHTML=cards;
+else productsEl.insertAdjacentHTML("beforeend",cards);
+
+if(products.length===0&&reset){
+productsEl.innerHTML='<div class="catalog-empty">Produk tidak ditemukan. Coba kata kunci atau kategori lain.</div>';
+}
+
+catalogOffset+=products.length;
+
+metaEl.textContent=
+`Menampilkan ${catalogOffset.toLocaleString("id-ID")} dari ${catalogTotal.toLocaleString("id-ID")} produk aktif.`;
+
+moreButton.style.display=catalogHasMore?"block":"none";
+
+}catch(error){
+console.error(error);
+
+if(requestNumber===catalogRequestNumber){
+metaEl.textContent="Katalog belum berhasil dimuat.";
+
+if(reset){
+productsEl.innerHTML=
+`<div class="catalog-empty">${escapeHTML(error.message)}<br><br>Pastikan Edge Function melo_catalog sudah di-deploy dan bisa menerima permintaan POST.</div>`;
+}else{
+alert("Gagal memuat produk berikutnya: "+error.message);
+}
+}
+
+}finally{
+if(requestNumber===catalogRequestNumber){
+catalogLoading=false;
+moreButton.disabled=false;
+refreshButton.disabled=false;
+}
+}
+}
+
+function route(){
+const page=location.hash.replace("#","")||"home";
+const allowed=["home","games","detail","checkout","tracking","about","help","policy"];
+const target=allowed.includes(page)?page:"home";
+
+document.querySelectorAll(".page").forEach(s=>s.classList.remove("active"));
+
+const section=document.getElementById(target);
+if(section)section.classList.add("active");
+
+if(target==="games"&&catalogOffset===0&&!catalogLoading){
+loadCatalog(true);
+}
 }
 
 renderGames();
+route();
+window.addEventListener("hashchange",route);
+
 </script>
 </body>
 </html>
