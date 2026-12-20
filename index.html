@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080b10">
+<meta name="theme-color" content="#090512">
+<link rel="icon" type="image/svg+xml" href="assets/myrel-mark.svg">
 <title>MYREL — Digital Goods, Delivered</title>
 
 <style>
@@ -167,13 +168,27 @@ footer>p:first-of-type{margin:9px 0 16px;color:#9db0bb}
  .section-heading{align-items:flex-start;flex-direction:column}
  .footer-links{gap:15px}
 }
+:root{--bg:#08050f;--panel:#120d20;--purple:#a33cff;--light:#d7b2ff;--text:#f7f4ff;--muted:#aaa0bd;--line:#34204e}
+body{background:radial-gradient(ellipse at 78% -20%,#32105a 0,transparent 34%),radial-gradient(ellipse at 5% 48%,#1b1030 0,transparent 34%),#08050f;color:#f6f2ff}
+header{background:rgba(8,5,15,.93);border-bottom:1px solid #512879;box-shadow:0 8px 35px #0007;backdrop-filter:blur(18px)}
+.brand{gap:12px}.myrel-logo{width:49px;height:49px;object-fit:contain;filter:drop-shadow(0 0 12px #8c35ff85)}
+.brand-wordmark{font-size:22px;font-weight:900;letter-spacing:.22em;color:#f5f1ff;text-shadow:0 0 22px #a44cff35}
+.brand-sub{display:block;font-size:8px;letter-spacing:.26em;color:#c18aff;margin-top:3px;font-weight:700}
+nav a{color:#d7cde4}nav a:hover{color:#d9b5ff}
+button,.primary,.hero-primary{background:linear-gradient(110deg,#e7d4ff,#a344ff 60%,#7626e9);color:#10071d;border:1px solid #d4a6ff;box-shadow:0 7px 24px #8a2dff25}
+button:hover,.primary:hover,.hero-primary:hover{filter:brightness(1.12);box-shadow:0 8px 30px #9b3cff50}
+.hero{border-color:#6b31a0!important;background:radial-gradient(ellipse at 85% 0,#51217a55,transparent 42%),linear-gradient(120deg,#1a1029,#0d0918 70%)!important;box-shadow:0 20px 70px #0006}
+input,select{background:#10091a;border-color:#4b2b64;color:#f7f1ff}
+input:focus,select:focus{border-color:#bd75ff;box-shadow:0 0 0 3px #a33cff25}
+footer{border-color:#43245d!important;background:#0b0712}
+@media(max-width:600px){.myrel-logo{width:42px;height:42px}.brand-wordmark{font-size:19px}}
 </style>
 </head>
 
 <body>
 <header>
 <div class="brand">
-<span class="myrel-mark" aria-hidden="true"><i></i></span>
+<img class="myrel-logo" src="assets/myrel-mark.svg" alt="MYREL orbital emblem">
 <span class="brand-wordmark">MYREL<span class="brand-sub">DIGITAL MARKETPLACE</span></span>
 </div>
 <nav>
