@@ -586,7 +586,7 @@ return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
 function gameCard(game){
 return `<button class="game-card" onclick="openGame('${game.name}')">
 <div class="game-icon">
-<img src="./${game.image}" alt="${game.name}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackGameImage(game.name)}'">
+<img src="${game.image.startsWith("http")?game.image:"./"+game.image}" alt="${game.name}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackGameImage(game.name)}'">
 </div>
 <strong>${game.name}</strong>
 <small>Lihat pilihan nominal →</small>
@@ -624,7 +624,7 @@ selectedPackage=null;
 
 const detailImage=document.getElementById("detailImage");
 detailImage.onerror=function(){this.onerror=null;this.src=fallbackGameImage(selectedGame.name);};
-detailImage.src="./"+selectedGame.image;
+detailImage.src=selectedGame.image.startsWith("http")?selectedGame.image:"./"+selectedGame.image;
 document.getElementById("detailName").textContent=selectedGame.name;
 document.getElementById("detailDesc").textContent=selectedGame.desc;
 
