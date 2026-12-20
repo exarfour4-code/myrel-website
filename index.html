@@ -376,10 +376,16 @@ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char];
 });
 }
 
+function fallbackGameImage(name){
+const label=String(name||"GAME").toUpperCase();
+const svg='<svg xmlns="http://www.w3.org/2000/svg" width="420" height="300" viewBox="0 0 420 300"><rect width="420" height="300" rx="28" fill="#171329"/><rect x="12" y="12" width="396" height="276" rx="22" fill="none" stroke="#8b5cf6" stroke-width="4"/><path d="M210 58 276 96 276 172 210 210 144 172 144 96Z" fill="#8b5cf6" opacity=".22" stroke="#b99aff" stroke-width="5"/><text x="210" y="252" fill="#f5f3ff" font-family="Arial,sans-serif" font-size="27" font-weight="700" text-anchor="middle">'+label+'</text></svg>';
+return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
+}
+
 function gameCard(game){
 return `<button class="game-card" onclick="openGame('${game.name}')">
 <div class="game-icon">
-<img src="./${game.image}" alt="${game.name}" loading="lazy">
+<img src="./${game.image}" alt="${game.name}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackGameImage(game.name)}'">
 </div>
 <strong>${game.name}</strong>
 <small>Lihat pilihan nominal →</small>
@@ -415,7 +421,9 @@ if(!selectedGame)return;
 
 selectedPackage=null;
 
-document.getElementById("detailImage").src="./"+selectedGame.image;
+const detailImage=document.getElementById("detailImage");
+detailImage.onerror=function(){this.onerror=null;this.src=fallbackGameImage(selectedGame.name);};
+detailImage.src="./"+selectedGame.image;
 document.getElementById("detailName").textContent=selectedGame.name;
 document.getElementById("detailDesc").textContent=selectedGame.desc;
 
