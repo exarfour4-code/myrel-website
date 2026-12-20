@@ -323,7 +323,7 @@ const response=await fetch(ORDER_FUNCTION_URL,{method:"POST",headers:{"Content-T
 const responseText=await response.text();
 let data={};
 try{data=responseText?JSON.parse(responseText):{};}catch(parseError){throw new Error("Respons server tidak terbaca. Coba lagi.");}
-if(!response.ok)row new Error(data.error||data.message||responseText||"HTTP "+response.status);
+if(!response.ok)throw new Error(data.error||data.message||responseText||"HTTP "+response.status);
 if(data.success!==true||!data.order_code)throw new Error(data.error||"Server belum mengembalikan nomor pesanan yang valid.");
 const orderCode=data.order_code;
 const serverPrice=Number(data.price);
@@ -380,100 +380,100 @@ button.textContent="Lacak Pesanan";
 }
 
 function searchCatalog(){
-  if(catalogSearchTimer)clearTimeout(catalogSearchTimer);
-  catalogSearchTimer=setTimeout(()=>loadCatalog(true),350);
+if(catalogSearchTimer)clearTimeout(catalogSearchTimer);
+catalogSearchTimer=setTimeout(()=>loadCatalog(true),350);
 }
 
 async function loadCatalog(reset=true){
-  const productsEl=document.getElementById("catalogProducts");
-  const metaEl=document.getElementById("catalogMeta");
-  const moreButton=document.getElementById("catalogMore");
-  const refreshButton=document.getElementById("catalogRefresh");
-  if(!productsEl||!metaEl)return;
+const productsEl=document.getElementById("catalogProducts");
+const metaEl=document.getElementById("catalogMeta");
+const moreButton=document.getElementById("catalogMore");
+const refreshButton=document.getElementById("catalogRefresh");
+if(!productsEl||!metaEl)return;
 
-  if(reset){
-    catalogOffset=0;
-    catalogTotal=0;
-    catalogHasMore=false;
-    productsEl.innerHTML="";
-  }
+if(reset){
+catalogOffset=0;
+catalogTotal=0;
+catalogHasMore=false;
+productsEl.innerHTML="";
+}
 
-  const requestNumber=++catalogRequestNumber;
-  const search=document.getElementById("catalogSearch").value.trim();
-  const category=document.getElementById("catalogCategory").value;
-  metaEl.textContent="Mengambil data katalog dari server MYREL...";
-  moreButton.style.display="none";
-  moreButton.disabled=true;
-  refreshButton.disabled=true;
+const requestNumber=++catalogRequestNumber;
+const search=document.getElementById("catalogSearch").value.trim();
+const category=document.getElementById("catalogCategory").value;
+metaEl.textContent="Mengambil data katalog dari server MYREL...";
+moreButton.style.display="none";
+moreButton.disabled=true;
+refreshButton.disabled=true;
 
-  try{
-    const response=await fetch(CATALOG_FUNCTION_URL,{
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json",
-        "apikey":SUPABASE_PUBLISHABLE_KEY,
-        "Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY
-      },
-      body:JSON.stringify({
-        search,
-        category,
-        limit:CATALOG_PAGE_SIZE,
-        offset:catalogOffset
-      })
-    });
+try{
+const response=await fetch(CATALOG_FUNCTION_URL,{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"apikey":SUPABASE_PUBLISHABLE_KEY,
+"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY
+},
+body:JSON.stringify({
+search,
+category,
+limit:CATALOG_PAGE_SIZE,
+offset:catalogOffset
+})
+});
 
-    const responseText=await response.text();
-    let data={};
-    try{data=responseText?JSON.parse(responseText):{};}
-    catch(parseError){throw new Error("Respons katalog tidak terbaca.");}
-    if(!response.ok||data.success!==true){
-      throw new Error(data.error||data.message||"Gagal mengambil katalog (HTTP "+response.status+").");
-    }
-    if(requestNumber!==catalogRequestNumber)return;
+const responseText=await response.text();
+let data={};
+try{data=responseText?JSON.parse(responseText):{};}
+catch(parseError){throw new Error("Respons katalog tidak terbaca.");}
+if(!response.ok||data.success!==true){
+throw new Error(data.error||data.message||"Gagal mengambil katalog (HTTP "+response.status+").");
+}
+if(requestNumber!==catalogRequestNumber)return;
 
-    const products=Array.isArray(data.products)?data.products:[];
-    catalogTotal=Number(data.total)||0;
-    catalogHasMore=Boolean(data.has_more);
+const products=Array.isArray(data.products)?data.products:[];
+catalogTotal=Number(data.total)||0;
+catalogHasMore=Boolean(data.has_more);
 
-    const cards=products.map(product=>{
-      const name=escapeHTML(product.name||"Produk tanpa nama");
-      const categoryName=escapeHTML(product.category_name||"Kategori tidak diketahui");
-      const sku=escapeHTML(product.sku_code||"-");
-      const price=formatRupiah(product.price);
-      return `<article class="catalog-item">
-        <strong>${name}</strong>
-        <small>Kategori: ${categoryName}</small>
-        <small>SKU: ${sku}</small>
-        <span class="catalog-price">${price}</span>
-      </article>`;
-    }).join("");
+const cards=products.map(product=>{
+const name=escapeHTML(product.name||"Produk tanpa nama");
+const categoryName=escapeHTML(product.category_name||"Kategori tidak diketahui");
+const sku=escapeHTML(product.sku_code||"-");
+const price=formatRupiah(product.price);
+return `<article class="catalog-item">
+<strong>${name}</strong>
+<small>Kategori: ${categoryName}</small>
+<small>SKU: ${sku}</small>
+<span class="catalog-price">${price}</span>
+</article>`;
+}).join("");
 
-    if(reset)productsEl.innerHTML=cards;
-    else productsEl.insertAdjacentHTML("beforeend",cards);
+if(reset)productsEl.innerHTML=cards;
+else productsEl.insertAdjacentHTML("beforeend",cards);
 
-    if(products.length===0&&reset){
-      productsEl.innerHTML='<div class="catalog-empty">Produk tidak ditemukan. Coba kata kunci atau kategori lain.</div>';
-    }
+if(products.length===0&&reset){
+productsEl.innerHTML='<div class="catalog-empty">Produk tidak ditemukan. Coba kata kunci atau kategori lain.</div>';
+}
 
-    catalogOffset+=products.length;
-    metaEl.textContent=`Menampilkan ${catalogOffset.toLocaleString("id-ID")} dari ${catalogTotal.toLocaleString("id-ID")} produk aktif.`;
-    moreButton.style.display=catalogHasMore?"block":"none";
-  }catch(error){
-    console.error(error);
-    if(requestNumber===catalogRequestNumber){
-      metaEl.textContent="Katalog belum berhasil dimuat.";
-      if(reset){
-        productsEl.innerHTML=`<div class="catalog-empty">${escapeHTML(error.message)}<br><br>Pastikan Edge Function melo_catalog sudah di-deploy dan bisa menerima permintaan POST.</div>`;
-      }else{
-        alert("Gagal memuat produk berikutnya: "+error.message);
-      }
-    }
-  }finally{
-    if(requestNumber===catalogRequestNumber){
-      moreButton.disabled=false;
-      refreshButton.disabled=false;
-    }
-  }
+catalogOffset+=products.length;
+metaEl.textContent=`Menampilkan ${catalogOffset.toLocaleString("id-ID")} dari ${catalogTotal.toLocaleString("id-ID")} produk aktif.`;
+moreButton.style.display=catalogHasMore?"block":"none";
+}catch(error){
+console.error(error);
+if(requestNumber===catalogRequestNumber){
+metaEl.textContent="Katalog belum berhasil dimuat.";
+if(reset){
+productsEl.innerHTML=`<div class="catalog-empty">${escapeHTML(error.message)}<br><br>Pastikan Edge Function melo_catalog sudah di-deploy dan bisa menerima permintaan POST.</div>`;
+}else{
+alert("Gagal memuat produk berikutnya: "+error.message);
+}
+}
+}finally{
+if(requestNumber===catalogRequestNumber){
+moreButton.disabled=false;
+refreshButton.disabled=false;
+}
+}
 }
 
 function escapeHTML(value){
