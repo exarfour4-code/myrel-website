@@ -100,6 +100,61 @@ button{background:linear-gradient(110deg,#d7f5ff,#75cde9);color:#071019;border-r
 #meloSandboxPanel h2,#meloStatusPanel h2{color:#d7f5ff}
 pre{background:#081118;border:1px solid #293e49;border-radius:11px;padding:13px;max-height:280px;overflow:auto}
 @media(max-width:700px){main{padding:17px 13px 35px}.panel{padding:17px}#dashboard>.panel{padding:16px}.login-wrap .panel{padding:22px}}
+
+/* MYREL COMMAND CENTER — refined interface */
+:root{color-scheme:dark}
+body{background:radial-gradient(ellipse at 78% -18%,#1b3c4b 0,transparent 34%),radial-gradient(ellipse at 0 55%,#13242e 0,transparent 32%),#080d12}
+header{height:76px;padding:0 5vw}.header-inner{max-width:1240px}.brand{gap:15px}
+header h1{font-size:20px;letter-spacing:.24em}header p{font-size:9px;letter-spacing:.16em}
+main{max-width:1240px;padding:34px 22px 64px}
+#dashboard>.panel{padding:30px;background:linear-gradient(145deg,#111e27ef,#0b141bef);border-color:#2b414d;border-radius:22px;box-shadow:0 28px 90px #0005}
+.dashboard-heading,.orders-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.dashboard-heading h2{font-size:27px;letter-spacing:-.04em;margin:7px 0 5px}
+.eyebrow{display:block;color:#8bdff7;font-size:9px;font-weight:800;letter-spacing:.22em}
+#adminEmail{color:#90a5b2;font-size:12px}
+.stats{margin:28px 0 34px;gap:14px}
+.stat{min-height:142px;padding:22px;border-radius:17px;background:linear-gradient(145deg,#162a35,#0d171f);border-color:#304957}
+.stat-label{display:block;font-size:9px;letter-spacing:.16em;color:#9ab0bd;font-weight:800}
+.stat strong{font-size:35px;margin:13px 0 4px;color:#d6f6ff;letter-spacing:-.04em}
+.stat small{display:block;color:#849aa7;font-size:11px}
+.stat:after{width:100px;height:100px;right:-32px;top:-34px;background:#8de4ff0c}
+.orders-heading{padding-top:4px;margin-bottom:16px}.orders-heading h2{margin:6px 0;font-size:21px}
+.orders-heading .muted{font-size:12px}.orders-heading button{width:auto;margin:0;padding:12px 17px}
+.toolbar{grid-template-columns:minmax(0,1fr) 190px auto;gap:10px;margin:18px 0 15px}
+.toolbar button{padding:12px 17px}
+.order{padding:20px;margin-top:13px;background:linear-gradient(145deg,#14242e,#0c151d);border-color:#2b424e;transition:border-color .2s,transform .2s}
+.order:hover{border-color:#52788a;transform:translateY(-1px)}
+.order-head{padding-bottom:12px;border-bottom:1px solid #263b46}.order-code{font-size:13px;letter-spacing:.06em}
+.detail{gap:17px;margin:17px 0 12px}.detail div{color:#e0eaf0;font-size:13px}
+.detail small{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#8299a6}
+.status{letter-spacing:.04em}.status.pending{background:#4a391c;color:#f4d28b}
+.status.processing{background:#163849;color:#9ee5ff}.status.completed{background:#153b32;color:#91e5c3}
+.status.cancelled{background:#48252d;color:#ffb0b0}
+.empty{padding:45px 18px;background:#0d171f;border-color:#2b424e;color:#9eb0ba}
+.login-wrap{max-width:470px;margin:clamp(40px,9vh,100px) auto}
+.login-wrap .panel{padding:32px;background:linear-gradient(145deg,#14242e,#0b141b);border-color:#304957;border-radius:21px}
+.login-mark .myrel-mark{width:78px;height:78px}.login-wordmark{letter-spacing:.25em}
+.login-wrap h2{font-size:22px}.login-wrap .muted{margin:8px 0 20px}
+.login-wrap label{color:#b2c2ca;font-size:11px;letter-spacing:.06em}
+.login-wrap input{height:48px}.login-wrap .primary{height:48px;margin-top:20px}
+input,select{transition:border-color .18s,box-shadow .18s}button{transition:filter .18s,transform .18s}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #8de4ff;outline-offset:2px}
+@media(max-width:700px){
+ header{height:auto;min-height:70px;padding:14px}main{padding:20px 13px 40px}
+ #dashboard>.panel{padding:18px}.dashboard-heading h2{font-size:23px}
+ .stats{gap:8px;margin:22px 0 28px}.stat{min-height:120px;padding:14px 11px}
+ .stat strong{font-size:27px}.stat small{font-size:9px}
+ .toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}
+ .orders-heading{align-items:flex-start}.orders-heading button{width:100%}
+ .detail{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+}
+@media(max-width:430px){
+ .header-inner{align-items:center}.header-inner>.muted{display:none}
+ .brand{gap:11px}.myrel-mark{width:36px;height:36px}
+ .dashboard-heading{align-items:flex-start}.dashboard-heading .danger{width:100%}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .stat-label{font-size:8px;letter-spacing:.08em}
+}
 </style>
 </head>
 <body>
@@ -130,41 +185,18 @@ pre{background:#081118;border:1px solid #293e49;border-radius:11px;padding:13px;
 </section>
 <section id="dashboard" class="hidden">
   <div class="panel">
-    <div class="topbar">
-      <div><h2>Dashboard Pesanan</h2><div class="muted" id="adminEmail"></div></div>
-      <button id="logoutButton" class="danger">Logout</button>
+    <div class="dashboard-heading">
+      <div><span class="eyebrow">MYREL / OPERATIONS</span><h2>Dashboard Pesanan</h2><div class="muted" id="adminEmail"></div></div>
+      <button id="logoutButton" class="danger">Keluar dari akun</button>
     </div>
     <div class="stats">
-      <div class="stat"><strong id="totalOrders">0</strong><span>Total Pesanan</span></div>
-      <div class="stat"><strong id="pendingOrders">0</strong><span>Menunggu</span></div>
-      <div class="stat"><strong id="completedOrders">0</strong><span>Selesai</span></div>
+      <div class="stat"><span class="stat-label">TOTAL PESANAN</span><strong id="totalOrders">0</strong><small>Seluruh transaksi tercatat</small></div>
+      <div class="stat"><span class="stat-label">MENUNGGU</span><strong id="pendingOrders">0</strong><small>Perlu dipantau</small></div>
+      <div class="stat"><span class="stat-label">SELESAI</span><strong id="completedOrders">0</strong><small>Pesanan berhasil</small></div>
     </div>
-    <div class="topbar">
-    <div class="panel" id="meloSandboxPanel">
-      <h2>Uji Supplier MeloStore — Sandbox</h2>
-      <p class="muted">Mode simulasi permanen. Tidak mengirim diamond sungguhan dan tidak memotong saldo supplier.</p>
-      <button id="loadMeloCatalog" class="secondary" type="button">Muat Katalog Mobile Legends</button>
-      <label for="meloSku">Pilih produk / server</label>
-      <select id="meloSku"><option value="">Muat katalog terlebih dahulu</option></select>
-      <label for="meloPlayerId">Player ID untuk uji</label>
-      <input id="meloPlayerId" inputmode="numeric" placeholder="Masukkan ID uji Mobile Legends">
-      <label for="meloZone">Server / Zone (jika diminta supplier)</label>
-      <input id="meloZone" placeholder="Isi sesuai format akun">
-      <button id="runMeloSandbox" class="primary" type="button" disabled>Jalankan Uji Sandbox</button>
-      <div id="meloSandboxMessage" class="message"></div>
-      <pre id="meloSandboxResult" class="muted" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
-    </div>
-      <div class="panel" id="meloStatusPanel">
-      <h2>Cek Status Transaksi MeloStore</h2>
-      <p class="muted">Cek status transaksi sandbox yang sudah dibuat. Pengecekan tidak membuat transaksi baru.</p>
-      <label for="meloTransactionId">ID transaksi supplier atau Buyer Transaction ID</label>
-      <input id="meloTransactionId" value="8fcad9a4-3798-4e1f-a5e1-9be26fba1e49" placeholder="Masukkan ID transaksi">
-      <button id="checkMeloStatus" class="secondary" type="button">Periksa Status Transaksi</button>
-      <div id="meloStatusMessage" class="message"></div>
-      <pre id="meloStatusResult" class="muted" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
-    </div>
-    <div><h2 class="section-title">Daftar Pesanan</h2><div class="muted">Cari pesanan dan kelola statusnya.</div></div>
-      <button id="refreshButton" class="secondary">Muat Ulang</button>
+    <div class="orders-heading">
+      <div><span class="eyebrow">TRANSACTION CONTROL</span><h2 class="section-title">Daftar Pesanan</h2><div class="muted">Pantau transaksi dan status supplier dari satu tempat.</div></div>
+      <button id="refreshButton" class="secondary"><span aria-hidden="true">↻</span> Muat Ulang</button>
     </div>
     <div class="toolbar">
       <input id="searchOrders" type="search" placeholder="Cari kode, game, atau Player ID...">
@@ -291,91 +323,16 @@ function renderOrders(){
   }).join("");
 }
 const ORDERS_QUERY="/rest/v1/orders?select=id,order_code,game,package_name,player_id,server_id,price,status,created_at,supplier_name,supplier_transaction_id,supplier_buyer_trx_id,supplier_sku_code,supplier_status,supplier_serial_number,supplier_is_sandbox,supplier_updated_at&order=created_at.desc";
-async function syncPendingSandboxOrders(){
-  const pending=allOrders.filter(order=>order.supplier_is_sandbox===true&&order.supplier_transaction_id&&["pending","processing"].includes(order.status)).slice(0,10);
-  let changed=false;
-  for(const order of pending){
-    try{
-      const result=await api("/functions/v1/melo_sandbox_order",{method:"POST",body:JSON.stringify({action:"status",transaction_id:order.supplier_transaction_id})});
-      if(result.success&&result.saved_to_myrel)changed=true;
-    }catch(error){console.warn("Sandbox status sync skipped:",order.order_code,error.message);}
-  }
-  if(changed)allOrders=await api(ORDERS_QUERY);
-}
 async function loadOrders(){
   $("ordersList").innerHTML='<div class="empty">Memuat pesanan...</div>';showMessage("orderMessage","");
   try{
     allOrders=await api(ORDERS_QUERY);
-    await syncPendingSandboxOrders();
     $("totalOrders").textContent=allOrders.length;
     $("pendingOrders").textContent=allOrders.filter(o=>o.status==="pending").length;
     $("completedOrders").textContent=allOrders.filter(o=>o.status==="completed").length;
     renderOrders();
   }catch(error){showMessage("orderMessage",error.message,"error");$("ordersList").innerHTML='<div class="empty">Gagal memuat pesanan.</div>';}
 }
-
-async function loadMeloCatalog(){
-  const button=$("loadMeloCatalog");button.disabled=true;button.textContent="Memuat katalog...";
-  showMessage("meloSandboxMessage","Menghubungi katalog supplier...");
-  $("meloSku").innerHTML='<option value="">Sedang memuat...</option>';
-  $("runMeloSandbox").disabled=true;
-  try{
-    const data=await api("/functions/v1/melo_sandbox_order",{method:"POST",body:JSON.stringify({action:"catalog"})});
-    if(!data.success)throw new Error(data.error||"Katalog gagal dimuat.");
-    const products=data.products||[];
-    if(!products.length)throw new Error("Belum ada produk Mobile Legends aktif dari supplier.");
-    $("meloSku").innerHTML='<option value="">Pilih paket</option>'+products.map(p=>{
-      const label=[p.name,p.server_name||p.server_code||"",rupiah(p.price)].filter(Boolean).join(" • ");
-      return '<option value="'+escapeHTML(p.sku_code)+'">'+escapeHTML(label)+'</option>';
-    }).join("");
-    $("runMeloSandbox").disabled=false;
-    showMessage("meloSandboxMessage","Katalog berhasil dimuat: "+products.length+" produk Mobile Legends.","success");
-    $("meloSandboxResult").textContent=data.notice||"Pilih produk, lalu masukkan Player ID untuk pengujian.";
-  }catch(error){
-    $("meloSku").innerHTML='<option value="">Gagal memuat katalog</option>';
-    showMessage("meloSandboxMessage",error.message,"error");
-  }finally{button.disabled=false;button.textContent="Muat Katalog Mobile Legends";}
-}
-async function runMeloSandbox(){
-  const sku=$("meloSku").value, target=$("meloPlayerId").value.trim(), zone=$("meloZone").value.trim();
-  if(!sku){showMessage("meloSandboxMessage","Pilih paket terlebih dahulu.","error");return;}
-  if(!target){showMessage("meloSandboxMessage","Isi Player ID untuk pengujian.","error");return;}
-  if(!confirm("Jalankan transaksi SIMULASI SANDBOX? Tidak ada diamond sungguhan dan saldo supplier tidak dipotong."))return;
-  const button=$("runMeloSandbox");button.disabled=true;button.textContent="Mengirim simulasi...";
-  $("meloSandboxResult").textContent="";
-  try{
-    const data=await api("/functions/v1/melo_sandbox_order",{method:"POST",body:JSON.stringify({
-      action:"test",sku_code:sku,customer_target:target,customer_target_zone:zone
-    })});
-    $("meloSandboxResult").textContent=JSON.stringify(data,null,2);
-    if(data.success&&data.sandbox_mode===true)showMessage("meloSandboxMessage","Respons supplier diterima dalam mode sandbox. Periksa detail hasil di bawah.","success");
-    else showMessage("meloSandboxMessage",data.error||"Supplier mengembalikan hasil gagal. Tidak beralih ke transaksi live.","error");
-  }catch(error){
-    showMessage("meloSandboxMessage","Uji gagal: "+error.message,"error");
-  }finally{button.disabled=false;button.textContent="Jalankan Uji Sandbox";}
-}
-async function checkMeloStatus(){
-  const transactionId=$("meloTransactionId").value.trim();
-  if(!transactionId){showMessage("meloStatusMessage","Masukkan ID transaksi terlebih dahulu.","error");return;}
-  const button=$("checkMeloStatus");button.disabled=true;button.textContent="Memeriksa...";
-  $("meloStatusResult").textContent="";
-  showMessage("meloStatusMessage","Mengambil status terbaru dari MeloStore...");
-  try{
-    const data=await api("/functions/v1/melo_sandbox_order",{method:"POST",body:JSON.stringify({
-      action:"status",transaction_id:transactionId
-    })});
-    $("meloStatusResult").textContent=JSON.stringify(data,null,2);
-    const supplierData=data.supplier_result?.data;
-    const status=supplierData?.status||"tidak diketahui";
-    const sandbox=supplierData?.is_sandbox===true;
-    if(data.success)showMessage("meloStatusMessage","Status supplier: "+status+(sandbox?" • SANDBOX":""),"success");
-    else showMessage("meloStatusMessage",data.supplier_result?.message||data.error||"Status belum dapat dibaca.","error");
-  }catch(error){showMessage("meloStatusMessage","Gagal memeriksa status: "+error.message,"error");}
-  finally{button.disabled=false;button.textContent="Periksa Status Transaksi";}
-}
-$("loadMeloCatalog").addEventListener("click",loadMeloCatalog);
-$("runMeloSandbox").addEventListener("click",runMeloSandbox);
-$("checkMeloStatus").addEventListener("click",checkMeloStatus);
 
 $("refreshButton").addEventListener("click",loadOrders);
 $("searchOrders").addEventListener("input",renderOrders);
