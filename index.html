@@ -348,8 +348,18 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
 <h2 class="section-title">Katalog Produk Supplier</h2>
 <p style="color:var(--muted);line-height:1.6">Pilih produk untuk menguji alur pemesanan supplier dalam mode SANDBOX. Simulasi tidak memotong saldo supplier, tidak menerima pembayaran, dan bukan top up sungguhan.</p>
 
+<div class="catalog-quickcats" id="catalogQuickcats" aria-label="Kategori produk">
+<button class="catalog-quickcat active" type="button" data-cat="Game" onclick="catalogQuickFilter('Game')"><span class="cat-symbol">🎮</span>Game</button>
+<button class="catalog-quickcat" type="button" data-cat="Pulsa" onclick="catalogQuickFilter('Pulsa')"><span class="cat-symbol">📱</span>Pulsa</button>
+<button class="catalog-quickcat" type="button" data-cat="Data" onclick="catalogQuickFilter('Data')"><span class="cat-symbol">📶</span>Paket Data</button>
+<button class="catalog-quickcat" type="button" data-cat="Ewallet" onclick="catalogQuickFilter('Ewallet')"><span class="cat-symbol">👛</span>E-Wallet</button>
+<button class="catalog-quickcat" type="button" data-cat="Gift Card" onclick="catalogQuickFilter('Gift Card')"><span class="cat-symbol">🎁</span>Voucher</button>
+<button class="catalog-quickcat" type="button" data-cat="PLN" onclick="catalogQuickFilter('PLN')"><span class="cat-symbol">⚡</span>Token PLN</button>
+<button class="catalog-quickcat" type="button" data-cat="Aplikasi & Langganan" onclick="catalogQuickFilter('Aplikasi & Langganan')"><span class="cat-symbol">▶</span>Langganan</button>
+<button class="catalog-quickcat" type="button" data-cat="Social" onclick="catalogQuickFilter('Social')"><span class="cat-symbol">✦</span>Digital</button>
+</div>
 <div class="catalog-tools">
-<input class="search" id="catalogSearch" placeholder="Cari produk supplier..." oninput="searchCatalog()">
+<input class="search" id="catalogSearch" placeholder="Cari game, operator, voucher..." oninput="searchCatalog()">
 <select class="search" id="catalogCategory" onchange="loadCatalog(true)" aria-label="Filter kategori">
 <option value="">Semua kategori</option>
 <option value="Game">Game</option>
@@ -838,6 +848,42 @@ window.addEventListener("keydown",function(event){
 if(event.key==="Escape")closeSupplierDetail();
 });
 
+function catalogQuickFilter(key){
+const category=document.getElementById("catalogCategory");
+const search=document.getElementById("catalogSearch");
+const map={
+Game:{category:"Game",search:""},
+Pulsa:{category:"Airtime & Data (Pulsa & Data)",search:"Pulsa"},
+Data:{category:"Airtime & Data (Pulsa & Data)",search:"Data"},
+Ewallet:{category:"Ewallet",search:""},
+"Gift Card":{category:"Gift Card",search:""},
+PLN:{category:"PLN",search:""},
+"Aplikasi & Langganan":{category:"Aplikasi & Langganan",search:""},
+Social:{category:"Social",search:""}
+};
+const selected=map[key]||{category:"",search:""};
+category.value=selected.category;
+search.value=selected.search;
+document.querySelectorAll(".catalog-quickcat").forEach(button=>button.classList.toggle("active",button.dataset.cat===key));
+loadCatalog(true);
+}
+
+function catalogProductArt(product){
+const category=String(product.category_name||"").toLowerCase();
+const name=String(product.name||"Produk");
+let initials=name.replace(/[^A-Za-z0-9 ]/g," ").trim().split(/\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase();
+if(!initials)initials="MY";
+let symbol="✦";
+if(category.includes("game"))symbol="🎮";
+else if(category.includes("airtime"))symbol="📱";
+else if(category.includes("ewallet"))symbol="👛";
+else if(category.includes("pln"))symbol="⚡";
+else if(category.includes("gift"))symbol="🎁";
+else if(category.includes("aplikasi"))symbol="▶";
+else if(category.includes("social"))symbol="✧";
+return '<div class="catalog-art" aria-hidden="true"><span>'+escapeHTML(symbol)+' '+escapeHTML(initials)+'</span></div>';
+}
+
 function searchCatalog(){
 if(catalogSearchTimer)clearTimeout(catalogSearchTimer);
 catalogSearchTimer=setTimeout(()=>loadCatalog(true),400);
@@ -916,6 +962,7 @@ const sku=escapeHTML(product.sku_code||"-");
 const price=formatRupiah(product.price);
 
 return `<button type="button" class="catalog-item catalog-item-button" data-supplier-product="${productIndex}">
+${catalogProductArt(product)}
 <strong>${name}</strong>
 <small>Kategori: ${categoryName}</small>
 <small>SKU: ${sku}</small>
@@ -983,3 +1030,23 @@ window.addEventListener("hashchange",route);
 </script>
 </body>
 </html>
+
+/* MYREL catalog refresh: consistent game artwork + visual product tiles */
+.game-card{min-width:0;overflow:hidden}
+.game-icon{height:auto!important;aspect-ratio:1/1!important;width:100%;padding:0!important;display:grid!important;place-items:center!important;background:radial-gradient(circle at 50% 35%,#3b205c 0,#1a1028 62%,#100a19 100%)!important;border:1px solid #59347a}
+.game-icon img{display:block!important;width:100%!important;height:100%!important;max-width:100%;max-height:100%;object-fit:contain!important;object-position:center!important;padding:12px!important;margin:0!important;transform:none!important}
+.catalog-quickcats{display:flex;gap:9px;overflow-x:auto;padding:4px 1px 12px;margin:16px 0 6px;scrollbar-width:thin}
+.catalog-quickcat{flex:0 0 auto;display:flex;align-items:center;gap:8px;border:1px solid #50306b;background:#160d22;color:#e8dcf7;border-radius:999px;padding:10px 14px;font-size:12px;font-weight:750;box-shadow:none;white-space:nowrap}
+.catalog-quickcat .cat-symbol{width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#8b3dca25;color:#d9b4ff;font-size:14px}
+.catalog-quickcat.active{background:linear-gradient(110deg,#e7d4ff,#a344ff);color:#180a25;border-color:#d8b4ff}
+.catalog-quickcat.active .cat-symbol{background:#ffffff55;color:#28103b}
+.catalog-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))!important;gap:13px!important}
+.catalog-item-button{position:relative;min-height:0!important;padding:12px!important;gap:7px!important;overflow:hidden}
+.catalog-art{width:100%;aspect-ratio:1.22/1;display:grid;place-items:center;border-radius:12px;margin-bottom:5px;overflow:hidden;background:radial-gradient(circle at 30% 20%,#6f36a4 0,#2a1740 48%,#120b1c 100%);border:1px solid #71439a;position:relative}
+.catalog-art:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff16,transparent 48%,#0003);pointer-events:none}
+.catalog-art span{font-size:clamp(20px,4vw,32px);font-weight:950;letter-spacing:-.06em;color:#f5eaff;text-shadow:0 3px 18px #0009}
+.catalog-item-button strong{font-size:13px;line-height:1.35;min-height:34px}
+.catalog-item-button small{font-size:10px;line-height:1.35}
+.catalog-item-button .catalog-price{font-size:14px;margin-top:auto;padding-top:5px}
+.catalog-tools{margin-top:12px}
+@media(max-width:480px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.catalog-item-button{padding:10px!important}.catalog-art{aspect-ratio:1.08/1}.game-icon img{padding:9px!important}}
