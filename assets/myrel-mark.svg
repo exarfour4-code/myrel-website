@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MYREL orbital M emblem">
+<defs>
+ <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#aeb6d2"/><stop offset=".52" stop-color="#f7f4ff"/><stop offset=".76" stop-color="#7c83a7"/><stop offset="1" stop-color="#f9faff"/></linearGradient>
+ <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9a5ff"/><stop offset=".45" stop-color="#8b2cff"/><stop offset="1" stop-color="#5420ff"/></linearGradient>
+ <linearGradient id="cyan" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8beeff"/><stop offset="1" stop-color="#398cff"/></linearGradient>
+ <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M90 350 C115 175 305 75 421 139 C475 169 433 281 332 360 C238 433 108 429 76 369" stroke="#7b2bff" stroke-width="17" opacity=".24" filter="url(#glow)"/>
+ <path d="M90 350 C115 175 305 75 421 139 C475 169 433 281 332 360 C238 433 108 429 76 369" stroke="url(#violet)" stroke-width="12"/>
+ <path d="M88 352 C146 233 239 157 343 119" stroke="#e5b7ff" stroke-width="3" opacity=".9"/>
+ <path d="M91 160 L210 280 L255 326 L300 280 L421 160 L421 357 L355 357 L355 270 L255 373 L155 270 L155 357 L91 357 Z" fill="url(#metal)" stroke="#e9eaff" stroke-width="5"/>
+ <path d="M155 270 L255 373 L355 270" stroke="#6b2aff" stroke-width="10" opacity=".95"/>
+ <path d="M255 373 L255 438" stroke="url(#cyan)" stroke-width="10" filter="url(#glow)"/>
+ <circle cx="421" cy="139" r="10" fill="#dcb4ff" stroke="none" filter="url(#glow)"/>
+ <circle cx="76" cy="369" r="8" fill="#a94cff" stroke="none" filter="url(#glow)"/>
+</g></svg>
