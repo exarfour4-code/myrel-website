@@ -715,7 +715,8 @@ result.innerHTML=`
 <div class="summary-line"><span>Game</span><strong>${escapeHTML(order.game)}</strong></div>
 <div class="summary-line"><span>Nominal</span><strong>${escapeHTML(order.package_name)}</strong></div>
 <div class="summary-line"><span>Harga</span><strong>${formatRupiah(order.price)}</strong></div>
-<div class="summary-line"><span>Status</span><strong><span class="status">${escapeHTML(statusText)}</span></strong></div>
+<div class="summary-line"><span>Status Pesanan</span><strong><span class="status">${escapeHTML(statusText)}</span></strong></div>
+<div class="summary-line"><span>Status Pembayaran</span><strong>${escapeHTML(({not_configured:"Belum dikonfigurasi",pending:"Menunggu pembayaran",paid:"Sudah dibayar",failed:"Gagal",expired:"Kedaluwarsa",refunded:"Dikembalikan"})[order.payment_status]||"Belum diketahui")}</strong></div>
 <div class="summary-line"><span>Tanggal</span><strong>${escapeHTML(date)}</strong></div>
 </div>`;
 
