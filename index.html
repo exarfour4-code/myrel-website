@@ -323,7 +323,7 @@ const response=await fetch(ORDER_FUNCTION_URL,{method:"POST",headers:{"Content-T
 const responseText=await response.text();
 let data={};
 try{data=responseText?JSON.parse(responseText):{};}catch(parseError){throw new Error("Respons server tidak terbaca. Coba lagi.");}
-if(!response.ok)throw new Error(data.error||data.message||responseText||"HTTP "+response.status);
+throw new Error(data.error||data.message||responseText||"HTTP "+response.status);
 if(data.success!==true||!data.order_code)throw new Error(data.error||"Server belum mengembalikan nomor pesanan yang valid.");
 const orderCode=data.order_code;
 const serverPrice=Number(data.price);
