@@ -386,6 +386,7 @@ function renderOrders(){
           <div><small>Player ID</small>${escapeHTML(order.player_id)}</div>
           <div><small>Server ID</small>${server}</div>
           <div><small>Harga</small>${rupiah(order.price)}</div>
+          <div><small>Status Pembayaran</small>${escapeHTML(({not_configured:"Belum dikonfigurasi",pending:"Menunggu pembayaran",paid:"Sudah dibayar",failed:"Gagal",expired:"Kedaluwarsa",refunded:"Dikembalikan"})[order.payment_status]||"Tidak diketahui")}</div>
           <div><small>Tanggal</small>${escapeHTML(new Date(order.created_at).toLocaleString("id-ID"))}</div>
         </div>
         ${supplierDetails(order)}
@@ -393,7 +394,7 @@ function renderOrders(){
       </article>`;
   }).join("");
 }
-const ORDERS_QUERY="/rest/v1/orders?select=id,order_code,game,package_name,player_id,server_id,price,status,created_at,supplier_name,supplier_transaction_id,supplier_buyer_trx_id,supplier_sku_code,supplier_status,supplier_serial_number,supplier_is_sandbox,supplier_updated_at&order=created_at.desc";
+const ORDERS_QUERY="/rest/v1/orders?select=id,order_code,game,package_name,player_id,server_id,price,status,payment_status,created_at,supplier_name,supplier_transaction_id,supplier_buyer_trx_id,supplier_sku_code,supplier_status,supplier_serial_number,supplier_is_sandbox,supplier_updated_at&order=created_at.desc";
 async function loadOrders(){
   $("ordersList").innerHTML='<div class="empty">Memuat pesanan...</div>';showMessage("orderMessage","");
   try{
