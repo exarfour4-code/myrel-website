@@ -290,6 +290,11 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
 }
 @media(max-width:380px){.catalog-grid{grid-template-columns:1fr}.hero h1{font-size:36px}}
 
+
+/* MYREL official game app icons — square, centered, never cropped */
+.game-card{min-width:0;overflow:hidden}
+.game-icon{width:100%;height:auto!important;aspect-ratio:1/1!important;display:grid!important;place-items:center!important;overflow:hidden!important;padding:0!important;border-radius:14px!important;background:linear-gradient(145deg,#241333,#100b19)!important;border:1px solid #553477!important}
+.game-icon img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;padding:0!important;margin:0!important;border-radius:12px!important;transform:none!important}
 </style>
 </head>
 
@@ -510,37 +515,37 @@ let supplierProducts=[];
 const games=[
 {
 name:"Mobile Legends",
-image:"IMG_5506806a-3ee7-4fea-a3b4-c4e45b4d3106.png",
+image:"https://play-lh.googleusercontent.com/r3VU-78TGaJWewvEll8oNl0SF-ESsOiS--jQkdcSOSblzu9fY0j3xWA49pIjsGXOfheldafcPQHV_eegp_Z-MQ=w240-h480",
 desc:"Top up Diamond Mobile Legends.",
 items:[["86 Diamond",20000],["172 Diamond",39000],["257 Diamond",58000],["344 Diamond",77000],["429 Diamond",96000],["514 Diamond",115000]]
 },
 {
 name:"Free Fire",
-image:"IMG_21cf9708-ea93-4666-9c60-d1ede959c2c3.jpg",
+image:"https://play-lh.googleusercontent.com/JT88XmsHoGDio7FxONwh382DhuTxuccfMmWFDtRBFjilySzNqWOCxUhqm8IhBKzQSwVrW2HWp_XvSgKFwi3ETA=w240-h480",
 desc:"Top up Diamond Free Fire.",
 items:[["70 Diamond",10000],["140 Diamond",20000],["210 Diamond",30000],["355 Diamond",50000],["720 Diamond",100000],["1450 Diamond",200000]]
 },
 {
 name:"PUBG Mobile",
-image:"IMG_3ebe32ed-0cf4-4bed-9757-ba706d85b815.jpg",
+image:"https://play-lh.googleusercontent.com/zCSGnBtZk0Lmp1BAbyaZfLktDzHmC6oke67qzz3G1lBegAF2asyt5KzXOJ2PVdHDYkU=w240-h480",
 desc:"Top up UC PUBG Mobile.",
 items:[["60 UC",15000],["325 UC",75000],["660 UC",150000],["1800 UC",375000],["3850 UC",750000],["8100 UC",1500000]]
 },
 {
 name:"Genshin Impact",
-image:"GEnshin-logo.png",
+image:"https://play-lh.googleusercontent.com/YQqyKaXX-63krqsfIzUEJWUWLINxcb5tbS6QVySdxbS7eZV7YB2dUjUvX27xA0TIGtfxQ5v-tQjwlT5tTB-O=w240-h480",
 desc:"Top up Genesis Crystal.",
 items:[["60 Crystal",16000],["300 Crystal",79000],["980 Crystal",239000],["1980 Crystal",479000],["3280 Crystal",799000],["6480 Crystal",1599000]]
 },
 {
 name:"Honor of Kings",
-image:"IMG_33df4de4-37d0-4a8b-8e7a-1c31aa211996.png",
+image:"https://play-lh.googleusercontent.com/hEm5NVeEv7UfFJaK8GZdfWe7p3DB_VvYx57qIEHbR0tMV_NToziH0Vbgd6CxLiWF-iURpAe-jsC_UGUDt0diPQ=w240-h480",
 desc:"Top up Token Honor of Kings.",
 items:[["80 Tokens",15000],["240 Tokens",45000],["400 Tokens",75000],["800 Tokens",150000],["1200 Tokens",225000],["2400 Tokens",450000]]
 },
 {
 name:"Roblox",
-image:"IMG_3886e6ee-1ff5-4c9a-9fb5-2fd67b1c6115.png",
+image:"https://play-lh.googleusercontent.com/QqZj22aXblAyYDxLQw-Gg0ycW0QkKhrDnwqgERZU9BMRXZnMlgXfq-94sikG5mEpt_I0lzZxcUzfLblmQgwYzUE=w240-h480",
 desc:"Top up Robux Roblox.",
 items:[["80 Robux",16000],["160 Robux",32000],["400 Robux",79000],["800 Robux",159000],["1700 Robux",319000],["4500 Robux",799000]]
 },
@@ -552,7 +557,7 @@ items:[["125 VP",15000],["420 VP",50000],["700 VP",80000],["1375 VP",150000],["2
 },
 {
 name:"Call of Duty Mobile",
-image:"IMG_e24f0c1f-c8d4-46db-9ab1-2db6e0e92b8b.png",
+image:"https://play-lh.googleusercontent.com/cKXlbU72_2wSXdjcD_zPWED3EVaaOQVqqHgiA9JoRQMprYen49arNUMTngcRc9UWLnv-ANT9gyQBDQpvAn61lg=w240-h480",
 desc:"Top up CP Call of Duty Mobile.",
 items:[["31 CP",10000],["63 CP",20000],["128 CP",40000],["321 CP",100000],["645 CP",200000],["1373 CP",400000]]
 }
@@ -1030,23 +1035,3 @@ window.addEventListener("hashchange",route);
 </script>
 </body>
 </html>
-
-/* MYREL catalog refresh: consistent game artwork + visual product tiles */
-.game-card{min-width:0;overflow:hidden}
-.game-icon{height:auto!important;aspect-ratio:1/1!important;width:100%;padding:0!important;display:grid!important;place-items:center!important;background:radial-gradient(circle at 50% 35%,#3b205c 0,#1a1028 62%,#100a19 100%)!important;border:1px solid #59347a}
-.game-icon img{display:block!important;width:100%!important;height:100%!important;max-width:100%;max-height:100%;object-fit:contain!important;object-position:center!important;padding:12px!important;margin:0!important;transform:none!important}
-.catalog-quickcats{display:flex;gap:9px;overflow-x:auto;padding:4px 1px 12px;margin:16px 0 6px;scrollbar-width:thin}
-.catalog-quickcat{flex:0 0 auto;display:flex;align-items:center;gap:8px;border:1px solid #50306b;background:#160d22;color:#e8dcf7;border-radius:999px;padding:10px 14px;font-size:12px;font-weight:750;box-shadow:none;white-space:nowrap}
-.catalog-quickcat .cat-symbol{width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#8b3dca25;color:#d9b4ff;font-size:14px}
-.catalog-quickcat.active{background:linear-gradient(110deg,#e7d4ff,#a344ff);color:#180a25;border-color:#d8b4ff}
-.catalog-quickcat.active .cat-symbol{background:#ffffff55;color:#28103b}
-.catalog-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))!important;gap:13px!important}
-.catalog-item-button{position:relative;min-height:0!important;padding:12px!important;gap:7px!important;overflow:hidden}
-.catalog-art{width:100%;aspect-ratio:1.22/1;display:grid;place-items:center;border-radius:12px;margin-bottom:5px;overflow:hidden;background:radial-gradient(circle at 30% 20%,#6f36a4 0,#2a1740 48%,#120b1c 100%);border:1px solid #71439a;position:relative}
-.catalog-art:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff16,transparent 48%,#0003);pointer-events:none}
-.catalog-art span{font-size:clamp(20px,4vw,32px);font-weight:950;letter-spacing:-.06em;color:#f5eaff;text-shadow:0 3px 18px #0009}
-.catalog-item-button strong{font-size:13px;line-height:1.35;min-height:34px}
-.catalog-item-button small{font-size:10px;line-height:1.35}
-.catalog-item-button .catalog-price{font-size:14px;margin-top:auto;padding-top:5px}
-.catalog-tools{margin-top:12px}
-@media(max-width:480px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.catalog-item-button{padding:10px!important}.catalog-art{aspect-ratio:1.08/1}.game-icon img{padding:9px!important}}
