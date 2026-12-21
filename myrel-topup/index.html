@@ -1288,7 +1288,7 @@ return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
 }
 
 function gameCard(game){
-return `<button type="button" class="game-card" data-game-name="${escapeHTML(game.name)}" onclick="openGame(this.dataset.gameName)">
+return `<button type="button" class="game-card" data-game-name="${escapeHTML(game.name)}">
 <div class="game-icon">
 <img src="${game.image.startsWith("http")?game.image:"./"+game.image}" alt="${game.name}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackGameImage(game.name)}'">
 </div>
