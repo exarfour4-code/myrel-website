@@ -510,7 +510,7 @@ footer strong{color:#d8b4fe;letter-spacing:.25em}
 </div>
 <nav>
 <a onclick="go('home')">Beranda</a>
-<a onclick="go('games')">Game</a>
+<a onclick="go('games')">Produk</a>
 <a onclick="go('tracking')">Lacak</a>
 <a onclick="go('about')">Tentang</a>
 </nav>
@@ -562,11 +562,11 @@ footer strong{color:#d8b4fe;letter-spacing:.25em}
 </section>
 
 <section id="games" class="page">
-<h2 class="section-title">Semua Game</h2>
-<input class="search" placeholder="Cari nama game..." oninput="filterGames(this.value,'allGames')">
+<h2 class="section-title">Katalog Produk</h2>
+<input class="search" placeholder="Cari produk digital..." oninput="filterGames(this.value,'allGames')">
 <div class="games" id="allGames"></div>
 
-<h2 class="section-title">Katalog Produk Supplier</h2>
+<h2 class="section-title">Semua Produk Digital</h2>
 <p class="catalog-intro">Pilih kategori dan cari produk yang kamu butuhkan. Harga yang tampil adalah harga jual MYREL dari katalog tersinkron; harga dan ketersediaan akan dicek ulang oleh server sebelum invoice resmi dapat dibuat.</p>
 
 <div class="catalog-quickcats" id="catalogQuickcats" aria-label="Kategori produk">
@@ -762,7 +762,7 @@ return `<button class="game-card" onclick="openGame('${game.name}')">
 <img src="${game.image.startsWith("http")?game.image:"./"+game.image}" alt="${game.name}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackGameImage(game.name)}'">
 </div>
 <strong>${game.name}</strong>
-<small>Lihat pilihan nominal →</small>
+<small>Lihat produk →</small>
 </button>`;
 }
 
