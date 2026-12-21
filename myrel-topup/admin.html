@@ -228,6 +228,11 @@ button{border-radius:11px;min-height:43px;padding:0 16px;font-weight:800}
 
 
 .preflight-card{margin:22px 0 30px;padding:19px;border:1px solid #553174;border-radius:16px;background:linear-gradient(145deg,#1b1129,#100a19)}
+.melo-balance-alert{display:none;margin-top:12px;padding:13px 15px;border:1px solid #674b25;border-radius:12px;background:#2a1e10;color:#f8dda4;font-size:13px;line-height:1.55}
+.melo-balance-alert.warning{display:block;border-color:#795a2c;background:#2b2012;color:#f8dda4}
+.melo-balance-alert.critical{display:block;border-color:#873d56;background:#321522;color:#ffc2d1}
+.melo-balance-alert.ok{display:block;border-color:#27634a;background:#10271e;color:#a8efc8}
+
 .preflight-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .preflight-head h2{margin:7px 0 5px;font-size:20px}
 .preflight-head p{margin:0;max-width:620px}
@@ -283,6 +288,7 @@ button{border-radius:11px;min-height:43px;padding:0 16px;font-weight:800}
         <button id="meloPreflightButton" class="secondary" type="button">Periksa Koneksi Supplier</button>
       </div>
       <div id="preflightResult" class="message">Belum diperiksa.</div>
+      <div id="meloBalanceAlert" class="melo-balance-alert" role="status" aria-live="polite">Saldo Melo belum diperiksa.</div>
       <div class="muted" style="margin-top:14px">Webhook hasil pesanan Melo (pasang di dashboard Melo setelah secret tersedia):</div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:7px">
         <code id="meloWebhookUrl" style="overflow-wrap:anywhere;color:#d7b2ff">https://rwstrfuugsmsczkpuoey.supabase.co/functions/v1/melo_h2h_webhook</code>
@@ -441,6 +447,28 @@ function renderOrders(){
   }).join("");
 }
 const ORDERS_QUERY="/rest/v1/orders?select=id,order_code,game,package_name,player_id,server_id,price,status,payment_status,created_at,supplier_name,supplier_transaction_id,supplier_buyer_trx_id,supplier_sku_code,supplier_status,supplier_serial_number,supplier_is_sandbox,supplier_updated_at,supplier_response&order=created_at.desc";
+function updateMeloBalanceAlert(balance){
+  const alert=$("meloBalanceAlert");
+  if(!alert)return;
+  if(!Number.isFinite(balance)||balance<0){
+    alert.className="melo-balance-alert warning";
+    alert.textContent="SALDO MELO BELUM DIKETAHUI — jalankan pemeriksaan supplier untuk memperbarui saldo. Jangan mengandalkan angka saldo yang belum diverifikasi.";
+    return;
+  }
+  const threshold=20000;
+  const critical=10000;
+  if(balance<=critical){
+    alert.className="melo-balance-alert critical";
+    alert.textContent="SALDO MELO KRITIS: "+rupiah(balance)+". Segera rencanakan isi ulang sebelum menerima pesanan baru. Checkout LIVE tetap mengikuti pengunci kesiapan produksi.";
+  }else if(balance<=threshold){
+    alert.className="melo-balance-alert warning";
+    alert.textContent="PERINGATAN SALDO MELO RENDAH: "+rupiah(balance)+". Saldo sudah di bawah ambang peringatan "+rupiah(threshold)+". Pantau kebutuhan supplier dan siapkan isi ulang.";
+  }else{
+    alert.className="melo-balance-alert ok";
+    alert.textContent="SALDO MELO TERPANTAU: "+rupiah(balance)+". Masih di atas ambang peringatan "+rupiah(threshold)+".";
+  }
+}
+
 async function runMeloPreflight(){
   const button=$("meloPreflightButton");
   const result=$("preflightResult");
@@ -455,6 +483,7 @@ async function runMeloPreflight(){
       return;
     }
     const balance=Number(data.balance_idr);
+    updateMeloBalanceAlert(Number.isFinite(balance)?balance:NaN);
     const lines=[
       "Koneksi API: BERHASIL",
       "Mode akun: "+(data.account_mode||"Tidak diketahui"),
@@ -477,6 +506,7 @@ async function runMeloPreflight(){
     result.className="message "+(data.live_preflight_passed&&data.end_to_end_live_verified?"success":"error");
     result.textContent=lines.join("\n");
   }catch(error){
+    updateMeloBalanceAlert(NaN);
     result.className="message error";
     result.textContent="Pemeriksaan gagal: "+error.message;
   }finally{
