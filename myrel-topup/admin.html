@@ -454,6 +454,7 @@ async function runMeloPreflight(){
       "Tombol checkout LIVE: "+(data.live_checkout_enabled?"DIBUKA":"TETAP DIKUNCI"),
       "Kesiapan awal: "+(data.live_preflight_passed?"LULUS":"BELUM LULUS"),
       "Melo webhook secret: "+(data.melo_webhook_secret_configured?"tersimpan":"BELUM ADA"),
+      "URL webhook Melo: "+(data.supplier_webhook_registered?"sudah cocok":"BELUM TERPASANG / BERBEDA"),
       "Emy Cash API key: "+(data.emycash_api_key_configured?"tersimpan":"BELUM ADA"),
       "Emy Cash webhook secret: "+(data.emycash_webhook_secret_configured?"tersimpan":"BELUM ADA"),
       data.ip_whitelist_note||"",
