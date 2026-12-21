@@ -499,6 +499,27 @@ footer strong{color:#d8b4fe;letter-spacing:.25em}
 .catalog-detail{box-shadow:0 26px 90px #000b}.catalog-detail-close{cursor:pointer}#supplierLiveButton:disabled{opacity:.55;cursor:not-allowed;filter:saturate(.55)}
 @media(max-width:900px){.home-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.home-services{margin:32px 0 38px}.home-category-grid{gap:9px}.home-category{min-height:88px;padding:11px!important;grid-template-columns:36px 1fr;column-gap:9px}.home-category>span{width:36px;height:36px;border-radius:11px;font-size:17px}.home-category strong{font-size:12px}.home-category small{font-size:9px}}
+
+/* Dynamic homepage product preview sourced from the MYREL catalog API */
+.home-featured{margin:42px 0 48px}
+.home-featured .section-heading{margin-bottom:18px}
+.home-featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.home-featured-item{position:relative;display:grid;grid-template-columns:62px minmax(0,1fr) 18px;gap:13px;align-items:center;min-width:0;min-height:104px;padding:14px!important;text-align:left!important;border:1px solid #492b65!important;border-radius:16px!important;background:linear-gradient(145deg,#1b1029,#100a18)!important;color:#faf7ff!important;box-shadow:0 8px 24px #0003!important;transition:transform .18s,border-color .18s,box-shadow .18s}
+.home-featured-item:hover,.home-featured-item:focus-visible{transform:translateY(-2px);border-color:#c084fc!important;box-shadow:0 14px 32px #0006,0 0 22px #a855f722!important;outline:none}
+.home-featured-item .catalog-art{width:62px;height:62px}
+.home-featured-copy{display:grid;gap:4px;min-width:0}
+.home-featured-copy strong{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.home-featured-copy small{color:#b2a6c2;font-size:9px;line-height:1.35}
+.home-featured-copy b{color:#d8b4fe;font-size:15px}
+.home-featured-arrow{color:#c084fc;font-size:15px}
+.home-featured-loading{grid-column:1/-1;padding:24px;border:1px dashed #543771;border-radius:15px;color:#b2a6c2;font-size:12px;text-align:center;background:#130c1d}
+@media(max-width:900px){.home-featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .home-featured{margin:32px 0 38px}
+ .home-featured-grid{grid-template-columns:1fr;gap:9px}
+ .home-featured-item{min-height:90px;padding:11px!important;grid-template-columns:54px minmax(0,1fr) 15px}
+ .home-featured-item .catalog-art{width:54px;height:54px}
+}
 </style>
 </head>
 
@@ -555,6 +576,10 @@ footer strong{color:#d8b4fe;letter-spacing:.25em}
 <button class="home-category" type="button" onclick="openCatalogCategory('Aplikasi & Langganan')"><span>▶</span><strong>Langganan</strong><small>Aplikasi dan layanan digital</small></button>
 <button class="home-category" type="button" onclick="openCatalogCategory('Social')"><span>✦</span><strong>Produk Digital</strong><small>Produk digital lainnya</small></button>
 </div></div>
+<section class="home-featured" aria-labelledby="homeFeaturedTitle">
+<div class="section-heading"><div><span class="eyebrow">PRODUK DARI KATALOG</span><h2 class="section-title" id="homeFeaturedTitle">Pilihan Top Up</h2></div><span class="section-note">Harga katalog MYREL · diverifikasi ulang sebelum invoice</span></div>
+<div class="home-featured-grid" id="homeFeaturedProducts"><div class="home-featured-loading">Memuat produk dari katalog MYREL...</div></div>
+</section>
 <div class="section-heading"><div><span class="eyebrow">PILIHAN GAME</span><h2 class="section-title">Game Populer</h2></div><span class="section-note">Pilih game untuk melihat produk aktual</span></div>
 <input class="search" placeholder="Cari game..." oninput="filterGames(this.value,'homeGames')">
 <div class="games" id="homeGames"></div>
@@ -1208,6 +1233,50 @@ refreshButton.disabled=false;
 }
 }
 
+let homeFeaturedProducts=[];
+
+async function loadHomepageFeatured(){
+  const container=document.getElementById("homeFeaturedProducts");
+  if(!container)return;
+  try{
+    const response=await fetch(CATALOG_FUNCTION_URL,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "apikey":SUPABASE_PUBLISHABLE_KEY,
+        "Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY
+      },
+      body:JSON.stringify({category:"Game",limit:8,offset:0})
+    });
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok||data.success!==true)throw new Error(data.error||"Katalog belum dapat dimuat.");
+    homeFeaturedProducts=Array.isArray(data.products)?data.products.slice(0,6):[];
+    if(!homeFeaturedProducts.length){
+      container.innerHTML='<div class="home-featured-loading">Belum ada produk game yang tersedia.</div>';
+      return;
+    }
+    container.innerHTML=homeFeaturedProducts.map((product,index)=>{
+      const name=escapeHTML(product.name||"Produk Game");
+      const category=escapeHTML(product.category_name||"Game");
+      return '<button class="home-featured-item" type="button" onclick="openFeaturedProduct('+index+')">'+
+        catalogProductArt(product)+
+        '<span class="home-featured-copy"><strong>'+name+'</strong><small>'+category+' · Katalog MYREL</small><b>'+formatRupiah(product.price)+'</b></span>'+
+        '<span class="home-featured-arrow" aria-hidden="true">↗</span>'+
+      '</button>';
+    }).join("");
+  }catch(error){
+    console.warn("Homepage catalog preview unavailable:",error);
+    container.innerHTML='<div class="home-featured-loading">Produk pilihan belum dapat dimuat. Buka katalog untuk mencoba lagi.</div>';
+  }
+}
+
+function openFeaturedProduct(index){
+  const product=homeFeaturedProducts[Number(index)];
+  if(!product)return;
+  supplierProducts.push(product);
+  selectSupplierProduct(supplierProducts.length-1);
+}
+
 function route(){
 const page=location.hash.replace("#","")||"home";
 const allowed=["home","games","tracking","about","help","policy"];
@@ -1224,6 +1293,7 @@ loadCatalog(true);
 }
 
 renderGames();
+loadHomepageFeatured();
 route();
 window.addEventListener("hashchange",route);
 
