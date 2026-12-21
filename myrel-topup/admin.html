@@ -372,6 +372,20 @@ function supplierDetails(order){
   const mode=order.supplier_is_sandbox===true?'SANDBOX':order.supplier_is_sandbox===false?'LIVE':'Tidak diketahui';
   const updated=order.supplier_updated_at?new Date(order.supplier_updated_at).toLocaleString('id-ID'):'Belum tersedia';
   const responseData=order.supplier_response&&typeof order.supplier_response==='object'?order.supplier_response:{};
+  const fulfillment=responseData.fulfillment&&typeof responseData.fulfillment==='object'?responseData.fulfillment:{};
+  const supplierCost=Number(fulfillment.expected_supplier_price);
+  const salePrice=Number(order.price);
+  const hasFinance=Number.isFinite(supplierCost)&&supplierCost>0&&Number.isFinite(salePrice)&&salePrice>=supplierCost;
+  const grossProfit=hasFinance?salePrice-supplierCost:0;
+  const markupPercent=hasFinance?(grossProfit/supplierCost)*100:0;
+  const financeDetails=hasFinance
+    ? '<div class="detail" style="margin-top:11px">'+
+      '<div><small>Modal supplier</small>'+rupiah(supplierCost)+'</div>'+
+      '<div><small>Harga jual MYREL</small>'+rupiah(salePrice)+'</div>'+
+      '<div><small>Laba kotor</small><span style="color:var(--green);font-weight:800">'+rupiah(grossProfit)+'</span></div>'+
+      '<div><small>Markup aktual</small>'+markupPercent.toFixed(2)+'%</div>'+
+      '</div><div class="muted" style="margin-top:7px">Laba kotor sebelum biaya pembayaran Emy Cash dan biaya operasional.</div>'
+    : '';
   const supplierFailed=(responseData.dispatch_result&&responseData.dispatch_result.status==='failed')||(responseData.final_webhook&&responseData.final_webhook.status==='failed')||order.supplier_status==='failed';
   const issue=responseData.dispatch_issue||(supplierFailed?{reason:'Supplier menyatakan transaksi gagal. Pembayaran pelanggan sudah tercatat; periksa dan proses refund melalui provider pembayaran.'}:null);
   const alertBox=issue?'<div style="margin-top:12px;padding:12px;border:1px solid #a94a76;border-radius:10px;background:#351629;color:#ffd9e6"><b>PERLU TINJAUAN / KEMUNGKINAN REFUND</b><br>'+escapeHTML(issue.reason||'Pengiriman supplier perlu diperiksa.')+'</div>':'';
@@ -385,7 +399,7 @@ function supplierDetails(order){
     '<div><small>Buyer Transaction ID</small>'+escapeHTML(order.supplier_buyer_trx_id||'-')+'</div>'+
     '<div><small>Serial Number</small>'+escapeHTML(order.supplier_serial_number||'-')+'</div>'+
     '<div><small>Pembaruan Supplier</small>'+escapeHTML(updated)+'</div>'+
-    '</div>'+alertBox+'</div>';
+    '</div>'+financeDetails+alertBox+'</div>';
 }
 function renderOrders(){
   const query=$("searchOrders").value.trim().toLowerCase();
