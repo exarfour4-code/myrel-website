@@ -943,12 +943,14 @@ button.textContent="Lacak Pesanan";
 
 let selectedSupplierProduct=null;
 let selectedSupplierFields=[];
+let selectedSupplierCheckoutKey=null;
 let selectedSandboxRequestId=null;
 
 function selectSupplierProduct(index){
 const product=supplierProducts[Number(index)];
 if(!product)return;
 selectedSupplierProduct=product;
+selectedSupplierCheckoutKey=crypto.randomUUID();
 selectedSupplierFields=[];
 selectedSandboxRequestId=null;
 document.getElementById("supplierDetailName").textContent=product.name||"Produk tanpa nama";
@@ -1036,6 +1038,7 @@ headers:{
 },
 body:JSON.stringify({
 sku_code:selectedSupplierProduct.sku_code,
+client_request_id:selectedSupplierCheckoutKey,
 form_values:formValues,
 method:document.getElementById("supplierPaymentMethod").value
 })
@@ -1043,6 +1046,11 @@ method:document.getElementById("supplierPaymentMethod").value
 const data=await response.json().catch(()=>({}));
 if(!response.ok||data.success!==true){
 throw new Error(data.error||data.message||"Checkout belum dapat diproses (HTTP "+response.status+").");
+}
+if(data.already_paid){
+result.textContent="Pembayaran untuk pesanan "+String(data.order_code||"-")+" sudah tercatat. Masukkan kode tersebut di halaman Lacak Pesanan untuk melihat status pengiriman.";
+button.textContent="Pembayaran Sudah Diterima";
+return;
 }
 const url=new URL(String(data.pay_url||""));
 if(url.protocol!=="https:")throw new Error("Tautan pembayaran dari provider tidak valid.");
