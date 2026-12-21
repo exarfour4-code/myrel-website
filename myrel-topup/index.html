@@ -693,6 +693,42 @@ footer>strong{color:#ff9c62!important}
 .payment-method-card.selected .payment-method-logo{box-shadow:0 0 0 2px #ff7549}
 @media(max-width:380px){.payment-method-logo{width:34px;height:34px;flex-basis:34px}.payment-logo-wide{width:45px;flex-basis:45px}.payment-method-state{font-size:7px;padding:3px 5px}}
 
+
+/* MYREL visual banner carousel */
+.myrel-banner-carousel{position:relative;margin:8px 0 26px;overflow:hidden;border-radius:23px;border:1px solid #71372b;background:#120a0b;box-shadow:0 22px 60px #0008}
+.myrel-banner-track{display:flex;transition:transform .55s cubic-bezier(.2,.75,.2,1);touch-action:pan-y}
+.myrel-banner-slide{position:relative;isolation:isolate;flex:0 0 100%;min-height:clamp(280px,36vw,410px);overflow:hidden;display:flex;align-items:center;padding:clamp(27px,5vw,62px);background:radial-gradient(ellipse at 80% 45%,#ff4b2538,transparent 38%),linear-gradient(115deg,#3a100d,#150b0d 58%,#2b100b)}
+.myrel-banner-slide:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#100809 0%,#100809e8 42%,#10080918 100%)}
+.myrel-banner-slide:after{content:"";position:absolute;z-index:-1;right:-8%;top:-55%;width:65%;height:190%;border:1px solid #ff704b44;border-radius:50%;transform:rotate(25deg);box-shadow:0 0 0 28px #ff572210,0 0 0 65px #ff572208,0 0 100px #ff4b2530}
+.banner-copy{position:relative;z-index:2;max-width:590px}.banner-kicker{font-size:9px;font-weight:900;letter-spacing:.22em;color:#ffae85}
+.myrel-banner-slide h1{font-size:clamp(36px,5.4vw,67px);line-height:.98;letter-spacing:-.055em;margin:15px 0 12px;color:#fff;font-weight:950}
+.myrel-banner-slide h1 em{font-style:normal;color:#ff7047;background:linear-gradient(100deg,#ffd2a1,#ff7148 55%,#e82d27);-webkit-background-clip:text;background-clip:text;color:transparent}
+.myrel-banner-slide p{max-width:420px;color:#e1c5bc;font-size:clamp(12px,1.2vw,15px);line-height:1.7;margin:0}
+.banner-actions{margin-top:22px}.banner-actions button{min-height:43px;padding:0 18px;border:1px solid #ffad81;border-radius:10px;background:linear-gradient(110deg,#ff9a4d,#ef3828);color:#1a0806;font-weight:900;font-size:12px;box-shadow:0 8px 25px #f348293d}.banner-actions b{margin-left:18px}
+.banner-index{position:absolute;right:25px;bottom:20px;color:#ffc1a45c;font-size:10px;letter-spacing:.18em;font-weight:900}
+.banner-art{position:absolute;right:5%;top:50%;width:min(42%,420px);height:85%;transform:translateY(-50%);display:grid;place-items:center;pointer-events:none}
+.banner-orbit,.banner-ring{position:absolute;width:80%;aspect-ratio:1;border:1px solid #ff784c7a;border-radius:50%;transform:rotate(-22deg) scaleY(.72);box-shadow:0 0 55px #f34b2740,inset 0 0 50px #ff5c2420}
+.banner-core{width:38%;aspect-ratio:1;display:grid;place-items:center;border:1px solid #ffb17c;background:linear-gradient(145deg,#ff7540,#8e1711 65%,#200b0c);transform:rotate(45deg);font-size:clamp(55px,9vw,105px);font-weight:950;color:#fff2df;text-shadow:0 5px 25px #0008;box-shadow:0 0 70px #ff512b66,inset 0 0 30px #ffd0a833}
+.banner-core{font-family:Arial,sans-serif}.banner-spark{position:absolute;right:8%;top:13%;font-size:48px;color:#ffb36c;text-shadow:0 0 30px #ff4b25}
+.banner-two{background:radial-gradient(ellipse at 78% 48%,#ff8a243f,transparent 40%),linear-gradient(115deg,#35120b,#160b0b 60%,#431b0c)}
+.banner-ring{width:72%;border-color:#ff9a4c88;box-shadow:0 0 0 22px #ff8a2414,0 0 0 48px #ff8a240c,0 0 75px #ff8a2440}
+.banner-chip{width:34%;aspect-ratio:1;display:grid;place-items:center;border-radius:28%;background:linear-gradient(145deg,#ffd18a,#ff6b2b 55%,#8e1a0c);font-size:clamp(55px,8vw,100px);color:#431009;box-shadow:0 20px 60px #ff6b2b55;transform:rotate(-13deg)}
+.banner-lines{position:absolute;width:110%;height:2px;background:linear-gradient(90deg,transparent,#ffb05d,transparent);transform:rotate(-34deg);box-shadow:0 0 30px #ff7b32}
+.banner-three{background:radial-gradient(ellipse at 80% 40%,#f54a2844,transparent 42%),linear-gradient(115deg,#290d12,#110a10 60%,#3a0d12)}
+.banner-prism{width:43%;aspect-ratio:1;transform:rotate(45deg) skew(-8deg,-8deg);border:1px solid #ffb17e;background:linear-gradient(135deg,#ffb46c55,#d9292b33 60%,#1a0a13);box-shadow:0 0 75px #ff4a2c66,inset 0 0 60px #ff8d452c}
+.banner-glow{position:absolute;width:24%;aspect-ratio:1;border-radius:50%;background:#ff6a2c;filter:blur(42px);opacity:.5}
+.banner-stars{position:absolute;right:2%;top:12%;font-size:22px;letter-spacing:.3em;color:#ffb97b}
+.banner-four{background:radial-gradient(ellipse at 80% 45%,#ff512d3d,transparent 40%),linear-gradient(115deg,#35100d,#10090b 60%,#28100e)}
+.banner-flare{width:65%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 20deg,transparent,#ff6a35,transparent,#ffb45e,transparent);mask:radial-gradient(circle,transparent 36%,#000 38%,#000 43%,transparent 45%);filter:drop-shadow(0 0 30px #ff512d)}
+.banner-monogram{position:absolute;font-size:clamp(38px,6vw,76px);font-weight:950;letter-spacing:.12em;color:#ffb17b;text-shadow:0 0 35px #ff542d}
+.banner-cross{position:absolute;right:3%;bottom:8%;font-size:45px;color:#ff7449}
+.myrel-banner-controls{height:52px;display:flex;align-items:center;justify-content:center;gap:14px;background:#10090a;border-top:1px solid #6b2b24}
+.banner-arrow{width:29px;height:29px;border:1px solid #874333;border-radius:50%;background:#25100f;color:#ffc1a7;font-size:22px;line-height:1}
+.banner-dots{display:flex;align-items:center;gap:7px}.banner-dots button{width:7px;height:7px;min-width:7px;padding:0;border:0;border-radius:20px;background:#70413a;box-shadow:none;transition:width .2s,background .2s}.banner-dots button.active{width:23px;background:linear-gradient(90deg,#ff9a4a,#ed3928)}
+.banner-hint{margin-left:8px;color:#a77b6d;font-size:8px;letter-spacing:.13em;font-weight:800}
+@media(max-width:700px){.myrel-banner-carousel{margin:4px 0 21px;border-radius:16px}.myrel-banner-slide{min-height:300px;padding:27px 20px;align-items:flex-start}.myrel-banner-slide:before{background:linear-gradient(90deg,#100809f5 0%,#100809d9 56%,#10080948 100%)}.banner-copy{max-width:78%;padding-top:8px}.myrel-banner-slide h1{font-size:clamp(33px,9vw,49px);margin:13px 0 10px}.myrel-banner-slide p{font-size:11px;line-height:1.55}.banner-kicker{font-size:7px;letter-spacing:.16em}.banner-art{right:-7%;width:62%;height:75%;opacity:.9}.banner-actions{margin-top:18px}.banner-actions button{min-height:39px;padding:0 13px;font-size:10px}.banner-index{right:14px;bottom:15px;font-size:8px}.myrel-banner-controls{height:44px;gap:11px}.banner-hint{display:none}}
+@media(prefers-reduced-motion:reduce){.myrel-banner-track{transition:none}}
+
 </style>
 </head>
 
@@ -714,16 +750,27 @@ footer>strong{color:#ff9c62!important}
 
 <main>
 <section id="home" class="page active">
-<div class="hero">
-<span class="eyebrow">MYREL STORE · DIGITAL MARKETPLACE</span>
-<h1>Semua kebutuhan digital.<br><em>Dalam satu tempat.</em></h1>
-<p>Temukan top up game, pulsa, paket data, e-wallet, voucher, dan layanan digital lainnya. Pilih produk, periksa detailnya, lalu pantau pesanan dengan kode MYREL.</p>
-<div class="hero-actions">
-<button class="hero-primary" onclick="go('games')">Jelajahi Produk <span aria-hidden="true">↗</span></button>
-<button class="hero-secondary" onclick="go('tracking')">Lacak Pesanan</button>
+<section class="myrel-banner-carousel" id="myrelBannerCarousel" aria-label="Promo dan layanan MYREL">
+<div class="myrel-banner-track">
+<article class="myrel-banner-slide active banner-one">
+<div class="banner-art" aria-hidden="true"><span class="banner-orbit"></span><span class="banner-core">M</span><span class="banner-spark">✦</span></div>
+<div class="banner-copy"><span class="banner-kicker">MYREL STORE · DIGITAL MARKETPLACE</span><h1>LEVEL UP<br><em>YOUR GAME.</em></h1><p>Top up game favoritmu dengan pengalaman belanja digital yang lebih simpel.</p><div class="banner-actions"><button onclick="go('games')">Jelajahi Game <b>↗</b></button></div></div><span class="banner-index">01 / 04</span>
+</article>
+<article class="myrel-banner-slide banner-two">
+<div class="banner-art" aria-hidden="true"><span class="banner-ring"></span><span class="banner-chip">⚡</span><span class="banner-lines"></span></div>
+<div class="banner-copy"><span class="banner-kicker">FAST DIGITAL ESSENTIALS</span><h1>ISI ULANG.<br><em>LANJUT GAS.</em></h1><p>Pulsa, paket data, dan kebutuhan digital harian dalam satu tempat.</p><div class="banner-actions"><button onclick="openCatalogCategory('Pulsa')">Lihat Produk <b>↗</b></button></div></div><span class="banner-index">02 / 04</span>
+</article>
+<article class="myrel-banner-slide banner-three">
+<div class="banner-art" aria-hidden="true"><span class="banner-prism"></span><span class="banner-glow"></span><span class="banner-stars">✦　✧　✦</span></div>
+<div class="banner-copy"><span class="banner-kicker">DIGITAL VALUE, ONE DESTINATION</span><h1>YOUR DIGITAL<br><em>PLAYGROUND.</em></h1><p>Temukan voucher, e-wallet, dan pilihan produk digital lainnya.</p><div class="banner-actions"><button onclick="go('games')">Temukan Produk <b>↗</b></button></div></div><span class="banner-index">03 / 04</span>
+</article>
+<article class="myrel-banner-slide banner-four">
+<div class="banner-art" aria-hidden="true"><span class="banner-flare"></span><span class="banner-monogram">MYR</span><span class="banner-cross">＋</span></div>
+<div class="banner-copy"><span class="banner-kicker">ORDER WITH CONFIDENCE</span><h1>YOUR ORDER.<br><em>YOUR CONTROL.</em></h1><p>Pantau perkembangan pesanan melalui kode tracking MYREL.</p><div class="banner-actions"><button onclick="go('tracking')">Lacak Pesanan <b>↗</b></button></div></div><span class="banner-index">04 / 04</span>
+</article>
 </div>
-<div class="hero-meta"><span><i></i> Katalog digital</span><span><i></i> Tracking pesanan</span><span><i></i> Satu tujuan</span></div>
-</div>
+<div class="myrel-banner-controls"><button type="button" class="banner-arrow" onclick="moveMyrelBanner(-1)" aria-label="Banner sebelumnya">‹</button><div class="banner-dots" aria-label="Pilih banner"><button class="active" onclick="showMyrelBanner(0)" aria-label="Banner 1"></button><button onclick="showMyrelBanner(1)" aria-label="Banner 2"></button><button onclick="showMyrelBanner(2)" aria-label="Banner 3"></button><button onclick="showMyrelBanner(3)" aria-label="Banner 4"></button></div><button type="button" class="banner-arrow" onclick="moveMyrelBanner(1)" aria-label="Banner berikutnya">›</button><span class="banner-hint">GESER UNTUK MENJELAJAH</span></div>
+</section>
 
 <div class="trust-card">
 <div class="trust-icon" aria-hidden="true">
@@ -1510,6 +1557,35 @@ if(target==="games"&&catalogOffset===0&&!catalogLoading){
 loadCatalog(true);
 }
 }
+
+
+let myrelBannerIndex=0;
+let myrelBannerTimer=null;
+let myrelBannerStartX=0;
+function showMyrelBanner(index){
+ const slides=[...document.querySelectorAll(".myrel-banner-slide")];
+ const dots=[...document.querySelectorAll(".banner-dots button")];
+ if(!slides.length)return;
+ myrelBannerIndex=(index+slides.length)%slides.length;
+ document.querySelector(".myrel-banner-track").style.transform="translateX(-"+(myrelBannerIndex*100)+"%)";
+ slides.forEach((slide,i)=>slide.classList.toggle("active",i===myrelBannerIndex));
+ dots.forEach((dot,i)=>dot.classList.toggle("active",i===myrelBannerIndex));
+ restartMyrelBanner();
+}
+function moveMyrelBanner(step){showMyrelBanner(myrelBannerIndex+step)}
+function restartMyrelBanner(){
+ if(myrelBannerTimer)clearInterval(myrelBannerTimer);
+ myrelBannerTimer=setInterval(()=>showMyrelBanner(myrelBannerIndex+1),6500);
+}
+(function initMyrelBanner(){
+ const carousel=document.getElementById("myrelBannerCarousel");
+ if(!carousel)return;
+ carousel.addEventListener("touchstart",e=>{myrelBannerStartX=e.changedTouches[0].clientX},{passive:true});
+ carousel.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-myrelBannerStartX;if(Math.abs(dx)>45)moveMyrelBanner(dx<0?1:-1)},{passive:true});
+ carousel.addEventListener("mouseenter",()=>{if(myrelBannerTimer)clearInterval(myrelBannerTimer)});
+ carousel.addEventListener("mouseleave",restartMyrelBanner);
+ restartMyrelBanner();
+})();
 
 renderGames();
 loadHomepageFeatured();
