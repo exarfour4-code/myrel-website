@@ -796,8 +796,8 @@ function openGame(name){
   if(search)search.value=String(name||"");
   window.catalogTypeNameFilter="";
   document.querySelectorAll(".catalog-quickcat").forEach(button=>button.classList.toggle("active",button.dataset.cat==="Game"));
-  go("games");
   loadCatalog(true);
+  go("games");
 }
 
 function openCatalogCategory(key){
