@@ -677,6 +677,22 @@ footer>strong{color:#ff9c62!important}
 }
 @media(max-width:380px){.payment-method-grid{grid-template-columns:1fr!important}}
 
+
+.payment-groups{display:grid;gap:16px;margin:12px 0 18px}
+.payment-group h3{font-size:12px;color:#ffb18c;letter-spacing:.02em;margin:0 0 8px;font-weight:800}
+.payment-group .payment-method-grid{margin:0}
+.payment-method-logo{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:10px;background:#fff;overflow:hidden;padding:3px}
+.payment-method-logo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:7px}
+.payment-logo-wide{width:52px;flex-basis:52px;padding:2px}
+.payment-logo-text{background:#fff;color:#163f76;font-size:10px;font-weight:950}
+.payment-method-card.unavailable{opacity:.62!important;cursor:not-allowed!important;filter:saturate(.72)}
+.payment-method-card.unavailable:hover{transform:none!important;border-color:#5b322c!important}
+.payment-method-state{margin-left:auto;white-space:nowrap;border:1px solid #795044;background:#311916;color:#ffbd9b;border-radius:20px;padding:4px 7px;font-size:8px;font-weight:800}
+.payment-availability-note{font-size:10px;line-height:1.5;color:#c6aaa0;margin:0;padding:10px 11px;border:1px solid #5b322c;border-radius:9px;background:#1a1010}
+.payment-method-card .payment-method-copy{flex:1}
+.payment-method-card.selected .payment-method-logo{box-shadow:0 0 0 2px #ff7549}
+@media(max-width:380px){.payment-method-logo{width:34px;height:34px;flex-basis:34px}.payment-logo-wide{width:45px;flex-basis:45px}.payment-method-state{font-size:7px;padding:3px 5px}}
+
 </style>
 </head>
 
@@ -831,16 +847,24 @@ footer>strong{color:#ff9c62!important}
 <p id="supplierFormNotice">Lengkapi data pelanggan untuk memeriksa kesiapan checkout otomatis.</p>
 <div class="supplier-form-fields" id="supplierFormFields"></div>
 <div class="checkout-step checkout-step-payment"><span>2</span><div><strong>Pilih Metode Pembayaran</strong><small>Pilih cara pembayaran yang tersedia</small></div></div>
-<div class="payment-method-grid" id="paymentMethodGrid" role="group" aria-label="Pilih metode pembayaran">
-<button type="button" class="payment-method-card selected" data-method="dana" aria-pressed="true" onclick="selectPaymentMethod('dana')">
-<span class="payment-method-logo payment-dana">D</span><span class="payment-method-copy"><strong>DANA</strong><small>Bayar dengan DANA</small></span><span class="payment-method-check">✓</span>
-</button>
-<button type="button" class="payment-method-card" data-method="gopay" aria-pressed="false" onclick="selectPaymentMethod('gopay')">
-<span class="payment-method-logo payment-gopay">Go</span><span class="payment-method-copy"><strong>GoPay</strong><small>Bayar dengan GoPay</small></span><span class="payment-method-check">✓</span>
-</button>
-<button type="button" class="payment-method-card" data-method="shopeepay" aria-pressed="false" onclick="selectPaymentMethod('shopeepay')">
-<span class="payment-method-logo payment-shopee">S</span><span class="payment-method-copy"><strong>ShopeePay</strong><small>Bayar dengan ShopeePay</small></span><span class="payment-method-check">✓</span>
-</button>
+<div class="payment-groups" id="paymentMethodGrid" role="group" aria-label="Pilih metode pembayaran">
+<section class="payment-group"><h3>E-Wallet</h3><div class="payment-method-grid">
+<button type="button" class="payment-method-card selected" data-method="dana" aria-pressed="true" onclick="selectPaymentMethod('dana')"><span class="payment-method-logo"><img src="https://asset.kompas.com/crops/LkFQjtBQKhvKunU0anNTQmDLQHI%3D/240x60%3A960x540/1200x800/data/photo/2022/01/10/61dbaeb43b02b.png" alt="Logo DANA"></span><span class="payment-method-copy"><strong>DANA</strong><small>Dompet digital</small></span><span class="payment-method-check">✓</span></button>
+<button type="button" class="payment-method-card" data-method="gopay" aria-pressed="false" onclick="selectPaymentMethod('gopay')"><span class="payment-method-logo"><img src="https://freecash-free-cash-bitcoin-by-playing-games-freecash.bg.aptoide.com/_next/image?q=75&url=https%3A%2F%2Fcdn.aptoide.com%2Fimgs%2F9%2Fb%2F1%2F9b1f16522854505a40e161cfa958f5dc_icon.png&w=3840" alt="Logo GoPay"></span><span class="payment-method-copy"><strong>GoPay</strong><small>Dompet digital</small></span><span class="payment-method-check">✓</span></button>
+<button type="button" class="payment-method-card" data-method="shopeepay" aria-pressed="false" onclick="selectPaymentMethod('shopeepay')"><span class="payment-method-logo"><img src="https://dl.memuplay.com/new_market/img/com.shopeepay.id.icon.2025-01-22-05-00-23.png" alt="Logo ShopeePay"></span><span class="payment-method-copy"><strong>ShopeePay</strong><small>Dompet digital</small></span><span class="payment-method-check">✓</span></button>
+<button type="button" class="payment-method-card unavailable" disabled aria-disabled="true"><span class="payment-method-logo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c3/bb/48/c3bb48e0-d4ec-6c88-2abc-8d113da89435/AppIcon-0-0-1x_U007emarketing-0-8-0-0-sRGB-85-220.png/1200x630wa.png" alt="Logo OVO"></span><span class="payment-method-copy"><strong>OVO</strong><small>Belum tersedia</small></span><span class="payment-method-state">Segera</span></button>
+<button type="button" class="payment-method-card unavailable" disabled aria-disabled="true"><span class="payment-method-logo"><img src="https://is4-ssl.mzstatic.com/image/thumb/Purple122/v4/4b/2a/f3/4b2af3e5-b183-22d1-b005-4ed576cd2a4b/AppIcon-0-0-1x_U007emarketing-0-0-0-6-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/1200x630wa.png" alt="Logo LinkAja"></span><span class="payment-method-copy"><strong>LinkAja</strong><small>Belum tersedia</small></span><span class="payment-method-state">Segera</span></button>
+</div></section>
+<section class="payment-group"><h3>Gerai Retail</h3><div class="payment-method-grid">
+<button type="button" class="payment-method-card unavailable" disabled aria-disabled="true"><span class="payment-method-logo payment-logo-wide"><img src="https://fastly.mwm-storage.mwmcdn.com/raw_files/8196b75f-8e7d-4dc4-921a-4bb2fd166d8c" alt="Logo Indomaret"></span><span class="payment-method-copy"><strong>Indomaret</strong><small>Belum tersedia</small></span><span class="payment-method-state">Segera</span></button>
+<button type="button" class="payment-method-card unavailable" disabled aria-disabled="true"><span class="payment-method-logo payment-logo-wide"><img src="https://kftd.co.id/assets/img/customer/2.%20Alfa.jpg" alt="Logo Alfamart"></span><span class="payment-method-copy"><strong>Alfamart</strong><small>Belum tersedia</small></span><span class="payment-method-state">Segera</span></button>
+</div></section>
+<section class="payment-group"><h3>Metode Lainnya</h3><div class="payment-method-grid">
+<button type="button" class="payment-method-card unavailable" disabled aria-disabled="true"><span class="payment-method-logo payment-logo-wide"><img src="https://images.seeklogo.com/logo-png/68/1/qris-qr-code-indonesian-standard-logo-png_seeklogo-687796.png" alt="Logo QRIS"></span><span class="payment-method-copy"><strong>QRIS</strong><small>Belum tersedia</small></span><span class="payment-method-state">Segera</span></button>
+<button type="button" class="payment-method-card unavailable" disabled aria-disabled="true"><span class="payment-method-logo payment-logo-text">BANK</span><span class="payment-method-copy"><strong>Transfer Bank</strong><small>Belum tersedia</small></span><span class="payment-method-state">Segera</span></button>
+<button type="button" class="payment-method-card unavailable" disabled aria-disabled="true"><span class="payment-method-logo payment-logo-text">K</span><span class="payment-method-copy"><strong>Kredivo</strong><small>Belum tersedia</small></span><span class="payment-method-state">Segera</span></button>
+</div></section>
+<p class="payment-availability-note">Metode bertanda “Segera” belum terhubung ke sistem pembayaran MYREL dan belum bisa digunakan.</p>
 </div>
 <input type="hidden" id="supplierPaymentMethod" value="dana">
 <button class="primary checkout-continue" type="button" id="supplierLiveButton" onclick="runLiveCheckout()" disabled>Lanjut ke Pembayaran <span aria-hidden="true">→</span></button>
