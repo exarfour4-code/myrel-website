@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /hitungyuk/
+Sitemap: https://exarfour4-code.github.io/myrel-website/hitungyuk/sitemap.xml
