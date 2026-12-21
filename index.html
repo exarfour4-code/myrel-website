@@ -385,8 +385,18 @@ main{width:min(100%,var(--content));margin:0 auto;padding:clamp(26px,4vw,48px) v
   box-shadow:0 7px 22px #0002;transition:transform .18s ease,border-color .18s ease,background .18s ease
 }
 .catalog-item-button:hover,.catalog-item-button:focus-visible{border-color:#a33cff;background:#1b1228;transform:translateY(-2px);outline:none}
-.catalog-art{grid-column:1;grid-row:1 / span 3;width:64px;height:64px;display:grid;place-items:center;align-self:center;border-radius:15px;overflow:hidden;background:radial-gradient(circle at 30% 20%,#7540a0 0,#2a1740 55%,#120b1c 100%);border:1px solid #71439a}
-.catalog-art span{font-size:16px;font-weight:950;letter-spacing:-.04em;color:#f5eaff;text-align:center;text-shadow:0 3px 18px #0009}
+.catalog-art{grid-column:1;grid-row:1 / span 3;width:64px;height:64px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;align-self:center;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 28% 18%,#7540a0 0,#2a1740 58%,#120b1c 100%);border:1px solid #71439a;box-shadow:inset 0 1px 0 #ffffff20,0 7px 18px #0005;position:relative}
+.catalog-art:after{content:"";position:absolute;inset:5px;border:1px solid #ffffff20;border-radius:11px;pointer-events:none}
+.catalog-art .art-symbol{font-size:25px;line-height:1;filter:drop-shadow(0 3px 8px #0008)}
+.catalog-art .art-code{font-size:9px;font-weight:950;letter-spacing:.12em;color:#f5eaff;text-align:center;text-shadow:0 3px 18px #0009}
+.catalog-art.art-game{background:radial-gradient(circle at 25% 15%,#8b4cff,#32145c 62%,#160b27);border-color:#8954d7}
+.catalog-art.art-pulsa{background:radial-gradient(circle at 25% 15%,#21a6c9,#10425c 62%,#091b2c);border-color:#278db0}
+.catalog-art.art-data{background:radial-gradient(circle at 25% 15%,#25b6a0,#10594d 62%,#092b2b);border-color:#2b9e8d}
+.catalog-art.art-ewallet{background:radial-gradient(circle at 25% 15%,#d28b38,#68401d 62%,#2b190e);border-color:#bd803e}
+.catalog-art.art-voucher{background:radial-gradient(circle at 25% 15%,#cf5caa,#67234f 62%,#2b1027);border-color:#b95b9a}
+.catalog-art.art-pln{background:radial-gradient(circle at 25% 15%,#e0b83c,#695015 62%,#2b200b);border-color:#c8a33b}
+.catalog-art.art-subscription{background:radial-gradient(circle at 25% 15%,#648be8,#263c7b 62%,#101a3b);border-color:#6685db}
+.catalog-art.art-social{background:radial-gradient(circle at 25% 15%,#6d9b80,#294b39 62%,#101f18);border-color:#639276}
 .catalog-item-button strong{display:block;min-width:0;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
 .catalog-item-button small{display:block;min-width:0;font-size:10px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
 .catalog-item-button .catalog-price{display:block;margin-top:2px;font-size:15px;color:#d7b2ff;font-weight:850}
@@ -1033,18 +1043,19 @@ loadCatalog(true);
 
 function catalogProductArt(product){
 const category=String(product.category_name||"").toLowerCase();
+const type=String(product.type_name||"").toLowerCase();
 const name=String(product.name||"Produk");
 let initials=name.replace(/[^A-Za-z0-9 ]/g," ").trim().split(/\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase();
 if(!initials)initials="MY";
-let symbol="✦";
-if(category.includes("game"))symbol="🎮";
-else if(category.includes("airtime"))symbol="📱";
-else if(category.includes("ewallet"))symbol="👛";
-else if(category.includes("pln"))symbol="⚡";
-else if(category.includes("gift"))symbol="🎁";
-else if(category.includes("aplikasi"))symbol="▶";
-else if(category.includes("social"))symbol="✧";
-return '<div class="catalog-art" aria-hidden="true"><span>'+escapeHTML(symbol)+' '+escapeHTML(initials)+'</span></div>';
+let symbol="✦",artClass="art-social";
+if(category.includes("game")){symbol="🎮";artClass="art-game";}
+else if(category.includes("airtime")&&type.includes("data")){symbol="📶";artClass="art-data";}
+else if(category.includes("airtime")){symbol="📱";artClass="art-pulsa";}
+else if(category.includes("ewallet")){symbol="👛";artClass="art-ewallet";}
+else if(category.includes("pln")){symbol="⚡";artClass="art-pln";}
+else if(category.includes("gift")){symbol="🎁";artClass="art-voucher";}
+else if(category.includes("aplikasi")){symbol="▶";artClass="art-subscription";}
+return '<div class="catalog-art '+artClass+'" aria-hidden="true"><span class="art-symbol">'+symbol+'</span><span class="art-code">'+escapeHTML(initials)+'</span></div>';
 }
 
 function searchCatalog(){
