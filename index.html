@@ -450,6 +450,41 @@ footer{padding:34px 20px 28px}
   .catalog-art{aspect-ratio:1/1}
   .packages{grid-template-columns:1fr}
 }
+
+/* MYREL WHATSAPP ORDERING — complete visual refresh */
+:root{--bg:#080611;--panel:#120d20;--purple:#a855f7;--light:#d8b4fe;--text:#faf7ff;--muted:#b2a6c2;--line:#38234f}
+body{background:radial-gradient(ellipse at 80% -12%,#57208b55,transparent 36%),radial-gradient(ellipse at 4% 50%,#35135a38,transparent 34%),#080611;color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{height:76px;background:#0b0714ed;border-bottom:1px solid #583078;box-shadow:0 10px 35px #0008;backdrop-filter:blur(18px)}
+.brand-wordmark{letter-spacing:.2em}.brand-sub{color:#c084fc}
+nav a{font-weight:750;letter-spacing:.12em}
+main{max-width:1260px;padding:38px 24px 82px}
+.hero{min-height:390px;border:1px solid #7542a3!important;border-radius:28px;background:radial-gradient(circle at 85% 40%,#a855f733,transparent 28%),linear-gradient(120deg,#211032,#0e0918 68%)!important;box-shadow:0 25px 85px #0008;position:relative;overflow:hidden}
+.hero:after{content:"MYREL";position:absolute;right:4%;bottom:-30px;font-size:clamp(90px,17vw,210px);font-weight:950;letter-spacing:.08em;color:#d8b4fe0a;pointer-events:none}
+.hero h1{font-size:clamp(42px,6.6vw,76px);line-height:1.02;letter-spacing:-.055em;max-width:800px}
+.hero h1 em{background:linear-gradient(100deg,#fff,#d8b4fe 55%,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:600px;color:#c6b8d7;font-size:15px;line-height:1.85}
+.hero-primary,.primary{background:linear-gradient(110deg,#e9d5ff,#c084fc 55%,#9333ea)!important;color:#180a26!important;border:1px solid #e9d5ff!important;box-shadow:0 8px 28px #9333ea40!important;font-weight:850}
+.hero-secondary,.secondary,.back{background:#1b1128!important;color:#eadcff!important;border:1px solid #69458a!important;box-shadow:none!important}
+.trust-card{border:1px solid #563575;background:linear-gradient(100deg,#21112f,#100a18);border-radius:18px}
+.trust-icon{background:#a855f722;border:1px solid #a855f755;color:#e9d5ff}
+.trust-copy strong,.eyebrow{color:#d8b4fe;letter-spacing:.16em}
+.section-title{font-size:clamp(25px,3vw,36px);letter-spacing:-.035em}
+.game-card,.catalog-item,.product-heading,.summary,.content-box{background:linear-gradient(150deg,#1c112a,#100a18)!important;border:1px solid #492b65!important;border-radius:18px!important}
+.game-card:hover,.catalog-item-button:hover{border-color:#c084fc!important;box-shadow:0 16px 36px #0007,0 0 24px #a855f722}
+.game-icon{background:#251633!important;border-radius:13px}
+.package{background:#170e22!important;border:1px solid #49305e!important;border-radius:13px}
+.package:hover,.package.selected{border-color:#c084fc!important;background:#2a1740!important}
+.search,.field input,.supplier-form-field input,.supplier-form-field select{background:#100a18!important;border:1px solid #51336a!important;border-radius:12px!important;min-height:48px}
+.notice{background:#241434!important;border:1px solid #603a7b;color:#e5d2ff}
+.catalog-detail{background:#140d20!important;border:1px solid #75479a!important;border-radius:22px!important}
+footer{background:#0b0712!important;border-color:#38234f!important}
+footer strong{color:#d8b4fe;letter-spacing:.25em}
+#supplierSandboxButton{background:linear-gradient(110deg,#d9f99d,#86efac)!important;color:#09200f!important;border:0!important;box-shadow:0 8px 25px #22c55e24!important}
+#supplierSandboxButton:before{content:""} 
+.whatsapp-order-note{margin-top:14px;padding:13px 15px;border-radius:12px;background:#10251c;border:1px solid #285b3e;color:#baf7ce;font-size:12px;line-height:1.65}
+.whatsapp-order-note strong{color:#dcfce7}
+@media(max-width:700px){header{height:68px;padding:0 14px}main{padding:20px 14px 55px}.hero{min-height:360px;padding:30px 22px}.hero h1{font-size:clamp(40px,11vw,56px)}.games{grid-template-columns:repeat(2,minmax(0,1fr))}.packages{grid-template-columns:repeat(2,minmax(0,1fr))}nav{gap:9px}nav a{font-size:10px}}
+
 </style>
 </head>
 
@@ -636,11 +671,11 @@ footer{padding:34px 20px 28px}
 <p id="supplierDetailCategory"></p>
 <p id="supplierDetailSku"></p>
 <span class="catalog-price" id="supplierDetailPrice"></span>
-<p id="supplierFormNotice">Memuat form pelanggan dari supplier...</p>
+<p id="supplierFormNotice">Lengkapi ID pemain atau nomor tujuan untuk menyiapkan pesanan WhatsApp.</p>
 <div class="supplier-form-fields" id="supplierFormFields"></div>
-<button class="primary" type="button" id="supplierSandboxButton" onclick="runSupplierSandboxOrder()" disabled>Uji Pesanan SANDBOX</button>
+<button class="primary" type="button" id="supplierSandboxButton" onclick="runSupplierSandboxOrder()" disabled>Pesan via WhatsApp</button>
 <div class="supplier-sandbox-result" id="supplierSandboxResult" style="display:none"></div>
-<p style="font-size:12px">SANDBOX: tidak ada pembayaran dan tidak ada pengiriman produk digital sungguhan. Jangan masukkan data sensitif.</p>
+<div class="whatsapp-order-note"><strong>Pesan langsung ke MYREL.</strong><br>Setelah data produk dilengkapi, detail pesanan akan dikirim ke WhatsApp admin. Admin akan mengonfirmasi stok, harga final, dan metode pembayaran sebelum pesanan diproses.</div>
 </div>
 </div>
 
@@ -954,44 +989,50 @@ return '<div class="supplier-form-field"><label for="'+id+'">'+label+(field.requ
 document.getElementById("supplierSandboxButton").disabled=false;
 }catch(error){
 notice.textContent="Form gagal dimuat: "+error.message;
-fieldsEl.innerHTML="";
+fieldsEl.innerHTML='<div class="supplier-form-field"><label for="supplierField0">ID pelanggan *</label><input id="supplierField0" data-supplier-field-index="0" required maxlength="255" placeholder="Masukkan ID / User ID"></div><div class="supplier-form-field"><label for="supplierField1">Server / Zone ID (jika ada)</label><input id="supplierField1" data-supplier-field-index="1" maxlength="100" placeholder="Opsional"></div>';
+selectedSupplierFields=[];
+document.getElementById("supplierSandboxButton").disabled=false;
 }
 }
 
-async function runSupplierSandboxOrder(){
+function runSupplierSandboxOrder(){
 if(!selectedSupplierProduct){alert("Pilih produk terlebih dahulu.");return;}
-const button=document.getElementById("supplierSandboxButton");
-const result=document.getElementById("supplierSandboxResult");
 const values=selectedSupplierFields.map((field,index)=>{
 const input=document.getElementById("supplierField"+index);
 return input?input.value.trim():"";
 });
-if(!selectedSupplierFields.length){const input=document.getElementById("supplierField0");values.push(input?input.value.trim():"");}
-if(!values[0]){alert("Data pelanggan wajib diisi.");return;}
+if(!selectedSupplierFields.length){
+const first=document.getElementById("supplierField0");
+const second=document.getElementById("supplierField1");
+values.push(first?first.value.trim():"",second?second.value.trim():"");
+}
+if(!values[0]){alert("ID pelanggan wajib diisi.");return;}
 for(let i=0;i<selectedSupplierFields.length;i++){
-if(selectedSupplierFields[i].required&&!values[i]){alert("Lengkapi "+(selectedSupplierFields[i].label||selectedSupplierFields[i].name||"data pelanggan")+".");return;}
+if(selectedSupplierFields[i].required&&!values[i]){
+alert("Lengkapi "+(selectedSupplierFields[i].label||selectedSupplierFields[i].name||"data pelanggan")+".");return;
 }
-const additional={};
-selectedSupplierFields.slice(2).forEach((field,index)=>{const value=values[index+2]||"";if(value)additional[field.key]=value;});
-button.disabled=true;button.textContent="Mengirim simulasi...";result.style.display="block";result.textContent="Mengirim pesanan sandbox ke supplier...";
-try{
-const response=await fetch(SANDBOX_CHECKOUT_FUNCTION_URL,{
-method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY},
-body:JSON.stringify({request_id:(selectedSandboxRequestId||(selectedSandboxRequestId=crypto.randomUUID())),sku_code:selectedSupplierProduct.sku_code,customer_target:values[0],customer_target_zone:values[1]||"",additional_data:additional})
+}
+const extras=[];
+selectedSupplierFields.forEach((field,index)=>{
+if(index>1&&values[index])extras.push((field.label||field.name||"Data "+(index+1))+": "+values[index]);
 });
-const data=await response.json();
-if(data.safe_to_retry===true||data.success===true)selectedSandboxRequestId=null;
-if(data.order_code)document.getElementById("trackingCode").value=data.order_code;
-if(data.success){
-result.innerHTML="<strong>Pesanan SANDBOX tercatat.</strong><br>Kode MYREL: "+escapeHTML(data.order_code||"-")+"<br>Status supplier: "+escapeHTML(data.supplier_status||"-")+"<br>Status MYREL: "+escapeHTML(data.status||"-")+"<br>Harga jual MYREL: "+formatRupiah(data.selling_price||0)+"<br>Biaya supplier: "+formatRupiah(data.supplier_price||0)+"<br><small>Ini simulasi, bukan transaksi atau top up sungguhan.</small>";
-}else{
-result.innerHTML="<strong>Hasil simulasi:</strong><br>"+escapeHTML(data.error||data.message||"Belum berhasil.")+(data.order_code?"<br>Kode MYREL: "+escapeHTML(data.order_code):"")+(data.supplier_status?"<br>Status supplier: "+escapeHTML(data.supplier_status):"")+"<br><small>Jangan kirim ulang jika status belum dapat dipastikan.</small>";
+const product=selectedSupplierProduct;
+const price=Number(product.price)||0;
+const message=[
+"Halo MYREL STORE, saya ingin memesan:",
+"Produk: "+(product.name||"-"),
+"Kategori: "+(product.category_name||"-"),
+"SKU: "+(product.sku_code||"-"),
+"Harga katalog: "+formatRupiah(price),
+"ID / Tujuan: "+values[0],
+"Server / Zone: "+(values[1]||"-"),
+...extras,
+"",
+"Mohon konfirmasi stok, harga final, dan cara pembayaran. Terima kasih."
+].join("\n");
+const url="https://wa.me/6285196851431?text="+encodeURIComponent(message);
+window.open(url,"_blank","noopener,noreferrer");
 }
-}catch(error){
-result.textContent="Tidak dapat memastikan hasil simulasi. Jangan kirim ulang dengan membuat pesanan baru. "+error.message;
-}finally{button.disabled=false;button.textContent="Uji Pesanan SANDBOX";}
-}
-
 function closeSupplierDetail(event){
 if(event&&event.target!==document.getElementById("catalogDetailBackdrop"))return;
 document.getElementById("catalogDetailBackdrop").classList.remove("open");
