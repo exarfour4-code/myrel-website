@@ -401,6 +401,7 @@ function renderOrders(){
   $("ordersList").innerHTML=orders.map(order=>{
     const server=order.server_id?escapeHTML(order.server_id):"-";
     const safeId=Number(order.id);
+    const liveManaged=order.supplier_name==="MeloStore"&&order.supplier_is_sandbox===false;
     return `
       <article class="order">
         <div class="order-head">
@@ -418,16 +419,9 @@ function renderOrders(){
         </div>
         ${supplierDetails(order)}
         ${order.payment_status==="paid" && ["dispatch_blocked","submission_unknown","dispatching"].includes(order.supplier_status) ? '<div style="margin:12px 0"><button type="button" class="secondary" data-reconcile-order="'+escapeHTML(order.order_code)+'">Sinkronkan status supplier</button></div>' : ''}
-        <div class="status-row" aria-label="Kelola status pesanan">
-          <select id="order-status-${safeId}" aria-label="Status pesanan ${escapeHTML(order.order_code)}">
-            <option value="pending" ${order.status==="pending"?"selected":""}>Menunggu</option>
-            <option value="processing" ${order.status==="processing"?"selected":""}>Diproses</option>
-            <option value="completed" ${order.status==="completed"?"selected":""}>Selesai</option>
-            <option value="cancelled" ${order.status==="cancelled"?"selected":""}>Dibatalkan</option>
-          </select>
-          <button type="button" class="secondary" data-update-status="${safeId}">Simpan status</button>
-        </div>
-        <div class="muted" style="margin-top:9px">Hanya status pesanan yang diubah. Status pembayaran tidak dapat diubah dari dashboard ini.</div>
+        ${liveManaged
+          ? '<div class="muted" style="margin-top:12px">Pesanan supplier LIVE: status pengiriman hanya berubah setelah callback resmi supplier terverifikasi.</div>'
+          : '<div class="status-row" aria-label="Kelola status pesanan"><select id="order-status-'+safeId+'" aria-label="Status pesanan '+escapeHTML(order.order_code)+'"><option value="pending" '+(order.status==="pending"?"selected":"")+' >Menunggu</option><option value="processing" '+(order.status==="processing"?"selected":"")+' >Diproses</option><option value="completed" '+(order.status==="completed"?"selected":"")+' >Selesai</option><option value="cancelled" '+(order.status==="cancelled"?"selected":"")+' >Dibatalkan</option></select><button type="button" class="secondary" data-update-status="'+safeId+'">Simpan status</button></div><div class="muted" style="margin-top:9px">Hanya status pesanan yang diubah. Status pembayaran tidak dapat diubah dari dashboard ini.</div>'}
       </article>`;
   }).join("");
 }
