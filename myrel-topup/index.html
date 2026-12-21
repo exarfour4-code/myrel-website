@@ -690,55 +690,44 @@ const games=[
 name:"Mobile Legends",
 image:"https://play-lh.googleusercontent.com/r3VU-78TGaJWewvEll8oNl0SF-ESsOiS--jQkdcSOSblzu9fY0j3xWA49pIjsGXOfheldafcPQHV_eegp_Z-MQ=w240-h480",
 desc:"Top up Diamond Mobile Legends.",
-items:[["86 Diamond",20000],["172 Diamond",39000],["257 Diamond",58000],["344 Diamond",77000],["429 Diamond",96000],["514 Diamond",115000]]
 },
 {
 name:"Free Fire",
 image:"https://play-lh.googleusercontent.com/JT88XmsHoGDio7FxONwh382DhuTxuccfMmWFDtRBFjilySzNqWOCxUhqm8IhBKzQSwVrW2HWp_XvSgKFwi3ETA=w240-h480",
 desc:"Top up Diamond Free Fire.",
-items:[["70 Diamond",10000],["140 Diamond",20000],["210 Diamond",30000],["355 Diamond",50000],["720 Diamond",100000],["1450 Diamond",200000]]
 },
 {
 name:"PUBG Mobile",
 image:"https://play-lh.googleusercontent.com/zCSGnBtZk0Lmp1BAbyaZfLktDzHmC6oke67qzz3G1lBegAF2asyt5KzXOJ2PVdHDYkU=w240-h480",
 desc:"Top up UC PUBG Mobile.",
-items:[["60 UC",15000],["325 UC",75000],["660 UC",150000],["1800 UC",375000],["3850 UC",750000],["8100 UC",1500000]]
 },
 {
 name:"Genshin Impact",
 image:"https://play-lh.googleusercontent.com/YQqyKaXX-63krqsfIzUEJWUWLINxcb5tbS6QVySdxbS7eZV7YB2dUjUvX27xA0TIGtfxQ5v-tQjwlT5tTB-O=w240-h480",
 desc:"Top up Genesis Crystal.",
-items:[["60 Crystal",16000],["300 Crystal",79000],["980 Crystal",239000],["1980 Crystal",479000],["3280 Crystal",799000],["6480 Crystal",1599000]]
 },
 {
 name:"Honor of Kings",
 image:"https://play-lh.googleusercontent.com/hEm5NVeEv7UfFJaK8GZdfWe7p3DB_VvYx57qIEHbR0tMV_NToziH0Vbgd6CxLiWF-iURpAe-jsC_UGUDt0diPQ=w240-h480",
 desc:"Top up Token Honor of Kings.",
-items:[["80 Tokens",15000],["240 Tokens",45000],["400 Tokens",75000],["800 Tokens",150000],["1200 Tokens",225000],["2400 Tokens",450000]]
 },
 {
 name:"Roblox",
 image:"https://play-lh.googleusercontent.com/QqZj22aXblAyYDxLQw-Gg0ycW0QkKhrDnwqgERZU9BMRXZnMlgXfq-94sikG5mEpt_I0lzZxcUzfLblmQgwYzUE=w240-h480",
 desc:"Top up Robux Roblox.",
-items:[["80 Robux",16000],["160 Robux",32000],["400 Robux",79000],["800 Robux",159000],["1700 Robux",319000],["4500 Robux",799000]]
 },
 {
 name:"Valorant",
 image:"IMG_7d38ac54-d5c0-4515-86cb-154a5b3fe625.png",
 desc:"Top up Valorant Points.",
-items:[["125 VP",15000],["420 VP",50000],["700 VP",80000],["1375 VP",150000],["2400 VP",250000],["4000 VP",400000]]
 },
 {
 name:"Call of Duty Mobile",
 image:"https://play-lh.googleusercontent.com/cKXlbU72_2wSXdjcD_zPWED3EVaaOQVqqHgiA9JoRQMprYen49arNUMTngcRc9UWLnv-ANT9gyQBDQpvAn61lg=w240-h480",
 desc:"Top up CP Call of Duty Mobile.",
-items:[["31 CP",10000],["63 CP",20000],["128 CP",40000],["321 CP",100000],["645 CP",200000],["1373 CP",400000]]
 }
 ];
 
-let selectedGame=null;
-let selectedPackage=null;
-let orderData=null;
 
 function formatRupiah(value){
 return "Rp"+Number(value).toLocaleString("id-ID");
@@ -805,24 +794,6 @@ function openCatalogCategory(key){
   go("games");
 }
 
-function choosePackage(element,index){
-document.querySelectorAll(".package").forEach(c=>c.classList.remove("selected"));
-element.classList.add("selected");
-
-selectedPackage=selectedGame.items[index];
-
-document.getElementById("sumPackage").textContent=selectedPackage[0];
-document.getElementById("sumPrice").textContent=formatRupiah(selectedPackage[1]);
-}
-
-function continueOrder(){
-alert("Paket contoh tidak menerima pembayaran. Pilih produk dari katalog Production MYREL yang menampilkan daftar produk supplier.");
-go("games");
-}
-async function confirmOrder(){
-alert("Paket contoh tidak menerima pembayaran. Gunakan Katalog Produk Production MYREL.");
-go("games");
-}
 async function trackOrder(){
 const code=document.getElementById("trackingCode").value.trim().toUpperCase();
 const result=document.getElementById("trackingResult");
