@@ -819,8 +819,18 @@ function openGame(name){
   if(category)category.value="Game";
   if(search)search.value=String(name||"");
   window.catalogTypeNameFilter="";
+
+  // Paksa katalog memuat ulang untuk game yang dipilih, termasuk saat
+  // katalog sebelumnya sudah pernah dibuka dan memiliki offset halaman.
+  catalogOffset=0;
+  catalogLoading=false;
   document.querySelectorAll(".catalog-quickcat").forEach(button=>button.classList.toggle("active",button.dataset.cat==="Game"));
+
   go("games");
+
+  // Arahkan pengguna langsung ke area produk, bukan hanya ke atas halaman.
+  const productMenu=document.getElementById("catalogQuickcats");
+  if(productMenu)productMenu.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 function openCatalogCategory(key){
