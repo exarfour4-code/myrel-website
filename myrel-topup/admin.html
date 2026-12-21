@@ -283,6 +283,11 @@ button{border-radius:11px;min-height:43px;padding:0 16px;font-weight:800}
         <button id="meloPreflightButton" class="secondary" type="button">Periksa Koneksi Supplier</button>
       </div>
       <div id="preflightResult" class="message">Belum diperiksa.</div>
+      <div class="muted" style="margin-top:14px">Webhook hasil pesanan Melo (pasang di dashboard Melo setelah secret tersedia):</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:7px">
+        <code id="meloWebhookUrl" style="overflow-wrap:anywhere;color:#d7b2ff">https://rwstrfuugsmsczkpuoey.supabase.co/functions/v1/melo_h2h_webhook</code>
+        <button id="copyMeloWebhook" class="secondary" type="button">Salin URL</button>
+      </div>
     </section>
     <div class="orders-heading">
       <div><span class="eyebrow">TRANSACTION CONTROL</span><h2 class="section-title">Daftar Pesanan</h2><div class="muted">Pantau transaksi dan status supplier dari satu tempat.</div></div>
@@ -444,6 +449,9 @@ async function runMeloPreflight(){
       "Saldo H2H: "+(Number.isFinite(balance)?rupiah(balance):"Tidak tersedia"),
       "Mode LIVE: "+(data.live_mode_enabled?"Aktif":"Belum aktif"),
       "Kesiapan awal: "+(data.live_preflight_passed?"LULUS":"BELUM LULUS"),
+      "Melo webhook secret: "+(data.melo_webhook_secret_configured?"tersimpan":"BELUM ADA"),
+      "Emy Cash API key: "+(data.emycash_api_key_configured?"tersimpan":"BELUM ADA"),
+      "Emy Cash webhook secret: "+(data.emycash_webhook_secret_configured?"tersimpan":"BELUM ADA"),
       data.ip_whitelist_note||"",
       data.note||""
     ].filter(Boolean);
@@ -492,6 +500,16 @@ $("ordersList").addEventListener("click",async event=>{
   }
 });
 $("meloPreflightButton").addEventListener("click",runMeloPreflight);
+$("copyMeloWebhook").addEventListener("click",async()=>{
+  const button=$("copyMeloWebhook");
+  try{
+    await navigator.clipboard.writeText($("meloWebhookUrl").textContent.trim());
+    button.textContent="Tersalin";
+  }catch(error){
+    button.textContent="Salin manual";
+  }
+  setTimeout(()=>button.textContent="Salin URL",1800);
+});
 $("refreshButton").addEventListener("click",loadOrders);
 $("searchOrders").addEventListener("input",renderOrders);
 $("filterStatus").addEventListener("change",renderOrders);
