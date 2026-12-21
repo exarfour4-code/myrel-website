@@ -448,6 +448,7 @@ async function runMeloPreflight(){
       "Tier: "+(data.tier||"Tidak tersedia"),
       "Saldo H2H: "+(Number.isFinite(balance)?rupiah(balance):"Tidak tersedia"),
       "Mode LIVE: "+(data.live_mode_enabled?"Aktif":"Belum aktif"),
+      "Tombol checkout LIVE: "+(data.live_checkout_enabled?"DIBUKA":"TETAP DIKUNCI"),
       "Kesiapan awal: "+(data.live_preflight_passed?"LULUS":"BELUM LULUS"),
       "Melo webhook secret: "+(data.melo_webhook_secret_configured?"tersimpan":"BELUM ADA"),
       "Emy Cash API key: "+(data.emycash_api_key_configured?"tersimpan":"BELUM ADA"),
