@@ -226,6 +226,14 @@ button{border-radius:11px;min-height:43px;padding:0 16px;font-weight:800}
 }
 @media(max-width:390px){.stats{grid-template-columns:1fr}.stats .stat{display:grid;grid-template-columns:1fr auto;align-items:center}.stats .stat strong{grid-column:2;grid-row:1/3}.detail,.supplier-detail{grid-template-columns:1fr}}
 
+
+.preflight-card{margin:22px 0 30px;padding:19px;border:1px solid #553174;border-radius:16px;background:linear-gradient(145deg,#1b1129,#100a19)}
+.preflight-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.preflight-head h2{margin:7px 0 5px;font-size:20px}
+.preflight-head p{margin:0;max-width:620px}
+.preflight-head button{min-width:170px}
+#preflightResult{white-space:pre-line;margin-top:13px;padding:12px;border-radius:11px;background:#0e0917;border:1px solid #402657}
+@media(max-width:600px){.preflight-head button{width:100%}}
 </style>
 </head>
 <body>
@@ -265,6 +273,17 @@ button{border-radius:11px;min-height:43px;padding:0 16px;font-weight:800}
       <div class="stat"><span class="stat-label">MENUNGGU</span><strong id="pendingOrders">0</strong><small>Perlu dipantau</small></div>
       <div class="stat"><span class="stat-label">SELESAI</span><strong id="completedOrders">0</strong><small>Pesanan berhasil</small></div>
     </div>
+    <section class="preflight-card" aria-labelledby="preflightTitle">
+      <div class="preflight-head">
+        <div>
+          <span class="eyebrow">PRODUCTION READINESS</span>
+          <h2 id="preflightTitle">Pemeriksaan Supplier Melo</h2>
+          <p class="muted">Memeriksa kredensial API, mode akun, dan saldo. Pemeriksaan ini tidak membuat pesanan dan tidak memotong saldo.</p>
+        </div>
+        <button id="meloPreflightButton" class="secondary" type="button">Periksa Koneksi Supplier</button>
+      </div>
+      <div id="preflightResult" class="message">Belum diperiksa.</div>
+    </section>
     <div class="orders-heading">
       <div><span class="eyebrow">TRANSACTION CONTROL</span><h2 class="section-title">Daftar Pesanan</h2><div class="muted">Pantau transaksi dan status supplier dari satu tempat.</div></div>
       <button id="refreshButton" class="secondary"><span aria-hidden="true">↻</span> Muat Ulang</button>
@@ -404,6 +423,39 @@ function renderOrders(){
   }).join("");
 }
 const ORDERS_QUERY="/rest/v1/orders?select=id,order_code,game,package_name,player_id,server_id,price,status,payment_status,created_at,supplier_name,supplier_transaction_id,supplier_buyer_trx_id,supplier_sku_code,supplier_status,supplier_serial_number,supplier_is_sandbox,supplier_updated_at&order=created_at.desc";
+async function runMeloPreflight(){
+  const button=$("meloPreflightButton");
+  const result=$("preflightResult");
+  if(!button||!result)return;
+  button.disabled=true;button.textContent="Memeriksa...";
+  result.className="message";result.textContent="Menghubungi profil API Melo dari server MYREL...";
+  try{
+    const data=await api("/functions/v1/melo_live_preflight",{method:"POST",body:"{}"});
+    if(!data?.success){
+      result.className="message error";
+      result.textContent="BELUM SIAP\n"+(data?.error||"Profil supplier tidak dapat diverifikasi.");
+      return;
+    }
+    const balance=Number(data.balance_idr);
+    const lines=[
+      "Koneksi API: BERHASIL",
+      "Mode akun: "+(data.account_mode||"Tidak diketahui"),
+      "Tier: "+(data.tier||"Tidak tersedia"),
+      "Saldo H2H: "+(Number.isFinite(balance)?rupiah(balance):"Tidak tersedia"),
+      "Mode LIVE: "+(data.live_mode_enabled?"Aktif":"Belum aktif"),
+      "Kesiapan awal: "+(data.live_preflight_passed?"LULUS":"BELUM LULUS"),
+      data.ip_whitelist_note||"",
+      data.note||""
+    ].filter(Boolean);
+    result.className="message "+(data.live_preflight_passed?"success":"error");
+    result.textContent=lines.join("\n");
+  }catch(error){
+    result.className="message error";
+    result.textContent="Pemeriksaan gagal: "+error.message;
+  }finally{
+    button.disabled=false;button.textContent="Periksa Koneksi Supplier";
+  }
+}
 async function loadOrders(){
   $("ordersList").innerHTML='<div class="empty">Memuat pesanan...</div>';showMessage("orderMessage","");
   try{
@@ -439,6 +491,7 @@ $("ordersList").addEventListener("click",async event=>{
     button.disabled=false;button.textContent=previous;
   }
 });
+$("meloPreflightButton").addEventListener("click",runMeloPreflight);
 $("refreshButton").addEventListener("click",loadOrders);
 $("searchOrders").addEventListener("input",renderOrders);
 $("filterStatus").addEventListener("change",renderOrders);
