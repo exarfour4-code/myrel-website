@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090512">
 <link rel="icon" type="image/svg+xml" href="assets/myrel-mark.svg">
-<title>MYREL — Digital Goods, Delivered</title>
+<meta name="description" content="Top up game, pulsa, paket data, e-wallet, voucher, dan produk digital lewat katalog MYREL STORE. Cek harga dan detail produk sebelum transaksi.">
+<title>MYREL STORE — Top Up Game & Produk Digital</title>
 
 <style>
 :root{--bg:#090914;--panel:#141426;--purple:#8b5cf6;--light:#b99aff;--text:#f5f3ff;--muted:#a5a1b8;--line:#292942}
@@ -485,6 +486,19 @@ footer strong{color:#d8b4fe;letter-spacing:.25em}
 .whatsapp-order-note strong{color:#dcfce7}
 @media(max-width:700px){header{height:68px;padding:0 14px}main{padding:20px 14px 55px}.hero{min-height:360px;padding:30px 22px}.hero h1{font-size:clamp(40px,11vw,56px)}.games{grid-template-columns:repeat(2,minmax(0,1fr))}.packages{grid-template-columns:repeat(2,minmax(0,1fr))}nav{gap:9px}nav a{font-size:10px}}
 
+
+/* MYREL STORE — Codashop-inspired customer experience (original MYREL styling) */
+.home-services{margin:42px 0 48px}.home-services .section-heading{margin-bottom:18px}
+.home-category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.home-category{min-height:106px;display:grid;grid-template-columns:43px 1fr;grid-template-rows:auto auto;column-gap:12px;align-content:center;align-items:center;padding:15px!important;text-align:left!important;border:1px solid #492b65!important;border-radius:16px!important;background:linear-gradient(145deg,#1b1029,#100a18)!important;color:#faf7ff!important;box-shadow:0 8px 24px #0003!important;transition:transform .18s,border-color .18s,box-shadow .18s}
+.home-category:hover,.home-category:focus-visible{transform:translateY(-3px);border-color:#c084fc!important;box-shadow:0 15px 32px #0006,0 0 24px #a855f722!important;outline:none}
+.home-category>span{grid-column:1;grid-row:1 / span 2;width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:#a855f722;border:1px solid #a855f744;font-size:20px}
+.home-category strong{font-size:13px;line-height:1.35;letter-spacing:0}.home-category small{font-size:10px;color:#b2a6c2;line-height:1.45;margin-top:3px}
+.catalog-intro{max-width:820px;color:#bdb0cb;line-height:1.75;font-size:13px}#supplierDetailSku{display:none}
+.catalog-item-button small{font-size:10px;letter-spacing:.015em}.catalog-item-button .catalog-price{font-size:16px}.catalog-meta{font-variant-numeric:tabular-nums}
+.catalog-detail{box-shadow:0 26px 90px #000b}.catalog-detail-close{cursor:pointer}#supplierLiveButton:disabled{opacity:.55;cursor:not-allowed;filter:saturate(.55)}
+@media(max-width:900px){.home-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.home-services{margin:32px 0 38px}.home-category-grid{gap:9px}.home-category{min-height:88px;padding:11px!important;grid-template-columns:36px 1fr;column-gap:9px}.home-category>span{width:36px;height:36px;border-radius:11px;font-size:17px}.home-category strong{font-size:12px}.home-category small{font-size:9px}}
 </style>
 </head>
 
@@ -507,10 +521,11 @@ footer strong{color:#d8b4fe;letter-spacing:.25em}
 <main>
 <section id="home" class="page active">
 <div class="hero">
-<h1>Everything digital.<br><em>One destination.</em></h1>
-<p>Top up game, voucher, dan kebutuhan digital dalam satu pengalaman yang cepat, jelas, dan nyaman.</p>
+<span class="eyebrow">MYREL STORE · DIGITAL MARKETPLACE</span>
+<h1>Semua kebutuhan digital.<br><em>Dalam satu tempat.</em></h1>
+<p>Temukan top up game, pulsa, paket data, e-wallet, voucher, dan layanan digital lainnya. Pilih produk, periksa detailnya, lalu pantau pesanan dengan kode MYREL.</p>
 <div class="hero-actions">
-<button class="hero-primary" onclick="go('games')">Jelajahi Katalog <span aria-hidden="true">↗</span></button>
+<button class="hero-primary" onclick="go('games')">Jelajahi Produk <span aria-hidden="true">↗</span></button>
 <button class="hero-secondary" onclick="go('tracking')">Lacak Pesanan</button>
 </div>
 <div class="hero-meta"><span><i></i> Katalog digital</span><span><i></i> Tracking pesanan</span><span><i></i> Satu tujuan</span></div>
@@ -528,11 +543,22 @@ footer strong{color:#d8b4fe;letter-spacing:.25em}
 <p>Setiap pesanan yang berhasil dibuat mendapatkan kode transaksi MYREL yang bisa digunakan untuk memantau status pesanan.</p>
 </div>
 </div>
-
-<div class="section-heading"><div><span class="eyebrow">DISCOVER YOUR NEXT TOP-UP</span><h2 class="section-title">Game Populer</h2></div><span class="section-note">Pilih game untuk melihat detail</span></div>
+<div class="home-services">
+<div class="section-heading"><div><span class="eyebrow">PILIH KEBUTUHANMU</span><h2 class="section-title">Jelajahi Kategori</h2></div><span class="section-note">Pilih kategori untuk melihat produk</span></div>
+<div class="home-category-grid">
+<button class="home-category" type="button" onclick="openCatalogCategory('Game')"><span>🎮</span><strong>Top Up Game</strong><small>Diamond, UC, dan lainnya</small></button>
+<button class="home-category" type="button" onclick="openCatalogCategory('Pulsa')"><span>📱</span><strong>Pulsa</strong><small>Isi ulang operator</small></button>
+<button class="home-category" type="button" onclick="openCatalogCategory('Data')"><span>📶</span><strong>Paket Data</strong><small>Pilih kuota internet</small></button>
+<button class="home-category" type="button" onclick="openCatalogCategory('Ewallet')"><span>👛</span><strong>E-Wallet</strong><small>Isi saldo dompet digital</small></button>
+<button class="home-category" type="button" onclick="openCatalogCategory('Gift Card')"><span>🎁</span><strong>Voucher</strong><small>Gift card dan kode digital</small></button>
+<button class="home-category" type="button" onclick="openCatalogCategory('PLN')"><span>⚡</span><strong>Token PLN</strong><small>Produk listrik prabayar</small></button>
+<button class="home-category" type="button" onclick="openCatalogCategory('Aplikasi & Langganan')"><span>▶</span><strong>Langganan</strong><small>Aplikasi dan layanan digital</small></button>
+<button class="home-category" type="button" onclick="openCatalogCategory('Social')"><span>✦</span><strong>Produk Digital</strong><small>Produk digital lainnya</small></button>
+</div></div>
+<div class="section-heading"><div><span class="eyebrow">PILIHAN GAME</span><h2 class="section-title">Game Populer</h2></div><span class="section-note">Pilih game untuk melihat produk aktual</span></div>
 <input class="search" placeholder="Cari game..." oninput="filterGames(this.value,'homeGames')">
 <div class="games" id="homeGames"></div>
-<button class="primary" style="margin-top:22px" onclick="go('games')">Lihat Semua Game</button>
+<button class="primary" style="margin-top:22px" onclick="go('games')">Jelajahi Semua Produk</button>
 </section>
 
 <section id="games" class="page">
@@ -541,7 +567,7 @@ footer strong{color:#d8b4fe;letter-spacing:.25em}
 <div class="games" id="allGames"></div>
 
 <h2 class="section-title">Katalog Produk Supplier</h2>
-<p class="catalog-intro">Jelajahi katalog produk MYREL. Harga dan ketersediaan akhir akan diperiksa ulang ke MeloStore Production sebelum invoice pembayaran dibuat.</p>
+<p class="catalog-intro">Pilih kategori dan cari produk yang kamu butuhkan. Harga yang tampil adalah harga jual MYREL dari katalog tersinkron; harga dan ketersediaan akan dicek ulang oleh server sebelum invoice resmi dapat dibuat.</p>
 
 <div class="catalog-quickcats" id="catalogQuickcats" aria-label="Kategori produk">
 <button class="catalog-quickcat active" type="button" data-cat="Game" onclick="catalogQuickFilter('Game')"><span class="cat-symbol">🎮</span>Game</button>
@@ -572,64 +598,11 @@ footer strong{color:#d8b4fe;letter-spacing:.25em}
 
 <div class="catalog-actions">
 <button class="primary" id="catalogMore" onclick="loadCatalog(false)" style="display:none">Muat Produk Berikutnya</button>
-<button class="secondary" id="catalogRefresh" onclick="loadCatalog(true)" style="margin-top:0">Muat / Segarkan Katalog</button>
+<button class="secondary" id="catalogRefresh" onclick="loadCatalog(true)" style="margin-top:0">Segarkan Katalog</button>
 </div>
 </section>
 
-<section id="detail" class="page">
-<button class="back" onclick="go('games')">← Kembali ke daftar game</button>
-<div class="product-heading">
-<img id="detailImage" class="detail-logo" src="" alt="Logo Game">
-<div>
-<h2 id="detailName">Nama Game</h2>
-<p id="detailDesc"></p>
-</div>
-</div>
-
-<h3 class="step-title">1. Pilih Nominal</h3>
-<div class="packages" id="packageList"></div>
-
-<h3 class="step-title">2. Masukkan Data Game</h3>
-<div class="field">
-<label for="playerId">User ID / Player ID</label>
-<input id="playerId" placeholder="Masukkan User ID">
-</div>
-<div class="field">
-<label for="serverId">Server ID / Zone ID (jika diperlukan)</label>
-<input id="serverId" placeholder="Masukkan Server ID (opsional)">
-</div>
-
-<div class="summary">
-<h3>Ringkasan Pesanan</h3>
-<div class="summary-line"><span>Game</span><strong id="sumGame">-</strong></div>
-<div class="summary-line"><span>Nominal</span><strong id="sumPackage">Belum dipilih</strong></div>
-<div class="summary-line summary-total"><span>Total Harga</span><strong id="sumPrice">Rp0</strong></div>
-</div>
-
-<div class="notice">Harga saat ini adalah harga contoh untuk rancangan website, bukan harga jual resmi.</div>
-<button class="primary" onclick="continueOrder()">Lihat Produk Supplier</button>
-</section>
-
-<section id="checkout" class="page">
-<button class="back" onclick="go('detail')">← Kembali dan ubah pesanan</button>
-<div class="checkout-heading">
-<h2>Checkout Pesanan</h2>
-<p>Periksa kembali detail pesanan MYREL STORE sebelum melanjutkan.</p>
-</div>
-
-<div class="summary">
-<h3>Detail Pesanan</h3>
-<div class="summary-line"><span>Game</span><strong id="checkGame">-</strong></div>
-<div class="summary-line"><span>Nominal</span><strong id="checkPackage">-</strong></div>
-<div class="summary-line"><span>User ID</span><strong id="checkPlayer">-</strong></div>
-<div class="summary-line"><span>Server ID</span><strong id="checkServer">-</strong></div>
-<div class="summary-line summary-total"><span>Total Pembayaran</span><strong id="checkPrice">Rp0</strong></div>
-</div>
-
-<div class="notice">Paket contoh ini belum tersedia untuk transaksi. Untuk pembelian, pilih produk dari katalog Production MYREL.</div>
-<button class="primary" id="confirmButton" onclick="confirmOrder()">Paket Contoh Tidak Tersedia</button>
-<button class="secondary" onclick="go('detail')">Ubah Pesanan</button>
-</section><section id="tracking" class="page">
+<section id="tracking" class="page">
 <h2 class="section-title">Lacak Pesanan</h2>
 <div class="content-box">
 <p>Masukkan nomor pesanan MYREL untuk melihat informasi transaksi.</p>
@@ -817,31 +790,19 @@ window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function openGame(name){
-selectedGame=games.find(g=>g.name===name);
-if(!selectedGame)return;
+  const category=document.getElementById("catalogCategory");
+  const search=document.getElementById("catalogSearch");
+  if(category)category.value="Game";
+  if(search)search.value=String(name||"");
+  window.catalogTypeNameFilter="";
+  document.querySelectorAll(".catalog-quickcat").forEach(button=>button.classList.toggle("active",button.dataset.cat==="Game"));
+  go("games");
+  loadCatalog(true);
+}
 
-selectedPackage=null;
-
-const detailImage=document.getElementById("detailImage");
-detailImage.onerror=function(){this.onerror=null;this.src=fallbackGameImage(selectedGame.name);};
-detailImage.src=selectedGame.image.startsWith("http")?selectedGame.image:"./"+selectedGame.image;
-document.getElementById("detailName").textContent=selectedGame.name;
-document.getElementById("detailDesc").textContent=selectedGame.desc;
-
-document.getElementById("packageList").innerHTML=selectedGame.items.map((item,index)=>
-`<button class="package" onclick="choosePackage(this,${index})">
-<strong>${item[0]}</strong>
-<span class="price">${formatRupiah(item[1])}</span>
-</button>`
-).join("");
-
-document.getElementById("sumGame").textContent=selectedGame.name;
-document.getElementById("sumPackage").textContent="Belum dipilih";
-document.getElementById("sumPrice").textContent="Rp0";
-document.getElementById("playerId").value="";
-document.getElementById("serverId").value="";
-
-go("detail");
+function openCatalogCategory(key){
+  catalogQuickFilter(key);
+  go("games");
 }
 
 function choosePackage(element,index){
@@ -965,7 +926,7 @@ selectedSupplierFields=[];
 selectedLiveRequestId=null;
 document.getElementById("supplierDetailName").textContent=product.name||"Produk tanpa nama";
 document.getElementById("supplierDetailCategory").textContent="Kategori: "+(product.category_name||"Tidak diketahui");
-document.getElementById("supplierDetailSku").textContent="SKU: "+(product.sku_code||"-");
+document.getElementById("supplierDetailSku").textContent="Produk digital dari katalog MYREL.";
 document.getElementById("supplierDetailPrice").textContent="Harga jual MYREL: "+formatRupiah(product.price);
 document.getElementById("supplierFormNotice").textContent="Memuat form pelanggan dari supplier...";
 document.getElementById("supplierFormFields").innerHTML="";
@@ -1007,13 +968,13 @@ return '<div class="supplier-form-field"><label for="'+id+'">'+label+(field.requ
 }).join("");
 }
 document.getElementById("supplierLiveButton").disabled=!LIVE_CHECKOUT_UI_ENABLED;
-document.getElementById("supplierLiveButton").textContent=LIVE_CHECKOUT_UI_ENABLED?"Lanjut ke Pembayaran":"Checkout LIVE belum dibuka";
+document.getElementById("supplierLiveButton").textContent=LIVE_CHECKOUT_UI_ENABLED?"Lanjut ke Pembayaran":"Checkout LIVE sedang disiapkan";
 }catch(error){
 notice.textContent="Form gagal dimuat: "+error.message;
 fieldsEl.innerHTML='<div class="supplier-form-field"><label for="supplierField0">ID pelanggan *</label><input id="supplierField0" data-supplier-field-index="0" required maxlength="255" placeholder="Masukkan ID / User ID"></div><div class="supplier-form-field"><label for="supplierField1">Server / Zone ID (jika ada)</label><input id="supplierField1" data-supplier-field-index="1" maxlength="100" placeholder="Opsional"></div>';
 selectedSupplierFields=[];
 document.getElementById("supplierLiveButton").disabled=!LIVE_CHECKOUT_UI_ENABLED;
-document.getElementById("supplierLiveButton").textContent=LIVE_CHECKOUT_UI_ENABLED?"Lanjut ke Pembayaran":"Checkout LIVE belum dibuka";
+document.getElementById("supplierLiveButton").textContent=LIVE_CHECKOUT_UI_ENABLED?"Lanjut ke Pembayaran":"Checkout LIVE sedang disiapkan";
 }
 }
 
@@ -1229,13 +1190,12 @@ const productIndex=supplierProducts.length;
 supplierProducts.push(product);
 const name=escapeHTML(product.name||"Produk tanpa nama");
 const categoryName=escapeHTML(product.category_name||"Kategori tidak diketahui");
-const sku=escapeHTML(product.sku_code||"-");
 const price=formatRupiah(product.price);
 
 return `<button type="button" class="catalog-item catalog-item-button" data-supplier-product="${productIndex}">
 ${catalogProductArt(product)}
 <strong>${name}</strong>
-<small>${categoryName} · SKU: ${sku}</small>
+<small>${categoryName} · Produk digital MYREL</small>
 <span class="catalog-price">${price}</span>
 </button>`;
 }).join("");
@@ -1250,7 +1210,7 @@ productsEl.innerHTML='<div class="catalog-empty">Produk tidak ditemukan. Coba ka
 catalogOffset+=products.length;
 
 metaEl.textContent=
-`Menampilkan ${catalogOffset.toLocaleString("id-ID")} dari ${catalogTotal.toLocaleString("id-ID")} produk aktif.`;
+`Menampilkan ${catalogOffset.toLocaleString("id-ID")} dari ${catalogTotal.toLocaleString("id-ID")} produk tersedia di katalog.`;
 
 moreButton.style.display=catalogHasMore?"block":"none";
 
@@ -1279,7 +1239,7 @@ refreshButton.disabled=false;
 
 function route(){
 const page=location.hash.replace("#","")||"home";
-const allowed=["home","games","detail","checkout","tracking","about","help","policy"];
+const allowed=["home","games","tracking","about","help","policy"];
 const target=allowed.includes(page)?page:"home";
 
 document.querySelectorAll(".page").forEach(s=>s.classList.remove("active"));
