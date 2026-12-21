@@ -1,17 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MYREL orbital M emblem">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MYREL red orange angular M emblem">
 <defs>
- <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#aeb6d2"/><stop offset=".52" stop-color="#f7f4ff"/><stop offset=".76" stop-color="#7c83a7"/><stop offset="1" stop-color="#f9faff"/></linearGradient>
- <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9a5ff"/><stop offset=".45" stop-color="#8b2cff"/><stop offset="1" stop-color="#5420ff"/></linearGradient>
- <linearGradient id="cyan" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8beeff"/><stop offset="1" stop-color="#398cff"/></linearGradient>
- <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <linearGradient id="fire" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ff3029"/>
+    <stop offset=".48" stop-color="#ff5425"/>
+    <stop offset="1" stop-color="#ff9b24"/>
+  </linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffd09a"/>
+    <stop offset=".5" stop-color="#ff6a32"/>
+    <stop offset="1" stop-color="#c91d24"/>
+  </linearGradient>
+  <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="13" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
 </defs>
-<g fill="none" stroke-linejoin="round" stroke-linecap="round">
- <path d="M90 350 C115 175 305 75 421 139 C475 169 433 281 332 360 C238 433 108 429 76 369" stroke="#7b2bff" stroke-width="17" opacity=".24" filter="url(#glow)"/>
- <path d="M90 350 C115 175 305 75 421 139 C475 169 433 281 332 360 C238 433 108 429 76 369" stroke="url(#violet)" stroke-width="12"/>
- <path d="M88 352 C146 233 239 157 343 119" stroke="#e5b7ff" stroke-width="3" opacity=".9"/>
- <path d="M91 160 L210 280 L255 326 L300 280 L421 160 L421 357 L355 357 L355 270 L255 373 L155 270 L155 357 L91 357 Z" fill="url(#metal)" stroke="#e9eaff" stroke-width="5"/>
- <path d="M155 270 L255 373 L355 270" stroke="#6b2aff" stroke-width="10" opacity=".95"/>
- <path d="M255 373 L255 438" stroke="url(#cyan)" stroke-width="10" filter="url(#glow)"/>
- <circle cx="421" cy="139" r="10" fill="#dcb4ff" stroke="none" filter="url(#glow)"/>
- <circle cx="76" cy="369" r="8" fill="#a94cff" stroke="none" filter="url(#glow)"/>
-</g></svg>
+<path d="M78 382 126 102 255 224 386 102 434 382 337 382 311 244 255 300 199 244 175 382Z" fill="#ff4b2e" opacity=".18" filter="url(#glow)"/>
+<path d="M66 382 118 96 255 224 394 96 446 382 343 382 316 245 255 303 194 245 169 382Z" fill="url(#fire)"/>
+<path d="M118 96 255 224 394 96 368 235 255 337 142 235Z" fill="url(#edge)" opacity=".28"/>
+<path d="M194 245 255 303 316 245 343 382 285 382 255 345 225 382 169 382Z" fill="#8c171e" opacity=".36"/>
+<path d="M255 224 255 337" stroke="#ffd09a" stroke-width="9" stroke-linecap="round" opacity=".62"/>
+<path d="M118 96 142 235 194 245" fill="none" stroke="#ffd09a" stroke-width="7" stroke-linejoin="round" opacity=".6"/>
+<path d="M394 96 368 235 316 245" fill="none" stroke="#ffd09a" stroke-width="7" stroke-linejoin="round" opacity=".6"/>
+</svg>
