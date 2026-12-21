@@ -479,7 +479,7 @@ main{max-width:1260px;padding:38px 24px 82px}
 .catalog-detail{background:#140d20!important;border:1px solid #75479a!important;border-radius:22px!important}
 footer{background:#0b0712!important;border-color:#38234f!important}
 footer strong{color:#d8b4fe;letter-spacing:.25em}
-#supplierSandboxButton{background:linear-gradient(110deg,#d9f99d,#86efac)!important;color:#09200f!important;border:0!important;box-shadow:0 8px 25px #22c55e24!important}
+#supplierSandboxButton{background:linear-gradient(110deg,#ead8ff,#a344ff 60%,#7626e9)!important;color:#10071d!important;border:1px solid #d4a6ff!important;box-shadow:0 8px 25px #8a2dff25!important}
 #supplierSandboxButton:before{content:""} 
 .whatsapp-order-note{margin-top:14px;padding:13px 15px;border-radius:12px;background:#10251c;border:1px solid #285b3e;color:#baf7ce;font-size:12px;line-height:1.65}
 .whatsapp-order-note strong{color:#dcfce7}
@@ -671,11 +671,19 @@ footer strong{color:#d8b4fe;letter-spacing:.25em}
 <p id="supplierDetailCategory"></p>
 <p id="supplierDetailSku"></p>
 <span class="catalog-price" id="supplierDetailPrice"></span>
-<p id="supplierFormNotice">Lengkapi ID pemain atau nomor tujuan untuk menyiapkan pesanan WhatsApp.</p>
+<p id="supplierFormNotice">Lengkapi data pelanggan untuk memeriksa kesiapan checkout otomatis.</p>
 <div class="supplier-form-fields" id="supplierFormFields"></div>
-<button class="primary" type="button" id="supplierSandboxButton" onclick="runSupplierSandboxOrder()" disabled>Pesan via WhatsApp</button>
+<div class="supplier-form-field">
+<label for="supplierPaymentMethod">Metode pembayaran</label>
+<select id="supplierPaymentMethod">
+<option value="dana">DANA</option>
+<option value="gopay">GoPay</option>
+<option value="shopeepay">ShopeePay</option>
+</select>
+</div>
+<button class="primary" type="button" id="supplierSandboxButton" onclick="runLiveCheckout()" disabled>Lanjut ke Pembayaran</button>
 <div class="supplier-sandbox-result" id="supplierSandboxResult" style="display:none"></div>
-<div class="whatsapp-order-note"><strong>Pesan langsung ke MYREL.</strong><br>Setelah data produk dilengkapi, detail pesanan akan dikirim ke WhatsApp admin. Admin akan mengonfirmasi stok, harga final, dan metode pembayaran sebelum pesanan diproses.</div>
+<div class="notice" style="margin-top:14px">Checkout otomatis baru akan dibuka setelah akun pembayaran dan supplier LIVE lulus verifikasi. Jangan kirim pembayaran melalui jalur lain sebelum invoice resmi MYREL tersedia.</div>
 </div>
 </div>
 
@@ -692,6 +700,7 @@ const SUPABASE_PUBLISHABLE_KEY="sb_publishable_afcByuN5moVm0LarYIYjpA_kShaGVw0";
 const CATALOG_FUNCTION_URL=SUPABASE_URL+"/functions/v1/melo_catalog";
 const PRODUCT_FORM_FUNCTION_URL=SUPABASE_URL+"/functions/v1/melo_product_form";
 const SANDBOX_CHECKOUT_FUNCTION_URL=SUPABASE_URL+"/functions/v1/melo_checkout_sandbox";
+const LIVE_CHECKOUT_FUNCTION_URL=SUPABASE_URL+"/functions/v1/melo_live_create_invoice";
 const CATALOG_PAGE_SIZE=50;
 
 let catalogOffset=0;
@@ -845,21 +854,8 @@ document.getElementById("sumPrice").textContent=formatRupiah(selectedPackage[1])
 }
 
 function continueOrder(){
-if(!selectedGame||!selectedPackage){alert("Pilih nominal terlebih dahulu.");return;}
-const player=document.getElementById("playerId").value.trim();
-const server=document.getElementById("serverId").value.trim();
-if(!player){alert("Masukkan User ID / Player ID terlebih dahulu.");document.getElementById("playerId").focus();return;}
-const message=[
-"Halo MYREL STORE, saya ingin pesan top up:",
-"Game: "+selectedGame.name,
-"Nominal: "+selectedPackage[0],
-"ID Pemain: "+player,
-"Server / Zone ID: "+(server||"-"),
-"Harga referensi website: "+formatRupiah(selectedPackage[1]),
-"",
-"Mohon konfirmasi stok dan harga final sebelum saya melakukan pembayaran."
-].join("\n");
-window.open("https://wa.me/6285196851431?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
+alert("Paket contoh tidak menerima pembayaran. Pilih produk dari katalog supplier yang menampilkan harga terkini.");
+go("games");
 }
 async function confirmOrder(){
 alert("Checkout demo dinonaktifkan. Gunakan Katalog Produk Supplier untuk simulasi SANDBOX.");
@@ -962,6 +958,7 @@ document.getElementById("supplierDetailPrice").textContent="Harga jual MYREL: "+
 document.getElementById("supplierFormNotice").textContent="Memuat form pelanggan dari supplier...";
 document.getElementById("supplierFormFields").innerHTML="";
 document.getElementById("supplierSandboxResult").style.display="none";
+document.getElementById("supplierSandboxResult").textContent="";
 document.getElementById("supplierSandboxButton").disabled=true;
 document.getElementById("catalogDetailBackdrop").classList.add("open");
 document.body.style.overflow="hidden";
@@ -982,7 +979,7 @@ if(!selectedSupplierProduct||selectedSupplierProduct.sku_code!==product.sku_code
 selectedSupplierFields=Array.isArray(data.fields)?data.fields:[];
 document.getElementById("supplierDetailPrice").textContent="Harga jual MYREL: "+formatRupiah(data.product?.price??product.price);
 if(data.notice){const note=typeof data.notice==="string"?data.notice:(data.notice.id||data.notice.en||"");if(note)notice.textContent=note;else notice.textContent="Isi data pelanggan untuk simulasi.";}
-else notice.textContent="Isi data pelanggan untuk simulasi pesanan supplier.";
+else notice.textContent="Isi data pelanggan. Harga dan stok akan diverifikasi ulang oleh server sebelum invoice dibuat.";
 if(!selectedSupplierFields.length){
 fieldsEl.innerHTML='<div class="supplier-form-field"><label for="supplierField0">ID pelanggan</label><input id="supplierField0" data-supplier-field-index="0" required maxlength="255" placeholder="Masukkan ID pelanggan"></div>';
 }else{
@@ -998,6 +995,7 @@ return '<div class="supplier-form-field"><label for="'+id+'">'+label+(field.requ
 }).join("");
 }
 document.getElementById("supplierSandboxButton").disabled=false;
+document.getElementById("supplierSandboxButton").textContent="Lanjut ke Pembayaran";
 }catch(error){
 notice.textContent="Form gagal dimuat: "+error.message;
 fieldsEl.innerHTML='<div class="supplier-form-field"><label for="supplierField0">ID pelanggan *</label><input id="supplierField0" data-supplier-field-index="0" required maxlength="255" placeholder="Masukkan ID / User ID"></div><div class="supplier-form-field"><label for="supplierField1">Server / Zone ID (jika ada)</label><input id="supplierField1" data-supplier-field-index="1" maxlength="100" placeholder="Opsional"></div>';
@@ -1006,43 +1004,68 @@ document.getElementById("supplierSandboxButton").disabled=false;
 }
 }
 
-function runSupplierSandboxOrder(){
+async function runLiveCheckout(){
 if(!selectedSupplierProduct){alert("Pilih produk terlebih dahulu.");return;}
-const values=selectedSupplierFields.map((field,index)=>{
+if(!selectedSupplierFields.length){alert("Form pelanggan produk belum tersedia. Pesanan dihentikan.");return;}
+const formValues={};
+for(let index=0;index<selectedSupplierFields.length;index++){
+const field=selectedSupplierFields[index];
+const key=String(field.key||field.name||"field_"+index);
 const input=document.getElementById("supplierField"+index);
-return input?input.value.trim():"";
+const value=input?input.value.trim():"";
+if(field.required&&!value){
+alert("Lengkapi "+(field.label||field.name||"data pelanggan")+".");
+if(input)input.focus();
+return;
+}
+if(value)formValues[key]=value;
+}
+const button=document.getElementById("supplierSandboxButton");
+const result=document.getElementById("supplierSandboxResult");
+button.disabled=true;
+button.textContent="Memeriksa & membuat invoice...";
+result.style.display="block";
+result.textContent="Server MYREL sedang memeriksa harga live, saldo supplier, dan kesiapan pembayaran. Belum ada pesanan supplier yang dikirim.";
+try{
+const response=await fetch(LIVE_CHECKOUT_FUNCTION_URL,{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"apikey":SUPABASE_PUBLISHABLE_KEY,
+"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY
+},
+body:JSON.stringify({
+sku_code:selectedSupplierProduct.sku_code,
+form_values:formValues,
+method:document.getElementById("supplierPaymentMethod").value
+})
 });
-if(!selectedSupplierFields.length){
-const first=document.getElementById("supplierField0");
-const second=document.getElementById("supplierField1");
-values.push(first?first.value.trim():"",second?second.value.trim():"");
+const data=await response.json().catch(()=>({}));
+if(!response.ok||data.success!==true){
+throw new Error(data.error||data.message||"Checkout belum dapat diproses (HTTP "+response.status+").");
 }
-if(!values[0]){alert("ID pelanggan wajib diisi.");return;}
-for(let i=0;i<selectedSupplierFields.length;i++){
-if(selectedSupplierFields[i].required&&!values[i]){
-alert("Lengkapi "+(selectedSupplierFields[i].label||selectedSupplierFields[i].name||"data pelanggan")+".");return;
+const url=new URL(String(data.pay_url||""));
+if(url.protocol!=="https:")throw new Error("Tautan pembayaran dari provider tidak valid.");
+result.textContent="Invoice MYREL berhasil dibuat. Kode pesanan: "+String(data.order_code||"-")+" • Total: "+formatRupiah(data.total)+". Buka tautan pembayaran resmi di bawah ini.";
+const link=document.createElement("a");
+link.href=url.href;
+link.target="_blank";
+link.rel="noopener noreferrer";
+link.textContent="Buka Pembayaran";
+link.className="primary";
+link.style.display="inline-flex";
+link.style.marginTop="12px";
+link.style.padding="12px 18px";
+link.style.textDecoration="none";
+result.appendChild(document.createElement("br"));
+result.appendChild(link);
+button.textContent="Invoice Dibuat";
+}catch(error){
+result.textContent=error.message;
+button.textContent="Coba Lagi";
+}finally{
+button.disabled=false;
 }
-}
-const extras=[];
-selectedSupplierFields.forEach((field,index)=>{
-if(index>1&&values[index])extras.push((field.label||field.name||"Data "+(index+1))+": "+values[index]);
-});
-const product=selectedSupplierProduct;
-const price=Number(product.price)||0;
-const message=[
-"Halo MYREL STORE, saya ingin memesan:",
-"Produk: "+(product.name||"-"),
-"Kategori: "+(product.category_name||"-"),
-"SKU: "+(product.sku_code||"-"),
-"Harga katalog: "+formatRupiah(price),
-"ID / Tujuan: "+values[0],
-"Server / Zone: "+(values[1]||"-"),
-...extras,
-"",
-"Mohon konfirmasi stok, harga final, dan cara pembayaran. Terima kasih."
-].join("\n");
-const url="https://wa.me/6285196851431?text="+encodeURIComponent(message);
-window.open(url,"_blank","noopener,noreferrer");
 }
 function closeSupplierDetail(event){
 if(event&&event.target!==document.getElementById("catalogDetailBackdrop"))return;
