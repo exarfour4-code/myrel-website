@@ -576,13 +576,14 @@ footer strong{color:#d8b4fe;letter-spacing:.25em}
 <button class="home-category" type="button" onclick="openCatalogCategory('Aplikasi & Langganan')"><span>▶</span><strong>Langganan</strong><small>Aplikasi dan layanan digital</small></button>
 <button class="home-category" type="button" onclick="openCatalogCategory('Social')"><span>✦</span><strong>Produk Digital</strong><small>Produk digital lainnya</small></button>
 </div></div>
+
+<div class="section-heading"><div><span class="eyebrow">PILIHAN GAME</span><h2 class="section-title">Game Populer</h2></div><span class="section-note">Pilih game untuk melihat produk aktual</span></div>
+<input class="search" placeholder="Cari game..." oninput="filterGames(this.value,'homeGames')">
+<div class="games" id="homeGames"></div>
 <section class="home-featured" aria-labelledby="homeFeaturedTitle">
 <div class="section-heading"><div><span class="eyebrow">PRODUK DARI KATALOG</span><h2 class="section-title" id="homeFeaturedTitle">Pilihan Top Up</h2></div><span class="section-note">Harga katalog MYREL · diverifikasi ulang sebelum invoice</span></div>
 <div class="home-featured-grid" id="homeFeaturedProducts"><div class="home-featured-loading">Memuat produk dari katalog MYREL...</div></div>
 </section>
-<div class="section-heading"><div><span class="eyebrow">PILIHAN GAME</span><h2 class="section-title">Game Populer</h2></div><span class="section-note">Pilih game untuk melihat produk aktual</span></div>
-<input class="search" placeholder="Cari game..." oninput="filterGames(this.value,'homeGames')">
-<div class="games" id="homeGames"></div>
 <button class="primary" style="margin-top:22px" onclick="go('games')">Jelajahi Semua Produk</button>
 </section>
 
