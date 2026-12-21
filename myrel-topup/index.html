@@ -771,7 +771,7 @@ return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
 }
 
 function gameCard(game){
-return `<button class="game-card" onclick="openGame('${game.name}')">
+return `<button type="button" class="game-card" data-game-name="${escapeHTML(game.name)}">
 <div class="game-icon">
 <img src="${game.image.startsWith("http")?game.image:"./"+game.image}" alt="${game.name}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackGameImage(game.name)}'">
 </div>
@@ -781,8 +781,18 @@ return `<button class="game-card" onclick="openGame('${game.name}')">
 }
 
 function renderGames(){
-document.getElementById("homeGames").innerHTML=games.slice(0,4).map(gameCard).join("");
-document.getElementById("allGames").innerHTML=games.map(gameCard).join("");
+const home=document.getElementById("homeGames");
+const all=document.getElementById("allGames");
+home.innerHTML=games.slice(0,4).map(gameCard).join("");
+all.innerHTML=games.map(gameCard).join("");
+[home,all].forEach(container=>{
+container.addEventListener("click",event=>{
+const card=event.target.closest("button[data-game-name]");
+if(!card||!container.contains(card))return;
+event.preventDefault();
+openGame(card.dataset.gameName);
+});
+});
 }
 
 function filterGames(value,target){
@@ -810,8 +820,8 @@ function openGame(name){
   if(search)search.value=String(name||"");
   window.catalogTypeNameFilter="";
   document.querySelectorAll(".catalog-quickcat").forEach(button=>button.classList.toggle("active",button.dataset.cat==="Game"));
-  loadCatalog(true);
   go("games");
+  loadCatalog(true);
 }
 
 function openCatalogCategory(key){
