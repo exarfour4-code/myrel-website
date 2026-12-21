@@ -372,7 +372,8 @@ function supplierDetails(order){
   const mode=order.supplier_is_sandbox===true?'SANDBOX':order.supplier_is_sandbox===false?'LIVE':'Tidak diketahui';
   const updated=order.supplier_updated_at?new Date(order.supplier_updated_at).toLocaleString('id-ID'):'Belum tersedia';
   const responseData=order.supplier_response&&typeof order.supplier_response==='object'?order.supplier_response:{};
-  const issue=responseData.dispatch_issue||(responseData.final_webhook&&responseData.final_webhook.refund_review_required?{reason:'Supplier menyatakan transaksi gagal. Pembayaran pelanggan sudah tercatat; periksa dan proses refund melalui provider pembayaran.'}:null);
+  const supplierFailed=(responseData.dispatch_result&&responseData.dispatch_result.status==='failed')||(responseData.final_webhook&&responseData.final_webhook.status==='failed')||order.supplier_status==='failed';
+  const issue=responseData.dispatch_issue||(supplierFailed?{reason:'Supplier menyatakan transaksi gagal. Pembayaran pelanggan sudah tercatat; periksa dan proses refund melalui provider pembayaran.'}:null);
   const alertBox=issue?'<div style="margin-top:12px;padding:12px;border:1px solid #a94a76;border-radius:10px;background:#351629;color:#ffd9e6"><b>PERLU TINJAUAN / KEMUNGKINAN REFUND</b><br>'+escapeHTML(issue.reason||'Pengiriman supplier perlu diperiksa.')+'</div>':'';
   return '<div style="margin:12px 0 15px;padding:13px;border:1px solid #3b345c;border-radius:11px;background:#171329">'+
     '<div style="color:var(--light);font-weight:bold;font-size:13px;margin-bottom:10px">INFORMASI SUPPLIER • '+escapeHTML(order.supplier_name)+'</div>'+
