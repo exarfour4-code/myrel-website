@@ -448,7 +448,11 @@ async function runMeloPreflight(){
       "Saldo H2H: "+(Number.isFinite(balance)?rupiah(balance):"Tidak tersedia"),
       "Mode LIVE: "+(data.live_mode_enabled?"Aktif":"Belum aktif"),
       "Tombol checkout LIVE: "+(data.live_checkout_enabled?"DIBUKA":"TETAP DIKUNCI"),
-      "Kesiapan awal: "+(data.live_preflight_passed?"LULUS":"BELUM LULUS"),
+      "Kesiapan infrastruktur awal: "+(data.live_preflight_passed?"LULUS":"BELUM LULUS"),
+      "Bukti pembayaran LIVE: "+(data.paid_payment_evidence_count||0),
+      "Webhook pembayaran terproses: "+(data.processed_payment_webhook_count||0),
+      "Pengiriman LIVE sukses: "+(data.successful_live_fulfillment_count||0),
+      "Tes end-to-end LIVE: "+(data.end_to_end_live_verified?"TERBUKTI":"BELUM TERUJI"),
       "Melo webhook secret: "+(data.melo_webhook_secret_configured?"tersimpan":"BELUM ADA"),
       "URL webhook Melo: "+(data.supplier_webhook_registered?"sudah cocok":"BELUM TERPASANG / BERBEDA"),
       "Emy Cash API key: "+(data.emycash_api_key_configured?"tersimpan":"BELUM ADA"),
@@ -456,7 +460,7 @@ async function runMeloPreflight(){
       data.ip_whitelist_note||"",
       data.note||""
     ].filter(Boolean);
-    result.className="message "+(data.live_preflight_passed?"success":"error");
+    result.className="message "+(data.live_preflight_passed&&data.end_to_end_live_verified?"success":"error");
     result.textContent=lines.join("\n");
   }catch(error){
     result.className="message error";
