@@ -945,12 +945,21 @@ let selectedSupplierProduct=null;
 let selectedSupplierFields=[];
 let selectedSupplierCheckoutKey=null;
 let selectedSandboxRequestId=null;
+function newSupplierCheckoutKey(){
+if(window.crypto&&typeof window.crypto.randomUUID==="function")return window.crypto.randomUUID();
+const bytes=new Uint8Array(16);
+window.crypto.getRandomValues(bytes);
+bytes[6]=(bytes[6]&15)|64;
+bytes[8]=(bytes[8]&63)|128;
+const hex=Array.from(bytes,b=>b.toString(16).padStart(2,"0"));
+return hex.slice(0,4).join("")+"-"+hex.slice(4,6).join("")+"-"+hex.slice(6,8).join("")+"-"+hex.slice(8,10).join("")+"-"+hex.slice(10).join("");
+}
 
 function selectSupplierProduct(index){
 const product=supplierProducts[Number(index)];
 if(!product)return;
 selectedSupplierProduct=product;
-selectedSupplierCheckoutKey=crypto.randomUUID();
+selectedSupplierCheckoutKey=newSupplierCheckoutKey();
 selectedSupplierFields=[];
 selectedSandboxRequestId=null;
 document.getElementById("supplierDetailName").textContent=product.name||"Produk tanpa nama";
