@@ -845,10 +845,21 @@ document.getElementById("sumPrice").textContent=formatRupiah(selectedPackage[1])
 }
 
 function continueOrder(){
-alert("Paket pada kartu game populer masih harga contoh. Untuk menguji pesanan supplier, pilih SKU aktual di Katalog Produk Supplier.");
-go("games");
-const search=document.getElementById("catalogSearch");
-if(search)search.focus();
+if(!selectedGame||!selectedPackage){alert("Pilih nominal terlebih dahulu.");return;}
+const player=document.getElementById("playerId").value.trim();
+const server=document.getElementById("serverId").value.trim();
+if(!player){alert("Masukkan User ID / Player ID terlebih dahulu.");document.getElementById("playerId").focus();return;}
+const message=[
+"Halo MYREL STORE, saya ingin pesan top up:",
+"Game: "+selectedGame.name,
+"Nominal: "+selectedPackage[0],
+"ID Pemain: "+player,
+"Server / Zone ID: "+(server||"-"),
+"Harga referensi website: "+formatRupiah(selectedPackage[1]),
+"",
+"Mohon konfirmasi stok dan harga final sebelum saya melakukan pembayaran."
+].join("\n");
+window.open("https://wa.me/6285196851431?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
 }
 async function confirmOrder(){
 alert("Checkout demo dinonaktifkan. Gunakan Katalog Produk Supplier untuk simulasi SANDBOX.");
