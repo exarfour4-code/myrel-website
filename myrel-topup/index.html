@@ -771,7 +771,7 @@ return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
 }
 
 function gameCard(game){
-return `<button type="button" class="game-card" data-game-name="${escapeHTML(game.name)}">
+return `<button type="button" class="game-card" data-game-name="${escapeHTML(game.name)}" onclick="openGame(this.dataset.gameName)">
 <div class="game-icon">
 <img src="${game.image.startsWith("http")?game.image:"./"+game.image}" alt="${game.name}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackGameImage(game.name)}'">
 </div>
@@ -821,7 +821,6 @@ function openGame(name){
   window.catalogTypeNameFilter="";
   document.querySelectorAll(".catalog-quickcat").forEach(button=>button.classList.toggle("active",button.dataset.cat==="Game"));
   go("games");
-  loadCatalog(true);
 }
 
 function openCatalogCategory(key){
