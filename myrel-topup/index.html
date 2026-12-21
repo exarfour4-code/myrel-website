@@ -701,6 +701,7 @@ const CATALOG_FUNCTION_URL=SUPABASE_URL+"/functions/v1/melo_catalog";
 const PRODUCT_FORM_FUNCTION_URL=SUPABASE_URL+"/functions/v1/melo_product_form";
 const SANDBOX_CHECKOUT_FUNCTION_URL=SUPABASE_URL+"/functions/v1/melo_checkout_sandbox";
 const LIVE_CHECKOUT_FUNCTION_URL=SUPABASE_URL+"/functions/v1/melo_live_create_invoice";
+const LIVE_CHECKOUT_UI_ENABLED=false; // Buka hanya setelah whitelist, saldo, pembayaran, dan tes produksi lolos.
 const CATALOG_PAGE_SIZE=50;
 
 let catalogOffset=0;
@@ -1005,17 +1006,19 @@ return '<div class="supplier-form-field"><label for="'+id+'">'+label+(field.requ
 return '<div class="supplier-form-field"><label for="'+id+'">'+label+(field.required?" *":"")+'</label><input id="'+id+'" data-supplier-field-index="'+index+'" '+required+' maxlength="255" placeholder="'+placeholder+'"></div>';
 }).join("");
 }
-document.getElementById("supplierSandboxButton").disabled=false;
-document.getElementById("supplierSandboxButton").textContent="Lanjut ke Pembayaran";
+document.getElementById("supplierSandboxButton").disabled=!LIVE_CHECKOUT_UI_ENABLED;
+document.getElementById("supplierSandboxButton").textContent=LIVE_CHECKOUT_UI_ENABLED?"Lanjut ke Pembayaran":"Checkout LIVE belum dibuka";
 }catch(error){
 notice.textContent="Form gagal dimuat: "+error.message;
 fieldsEl.innerHTML='<div class="supplier-form-field"><label for="supplierField0">ID pelanggan *</label><input id="supplierField0" data-supplier-field-index="0" required maxlength="255" placeholder="Masukkan ID / User ID"></div><div class="supplier-form-field"><label for="supplierField1">Server / Zone ID (jika ada)</label><input id="supplierField1" data-supplier-field-index="1" maxlength="100" placeholder="Opsional"></div>';
 selectedSupplierFields=[];
-document.getElementById("supplierSandboxButton").disabled=false;
+document.getElementById("supplierSandboxButton").disabled=!LIVE_CHECKOUT_UI_ENABLED;
+document.getElementById("supplierSandboxButton").textContent=LIVE_CHECKOUT_UI_ENABLED?"Lanjut ke Pembayaran":"Checkout LIVE belum dibuka";
 }
 }
 
 async function runLiveCheckout(){
+if(!LIVE_CHECKOUT_UI_ENABLED){alert("Checkout LIVE MYREL belum dibuka. Jangan lakukan pembayaran di luar invoice resmi MYREL.");return;}
 if(!selectedSupplierProduct){alert("Pilih produk terlebih dahulu.");return;}
 if(!selectedSupplierFields.length){alert("Form pelanggan produk belum tersedia. Pesanan dihentikan.");return;}
 const formValues={};
