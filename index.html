@@ -1000,8 +1000,9 @@ if(event.key==="Escape")closeSupplierDetail();
 
 function catalogCategoryChanged(){
 const category=document.getElementById("catalogCategory").value;
+window.catalogTypeNameFilter="";
 const map={
-"Game":"Game","Airtime & Data (Pulsa & Data)":"", "Ewallet":"Ewallet",
+"Game":"Game","Airtime & Data (Pulsa & Data)":"Pulsa & Data", "Ewallet":"Ewallet",
 "Gift Card":"Gift Card","PLN":"PLN","Aplikasi & Langganan":"Aplikasi & Langganan","Social":"Social"
 };
 const key=map[category]||"";
@@ -1014,8 +1015,8 @@ const category=document.getElementById("catalogCategory");
 const search=document.getElementById("catalogSearch");
 const map={
 Game:{category:"Game",search:""},
-Pulsa:{category:"Airtime & Data (Pulsa & Data)",search:"Pulsa"},
-Data:{category:"Airtime & Data (Pulsa & Data)",search:"Data"},
+Pulsa:{category:"Airtime & Data (Pulsa & Data)",search:"",type_name:"Airtime"},
+Data:{category:"Airtime & Data (Pulsa & Data)",search:"",type_name:"Data Package"},
 Ewallet:{category:"Ewallet",search:""},
 "Gift Card":{category:"Gift Card",search:""},
 PLN:{category:"PLN",search:""},
@@ -1025,6 +1026,7 @@ Social:{category:"Social",search:""}
 const selected=map[key]||{category:"",search:""};
 category.value=selected.category;
 search.value=selected.search;
+window.catalogTypeNameFilter=selected.type_name||"";
 document.querySelectorAll(".catalog-quickcat").forEach(button=>button.classList.toggle("active",button.dataset.cat===key));
 loadCatalog(true);
 }
@@ -1091,6 +1093,7 @@ headers:{
 body:JSON.stringify({
 search,
 category,
+type_name:window.catalogTypeNameFilter||"",
 limit:CATALOG_PAGE_SIZE,
 offset:catalogOffset
 })
