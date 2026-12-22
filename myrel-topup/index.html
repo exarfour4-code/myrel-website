@@ -1011,6 +1011,66 @@ button.secondary,.secondary{border:1px solid #e1e4e9!important;background:#fff!i
 }
 @media(max-width:390px){.payment-method-grid{grid-template-columns:1fr!important}.banner-copy{max-width:78%!important}}
 
+
+/* MYREL TOTAL REDESIGN — storefront visual system */
+:root{--bg:#080611;--panel:#120d20;--purple:#9b5cff;--light:#d8baff;--text:#f7f3ff;--muted:#aaa0bd;--line:#302044;--accent:#c08cff}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:radial-gradient(ellipse at 50% -18%,#3b1760 0,transparent 42%),linear-gradient(180deg,#090611,#080611 65%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{height:76px;padding:0 max(18px,calc((100% - 1240px)/2));background:#0b0715ed;border-bottom:1px solid #4a2c68;box-shadow:0 8px 32px #0005;backdrop-filter:blur(18px)}
+.myrel-logo{width:46px;height:46px;filter:drop-shadow(0 0 13px #a64cff66)}
+.brand-wordmark{font-size:21px;letter-spacing:.2em;font-weight:950}.brand-sub{font-size:8px;letter-spacing:.25em;color:#c69bff}
+nav{gap:clamp(12px,2vw,27px)}nav a{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#c9bdd8;transition:.2s}nav a:hover{color:#e2caff}
+main{max-width:1240px;padding:34px 22px 76px}
+.myrel-banner-carousel{border:1px solid #58347c;border-radius:25px;overflow:hidden;background:#10091c;box-shadow:0 24px 70px #0006}
+.myrel-banner-slide{min-height:390px;background:radial-gradient(ellipse at 78% 45%,#7135a855,transparent 42%),linear-gradient(115deg,#1c1030,#0e0918 65%);padding:clamp(28px,5vw,68px)}
+.banner-copy{max-width:600px}.banner-kicker,.eyebrow{color:#c99cff;font-weight:900;letter-spacing:.18em;font-size:10px}
+.banner-copy h1{font-size:clamp(42px,6.5vw,76px);line-height:.98;letter-spacing:-.045em}.banner-copy h1 em{color:#c18aff}
+.banner-copy p{color:#c1b4d1;line-height:1.75;font-size:15px;max-width:490px}
+.banner-actions button,.primary{border:0!important;border-radius:12px!important;background:linear-gradient(110deg,#e2caff,#a65aff 65%,#7932d8)!important;color:#180b27!important;font-weight:900!important;box-shadow:0 10px 30px #8c43e744!important;transition:transform .2s,filter .2s}
+.banner-actions button:hover,.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.banner-art{opacity:.94}.gallery-card{border:1px solid #d5aaff66!important;border-radius:19px!important;box-shadow:0 22px 55px #0009!important}
+.trust-card{border:1px solid #563476;border-radius:17px;background:linear-gradient(105deg,#1b102a,#100a19);padding:19px 22px;margin:22px 0 42px}
+.trust-icon{background:#422064;color:#e2caff;border-radius:13px}
+.trust-copy strong{color:#e6d4ff;letter-spacing:.1em}.trust-copy p{color:#b7a9c7}
+.section-title{font-size:clamp(24px,3vw,34px);letter-spacing:-.035em;color:#f8f3ff}
+.section-heading{margin:30px 0 18px}.section-note,.catalog-intro,.catalog-meta{color:#aa9cba}
+.home-category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.home-category{min-height:118px!important;padding:17px!important;border:1px solid #38254b!important;border-radius:16px!important;background:linear-gradient(145deg,#1b1228,#100a19)!important;color:#f8f2ff!important;box-shadow:none!important;display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:left;transition:.2s}
+.home-category:hover{border-color:#a96bff!important;transform:translateY(-3px)}
+.home-category>span{font-size:24px}.home-category strong{font-size:14px}.home-category small{font-size:11px;color:#a99bb8}
+.games{grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px}
+.game-card{border:1px solid #39264d!important;border-radius:16px!important;background:linear-gradient(145deg,#1b1228,#100a19)!important;padding:14px!important;color:#f7f2ff!important;box-shadow:none!important}
+.game-card:hover{border-color:#b77aff!important;transform:translateY(-3px);box-shadow:0 15px 34px #0007!important}
+.game-icon{border-radius:12px!important;background:#28183a!important}
+.catalog-quickcats{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.catalog-quickcat{border:1px solid #4a3261!important;background:#160e22!important;color:#d5c6e4!important;border-radius:12px!important;padding:10px 14px!important;font-size:12px!important;font-weight:800}
+.catalog-quickcat.active,.catalog-quickcat:hover{border-color:#b77aff!important;background:#321b4a!important;color:#f2e5ff!important}
+.catalog-tools{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px}
+.search,.field input,.supplier-form-field input,.supplier-form-field select{background:#120c1c!important;border:1px solid #49315d!important;color:#fff!important;border-radius:12px!important;min-height:46px}
+.search:focus,.field input:focus,.supplier-form-field input:focus{border-color:#bd85ff!important;box-shadow:0 0 0 3px #a65aff24!important}
+.catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.catalog-item{border:1px solid #39264d!important;border-radius:15px!important;background:linear-gradient(145deg,#1b1228,#100a19)!important;padding:17px!important}
+.catalog-item:hover{border-color:#a96bff!important}
+.catalog-price,.catalog-item .catalog-price{color:#d4aaff!important}
+.catalog-detail-backdrop{backdrop-filter:blur(9px);background:#05030bdc!important}
+.catalog-detail{background:#130d20!important;border:1px solid #71459a!important;border-radius:22px!important;box-shadow:0 25px 90px #000b!important;color:#f8f2ff}
+.catalog-detail-close,.secondary,.back{background:#1d132b!important;border:1px solid #563a70!important;color:#e6d6f7!important;border-radius:11px!important}
+.supplier-form-field input,.supplier-form-field select{width:100%}
+.payment-group{background:#171020!important;border:1px solid #3e2a52!important;border-radius:15px!important;padding:14px!important}
+.payment-group h3{color:#d6b2ff!important}
+.payment-method-card{background:#1b1325!important;border:1px solid #49345e!important;border-radius:13px!important;color:#f6f0ff!important;box-shadow:none!important}
+.payment-method-card.selected{background:#2b1940!important;border:2px solid #b77aff!important}
+.payment-method-copy strong{color:#fff!important}.payment-method-copy small{color:#b2a5c0!important}
+.payment-availability-note,.notice{background:#26172f!important;border:1px solid #62427b!important;color:#dfc9f5!important;border-radius:12px!important}
+.checkout-step{border-color:#49345e!important}.checkout-step>span{background:#8c4bdd!important;color:#fff!important}
+.summary,.content-box,.supplier-live-result{background:#160f22!important;border:1px solid #49345e!important;border-radius:16px!important;color:#e9def5!important}
+.status{background:#49351b!important;color:#ffd58a!important}
+footer{background:#090611!important;border-top:1px solid #3a2650!important;color:#a99bb8!important}
+footer>strong{color:#d9b7ff!important;letter-spacing:.25em}
+.footer-links a{color:#c5b4d7!important}
+@media(max-width:760px){header{height:auto;min-height:68px;padding:8px 14px}.brand-wordmark{font-size:17px}.myrel-logo{width:39px;height:39px}nav{gap:10px}nav a{font-size:9px}.myrel-banner-slide{min-height:360px;padding:28px 20px}.banner-copy h1{font-size:clamp(39px,10vw,56px)}.home-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-tools{grid-template-columns:1fr}.games{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:20px 14px 48px}}
+@media(max-width:420px){nav{gap:7px}nav a{font-size:8px}.catalog-grid{grid-template-columns:1fr}.home-category{min-height:105px!important;padding:13px!important}}
+
 </style>
 </head>
 
