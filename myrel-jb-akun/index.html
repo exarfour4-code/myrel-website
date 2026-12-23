@@ -75,6 +75,41 @@ footer strong{color:var(--navy);letter-spacing:.2em}
 .float-chat{position:fixed;right:18px;bottom:18px;z-index:12;border-radius:999px;padding:14px 18px;background:#123b63;color:#fff;font-weight:900;box-shadow:0 10px 28px #10294b45;font-size:12px}
 @media(max-width:720px){.nav{padding:11px 14px}.brand{font-size:14px}nav{gap:12px}nav a{font-size:9px}.mark{width:36px;height:36px}.wrap{padding:18px 14px 55px}.hero{padding:29px 21px;min-height:345px}.hero h1{font-size:43px}.tools{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.steps{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.art{height:125px}.card-body{padding:11px}.card h3{font-size:13px}.price{font-size:16px}.card-actions{grid-template-columns:1fr}.card-actions .btn.detail{display:none}.contact-panel{align-items:flex-start;flex-direction:column}.float-chat{right:12px;bottom:12px}}
 @media(max-width:390px){nav{gap:8px}nav a{letter-spacing:0}.grid{grid-template-columns:1fr}}
+
+/* MYREL JB comic-marketplace visual refresh */
+header{background:#071a36f5;border-bottom:1px solid #ffffff1c;color:#fff}
+.nav{max-width:1440px;padding:10px 24px}
+.brand{color:#fff;letter-spacing:.06em}
+.brand small{color:#ff9a35}
+nav a{color:#e5efff}
+nav a:hover{color:#ffad55}
+.wrap{max-width:1440px;padding-top:22px}
+.hero{border-radius:20px;min-height:390px;padding:clamp(28px,5vw,66px);background:linear-gradient(90deg,#071a36 0%,#0b2e59eF 47%,#0b2e5980 100%),url("./myrel-jb-banner.svg");background-size:cover;background-position:center right;border:1px solid #ffffff20;box-shadow:0 20px 50px #071a3630}
+.hero:before{right:7%;top:8%;width:310px;height:310px;border:2px dashed #ffffff35;box-shadow:0 0 0 24px #ffffff0b,0 0 0 55px #ffffff08}
+.hero:after{content:"JB";right:5%;bottom:-24%;font-style:italic;color:#ffffff12}
+.eyebrow{color:#ffb66d}
+.hero h1{max-width:690px;font-size:clamp(40px,6vw,76px);text-transform:uppercase;text-shadow:0 5px 0 #06162a}
+.hero h1 em{color:#ff9a35;text-shadow:0 3px 0 #7b3b0e}
+.hero p{font-size:15px;color:#e2edfb;max-width:590px}
+.btn{border-radius:10px;background:linear-gradient(110deg,#ffc36d,#ff7a1f);color:#071a36}
+.btn.alt{background:#ffffff14;color:white;border:1px solid #ffffff70}
+.notice{border-radius:12px}
+.game-strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:9px;margin:20px 0 32px}
+.game-chip{min-height:70px;padding:10px 7px;border-radius:13px;background:#fff;border:1px solid #d9e4f2;box-shadow:0 7px 18px #0d2b4d10;display:flex;align-items:center;justify-content:center;gap:7px;text-align:center;color:#142b49;font-weight:900;font-size:11px}
+.game-chip b{font-size:21px}
+.section-head h2{color:#0c2b50}
+.card{border-radius:16px;border:1px solid #d8e3f0;box-shadow:0 8px 20px #0c2b5012}
+.card h3{color:#0c2b50}
+.art{background:linear-gradient(135deg,#dbeaff,#a9c9ed)}
+.tag{background:#eaf3ff;color:#174a83}
+.price{color:#ef781e}
+.steps .step{border-radius:15px}
+.contact-panel{background:linear-gradient(110deg,#fff,#eef5ff);border-radius:17px}
+footer{background:#071a36;color:#c8d7e9;border-top:4px solid #ff922f}
+footer strong{color:#fff}
+.float-chat{background:#0d3763;border:2px solid #ffffff30}
+@media(max-width:850px){.game-strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.nav{padding:9px 12px}nav{gap:9px}.hero{min-height:360px;background-position:58% center}.hero h1{font-size:42px}.game-strip{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.game-chip{font-size:9px;min-height:60px}.game-chip b{font-size:17px}}
 </style>
 </head>
 <body>
@@ -85,11 +120,14 @@ footer strong{color:var(--navy);letter-spacing:.2em}
 </div></header>
 <main class="wrap">
 <section class="hero">
-<span class="eyebrow">MYREL JB / ACCOUNT STORE</span>
-<h1>Cari akun game <em>incaranmu.</em></h1>
-<p>Lihat foto dan informasi listing akun game MYREL. Tekan tombol pesan pada akun yang kamu pilih untuk langsung membuka WhatsApp MYREL dengan detail pesanan yang sudah disiapkan.</p>
-<div class="actions"><a class="btn" href="#katalog">Lihat Katalog</a><a class="btn alt" href="https://wa.me/6285196851431?text=Halo%20MYREL%20JB%2C%20saya%20ingin%20bertanya%20tentang%20akun%20game." target="_blank" rel="noopener noreferrer">Hubungi Admin</a></div>
+<span class="eyebrow">👑 MYREL JB • GAME ACCOUNT MARKETPLACE</span>
+<h1>Marketplace <em>akun game</em> pilihanmu!</h1>
+<p>Temukan akun game favorit dengan tampilan katalog yang jelas. Pilih listing, cek foto dan detailnya, lalu lanjutkan pemesanan langsung melalui WhatsApp MYREL JB.</p>
+<div class="actions"><a class="btn" href="#katalog">⚡ Lihat Akun Sekarang</a><a class="btn alt" href="https://wa.me/6285196851431?text=Halo%20MYREL%20JB%2C%20saya%20ingin%20bertanya%20tentang%20akun%20game." target="_blank" rel="noopener noreferrer">🟢 Chat Admin</a></div>
 </section>
+<div class="game-strip" aria-label="Game tersedia">
+<div class="game-chip"><b>⚔️</b>Honor of Kings</div><div class="game-chip"><b>🔥</b>Free Fire</div><div class="game-chip"><b>💎</b>Genshin Impact</div><div class="game-chip"><b>▣</b>Roblox</div><div class="game-chip"><b>🎯</b>PUBG Mobile</div><div class="game-chip"><b>🛡️</b>Mobile Legends</div><div class="game-chip"><b>⚡</b>Valorant</div><div class="game-chip"><b>🎮</b>Call of Duty</div>
+</div>
 <div class="notice"><b>Catatan transaksi:</b> MYREL JB saat ini melayani pemesanan melalui WhatsApp. Website belum menerima pembayaran otomatis dan tidak menyediakan escrow/Rekber. Pastikan detail akun, bukti kepemilikan, dan aturan transfer dari penerbit game sudah diperiksa sebelum membayar. Jangan pernah membagikan OTP atau kata sandi.</div>
 <section id="katalog">
 <div class="section-head"><div><span class="eyebrow">PILIH AKUN</span><h2>Katalog akun game</h2></div><span class="muted" id="count">Menghubungkan katalog…</span></div>
