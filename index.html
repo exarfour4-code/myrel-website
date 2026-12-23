@@ -40,67 +40,6 @@ footer{border-top:1px solid #15304d;background:#04070c;padding:26px 22px;color:#
 .ticker-banner-copy b{font:800 10px "Space Grotesk";color:#e6f4ff;white-space:nowrap}
 .ticker-banner em{font-style:normal;margin-left:auto;padding:4px 5px;border:1px solid #2b6495;border-radius:5px;color:#84caff;font-size:7px;font-weight:1000}
 @media(max-width:640px){.ticker{padding:7px 0}.ticker-banner{width:174px;height:57px;gap:7px}.ticker-banner img{width:38px;height:38px}.ticker-banner-copy small{font-size:6px}.ticker-banner-copy b{font-size:9px}.ticker-banner em{font-size:6px}}
-
-/* MYREL Codashop-inspired storefront refresh */
-:root{--bg:#07111e;--panel:#101e30;--panel2:#14243a;--line:#203a57;--line2:#294969;--blue:#1688ff;--cyan:#58c5ff;--white:#f5f9ff;--muted:#a8bbcf}
-body{background-color:#07111e;background-image:radial-gradient(ellipse at 82% 0%,#164d8128,transparent 40%),linear-gradient(135deg,#0c1a2a 0%,#07111e 48%,#091522 100%)}
-header{background:#07111ef5;border-bottom:1px solid #203b59}
-.nav{max-width:1280px;height:68px}
-.brand-mark{background:linear-gradient(145deg,#1688ff,#0755bb);box-shadow:0 5px 18px #1688ff40}
-.brand-name{font:900 19px "Space Grotesk";letter-spacing:-.045em;color:#f5faff}
-.nav-links a{font-size:12px;font-weight:800;color:#c0d1e3}
-main{max-width:1280px;padding:25px 24px 70px}
-.shop-hero{min-height:310px;display:grid;grid-template-columns:1.15fr .85fr;overflow:hidden;position:relative;border:1px solid #28517a;border-radius:18px;background:linear-gradient(105deg,#102b49 0%,#0b1e34 56%,#102c4b 100%);box-shadow:0 18px 50px #0005}
-.shop-hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#07111e22,transparent 60%),repeating-linear-gradient(135deg,transparent 0 34px,#ffffff06 35px 36px)}
-.shop-hero-copy{position:relative;z-index:2;padding:38px 42px;display:flex;flex-direction:column;justify-content:center}
-.shop-eyebrow{font-size:10px;font-weight:900;letter-spacing:.16em;color:#8ccfff;display:flex;align-items:center;gap:9px}
-.shop-eyebrow span{width:7px;height:7px;border-radius:50%;background:#4fc3ff;box-shadow:0 0 14px #4fc3ff}
-.shop-hero h1{font:900 clamp(36px,5vw,57px)/1.03 "Space Grotesk";letter-spacing:-.06em;margin:15px 0 12px;color:#fff}
-.shop-hero h1 em{font-style:normal;color:#54baff}
-.shop-hero p{max-width:500px;margin:0;color:#b5cbe0;font-size:13px;line-height:1.75}
-.shop-hero-actions{display:flex;gap:9px;margin-top:20px;flex-wrap:wrap}
-.shop-trust{display:flex;gap:17px;flex-wrap:wrap;margin-top:22px;color:#9cb8d3;font-size:9px;font-weight:700}
-.shop-hero-art{position:relative;min-height:280px;overflow:hidden}
-.art-glow{position:absolute;width:260px;height:260px;border-radius:50%;right:13%;top:4%;background:radial-gradient(circle,#178cff88 0%,#1267b944 38%,transparent 70%);filter:blur(8px)}
-.art-orbit{position:absolute;border:1px solid #60c3ff66;border-radius:50%;transform:rotate(-24deg)}
-.orbit-a{width:340px;height:155px;right:4%;top:23%;box-shadow:0 0 0 14px #148cff12,0 0 0 29px #148cff0a}
-.orbit-b{width:245px;height:110px;right:17%;top:34%;border-color:#b1e6ff55}
-.art-controller{position:absolute;right:27%;top:20%;width:150px;height:150px;border-radius:36px;display:grid;place-items:center;font-size:86px;color:#dff5ff;background:linear-gradient(145deg,#268fe9,#0c4d91);box-shadow:0 22px 55px #0008,inset 0 1px 1px #ffffff88;transform:rotate(-12deg)}
-.art-chip{position:absolute;z-index:2;padding:8px 13px;border:1px solid #8bd6ff66;border-radius:9px;background:#071b31d9;color:#bfeaff;font:900 10px "Space Grotesk";letter-spacing:.16em;box-shadow:0 8px 22px #0005}
-.chip-one{top:18%;right:9%}.chip-two{bottom:19%;right:14%}
-.art-caption{position:absolute;bottom:10%;left:7%;font:700 10px "Space Grotesk";letter-spacing:.22em;color:#a7d8ff;line-height:1.6}.art-caption b{font-size:15px;color:#fff}
-.section-head{margin:32px 0 15px;align-items:end}
-.section-head h2{font:800 clamp(21px,3vw,27px) "Space Grotesk";letter-spacing:-.04em}
-.section-head p{font-size:12px;color:#9db1c6}
-.promo-shell{border-radius:15px;background:#0c1a2a;border-color:#203d5b;padding:10px}
-.promo-slide{min-height:215px}
-.promo-controls{padding:8px 9px 2px}
-.trust-grid{margin:16px 0 32px}
-.trust-card{background:#0d1c2d;border:1px solid #1c3855;border-radius:12px}
-#catalog{scroll-margin-top:90px}
-.category-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.category-card{min-height:155px;padding:17px 18px;border-radius:14px;background:linear-gradient(145deg,#10233a,#0a1726);border:1px solid #294969;box-shadow:0 8px 24px #0003;transition:transform .18s,border-color .18s,background .18s}
-.category-card:hover,.category-card.active{transform:translateY(-3px);border-color:#4ab5ff;background:linear-gradient(145deg,#153455,#0b1c30)}
-.category-card.featured{grid-column:span 1;min-height:155px}
-.category-symbol{background:#123a62;color:#83ceff;border:1px solid #2c72aa;border-radius:11px}
-.category-card b{font-size:14px;color:#f3f8ff}
-.category-card small{font-size:11px;color:#9fb5cb;line-height:1.5}
-.category-badge{color:#6ebfff;font-size:8px}
-.catalog-panel{margin-top:16px;border-radius:15px;background:#0b1929;border-color:#244361}
-.brand-card,.package-card{border:1px solid #254563;background:#102239;border-radius:12px;overflow:hidden}
-.brand-card:hover,.package-card:hover{border-color:#42adff;transform:translateY(-2px);box-shadow:0 12px 25px #0005}
-.brand-art{background:#0a1726}
-.brand-info b,.package-card b{color:#f0f7ff}
-.brand-info small,.package-type{color:#9db5cc}
-.package-price{color:#63c2ff}
-.package-action{color:#8fd5ff}
-.feature-bento{margin-top:35px}
-.feature-card,.steps article{border-radius:14px}
-.modal{background:#0c1a2a;border:1px solid #2a4a68}
-.modal input,.modal select{background:#071321;color:#f1f7ff}
-@media(max-width:800px){main{padding:16px 14px 48px}.shop-hero{grid-template-columns:1fr .55fr;min-height:280px}.shop-hero-copy{padding:26px 23px}.shop-hero-art{min-height:260px}.art-controller{right:20%;top:25%;width:112px;height:112px;font-size:65px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.shop-hero{grid-template-columns:1fr;min-height:0}.shop-hero-copy{padding:26px 20px 18px}.shop-hero h1{font-size:39px}.shop-hero p{font-size:12px}.shop-trust{gap:8px 12px;font-size:8px}.shop-hero-art{min-height:150px}.art-glow{width:170px;height:170px;right:22%;top:-20%}.orbit-a{width:240px;height:105px;right:7%;top:18%}.orbit-b{width:175px;height:75px;right:22%;top:28%}.art-controller{width:85px;height:85px;font-size:48px;right:34%;top:10%;border-radius:22px}.art-caption{left:5%;bottom:8%;font-size:8px}.art-caption b{font-size:11px}.chip-one{top:8%;right:8%}.chip-two{bottom:12%;right:10%}.category-grid{gap:8px}.category-card,.category-card.featured{min-height:142px;padding:13px}.category-card b{font-size:12px}.category-card small{font-size:9px}.section-head{margin-top:25px}}
-
 </style>
 </head>
 <body>
@@ -114,21 +53,23 @@ main{max-width:1280px;padding:25px 24px 70px}
   <nav class="nav-links"><a href="#catalog">KATALOG</a><a href="#howto">CARA ORDER</a><a href="#" id="trackTop">LACAK PESANAN</a></nav>
   <div class="nav-actions"><button class="nav-btn" id="trackTopBtn">CEK ORDER ↗</button><a class="btn-primary" href="#catalog">MULAI TOP UP</a></div>
  </div>
-
+ <div class="ticker" aria-label="MYREL Store featured banners"><div class="ticker-track"><a class="ticker-banner" href="#catalog" aria-label="FREE FIRE MAX"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6f/51/c6/6f51c6f7-219c-94ee-3eb2-5bb4af6d1376/AppIcon-1718739580-1x_U007emarketing-0-7-0-85-220-0.png/1200x630wa.png" alt="" loading="lazy" onerror="this.remove()"><span class="ticker-banner-copy"><small>FREE FIRE MAX</small><b>DIAMOND DROP</b></span><em>GAME</em></a><a class="ticker-banner" href="#catalog" aria-label="MOBILE LEGENDS"><img src="https://is4-ssl.mzstatic.com/image/thumb/Purple126/v4/47/80/c3/4780c384-2b37-f9be-8a36-5831e40f0194/AppIcon-1x_U007emarketing-0-6-0-85-220.png/1200x630wa.png" alt="" loading="lazy" onerror="this.remove()"><span class="ticker-banner-copy"><small>MOBILE LEGENDS</small><b>5V5 READY</b></span><em>GAME</em></a><a class="ticker-banner" href="#catalog" aria-label="GENSHIN IMPACT"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d3/f5/2a/d3f52a60-8dd5-e433-226a-5468f9bcfd0f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1200x630wa.png" alt="" loading="lazy" onerror="this.remove()"><span class="ticker-banner-copy"><small>GENSHIN IMPACT</small><b>GENESIS CRYSTAL</b></span><em>GAME</em></a><a class="ticker-banner" href="#catalog" aria-label="PULSA & DATA"><img src="https://digipaysatu.kemenkeu.go.id/hotlink/digipay-assets/produk/2022/810461-paket-data-all-operator-wilkerstat.png" alt="" loading="lazy" onerror="this.remove()"><span class="ticker-banner-copy"><small>PULSA & DATA</small><b>STAY CONNECTED</b></span><em>TELCO</em></a><a class="ticker-banner" href="#catalog" aria-label="STEAM WALLET"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/3f/18/22/3f1822f2-40a1-5fc7-e4ea-f1e18b2d3cfe/AppIcon-1x_U007emarketing-0-7-0-85-220.png/1200x630wa.png" alt="" loading="lazy" onerror="this.remove()"><span class="ticker-banner-copy"><small>STEAM WALLET</small><b>DIGITAL VOUCHER</b></span><em>VOUCHER</em></a><a class="ticker-banner" href="#catalog" aria-label="E-WALLET"><img src="" alt="" loading="lazy" onerror="this.remove()"><span class="ticker-banner-copy"><small>E-WALLET</small><b>TOP UP DIGITAL</b></span><em>WALLET</em></a><a class="ticker-banner" href="#catalog" aria-label="FREE FIRE MAX"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6f/51/c6/6f51c6f7-219c-94ee-3eb2-5bb4af6d1376/AppIcon-1718739580-1x_U007emarketing-0-7-0-85-220-0.png/1200x630wa.png" alt="" loading="lazy" onerror="this.remove()"><span class="ticker-banner-copy"><small>FREE FIRE MAX</small><b>DIAMOND DROP</b></span><em>GAME</em></a><a class="ticker-banner" href="#catalog" aria-label="MOBILE LEGENDS"><img src="https://is4-ssl.mzstatic.com/image/thumb/Purple126/v4/47/80/c3/4780c384-2b37-f9be-8a36-5831e40f0194/AppIcon-1x_U007emarketing-0-6-0-85-220.png/1200x630wa.png" alt="" loading="lazy" onerror="this.remove()"><span class="ticker-banner-copy"><small>MOBILE LEGENDS</small><b>5V5 READY</b></span><em>GAME</em></a><a class="ticker-banner" href="#catalog" aria-label="GENSHIN IMPACT"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d3/f5/2a/d3f52a60-8dd5-e433-226a-5468f9bcfd0f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1200x630wa.png" alt="" loading="lazy" onerror="this.remove()"><span class="ticker-banner-copy"><small>GENSHIN IMPACT</small><b>GENESIS CRYSTAL</b></span><em>GAME</em></a><a class="ticker-banner" href="#catalog" aria-label="PULSA & DATA"><img src="https://digipaysatu.kemenkeu.go.id/hotlink/digipay-assets/produk/2022/810461-paket-data-all-operator-wilkerstat.png" alt="" loading="lazy" onerror="this.remove()"><span class="ticker-banner-copy"><small>PULSA & DATA</small><b>STAY CONNECTED</b></span><em>TELCO</em></a><a class="ticker-banner" href="#catalog" aria-label="STEAM WALLET"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/3f/18/22/3f1822f2-40a1-5fc7-e4ea-f1e18b2d3cfe/AppIcon-1x_U007emarketing-0-7-0-85-220.png/1200x630wa.png" alt="" loading="lazy" onerror="this.remove()"><span class="ticker-banner-copy"><small>STEAM WALLET</small><b>DIGITAL VOUCHER</b></span><em>VOUCHER</em></a><a class="ticker-banner" href="#catalog" aria-label="E-WALLET"><img src="" alt="" loading="lazy" onerror="this.remove()"><span class="ticker-banner-copy"><small>E-WALLET</small><b>TOP UP DIGITAL</b></span><em>WALLET</em></a></div></div>
 </header>
 <main>
- <section class="shop-hero">
-  <div class="shop-hero-copy">
-   <div class="shop-eyebrow"><span></span> MYREL STORE · TOP UP & DIGITAL</div>
-   <h1>Top up game<br><em>jadi lebih mudah.</em></h1>
-   <p>Pilih game favorit, masukkan data akun, pilih nominal, lalu selesaikan pesanan dalam satu alur.</p>
-   <div class="shop-hero-actions"><a class="btn-primary" href="#catalog">Mulai top up <b>→</b></a><button class="btn-ghost" id="trackHero">Lacak pesanan</button></div>
-   <div class="shop-trust"><span>✓ Katalog supplier</span><span>✓ Harga ditampilkan sebelum order</span><span>✓ Lacak pesanan</span></div>
+ <section class="bento-hero">
+  <div class="hero-main">
+   <div class="eyebrow">MYREL STORE / DIGITAL GOODS PLATFORM</div>
+   <h1>ALL YOUR<br><em>DIGITAL NEEDS.</em></h1>
+   <p>Satu tempat untuk top up game, isi pulsa, paket data, voucher, dan produk digital lainnya. Pilih kategori, pilih brand, lalu cek paket yang tersedia.</p>
+   <div class="hero-cta"><a class="btn-primary" href="#catalog">JELAJAHI KATALOG ↗</a><button class="btn-ghost" id="trackHero">LACAK PESANAN</button></div>
   </div>
-  <div class="shop-hero-art" aria-hidden="true"><div class="art-glow"></div><div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div><div class="art-chip chip-one">MYREL</div><div class="art-chip chip-two">TOP UP</div><div class="art-controller">✦</div><div class="art-caption">PLAY<br><b>WITHOUT LIMITS</b></div></div>
+  <div class="hero-side">
+   <div class="side-tile"><div class="side-number">01</div><div class="side-title">PILIH PRODUK</div><div class="side-copy">Kategori dan brand dipisahkan agar pencarian lebih jelas.</div></div>
+   <div class="side-tile"><div class="side-number">02</div><div class="side-title">CEK DETAIL</div><div class="side-copy">Harga dan data tujuan ditampilkan sebelum pembayaran.</div></div>
+  </div>
  </section>
 
- <section class="section-head"><div><div class="kicker">PROMO MYREL</div><h2>Promo & pilihan terbaru</h2><p>Temukan produk digital favorit dari katalog MYREL.</p></div><div class="section-side-note">AUTO SLIDE · 5 PROMO PANELS</div></section>
+ <section class="section-head"><div><div class="kicker">MYREL SPOTLIGHT</div><h2>Latest drops & promotions</h2><p>Banner pilihan MYREL. Geser sendiri atau tunggu carousel berpindah otomatis.</p></div><div class="section-side-note">AUTO SLIDE · 5 PROMO PANELS</div></section>
  <section class="promo-shell" aria-label="Banner promosi MYREL">
   <div class="promo-viewport"><div class="promo-track" id="promoTrack">
    <article class="promo-slide"><div class="promo-copy"><div class="promo-kicker">GAME TOP UP / FEATURED</div><h3>LEVEL UP.<br>PLAY MORE.</h3><p>Pilih diamond, coins, credits, dan item game favorit dari katalog supplier.</p><span class="promo-chip">GAME CATALOG • MYREL</span></div><div class="promo-visual"><span class="promo-orbit"></span><span class="promo-art-fallback">GAME</span><img alt="Genshin Impact App Store artwork" data-promo-img="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d3/f5/2a/d3f52a60-8dd5-e433-226a-5468f9bcfd0f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1200x630wa.png"></div></article>
@@ -148,7 +89,7 @@ main{max-width:1280px;padding:25px 24px 70px}
  </section>
 
  <section id="catalog">
-  <div class="section-head"><div><div class="kicker">KATALOG PRODUK</div><h2>Mau top up apa hari ini?</h2><p>Pilih kategori untuk melihat game, operator, dan produk digital yang tersedia.</p></div><div class="section-side-note">PILIH KATEGORI</div></div>
+  <div class="section-head"><div><div class="kicker">EXPLORE MYREL</div><h2>Choose your category</h2><p>Klik salah satu kategori. Brand ditampilkan lebih dulu; daftar nominal baru muncul setelah brand dipilih.</p></div><div class="section-side-note">BENTO CATALOG / RESPONSIVE GRID</div></div>
   <div class="category-grid" id="categoryGrid">
    <button class="category-card featured" data-category="Game"><div class="category-top"><span class="category-symbol">GG</span><span class="category-arrow">↗</span></div><b>Game Top Up</b><small>Diamond, UC, VP, Robux, coins, credits, dan banyak lagi.</small><span class="category-badge">GAME CREDIT</span></button>
    <button class="category-card" data-category="Pulsa"><div class="category-top"><span class="category-symbol">01</span><span class="category-arrow">↗</span></div><b>Pulsa</b><small>Isi pulsa untuk operator yang tersedia.</small><span class="category-badge">AIRTIME</span></button>
@@ -176,16 +117,16 @@ main{max-width:1280px;padding:25px 24px 70px}
  </section>
 
  <section class="feature-bento">
-  <article class="feature-card blue"><div class="eyebrow">MYREL PAYMENT STATUS</div><h3>Pembayaran resmi sedang disiapkan.</h3><p>MYREL belum menerima pembayaran otomatis dari GoPay Merchant. Jangan transfer sebelum halaman menampilkan tagihan resmi dan kode pesanan yang valid.</p></article>
+  <article class="feature-card blue"><div class="eyebrow">MYREL PAYMENT STATUS</div><h3>Checkout QRIS masih dikunci.</h3><p>MYREL belum menerima pembayaran otomatis dari GoPay Merchant. Jangan transfer sebelum halaman menampilkan tagihan resmi dan kode pesanan yang valid.</p></article>
   <article class="feature-card dark"><div class="eyebrow">ORDER CONTROL</div><h3>Setiap tahap harus jelas.</h3><p>Website akan menampilkan status pesanan melalui kode order. Konfirmasi pembayaran hanya boleh dilakukan setelah transaksi benar-benar terlihat di riwayat merchant.</p></article>
  </section>
 
  <section id="howto">
-  <div class="section-head"><div><div class="kicker">HOW MYREL WORKS</div><h2>Cara belanja di MYREL</h2><p>Ikuti langkah sederhana untuk membuat pesanan.</p></div></div>
+  <div class="section-head"><div><div class="kicker">HOW MYREL WORKS</div><h2>Order flow</h2><p>Alur penggunaan katalog MYREL.</p></div></div>
   <div class="steps">
-   <article><span class="step-num">01</span><strong>Pilih kategori & produk</strong><p>Pilih game atau layanan digital yang ingin dibeli.</p></article>
-   <article><span class="step-num">02</span><strong>Pilih nominal & isi data</strong><p>Pilih nominal, lalu isi User ID atau data tujuan yang diminta.</p></article>
-   <article><span class="step-num">03</span><strong>Bayar & lacak</strong><p>Selesaikan pembayaran melalui metode resmi yang tersedia, lalu lacak status pesanan.</p></article>
+   <article><span class="step-num">01</span><strong>Pilih kategori & brand</strong><p>Masuk ke game, pulsa, data, voucher, e-wallet, atau kategori lainnya.</p></article>
+   <article><span class="step-num">02</span><strong>Pilih paket & isi data</strong><p>Paket dan form tujuan dimuat dari katalog supplier yang aktif.</p></article>
+   <article><span class="step-num">03</span><strong>Pembayaran & lacak</strong><p>Checkout akan dibuka setelah koneksi pembayaran resmi tersedia dan diuji.</p></article>
   </div>
  </section>
 </main>
