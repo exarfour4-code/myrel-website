@@ -565,13 +565,50 @@ body{background:linear-gradient(135deg,#f47b20 0%,#ff9b35 48%,#ffc06b 100%);back
 }
 @media(max-width:390px){.visual-wall{grid-template-rows:150px 130px 130px}.visual-wall-card{border-radius:14px}}
 
+
+/* MYREL STORE — expanded black header strip and banner-style brand */
+.header-ribbon{height:32px;overflow:hidden;background:#030711;border-bottom:1px solid #283a58;color:#c9d7ec}
+.ribbon-inner{height:100%;display:flex;align-items:center;gap:13px;font-size:8px;font-weight:950;letter-spacing:.18em;white-space:nowrap}
+.ribbon-mark{color:#9d75ff;font-size:12px;text-shadow:0 0 12px #9d75ff}
+.ribbon-inner>span:nth-of-type(1){color:#fff}
+.ribbon-inner>i{width:3px;height:3px;border-radius:50%;background:#6f7d97;box-shadow:0 0 7px #8b78ff}
+.ribbon-live{display:flex;align-items:center;gap:6px;color:#a9f3c5!important}
+.ribbon-live b{width:6px;height:6px;border-radius:50%;background:#53e28b;box-shadow:0 0 9px #53e28b}
+.ribbon-side{margin-left:auto;color:#9a8bca!important}
+.site-header{background:linear-gradient(110deg,#050a15f7,#09172df5 58%,#10112af5)}
+.site-header:before{content:"";position:absolute;inset:32px 0 auto;height:1px;background:linear-gradient(90deg,transparent,#8b6bff70,#46b7ff55,transparent);pointer-events:none}
+.navbar{position:relative}
+.brand-banner{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:12px;width:245px;min-width:245px;height:54px;padding:0 13px;border:1px solid #9c8aff77;border-radius:10px;overflow:hidden;background:linear-gradient(100deg,#050812d9,#101b35c9),url("https://img.evetech.co.za/repository/ez/gaming-desk-setup-guide-maximizing-space-in-south--banner.webp") center 48%/cover;box-shadow:inset 0 0 24px #6d4bff22,0 6px 20px #0005}
+.brand-banner:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(110deg,#050812f2 0%,#10132dd9 56%,#24104b77 100%)}
+.brand-banner:after{content:"";position:absolute;z-index:-1;right:-16px;top:-34px;width:90px;height:110px;border:1px solid #9b80ff77;transform:rotate(35deg);box-shadow:0 0 0 8px #9b80ff12,0 0 25px #8b5cff55}
+.brand-banner-copy{display:block;position:relative;z-index:1}
+.brand-banner-copy b{display:block;color:#fff;font-size:18px;font-weight:1000;letter-spacing:.12em;line-height:1;text-shadow:0 2px 10px #000}
+.brand-banner-copy small{display:block;margin-top:5px;color:#bcaaff;font-size:7px;font-weight:900;letter-spacing:.2em}
+.brand-banner-tag{position:relative;z-index:1;padding:5px 6px;border:1px solid #b6a4ff88;border-radius:5px;background:#170e35bb;color:#e6dcff;font-size:6px;font-weight:1000;letter-spacing:.12em;white-space:nowrap}
+.nav-links a{position:relative;padding:10px 0}
+.nav-links a:after{content:"";position:absolute;left:50%;right:50%;bottom:2px;height:2px;border-radius:3px;background:linear-gradient(90deg,#8d6bff,#52baff);transition:.22s}
+.nav-links a:hover:after{left:0;right:0}
+.nav-cta{border:1px solid #ffcb8b55;box-shadow:0 0 0 3px #ff9b3510,0 7px 18px #0005}
+@media(max-width:760px){
+ .header-ribbon{height:27px}
+ .ribbon-inner{gap:9px;font-size:7px;letter-spacing:.12em}
+ .ribbon-side{display:none}
+ .brand-banner{width:205px;min-width:205px;height:48px;padding:0 10px}
+ .brand-banner-copy b{font-size:15px}
+ .brand-banner-copy small{font-size:6px}
+ .brand-banner-tag{font-size:5px;padding:4px}
+ .nav-links{top:65px}
+}
+@media(max-width:390px){.brand-banner{width:184px;min-width:184px}.brand-banner-tag{display:none}.ribbon-inner{font-size:6px}}
+
 </style>
 </head>
 <body>
 <div class="topline"></div>
 <header class="site-header">
+ <div class="header-ribbon"><div class="container ribbon-inner"><span class="ribbon-mark">◆</span><span>MYREL STORE</span><i></i><span>GAME TOP-UP & DIGITAL GOODS</span><i></i><span class="ribbon-live"><b></b> ONLINE</span><span class="ribbon-side">PLAY MORE. LEVEL UP.</span></div></div>
  <div class="container navbar">
-  <a class="brand" href="#home"><img src="./myrel-jb-mark.svg?v=13" alt="Logo MYREL JB"><span class="brand-name">MYREL<small>JB / GAME ACCOUNTS</small></span></a>
+  <a class="brand brand-banner" href="#home" aria-label="MYREL STORE"><span class="brand-banner-copy"><b>MYREL STORE</b><small>YOUR GAMING DESTINATION</small></span><span class="brand-banner-tag">OFFICIAL STORE</span></a>
   <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
    <a href="#home">Beranda</a><a href="#kategori">Game</a><a href="#katalog">Katalog Akun</a><a href="#keunggulan">Tentang</a><a href="#kontak">Bantuan</a>
   </nav>
