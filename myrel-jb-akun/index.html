@@ -761,6 +761,27 @@ html{scroll-padding-top:96px}
 }
 @media(prefers-reduced-motion:reduce){.hero-art img,.game-banner img,.visual-wall-card img{transition:none!important}}
 
+
+/* IMAGE REFRESH — unique Free Fire scenes + Google-sourced trust artwork */
+.assurance-poster{padding-right:20px}
+.assurance-art{position:absolute;z-index:0;right:0;top:0;width:48%;height:100%;object-fit:contain;object-position:center;opacity:.92;pointer-events:none;filter:drop-shadow(0 12px 20px #0005)}
+.assurance-one .assurance-art{width:46%;right:0;mix-blend-mode:screen}
+.assurance-two .assurance-art{width:48%;right:-2%;mix-blend-mode:screen}
+.assurance-three .assurance-art{width:46%;right:0;object-fit:cover;object-position:center;opacity:.82;mask-image:linear-gradient(90deg,transparent 0%,#000 25%)}
+.assurance-copy{width:65%;max-width:270px}
+.assurance-copy a{position:relative;z-index:3}
+@media(max-width:760px){
+ .assurance-art{width:43%;right:-2%}
+ .assurance-copy{width:70%}
+ .assurance-three .assurance-art{width:44%}
+}
+@media(max-width:520px){
+ .assurance-grid{grid-template-columns:1fr}
+ .assurance-poster{min-height:158px}
+ .assurance-copy{width:66%}
+ .assurance-art{width:43%}
+}
+
 </style>
 </head>
 <body>
@@ -790,7 +811,7 @@ html{scroll-padding-top:96px}
     </div>
     <div class="hero-art" aria-label="Visual game dari halaman Google Play">
      <div class="hero-visual-main">
-      <img src="https://staticg.sportskeeda.com/editor/2023/05/e40ef-16855483420222-1920.jpg" alt="Artwork Free Fire dari halaman Google Play" fetchpriority="high" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >
+      <img src="https://freefiremobile-a.akamaihd.net/common/OB26/storebannersallregions/EN/1000x563-2.jpg" alt="Artwork Free Fire dari halaman Google Play" fetchpriority="high" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >
       <span class="hero-visual-caption"><b>FREE FIRE</b><small>BATTLE ROYALE</small></span>
      </div>
      <div class="hero-visual-mini">
@@ -813,15 +834,18 @@ html{scroll-padding-top:96px}
   <div class="assurance-heading"><span>MYREL BUYER CONFIDENCE</span><h2>Belanja akun dengan lebih yakin.</h2><p>Kenali detailnya, tanyakan yang belum jelas, dan konfirmasi dengan admin sebelum deal.</p></div>
   <div class="assurance-grid">
    <article class="assurance-poster assurance-one">
-    <div class="assurance-copy"><small>MYREL TRUST GUIDE / 01</small><b>UTAMAKAN<br>KEJELASAN.</b><span>Informasi akun dibaca dan ditanyakan sebelum transaksi.</span></div>
-<i>01 / TRUST</i>
+    <img class="assurance-art" src="https://app15.kashx.company/static/img/login_hero_new.png?v=1777718332" alt="Ilustrasi perisai keamanan digital" loading="lazy" onerror="this.remove()">
+    <div class="assurance-copy"><small>MYREL TRUST GUIDE / 01</small><b>UTAMAKAN<br>KEJELASAN.</b><span>Baca informasi listing dan tanyakan hal yang belum jelas sebelum transaksi.</span></div>
+<i>01 / CLARITY</i>
    </article>
    <article class="assurance-poster assurance-two">
-    <div class="assurance-copy"><small>MYREL BUYER GUIDE / 02</small><b>CEK DETAIL<br>SEBELUM DEAL.</b><span>Periksa foto dan spesifikasi listing. Minta penjelasan jika ada yang kurang.</span></div>
+    <img class="assurance-art" src="https://www.battlepay.com/_next/image?q=75&url=%2F_next%2Fstatic%2Fmedia%2Fcommitment-shield.b98a9022.png&w=1080" alt="Ilustrasi perisai dan proteksi digital" loading="lazy" onerror="this.remove()">
+    <div class="assurance-copy"><small>MYREL BUYER GUIDE / 02</small><b>CEK DETAIL<br>SEBELUM DEAL.</b><span>Periksa foto, spesifikasi, dan bukti kepemilikan akun bersama admin.</span></div>
 <i>02 / CHECK</i>
    </article>
    <article class="assurance-poster assurance-three">
-    <div class="assurance-copy"><small>MYREL SUPPORT / 03</small><b>ADMIN SIAP<br>DIHUBUNGI.</b><span>Hubungi admin MYREL JB untuk bertanya dan mengonfirmasi informasi akun.</span><a href="https://wa.me/6285196851431" target="_blank" rel="noopener noreferrer">CHAT ADMIN ↗</div></div>
+    <img class="assurance-art" src="https://invokegamingstudio.com/images/sliderImg_1.png" alt="Ilustrasi layanan bantuan gaming" loading="lazy" onerror="this.remove()">
+    <div class="assurance-copy"><small>MYREL SUPPORT / 03</small><b>ADMIN SIAP<br>DIHUBUNGI.</b><span>Hubungi admin MYREL JB untuk bertanya dan mengonfirmasi informasi akun.</span><a href="https://wa.me/6285196851431" target="_blank" rel="noopener noreferrer">CHAT ADMIN ↗</a></div>
 <i>03 / SUPPORT</i>
    </article>
   </div>
@@ -861,10 +885,10 @@ html{scroll-padding-top:96px}
  <section class="container section banner-rail-section" id="game-banners">
   <div class="section-head"><div><span class="section-kicker">GAMING BANNER COLLECTION</span><h2>Masuk ke arena game</h2><p>Lebih banyak artwork Free Fire dan Mobile Legends. Geser deretan banner untuk melihat koleksi lainnya.</p></div><span class="text-link">SWIPE / SCROLL ↔</span></div>
   <div class="banner-rail" aria-label="Banner game yang dapat digeser">
-   <div class="game-banner"><img src="https://prod.assets.earlygamecdn.com/images/Free-Fire-Codes_2025-11-20-093139_akqi.jpg?transform=Banner+Webp" alt="Wallpaper Free Fire dari situs Garena" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>FREE FIRE / OFFICIAL WALLPAPER</small><strong>FIGHT. SURVIVE. BOOYAH.</strong><em>FREE FIRE</em></span></div>
-   <div class="game-banner"><img src="https://wallpapercat.com/w/full/6/3/c/1868470-1080x1920-samsung-full-hd-garena-free-fire-wallpaper-photo.jpg" alt="Artwork wallpaper Free Fire Garena" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>FREE FIRE / GAR​ENA ARTWORK</small><strong>DROP INTO THE BATTLE</strong><em>FREE FIRE ARTWORK</em></span></div>
-   <div class="game-banner"><img src="https://androidplay-files.s3.amazonaws.com/2021/07/Screenshot_1.jpg" alt="Free Fire character lineup artwork" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>FREE FIRE / CHARACTER LINEUP</small><strong>BUILD YOUR SQUAD</strong><em>FREE FIRE ARTWORK</em></span></div>
-   <div class="game-banner"><img src="https://s2-ge.glbimg.com/6AwXhqKQFerYRShEf1bcnjXiulE%3D/1920x0/filters%3Aformat%28jpeg%29/https%3A/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2021/8/D/qKfir5RNGkJ9oX8tWg6Q/free-fire-divulgacao-garena.jpg" alt="Artwork karakter Free Fire berwarna neon" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>FREE FIRE / NEON COLLECTION</small><strong>STYLE YOUR BATTLE</strong><em>GAME ARTWORK</em></span></div>
+   <div class="game-banner"><img src="https://images.hindustantimes.com/tech/img/2023/09/25/1600x900/FSBQdE1UYAI31IA_1651799976574_1695603424446.png" alt="Wallpaper Free Fire dari situs Garena" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>FREE FIRE / OFFICIAL WALLPAPER</small><strong>FIGHT. SURVIVE. BOOYAH.</strong><em>FREE FIRE</em></span></div>
+   <div class="game-banner"><img src="https://images.moneycontrol.com/static-mcnews/2025/02/20250209043807_c56254229276f9649b87bebbdec141a4.jpg?height=431&impolicy=website&width=770" alt="Artwork wallpaper Free Fire Garena" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>FREE FIRE / GAR​ENA ARTWORK</small><strong>DROP INTO THE BATTLE</strong><em>FREE FIRE ARTWORK</em></span></div>
+   <div class="game-banner"><img src="https://staticg.sportskeeda.com/editor/2022/03/f6657-16466340947184-1920.jpg" alt="Free Fire character lineup artwork" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>FREE FIRE / CHARACTER LINEUP</small><strong>BUILD YOUR SQUAD</strong><em>FREE FIRE ARTWORK</em></span></div>
+   <div class="game-banner"><img src="https://assets.thehansindia.com/h-upload/2024/12/20/1508143-garena-free-fire-max-redeem-codes-today-december-20-2024-thompson-cyber-claws-booyah-day-evo-ump-2170-tokens-and-more.webp" alt="Artwork karakter Free Fire berwarna neon" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>FREE FIRE / NEON COLLECTION</small><strong>STYLE YOUR BATTLE</strong><em>GAME ARTWORK</em></span></div>
    <div class="game-banner"><img src="https://i.pinimg.com/736x/12/e0/97/12e09769fb0b908ae3d961fd48051031.jpg" alt="Mobile Legends Bang Bang hero ensemble artwork" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>MOBILE LEGENDS / HEROES</small><strong>CHOOSE YOUR HERO</strong><em>MOBILE LEGENDS</em></span></div>
    <div class="game-banner"><img src="https://arabhardware.net/storage/uploads/2024-02/65bf817e23e4b.mobile-legends-bang-bang-logo-fight-2ia0z1qrfbimzsgi.jpgmain65bf817e323c4.webp" alt="Mobile Legends artwork tema api dan es" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>MOBILE LEGENDS / ELEMENTAL CLASH</small><strong>LEGENDS NEVER FALL</strong><em>MOBILE LEGENDS ARTWORK</em></span></div>
    <div class="game-banner"><img src="https://miro.medium.com/1%2Ax7bohuKsdaMqJh-Amm9F2w.jpeg" alt="Mobile Legends hero artwork" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>MOBILE LEGENDS / HERO COLLECTION</small><strong>TEAM UP. TAKE OVER.</strong><em>MOBILE LEGENDS</em></span></div>
