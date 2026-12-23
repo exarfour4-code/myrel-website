@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#091d3b">
-<meta name="build-version" content="myrel-jb-20261223-v3">
+<meta name="build-version" content="myrel-jb-comic-redesign-v4">
 <meta name="description" content="MYREL JB — marketplace akun game. Jelajahi katalog akun dan hubungi admin melalui WhatsApp.">
-<link rel="icon" type="image/svg+xml" href="./myrel-jb-mark.svg?v=3">
+<link rel="icon" type="image/svg+xml" href="./myrel-jb-mark.svg?v=4">
 <title>MYREL JB — Marketplace Akun Game</title>
 <style>
 :root{color-scheme:light;--navy:#091d3b;--navy2:#123e70;--blue:#2870b5;--orange:#ff902e;--orange2:#ffb65e;--ink:#152b48;--muted:#6f7f94;--paper:#f3f6fb;--line:#dce5f0;--white:#fff;--shadow:0 14px 35px #09234412}
@@ -274,6 +274,65 @@ body{background:radial-gradient(ellipse at 8% 5%,#e2ecf8 0,transparent 30%),radi
 @media(max-width:390px){.category-grid{grid-template-columns:1fr}.category{min-height:180px}.category-art{width:112px;height:112px}.product-grid{grid-template-columns:1fr}.product-image{height:190px}.trust-item small{font-size:7px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+/* MYREL JB COMIC MARKETPLACE REDESIGN v4 */
+.hero{position:relative;min-height:390px;border-radius:8px;clip-path:polygon(0 2%,2% 0,98% 0,100% 3%,100% 96%,98% 100%,1% 100%,0 97%);background:#071a38}
+.hero-inner{position:relative;display:block;min-height:390px;padding:48px 50px}
+.hero-copy-wrap{position:relative;z-index:4;width:min(55%,620px);padding:10px 0}
+.hero h1{font-size:clamp(42px,5.4vw,72px);line-height:.98;text-shadow:4px 5px 0 #06142d,0 10px 28px #0009}
+.hero h1 em{color:#ff9a32}
+.hero-copy{color:#f0f5ff;font-weight:650;text-shadow:0 2px 8px #001}
+.hero-art{position:absolute;z-index:1;inset:0;min-height:0;display:block;pointer-events:none}
+.hero-art img{width:100%;height:100%;max-width:none;object-fit:cover;border:0;border-radius:0;box-shadow:none;transform:none}
+.hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#06152ef2 0%,#071a38d9 34%,#071a3820 69%,transparent 100%);pointer-events:none}
+.art-sticker{top:auto;right:25px;bottom:22px;z-index:3;border:2px solid #071a38;border-radius:3px;transform:rotate(-4deg);font-size:12px}
+.floating-chip{display:none}
+.hero-proof{color:#fff}
+.hero-proof b{color:#ffb35c}
+.trust-strip{margin:0 14px;border-radius:0 0 12px 12px;border-top:3px solid #ff922e;box-shadow:0 12px 30px #0b23421c}
+.trust-icon{border-radius:7px;background:#fff0df}
+.section-head h2{font-weight:1000;text-transform:uppercase;letter-spacing:-.035em}
+.section-kicker{display:inline-block;padding:8px 14px;background:#081b39;color:#fff;border-radius:3px;transform:skew(-8deg);letter-spacing:.12em}
+.category-grid{max-width:none;gap:16px}
+.category{min-height:185px;border:3px solid #fff;border-radius:8px;box-shadow:0 9px 0 #d9e2ee,0 14px 24px #071a3822}
+.category:before{background:linear-gradient(120deg,#071a38,#164c87)}
+.category[data-game="Free Fire"]:before{background:radial-gradient(circle at 80% 50%,#ff9d3b 0,transparent 40%),linear-gradient(120deg,#101a2c,#8a3a1d)}
+.category[data-game="Mobile Legends"]:before{background:radial-gradient(circle at 80% 50%,#6bbcff 0,transparent 40%),linear-gradient(120deg,#061a3b,#1c5596)}
+.category-art{right:24px;width:145px;height:145px;border:2px solid #ffffff90;border-radius:10px;background:#ffffff19}
+.category-name{font-size:clamp(22px,3vw,34px);font-style:italic;text-shadow:3px 3px #06152c}
+.category-sub{color:#ffd18e}
+.catalog-panel{border:2px solid #d5dfed;border-radius:12px;box-shadow:0 8px 0 #dce4ef}
+.product-grid{gap:13px}
+.product-card{border:2px solid #d8e2ef;border-radius:10px;box-shadow:0 5px 0 #dce5f0;overflow:hidden}
+.product-card:hover{transform:translateY(-5px) rotate(-.3deg);box-shadow:0 9px 0 #ffb15d}
+.product-image{height:174px;background:linear-gradient(135deg,#071b3a,#2b68a2)}
+.product-image:before{border-color:#ffffff70}
+.product-image .initials{color:#fff;text-shadow:2px 2px #071a38}
+.product-info{padding:13px}
+.product-info h3{font-weight:950}
+.product-price{color:#e76d1d}
+.product-actions .btn{border-radius:7px;background:linear-gradient(110deg,#0a2145,#102f59);color:#fff;box-shadow:none}
+.btn-soft{border-radius:7px}
+.why-card{border:3px solid #fff;border-radius:9px;box-shadow:0 8px 0 #d9e3ef}
+.feature,.how-card,.faq{border:2px solid #dce5ef;border-radius:9px;box-shadow:0 5px 0 #e1e8f1}
+.contact-banner{border:3px solid #fff;border-radius:9px;background:linear-gradient(110deg,#ff922e 0 8%,#071a38 8% 100%);box-shadow:0 9px 0 #d9e3ef}
+.contact-banner .btn{border-radius:7px}
+.site-footer{border-top:5px solid #ff922e}
+.float-chat{border-radius:8px;background:#ff922e;color:#071a38;border:2px solid #fff}
+.float-chat b{color:#071a38}
+@media(max-width:760px){
+ .hero{min-height:0}
+ .hero-inner{min-height:0;padding:28px 22px}
+ .hero-copy-wrap{width:min(100%,520px);padding:8px 0 14px}
+ .hero h1{font-size:clamp(38px,10vw,56px)}
+ .hero-art img{height:100%;min-height:100%;object-fit:cover;object-position:60% center}
+ .hero-art:after{background:linear-gradient(90deg,#06152ef5 0%,#071a38e8 52%,#071a3860 100%)}
+ .art-sticker{display:none}
+ .category{min-height:160px}
+ .category-art{width:112px;height:112px;right:12px}
+ .category-name{font-size:19px}
+}
+
 </style>
 </head>
 <body>
@@ -294,17 +353,13 @@ body{background:radial-gradient(ellipse at 8% 5%,#e2ecf8 0,transparent 30%),radi
   <div class="hero">
    <div class="hero-inner">
     <div class="hero-copy-wrap">
-     <span class="eyebrow">YOUR GAME. YOUR NEXT LEVEL.</span>
-     <h1>Temukan akun game <em>impianmu.</em></h1>
-     <p class="hero-copy">Jelajahi pilihan akun game di MYREL JB. Lihat foto dan informasi listing, lalu hubungi admin untuk mengecek ketersediaan dan detail sebelum transaksi.</p>
-     <div class="hero-actions"><a class="btn" href="#katalog">⚡ JELAJAHI AKUN</a><a class="btn-outline" href="#cara-beli">CARA PEMBELIAN</a></div>
-     <div class="hero-proof"><span><b>✦</b> Pilihan akun game</span><span><b>◉</b> Detail via admin</span><span><b>↗</b> Order WhatsApp</span></div>
+     <span class="eyebrow">WELCOME TO MYREL JB</span>
+     <h1>TOP UP & JUAL AKUN GAME <em>TERPERCAYA!</em></h1>
+     <p class="hero-copy">Temukan akun Free Fire dan Mobile Legends favoritmu. Lihat koleksi, cek detail, lalu pesan langsung melalui WhatsApp MYREL JB.</p>
+     <div class="hero-actions"><a class="btn" href="#katalog">⚡ ORDER SEKARANG →</a><a class="btn-outline" href="#kategori">PILIH GAME</a></div>
+     <div class="hero-proof"><span><b>⚡</b> Proses cepat</span><span><b>◈</b> Informasi jelas</span><span><b>☏</b> Admin responsif</span></div>
     </div>
-    <div class="hero-art">
-     <span class="art-sticker">GAME ACCOUNT MARKET</span>
-     <img src="./myrel-jb-banner.svg?v=3" alt="Ilustrasi kartu akun game MYREL JB">
-     <div class="floating-chip">PILIH • TANYAKAN • KONFIRMASI<strong>MYREL JB STORE</strong></div>
-    </div>
+    <div class="hero-art"><img src="./myrel-jb-comic-banner.svg?v=1" alt="Ilustrasi original karakter game MYREL JB"><span class="art-sticker">GAME LEBIH SERU BERSAMA MYREL JB!</span></div>
    </div>
   </div>
   <div class="trust-strip">
