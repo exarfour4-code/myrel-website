@@ -53,8 +53,7 @@ body.catalog-open .brand-card{border-radius:15px}
 body.catalog-open .brand-info{padding:13px}
 body.catalog-open .brand-info b{font-size:12px}
 body.catalog-open .package-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-body.catalog-open.product-page .brand-stage{display:none!important}
-body.catalog-open.brand-page .product-stage{display:none!important}
+body.catalog-open.product-list-page .brand-stage{display:none!important}
 @media(max-width:900px){body.catalog-open .brand-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:640px){body.catalog-open main{padding:8px 12px 35px}body.catalog-open .catalog-panel{padding-top:5px}body.catalog-open .brand-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}body.catalog-open .brand-art{height:120px}body.catalog-open .package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body.catalog-open .stage-toolbar{gap:9px}}
 </style>
@@ -339,7 +338,7 @@ async function openCategory(name,card){
  }
 }
 function openBrand(brand){
- document.body.classList.add("brand-page");document.body.classList.remove("product-page");
+ document.body.classList.add("product-list-page");
  activeBrand=brand;activeType=CATEGORIES[activeCategory].type||"";
  allProducts=[];visibleProducts=[];listOffset=0;hasMore=false;
  $("brandStage").hidden=true;$("productStage").hidden=false;
@@ -414,7 +413,6 @@ async function loadProducts(reset){
  }finally{loading=false;}
 }
 function openProduct(product){
- document.body.classList.add("product-page");
  selectedProduct=product;
  productFields=[];
  $("modalProductName").textContent=product.name||"Produk digital";
@@ -461,13 +459,14 @@ document.querySelectorAll("[data-close]").forEach(function(button){button.addEve
 document.querySelectorAll(".overlay").forEach(function(overlay){overlay.addEventListener("click",function(event){if(event.target===overlay)closeModal(overlay.id);});});
 $("backCategories").addEventListener("click",resetCatalog);
 $("backBrands").addEventListener("click",function(){
- document.body.classList.remove("product-page");
+ document.body.classList.remove("product-list-page");
  $("productStage").hidden=true;$("brandStage").hidden=false;activeBrand=null;activeType=CATEGORIES[activeCategory].type||"";
  window.scrollTo({top:0,behavior:"smooth"});
 });
 $("productSearch").addEventListener("input",function(){renderPackages();});
 $("loadMore").addEventListener("click",function(){loadProducts(false);});
 categoryCards();
+document.querySelectorAll(".category-symbol img").forEach(function(img){img.onerror=function(){const label=img.alt||"MYREL";const fallback=document.createElement("span");fallback.textContent=label.replace(/^Logo /,"").slice(0,3).toUpperCase();fallback.style.cssText="font:900 13px Space Grotesk;color:#8ed3ff;letter-spacing:.04em";img.replaceWith(fallback);};});
 
 function initPromo(){
  const track=$("promoTrack");const slides=Array.from(track.children);const dots=$("promoDots");
