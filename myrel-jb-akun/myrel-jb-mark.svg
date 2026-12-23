@@ -1,7 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">MYREL JB</title><desc id="d">Monogram M putih dan oranye pada bidang navy.</desc>
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1d5b98"/><stop offset="1" stop-color="#0b1f3a"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd08b"/><stop offset="1" stop-color="#ff7923"/></linearGradient></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+<title id="title">MYREL JB — M Mark</title><desc id="desc">Monogram M geometris berwarna putih dan oranye di atas latar navy.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#174f83"/><stop offset=".55" stop-color="#0b2b50"/><stop offset="1" stop-color="#07172e"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#dceafa"/><stop offset="1" stop-color="#91b8df"/></linearGradient>
+ <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd18a"/><stop offset="1" stop-color="#ff8129"/></linearGradient>
+</defs>
 <rect x="3" y="3" width="122" height="122" rx="29" fill="url(#bg)"/>
-<path d="M25 91V36h16l23 29 23-29h16v55H86V62L64 88 42 62v29z" fill="#fff"/>
-<path d="M85 36h18v18H85z" fill="url(#accent)"/><path d="M25 98h78" stroke="#ff9b43" stroke-width="5" stroke-linecap="round" opacity=".95"/>
+<path d="M17 95V32h21l26 31 26-31h21v63H89V62L64 91 39 62v33z" fill="url(#metal)"/>
+<path d="M80 32h31L83 66H65z" fill="url(#orange)"/>
+<path d="M17 103h94" stroke="url(#orange)" stroke-width="5" stroke-linecap="round"/>
+<path d="M17 20h22" stroke="#fff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round"/>
 </svg>
