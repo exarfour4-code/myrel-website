@@ -270,7 +270,7 @@ function esc(value){return String(value??"").replace(/[&<>\"']/g,function(c){ret
 function initials(game){return String(game||"GAME").split(/\s+/).map(x=>x[0]).join("").slice(0,3).toUpperCase()}
 function imageMarkup(a){
  if(a.image_url){
-  return '<div class="product-image"><img src="'+esc(a.image_url)+'" alt="Foto '+esc(a.title)+'" loading="lazy" onerror="this.remove();this.parentElement.insertAdjacentHTML(\\'afterbegin\\',\\'<span class=&quot;initials&quot;>'+esc(initials(a.game))+'</span>\\')"><span class="image-label">MYREL / ACCOUNT</span></div>';
+  return '<div class="product-image"><img src="'+esc(a.image_url)+'" alt="Foto '+esc(a.title)+'" loading="lazy" onerror="this.remove();this.parentElement.insertAdjacentHTML(\'afterbegin\',\'<span class=&quot;initials&quot;>'+esc(initials(a.game))+'</span>\')"><span class="image-label">MYREL / ACCOUNT</span></div>';
  }
  return '<div class="product-image"><span class="initials">'+esc(initials(a.game))+'</span><span class="image-label">MYREL / ACCOUNT</span></div>';
 }
