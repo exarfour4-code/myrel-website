@@ -442,6 +442,8 @@ body{background:radial-gradient(ellipse at 8% 5%,#e2ecf8 0,transparent 30%),radi
 @media(max-width:760px){.spotlight-grid{grid-template-columns:1fr}.spotlight-card,.spotlight-card:first-child{min-height:230px}.spotlight-label{left:18px;bottom:18px}.spotlight-label strong{font-size:27px}}
 
 
+.image-unavailable{background-color:#0a1c35!important}
+.image-unavailable:after{opacity:.92}
 /* MYREL JB GAMING BANNER RAIL */
 .banner-rail-section{padding-top:58px}
 .banner-rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,43%);gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:4px 3px 18px;scrollbar-width:thin;scrollbar-color:#9bb4d0 transparent}
@@ -621,8 +623,10 @@ body{background:linear-gradient(135deg,#f47b20 0%,#ff9b35 48%,#ffc06b 100%);back
 .assurance-copy b{display:block;color:#fff;font-size:clamp(18px,2vw,25px);font-weight:1000;line-height:1.02;letter-spacing:-.035em}
 .assurance-copy span{display:block;margin-top:10px;color:#d4e0f0;font-size:9px;line-height:1.65}
 .assurance-copy a{display:inline-flex;margin-top:12px;padding:7px 10px;border:1px solid #d7c7ff88;border-radius:7px;background:#ffffff12;color:#fff;font-size:8px;font-weight:950;letter-spacing:.1em}
-.assurance-poster img{position:absolute;right:9px;top:50%;width:39%;height:80%;object-fit:contain;transform:translateY(-50%);mix-blend-mode:screen;opacity:.9;filter:drop-shadow(0 8px 18px #0008);transition:transform .35s}
-.assurance-poster:hover img{transform:translateY(-50%) scale(1.08) rotate(-5deg)}
+.assurance-poster:before{background:radial-gradient(circle at 84% 42%,#8b69ff38,transparent 42%),linear-gradient(115deg,transparent 35%,#ffffff08)}
+.assurance-poster:after{right:-28px;top:-40px;width:190px;height:190px;border:2px solid #a9bfff36;box-shadow:0 0 0 18px #ffffff08,0 0 0 42px #ffffff05}
+.assurance-poster:nth-child(2):after{border-color:#55d9f455}
+.assurance-poster:nth-child(3):after{border-color:#c69cff55}
 .assurance-poster>i{position:absolute;right:13px;bottom:12px;color:#b7c6dd99;font-size:7px;font-style:normal;font-weight:900;letter-spacing:.15em}
 .assurance-footnote{margin:12px 2px 0;color:#77889c;font-size:9px;line-height:1.6}
 @media(max-width:760px){.assurance-section{padding-top:29px}.assurance-grid{grid-template-columns:1fr}.assurance-poster{min-height:164px;padding:18px}.assurance-copy{width:70%}.assurance-poster img{width:36%;height:82%}}
@@ -656,11 +660,11 @@ body{background:linear-gradient(135deg,#f47b20 0%,#ff9b35 48%,#ffc06b 100%);back
     </div>
     <div class="hero-art" aria-label="Visual game dari halaman Google Play">
      <div class="hero-visual-main">
-      <img src="https://cdn.wallpapersafari.com/1/56/qWMLNd.jpg" alt="Artwork Free Fire dari halaman Google Play" fetchpriority="high">
+      <img src="https://cdn.wallpapersafari.com/1/56/qWMLNd.jpg" alt="Artwork Free Fire dari halaman Google Play" fetchpriority="high" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >
       <span class="hero-visual-caption"><b>FREE FIRE</b><small>BATTLE ROYALE</small></span>
      </div>
      <div class="hero-visual-mini">
-      <img src="https://www.diez.hn/binrepository/1200x675/0c0/0d0/none/3014757/MQKP/diseno-sin-titulo-28_6555619_20240123175753.png" alt="Artwork Mobile Legends dari halaman Google Play" loading="lazy">
+      <img src="https://www.diez.hn/binrepository/1200x675/0c0/0d0/none/3014757/MQKP/diseno-sin-titulo-28_6555619_20240123175753.png" alt="Artwork Mobile Legends dari halaman Google Play" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >
       <span>MOBILE LEGENDS</span>
      </div>
      <span class="hero-image-source">GAME VISUAL · GOOGLE PLAY</span>
@@ -680,18 +684,15 @@ body{background:linear-gradient(135deg,#f47b20 0%,#ff9b35 48%,#ffc06b 100%);back
   <div class="assurance-grid">
    <article class="assurance-poster assurance-one">
     <div class="assurance-copy"><small>MYREL TRUST GUIDE / 01</small><b>UTAMAKAN<br>KEJELASAN.</b><span>Informasi akun dibaca dan ditanyakan sebelum transaksi.</span></div>
-    <img src="https://p1.hiclipart.com/preview/113/603/658/network-information-security-computer-security-computer-network-information-technology-identity-management-telecommunications-network-logo-png-clipart.jpg" alt="Ilustrasi perisai tanda centang" loading="lazy">
-    <i>01 / TRUST</i>
+<i>01 / TRUST</i>
    </article>
    <article class="assurance-poster assurance-two">
     <div class="assurance-copy"><small>MYREL BUYER GUIDE / 02</small><b>CEK DETAIL<br>SEBELUM DEAL.</b><span>Periksa foto dan spesifikasi listing. Minta penjelasan jika ada yang kurang.</span></div>
-    <img src="https://images.rawpixel.com/image_png_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI2LTAyL3NyLWltYWdlLTI4MDEyMDI2LW1lLXMwNS0yMTEucG5n.png" alt="Ikon perisai centang" loading="lazy">
-    <i>02 / CHECK</i>
+<i>02 / CHECK</i>
    </article>
    <article class="assurance-poster assurance-three">
     <div class="assurance-copy"><small>MYREL SUPPORT / 03</small><b>ADMIN SIAP<br>DIHUBUNGI.</b><span>Hubungi admin MYREL JB untuk bertanya dan mengonfirmasi informasi akun.</span><a href="https://wa.me/6285196851431" target="_blank" rel="noopener noreferrer">CHAT ADMIN ↗</div></div>
-    <img src="https://p1.hiclipart.com/preview/113/603/658/network-information-security-computer-security-computer-network-information-technology-identity-management-telecommunications-network-logo-png-clipart.jpg" alt="Ilustrasi perlindungan dan kepercayaan" loading="lazy">
-    <i>03 / SUPPORT</i>
+<i>03 / SUPPORT</i>
    </article>
   </div>
   <p class="assurance-footnote">Kepercayaan dibangun dari detail yang jelas dan komunikasi langsung. MYREL JB tidak menggunakan klaim garansi atau sertifikasi yang belum dapat dibuktikan.</p>
@@ -701,11 +702,11 @@ body{background:linear-gradient(135deg,#f47b20 0%,#ff9b35 48%,#ffc06b 100%);back
   <div class="section-head"><div><span class="section-kicker">PILIH FAVORITMU</span><h2>Jelajahi berdasarkan game</h2><p>Saat ini MYREL JB membuka dua kategori: Free Fire dan Mobile Legends.</p></div><a class="text-link" href="#katalog">Lihat semua akun ↗</a></div>
   <div class="category-grid" id="categoryGrid">
    <button class="category" type="button" data-game="Free Fire">
-    <span class="category-art"><img src="https://cdn.wallpapersafari.com/1/56/qWMLNd.jpg" alt="Visual Free Fire dari Google Play" loading="lazy"></span>
+    <span class="category-art"><img src="https://cdn.wallpapersafari.com/1/56/qWMLNd.jpg" alt="Visual Free Fire dari Google Play" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ></span>
     <span class="category-name">FREE FIRE</span><span class="category-sub">BATTLE ROYALE</span><span class="category-arrow">↗</span>
    </button>
    <button class="category" type="button" data-game="Mobile Legends">
-    <span class="category-art"><img src="https://www.diez.hn/binrepository/1200x675/0c0/0d0/none/3014757/MQKP/diseno-sin-titulo-28_6555619_20240123175753.png" alt="Visual Mobile Legends dari Google Play" loading="lazy"></span>
+    <span class="category-art"><img src="https://www.diez.hn/binrepository/1200x675/0c0/0d0/none/3014757/MQKP/diseno-sin-titulo-28_6555619_20240123175753.png" alt="Visual Mobile Legends dari Google Play" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ></span>
     <span class="category-name">MOBILE LEGENDS</span><span class="category-sub">5V5 MOBA</span><span class="category-arrow">↗</span>
    </button>
   </div>
@@ -716,11 +717,11 @@ body{background:linear-gradient(135deg,#f47b20 0%,#ff9b35 48%,#ffc06b 100%);back
   <div class="section-head"><div><span class="section-kicker">GAME VISUAL SPOTLIGHT</span><h2>Dua game. Dua karakter visual.</h2><p>Kenali dunia game pilihan MYREL JB melalui artwork yang bersumber dari kanal resmi penerbit.</p></div></div>
   <div class="spotlight-grid">
    <div class="spotlight-card spotlight-fire">
-    <img src="https://cdn.wallpapersafari.com/1/56/qWMLNd.jpg" alt="Artwork Free Fire dari situs resmi Garena" loading="lazy">
+    <img src="https://cdn.wallpapersafari.com/1/56/qWMLNd.jpg" alt="Artwork Free Fire dari situs resmi Garena" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >
     <span class="spotlight-overlay"></span><span class="spotlight-label"><small>GARENA / OFFICIAL WALLPAPER</small><strong>FREE FIRE</strong><em>GAME ARTWORK</em></span>
    </div>
    <div class="spotlight-card spotlight-ml">
-    <img src="https://www.diez.hn/binrepository/1200x675/0c0/0d0/none/3014757/MQKP/diseno-sin-titulo-28_6555619_20240123175753.png" alt="Artwork Mobile Legends dari situs resmi MOONTON" loading="lazy">
+    <img src="https://www.diez.hn/binrepository/1200x675/0c0/0d0/none/3014757/MQKP/diseno-sin-titulo-28_6555619_20240123175753.png" alt="Artwork Mobile Legends dari situs resmi MOONTON" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >
     <span class="spotlight-overlay"></span><span class="spotlight-label"><small>MOONTON / OFFICIAL MEDIA</small><strong>MOBILE LEGENDS</strong><em>MOBILE LEGENDS ARTWORK</em></span>
    </div>
   </div>
@@ -730,14 +731,14 @@ body{background:linear-gradient(135deg,#f47b20 0%,#ff9b35 48%,#ffc06b 100%);back
  <section class="container section banner-rail-section" id="game-banners">
   <div class="section-head"><div><span class="section-kicker">GAMING BANNER COLLECTION</span><h2>Masuk ke arena game</h2><p>Lebih banyak artwork Free Fire dan Mobile Legends. Geser deretan banner untuk melihat koleksi lainnya.</p></div><span class="text-link">SWIPE / SCROLL ↔</span></div>
   <div class="banner-rail" aria-label="Banner game yang dapat digeser">
-   <div class="game-banner"><img src="https://cdn.wallpapersafari.com/1/56/qWMLNd.jpg" alt="Wallpaper Free Fire dari situs Garena" loading="lazy"><span class="game-banner-copy"><small>FREE FIRE / OFFICIAL WALLPAPER</small><strong>FIGHT. SURVIVE. BOOYAH.</strong><em>FREE FIRE</em></span></div>
-   <div class="game-banner"><img src="https://cdn.wallpapersafari.com/1/56/qWMLNd.jpg" alt="Artwork wallpaper Free Fire Garena" loading="lazy"><span class="game-banner-copy"><small>FREE FIRE / GAR​ENA ARTWORK</small><strong>DROP INTO THE BATTLE</strong><em>FREE FIRE ARTWORK</em></span></div>
-   <div class="game-banner"><img src="https://cdn.wallpapersafari.com/1/56/qWMLNd.jpg" alt="Free Fire character lineup artwork" loading="lazy"><span class="game-banner-copy"><small>FREE FIRE / CHARACTER LINEUP</small><strong>BUILD YOUR SQUAD</strong><em>FREE FIRE ARTWORK</em></span></div>
-   <div class="game-banner"><img src="https://cdn.wallpapersafari.com/1/56/qWMLNd.jpg" alt="Artwork karakter Free Fire berwarna neon" loading="lazy"><span class="game-banner-copy"><small>FREE FIRE / NEON COLLECTION</small><strong>STYLE YOUR BATTLE</strong><em>GAME ARTWORK</em></span></div>
-   <div class="game-banner"><img src="https://www.diez.hn/binrepository/1200x675/0c0/0d0/none/3014757/MQKP/diseno-sin-titulo-28_6555619_20240123175753.png" alt="Mobile Legends Bang Bang hero ensemble artwork" loading="lazy"><span class="game-banner-copy"><small>MOBILE LEGENDS / HEROES</small><strong>CHOOSE YOUR HERO</strong><em>MOBILE LEGENDS</em></span></div>
-   <div class="game-banner"><img src="https://miro.medium.com/1%2Ax7bohuKsdaMqJh-Amm9F2w.jpeg" alt="Mobile Legends artwork tema api dan es" loading="lazy"><span class="game-banner-copy"><small>MOBILE LEGENDS / ELEMENTAL CLASH</small><strong>LEGENDS NEVER FALL</strong><em>MOBILE LEGENDS ARTWORK</em></span></div>
-   <div class="game-banner"><img src="https://channel.mediacdn.vn/2019/6/21/photo-1-1561085729609881797221.jpg" alt="Mobile Legends hero artwork" loading="lazy"><span class="game-banner-copy"><small>MOBILE LEGENDS / HERO COLLECTION</small><strong>TEAM UP. TAKE OVER.</strong><em>MOBILE LEGENDS</em></span></div>
-   <div class="game-banner"><img src="https://www.diez.hn/binrepository/1200x675/0c0/0d0/none/3014757/MQKP/diseno-sin-titulo-28_6555619_20240123175753.png" alt="Mobile Legends fantasy battle artwork" loading="lazy"><span class="game-banner-copy"><small>MOBILE LEGENDS / BATTLE ART</small><strong>ENTER THE LEGEND</strong><em>MOBILE LEGENDS ARTWORK</em></span></div>
+   <div class="game-banner"><img src="https://cdn.wallpapersafari.com/1/56/qWMLNd.jpg" alt="Wallpaper Free Fire dari situs Garena" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>FREE FIRE / OFFICIAL WALLPAPER</small><strong>FIGHT. SURVIVE. BOOYAH.</strong><em>FREE FIRE</em></span></div>
+   <div class="game-banner"><img src="https://cdn.wallpapersafari.com/1/56/qWMLNd.jpg" alt="Artwork wallpaper Free Fire Garena" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>FREE FIRE / GAR​ENA ARTWORK</small><strong>DROP INTO THE BATTLE</strong><em>FREE FIRE ARTWORK</em></span></div>
+   <div class="game-banner"><img src="https://cdn.wallpapersafari.com/1/56/qWMLNd.jpg" alt="Free Fire character lineup artwork" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>FREE FIRE / CHARACTER LINEUP</small><strong>BUILD YOUR SQUAD</strong><em>FREE FIRE ARTWORK</em></span></div>
+   <div class="game-banner"><img src="https://cdn.wallpapersafari.com/1/56/qWMLNd.jpg" alt="Artwork karakter Free Fire berwarna neon" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>FREE FIRE / NEON COLLECTION</small><strong>STYLE YOUR BATTLE</strong><em>GAME ARTWORK</em></span></div>
+   <div class="game-banner"><img src="https://www.diez.hn/binrepository/1200x675/0c0/0d0/none/3014757/MQKP/diseno-sin-titulo-28_6555619_20240123175753.png" alt="Mobile Legends Bang Bang hero ensemble artwork" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>MOBILE LEGENDS / HEROES</small><strong>CHOOSE YOUR HERO</strong><em>MOBILE LEGENDS</em></span></div>
+   <div class="game-banner"><img src="https://miro.medium.com/1%2Ax7bohuKsdaMqJh-Amm9F2w.jpeg" alt="Mobile Legends artwork tema api dan es" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>MOBILE LEGENDS / ELEMENTAL CLASH</small><strong>LEGENDS NEVER FALL</strong><em>MOBILE LEGENDS ARTWORK</em></span></div>
+   <div class="game-banner"><img src="https://channel.mediacdn.vn/2019/6/21/photo-1-1561085729609881797221.jpg" alt="Mobile Legends hero artwork" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>MOBILE LEGENDS / HERO COLLECTION</small><strong>TEAM UP. TAKE OVER.</strong><em>MOBILE LEGENDS</em></span></div>
+   <div class="game-banner"><img src="https://www.diez.hn/binrepository/1200x675/0c0/0d0/none/3014757/MQKP/diseno-sin-titulo-28_6555619_20240123175753.png" alt="Mobile Legends fantasy battle artwork" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>MOBILE LEGENDS / BATTLE ART</small><strong>ENTER THE LEGEND</strong><em>MOBILE LEGENDS ARTWORK</em></span></div>
   </div>
   <div class="banner-rail-hint"><span><b>← Geser ke samping →</b> untuk melihat banner lainnya</span><span>8 VISUALS</span></div>
   <p class="asset-note">Gambar berasal dari situs Garena dan hasil pencarian web. Sebagian gambar merupakan artwork editorial pihak ketiga; hak penggunaan komersial belum diverifikasi. Banner tidak menyatakan afiliasi resmi MYREL JB dengan penerbit game.</p>
@@ -748,19 +749,19 @@ body{background:linear-gradient(135deg,#f47b20 0%,#ff9b35 48%,#ffc06b 100%);back
  <div class="section-head"><div><span class="section-kicker">MYREL GAME ART WALL</span><h2>Lebih banyak dunia gaming</h2><p>Koleksi visual Free Fire dan Mobile Legends untuk melengkapi tampilan MYREL JB.</p></div><span class="text-link">ARTWORK COLLECTION</span></div>
  <div class="visual-wall">
   <div class="visual-wall-card">
-   <img src="https://cdn.wallpapersafari.com/1/56/qWMLNd.jpg" alt="Free Fire promotional character artwork" loading="lazy">
+   <img src="https://cdn.wallpapersafari.com/1/56/qWMLNd.jpg" alt="Free Fire promotional character artwork" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >
    <span class="visual-wall-caption"><small>FREE FIRE · CHARACTER LINEUP</small><b>ENTER THE BATTLE</b><em>GAME ART</em></span>
   </div>
   <div class="visual-wall-card">
-   <img src="https://www.diez.hn/binrepository/1200x675/0c0/0d0/none/3014757/MQKP/diseno-sin-titulo-28_6555619_20240123175753.png" alt="Mobile Legends hero ensemble artwork" loading="lazy">
+   <img src="https://www.diez.hn/binrepository/1200x675/0c0/0d0/none/3014757/MQKP/diseno-sin-titulo-28_6555619_20240123175753.png" alt="Mobile Legends hero ensemble artwork" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >
    <span class="visual-wall-caption"><small>MOBILE LEGENDS · HEROES</small><b>CHOOSE YOUR HERO</b><em>GAME ART</em></span>
   </div>
   <div class="visual-wall-card">
-   <img src="https://cdn.wallpapersafari.com/1/56/qWMLNd.jpg" alt="Free Fire squad artwork" loading="lazy">
+   <img src="https://cdn.wallpapersafari.com/1/56/qWMLNd.jpg" alt="Free Fire squad artwork" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >
    <span class="visual-wall-caption"><small>FREE FIRE · SQUAD</small><b>PLAY AS ONE</b><em>GAME ART</em></span>
   </div>
   <div class="visual-wall-card">
-   <img src="https://channel.mediacdn.vn/2019/6/21/photo-1-1561085729609881797221.jpg" alt="Mobile Legends fantasy hero artwork" loading="lazy">
+   <img src="https://channel.mediacdn.vn/2019/6/21/photo-1-1561085729609881797221.jpg" alt="Mobile Legends fantasy hero artwork" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >
    <span class="visual-wall-caption"><small>MOBILE LEGENDS · FANTASY ART</small><b>LEGENDS NEVER FALL</b><em>GAME ART</em></span>
   </div>
  </div>
@@ -820,7 +821,7 @@ body{background:linear-gradient(135deg,#f47b20 0%,#ff9b35 48%,#ffc06b 100%);back
 
 <footer class="site-footer">
  <div class="container footer-main">
-  <div><a class="footer-brand" href="#home"><img src="./myrel-jb-mark.svg?v=13" alt="">MYREL JB</a><p class="footer-about">Marketplace akun game MYREL JB. Jelajahi katalog, periksa informasi listing, dan hubungi admin untuk konfirmasi sebelum transaksi.</p></div>
+  <div><a class="footer-brand" href="#home"><img src="./myrel-jb-mark.svg?v=13" alt="" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >MYREL JB</a><p class="footer-about">Marketplace akun game MYREL JB. Jelajahi katalog, periksa informasi listing, dan hubungi admin untuk konfirmasi sebelum transaksi.</p></div>
   <div class="footer-col"><strong>Jelajahi</strong><a href="#home">Beranda</a><a href="#kategori">Kategori Game</a><a href="#katalog">Katalog Akun</a><a href="#cara-beli">Cara Pembelian</a></div>
   <div class="footer-col"><strong>Hubungi Kami</strong><a href="https://wa.me/6285196851431" target="_blank" rel="noopener noreferrer">WhatsApp Admin</a><a href="#faq">Pusat Bantuan</a><p>Jam respons admin mengikuti ketersediaan.</p></div>
  </div>
