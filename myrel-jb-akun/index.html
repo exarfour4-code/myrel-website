@@ -499,6 +499,49 @@ body{font-family:'DM Sans',Inter,system-ui,sans-serif;background:radial-gradient
 
 /* MYREL JB — orange page background */
 body{background:linear-gradient(135deg,#f47b20 0%,#ff9b35 48%,#ffc06b 100%);background-attachment:fixed}
+
+/* MYREL JB interactive motion system */
+:where(a,button,[role="button"],.category,.product-card,.banner-card,.faq,.how-card,.feature,.trust-item,.nav-cta,.float-chat){
+  -webkit-tap-highlight-color:transparent;
+  transform-origin:center;
+}
+:where(a,button,[role="button"],.category,.product-card,.banner-card,.faq,.how-card,.feature,.trust-item,.nav-cta,.float-chat){
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,border-color .22s ease,background-color .22s ease,filter .22s ease,color .22s ease;
+}
+:where(button,.btn,.nav-cta,.btn-outline,.btn-soft,.float-chat):hover{
+  transform:translateY(-3px) scale(1.015);
+  filter:brightness(1.07);
+  box-shadow:0 12px 26px #14284b2b;
+}
+:where(button,.btn,.nav-cta,.btn-outline,.btn-soft,.float-chat):active{
+  transform:translateY(1px) scale(.965);
+  filter:brightness(.96);
+  transition-duration:.07s;
+}
+.category:hover,.product-card:hover,.faq:hover,.how-card:hover,.feature:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 42px #172c4c25;
+  border-color:#8b79ef;
+}
+.category:active,.product-card:active{transform:scale(.985)}
+.product-card .product-image img,.hero-art img,.banner-rail img{
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .35s ease;
+}
+.product-card:hover .product-image img,.banner-rail a:hover img{transform:scale(1.055);filter:saturate(1.12)}
+.hero-art img:hover{transform:rotate(0deg) scale(1.025)}
+.brand img{transition:transform .3s ease,filter .3s ease}
+.brand:hover img{transform:rotate(-7deg) scale(1.08);filter:drop-shadow(0 0 12px #8d68ff99)}
+.nav-links a{transition:color .2s ease,transform .2s ease}
+.nav-links a:hover{transform:translateY(-2px);color:#b9a8ff}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:3px solid #8d68ff;outline-offset:4px;
+}
+.myrel-ripple{position:absolute;pointer-events:none;border-radius:50%;background:#ffffff75;transform:scale(0);animation:myrel-ripple .55s ease-out forwards}
+@keyframes myrel-ripple{to{transform:scale(3.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body>
@@ -658,7 +701,26 @@ body{background:linear-gradient(135deg,#f47b20 0%,#ff9b35 48%,#ffc06b 100%);back
  <div class="dialog"><div class="dialog-top"><span class="section-kicker">DETAIL LISTING</span><button class="close-btn" id="closeModal" type="button">Tutup ✕</button></div><div id="detailContent"></div></div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+/* Tap feedback: small ripple on interactive controls */
+document.addEventListener("pointerdown",function(e){
+ const target=e.target.closest("a,button,[role='button'],.category");
+ if(!target||target.disabled)return;
+ const rect=target.getBoundingClientRect();
+ const size=Math.max(24,Math.min(72,Math.max(rect.width,rect.height)*.38));
+ const ripple=document.createElement("span");
+ ripple.className="myrel-ripple";
+ ripple.style.width=size+"px";ripple.style.height=size+"px";
+ ripple.style.left=(e.clientX-rect.left-size/2)+"px";
+ ripple.style.top=(e.clientY-rect.top-size/2)+"px";
+ const oldPosition=getComputedStyle(target).position;
+ if(oldPosition==="static")target.style.position="relative";
+ target.style.overflow="hidden";
+ target.appendChild(ripple);
+ ripple.addEventListener("animationend",function(){ripple.remove()},{once:true});
+});
+
+</script>
 <script>
 "use strict";
 const SUPABASE_URL="https://rwstrfuugsmsczkpuoey.supabase.co";
