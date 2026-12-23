@@ -631,6 +631,136 @@ body{background:linear-gradient(135deg,#f47b20 0%,#ff9b35 48%,#ffc06b 100%);back
 .assurance-footnote{margin:12px 2px 0;color:#77889c;font-size:9px;line-height:1.6}
 @media(max-width:760px){.assurance-section{padding-top:29px}.assurance-grid{grid-template-columns:1fr}.assurance-poster{min-height:164px;padding:18px}.assurance-copy{width:70%}.assurance-poster img{width:36%;height:82%}}
 
+
+
+/* MYREL JB — RESPONSIVE CONSISTENCY PATCH */
+html{scroll-padding-top:96px}
+.container{width:min(1320px,calc(100% - 48px))}
+.hero{clip-path:none;border-radius:24px;min-height:0}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:22px;min-height:420px;padding:clamp(22px,4vw,52px)}
+.hero-copy-wrap{position:relative;z-index:4;width:100%;max-width:620px;padding:0}
+.hero-art{position:relative;inset:auto;display:grid;grid-template-columns:1.35fr .85fr;grid-template-rows:1fr auto;gap:12px;min-height:300px;pointer-events:auto}
+.hero-visual-main{grid-row:1/3;min-height:300px}
+.hero-visual-mini{min-height:140px}
+.hero-visual-main img,.hero-visual-mini img{width:100%;height:100%;object-fit:cover}
+.hero-image-source{grid-column:2}
+.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.category{min-height:230px}
+.product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.visual-wall{grid-template-columns:1.15fr .85fr 1fr;grid-template-rows:190px 190px}
+.banner-rail{grid-auto-columns:minmax(300px,42%)}
+.game-banner{min-height:230px}
+@media(max-width:1000px){
+ .container{width:min(100% - 36px,900px)}
+ .hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);padding:26px;min-height:360px}
+ .hero-art{min-height:250px}
+ .hero-visual-main{min-height:250px}
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .visual-wall{grid-template-columns:1fr 1fr;grid-template-rows:170px 170px}
+ .visual-wall-card:first-child{grid-row:auto}
+ .visual-wall-card:nth-child(4){grid-column:auto}
+}
+@media(max-width:760px){
+ .container{width:calc(100% - 28px);max-width:640px}
+ .navbar{height:66px}
+ .hero-wrap{padding-top:14px}
+ .hero{border-radius:18px}
+ .hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,.82fr);gap:10px;min-height:0;padding:20px 15px}
+ .hero-copy-wrap{width:100%;padding:0}
+ .hero h1{font-size:clamp(22px,6.4vw,38px);line-height:1;overflow-wrap:anywhere}
+ .hero-copy{font-size:10px;line-height:1.55}
+ .eyebrow{font-size:7px;letter-spacing:.12em}
+ .hero-actions{gap:6px;margin-top:12px}
+ .hero-actions .btn,.hero-actions .btn-outline{padding:9px 10px;font-size:8px}
+ .hero-proof{gap:6px;margin-top:12px;font-size:7px}
+ .hero-proof span{gap:3px}
+ .hero-proof b{font-size:10px}
+ .hero-art{grid-template-columns:1fr;grid-template-rows:1fr 76px;min-height:220px;gap:7px}
+ .hero-visual-main{grid-row:auto;min-height:135px}
+ .hero-visual-mini{min-height:76px}
+ .hero-visual-main,.hero-visual-mini{border-radius:10px;overflow:hidden}
+ .hero-image-source{grid-column:1;font-size:6px}
+ .trust-strip{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 7px;padding:10px 7px;gap:8px}
+ .trust-item{padding:5px 3px;gap:6px}
+ .trust-icon{width:30px;height:30px;flex-basis:30px;font-size:14px}
+ .trust-item strong{font-size:8px}
+ .trust-item small{font-size:7px}
+ .section{padding-top:48px}
+ .section-head{gap:8px}
+ .section-head h2{font-size:clamp(22px,6vw,30px)}
+ .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .category{min-height:155px;border-radius:14px}
+ .category-art{right:8px;width:76px;height:76px;border-radius:12px}
+ .category-name{left:11px;bottom:39px;max-width:65%;font-size:clamp(12px,3.6vw,17px)}
+ .category-sub{left:11px;bottom:17px;font-size:6px}
+ .catalog-panel{padding:12px}
+ .catalog-toolbar{grid-template-columns:1fr;gap:8px}
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .product-image{height:120px}
+ .product-info{padding:10px}
+ .product-info h3{font-size:11px;min-height:34px}
+ .product-summary{font-size:8px;min-height:28px}
+ .product-price{font-size:14px}
+ .product-actions{gap:5px}
+ .product-actions .btn,.btn-soft{font-size:8px;padding:8px 7px}
+ .why-layout{grid-template-columns:1fr}
+ .feature-list,.faq-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .how-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .how-card{padding:12px}
+ .how-card h3{font-size:11px}
+ .how-card p{font-size:8px}
+ .contact-banner{flex-direction:row;align-items:center;gap:10px;padding:16px;margin-top:42px}
+ .contact-banner h2{font-size:16px}
+ .contact-banner p{font-size:9px}
+ .contact-banner .btn{font-size:8px;padding:9px 10px;white-space:normal}
+ .footer-main{grid-template-columns:1.2fr 1fr 1fr;gap:12px;padding:30px 0}
+ .footer-main>div:first-child{grid-column:auto}
+ .footer-brand{font-size:12px}
+ .footer-brand img{width:28px;height:28px}
+ .footer-about,.footer-col a,.footer-col p{font-size:8px}
+ .footer-col strong{font-size:8px}
+ .banner-rail{grid-auto-columns:84%;gap:10px}
+ .game-banner{min-height:175px;border-radius:14px}
+ .banner-rail-section{padding-top:42px}
+ .visual-wall{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:145px 145px;gap:9px}
+ .visual-wall-card:first-child,.visual-wall-card:nth-child(4){grid-row:auto;grid-column:auto}
+ .visual-wall-card{border-radius:12px}
+ .visual-wall-caption{left:9px;right:8px;bottom:9px}
+ .visual-wall-caption b{font-size:14px}
+ .assurance-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .assurance-poster{min-height:145px;padding:12px}
+ .assurance-copy{width:100%;max-width:none}
+ .assurance-copy b{font-size:15px}
+ .assurance-copy span{font-size:8px}
+ .header-ribbon{height:27px}
+ .brand-banner{width:184px;min-width:184px;height:46px}
+ .brand-banner-tag{display:none}
+ .nav-links{top:65px}
+}
+@media(max-width:390px){
+ .container{width:calc(100% - 22px)}
+ .hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,.72fr);padding:15px 11px;gap:7px}
+ .hero h1{font-size:clamp(20px,6vw,26px)}
+ .hero-copy{font-size:9px}
+ .hero-art{grid-template-rows:1fr 64px;min-height:190px}
+ .hero-visual-main{min-height:118px}
+ .hero-visual-mini{min-height:64px}
+ .hero-actions .btn,.hero-actions .btn-outline{font-size:7px;padding:8px 7px}
+ .hero-proof{font-size:6px}
+ .category{min-height:140px}
+ .category-art{width:65px;height:65px}
+ .product-image{height:105px}
+ .feature-list,.faq-grid{grid-template-columns:1fr}
+ .how-grid{grid-template-columns:1fr}
+ .how-card{padding:14px}
+ .how-card h3{font-size:12px}
+ .how-card p{font-size:9px}
+ .footer-main{grid-template-columns:1fr 1fr}
+ .footer-main>div:first-child{grid-column:1/-1}
+ .assurance-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.hero-art img,.game-banner img,.visual-wall-card img{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -731,14 +861,14 @@ body{background:linear-gradient(135deg,#f47b20 0%,#ff9b35 48%,#ffc06b 100%);back
  <section class="container section banner-rail-section" id="game-banners">
   <div class="section-head"><div><span class="section-kicker">GAMING BANNER COLLECTION</span><h2>Masuk ke arena game</h2><p>Lebih banyak artwork Free Fire dan Mobile Legends. Geser deretan banner untuk melihat koleksi lainnya.</p></div><span class="text-link">SWIPE / SCROLL ↔</span></div>
   <div class="banner-rail" aria-label="Banner game yang dapat digeser">
-   <div class="game-banner"><img src="https://cdn.wallpapersafari.com/1/56/qWMLNd.jpg" alt="Wallpaper Free Fire dari situs Garena" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>FREE FIRE / OFFICIAL WALLPAPER</small><strong>FIGHT. SURVIVE. BOOYAH.</strong><em>FREE FIRE</em></span></div>
-   <div class="game-banner"><img src="https://cdn.wallpapersafari.com/1/56/qWMLNd.jpg" alt="Artwork wallpaper Free Fire Garena" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>FREE FIRE / GAR​ENA ARTWORK</small><strong>DROP INTO THE BATTLE</strong><em>FREE FIRE ARTWORK</em></span></div>
-   <div class="game-banner"><img src="https://cdn.wallpapersafari.com/1/56/qWMLNd.jpg" alt="Free Fire character lineup artwork" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>FREE FIRE / CHARACTER LINEUP</small><strong>BUILD YOUR SQUAD</strong><em>FREE FIRE ARTWORK</em></span></div>
-   <div class="game-banner"><img src="https://cdn.wallpapersafari.com/1/56/qWMLNd.jpg" alt="Artwork karakter Free Fire berwarna neon" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>FREE FIRE / NEON COLLECTION</small><strong>STYLE YOUR BATTLE</strong><em>GAME ARTWORK</em></span></div>
-   <div class="game-banner"><img src="https://www.diez.hn/binrepository/1200x675/0c0/0d0/none/3014757/MQKP/diseno-sin-titulo-28_6555619_20240123175753.png" alt="Mobile Legends Bang Bang hero ensemble artwork" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>MOBILE LEGENDS / HEROES</small><strong>CHOOSE YOUR HERO</strong><em>MOBILE LEGENDS</em></span></div>
-   <div class="game-banner"><img src="https://miro.medium.com/1%2Ax7bohuKsdaMqJh-Amm9F2w.jpeg" alt="Mobile Legends artwork tema api dan es" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>MOBILE LEGENDS / ELEMENTAL CLASH</small><strong>LEGENDS NEVER FALL</strong><em>MOBILE LEGENDS ARTWORK</em></span></div>
-   <div class="game-banner"><img src="https://channel.mediacdn.vn/2019/6/21/photo-1-1561085729609881797221.jpg" alt="Mobile Legends hero artwork" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>MOBILE LEGENDS / HERO COLLECTION</small><strong>TEAM UP. TAKE OVER.</strong><em>MOBILE LEGENDS</em></span></div>
-   <div class="game-banner"><img src="https://www.diez.hn/binrepository/1200x675/0c0/0d0/none/3014757/MQKP/diseno-sin-titulo-28_6555619_20240123175753.png" alt="Mobile Legends fantasy battle artwork" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>MOBILE LEGENDS / BATTLE ART</small><strong>ENTER THE LEGEND</strong><em>MOBILE LEGENDS ARTWORK</em></span></div>
+   <div class="game-banner"><img src="https://prod.assets.earlygamecdn.com/images/Free-Fire-Codes_2025-11-20-093139_akqi.jpg?transform=Banner+Webp" alt="Wallpaper Free Fire dari situs Garena" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>FREE FIRE / OFFICIAL WALLPAPER</small><strong>FIGHT. SURVIVE. BOOYAH.</strong><em>FREE FIRE</em></span></div>
+   <div class="game-banner"><img src="https://wallpapers.com/images/file/4k-free-fire-characters-working-together-8bh4bpve4raxr2ll.jpg" alt="Artwork wallpaper Free Fire Garena" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>FREE FIRE / GAR​ENA ARTWORK</small><strong>DROP INTO THE BATTLE</strong><em>FREE FIRE ARTWORK</em></span></div>
+   <div class="game-banner"><img src="https://images.hdqwalls.com/download/2020-garena-free-fire-game-4k-art-ri-1920x1080.jpg" alt="Free Fire character lineup artwork" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>FREE FIRE / CHARACTER LINEUP</small><strong>BUILD YOUR SQUAD</strong><em>FREE FIRE ARTWORK</em></span></div>
+   <div class="game-banner"><img src="https://s2-ge.glbimg.com/6AwXhqKQFerYRShEf1bcnjXiulE%3D/1920x0/filters%3Aformat%28jpeg%29/https%3A/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2021/8/D/qKfir5RNGkJ9oX8tWg6Q/free-fire-divulgacao-garena.jpg" alt="Artwork karakter Free Fire berwarna neon" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>FREE FIRE / NEON COLLECTION</small><strong>STYLE YOUR BATTLE</strong><em>GAME ARTWORK</em></span></div>
+   <div class="game-banner"><img src="https://www.pixiewall.com/content/wallpapers/medium/28/pixiewall-yb6tto.jpg" alt="Mobile Legends Bang Bang hero ensemble artwork" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>MOBILE LEGENDS / HEROES</small><strong>CHOOSE YOUR HERO</strong><em>MOBILE LEGENDS</em></span></div>
+   <div class="game-banner"><img src="https://arabhardware.net/storage/uploads/2024-02/65bf817e23e4b.mobile-legends-bang-bang-logo-fight-2ia0z1qrfbimzsgi.jpgmain65bf817e323c4.webp" alt="Mobile Legends artwork tema api dan es" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>MOBILE LEGENDS / ELEMENTAL CLASH</small><strong>LEGENDS NEVER FALL</strong><em>MOBILE LEGENDS ARTWORK</em></span></div>
+   <div class="game-banner"><img src="https://img.gamesatis.com/editor-files/mobile-legends-ppp-3962.jpg" alt="Mobile Legends hero artwork" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>MOBILE LEGENDS / HERO COLLECTION</small><strong>TEAM UP. TAKE OVER.</strong><em>MOBILE LEGENDS</em></span></div>
+   <div class="game-banner"><img src="https://api.duniagames.co.id/api/content/upload/file/7665214401706085210.jpg" alt="Mobile Legends fantasy battle artwork" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ><span class="game-banner-copy"><small>MOBILE LEGENDS / BATTLE ART</small><strong>ENTER THE LEGEND</strong><em>MOBILE LEGENDS ARTWORK</em></span></div>
   </div>
   <div class="banner-rail-hint"><span><b>← Geser ke samping →</b> untuk melihat banner lainnya</span><span>8 VISUALS</span></div>
   <p class="asset-note">Gambar berasal dari situs Garena dan hasil pencarian web. Sebagian gambar merupakan artwork editorial pihak ketiga; hak penggunaan komersial belum diverifikasi. Banner tidak menyatakan afiliasi resmi MYREL JB dengan penerbit game.</p>
@@ -749,19 +879,19 @@ body{background:linear-gradient(135deg,#f47b20 0%,#ff9b35 48%,#ffc06b 100%);back
  <div class="section-head"><div><span class="section-kicker">MYREL GAME ART WALL</span><h2>Lebih banyak dunia gaming</h2><p>Koleksi visual Free Fire dan Mobile Legends untuk melengkapi tampilan MYREL JB.</p></div><span class="text-link">ARTWORK COLLECTION</span></div>
  <div class="visual-wall">
   <div class="visual-wall-card">
-   <img src="https://cdn.wallpapersafari.com/1/56/qWMLNd.jpg" alt="Free Fire promotional character artwork" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >
+   <img src="https://wallpapers.com/images/file/4k-free-fire-characters-working-together-8bh4bpve4raxr2ll.jpg" alt="Free Fire promotional character artwork" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >
    <span class="visual-wall-caption"><small>FREE FIRE · CHARACTER LINEUP</small><b>ENTER THE BATTLE</b><em>GAME ART</em></span>
   </div>
   <div class="visual-wall-card">
-   <img src="https://www.diez.hn/binrepository/1200x675/0c0/0d0/none/3014757/MQKP/diseno-sin-titulo-28_6555619_20240123175753.png" alt="Mobile Legends hero ensemble artwork" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >
+   <img src="https://www.pixiewall.com/content/wallpapers/medium/28/pixiewall-yb6tto.jpg" alt="Mobile Legends hero ensemble artwork" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >
    <span class="visual-wall-caption"><small>MOBILE LEGENDS · HEROES</small><b>CHOOSE YOUR HERO</b><em>GAME ART</em></span>
   </div>
   <div class="visual-wall-card">
-   <img src="https://cdn.wallpapersafari.com/1/56/qWMLNd.jpg" alt="Free Fire squad artwork" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >
+   <img src="https://images.hdqwalls.com/download/2020-garena-free-fire-game-4k-art-ri-1920x1080.jpg" alt="Free Fire squad artwork" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >
    <span class="visual-wall-caption"><small>FREE FIRE · SQUAD</small><b>PLAY AS ONE</b><em>GAME ART</em></span>
   </div>
   <div class="visual-wall-card">
-   <img src="https://channel.mediacdn.vn/2019/6/21/photo-1-1561085729609881797221.jpg" alt="Mobile Legends fantasy hero artwork" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >
+   <img src="https://img.gamesatis.com/editor-files/mobile-legends-ppp-3962.jpg" alt="Mobile Legends fantasy hero artwork" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >
    <span class="visual-wall-caption"><small>MOBILE LEGENDS · FANTASY ART</small><b>LEGENDS NEVER FALL</b><em>GAME ART</em></span>
   </div>
  </div>
