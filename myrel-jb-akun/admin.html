@@ -63,6 +63,20 @@ input:focus,select:focus,textarea:focus{border-color:#8d78ed;box-shadow:0 0 0 3p
 
 /* MYREL JB admin — matching orange page background */
 body{background:linear-gradient(135deg,#f47b20 0%,#ff9b35 48%,#ffc06b 100%);background-attachment:fixed}
+
+/* MYREL JB admin interactive motion system */
+:where(button,a,.btn,.panel,.listing){
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease,border-color .2s ease,background-color .2s ease,filter .2s ease;
+}
+button:hover,a:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 10px 24px #111b3430}
+button:active,a:active,.btn:active{transform:translateY(1px) scale(.97);transition-duration:.07s}
+.panel:hover,.listing:hover{border-color:#8d68ff;box-shadow:0 18px 42px #111b3422}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #8d68ff;outline-offset:3px}
+.myrel-ripple{position:absolute;pointer-events:none;border-radius:50%;background:#8d68ff55;transform:scale(0);animation:myrel-ripple .55s ease-out forwards}
+@keyframes myrel-ripple{to{transform:scale(3.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -133,5 +147,24 @@ $("refreshButton").onclick=loadProducts;
 $("logoutButton").onclick=async()=>{try{await fetch(URL+"/auth/v1/logout",{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+token}})}catch{}token="";sessionStorage.removeItem("myrel_admin_token");showLogin()};
 async function restore(){if(!token){showLogin();return}try{await verify();show();await loadProducts()}catch(e){token="";sessionStorage.removeItem("myrel_admin_token");showLogin();msg("loginMessage","Sesi tidak valid. Silakan login kembali: "+e.message,"error")}}
 restore();
+
+/* Tap feedback: small ripple on interactive controls */
+document.addEventListener("pointerdown",function(e){
+ const target=e.target.closest("a,button,[role='button'],.category");
+ if(!target||target.disabled)return;
+ const rect=target.getBoundingClientRect();
+ const size=Math.max(24,Math.min(72,Math.max(rect.width,rect.height)*.38));
+ const ripple=document.createElement("span");
+ ripple.className="myrel-ripple";
+ ripple.style.width=size+"px";ripple.style.height=size+"px";
+ ripple.style.left=(e.clientX-rect.left-size/2)+"px";
+ ripple.style.top=(e.clientY-rect.top-size/2)+"px";
+ const oldPosition=getComputedStyle(target).position;
+ if(oldPosition==="static")target.style.position="relative";
+ target.style.overflow="hidden";
+ target.appendChild(ripple);
+ ripple.addEventListener("animationend",function(){ripple.remove()},{once:true});
+});
+
 </script>
 </body></html>
