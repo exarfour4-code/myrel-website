@@ -839,6 +839,55 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;back
 @media(max-width:760px){.product-game-brand{min-height:78px;padding:10px;gap:9px}.game-brand-logo{flex-basis:58px;width:58px;height:54px}.game-brand-copy strong{font-size:10px}.game-brand-copy small{font-size:7px;letter-spacing:.08em}.game-brand-mark{font-size:7px}}
 @media(max-width:390px){.product-game-brand{min-height:84px}.game-brand-logo{flex-basis:62px;width:62px;height:58px}}
 
+
+/* MYREL STORE — brighter navy signature background */
+body{
+  position:relative;
+  isolation:isolate;
+  background-color:#0b2b53!important;
+  background-image:
+    radial-gradient(ellipse at 12% 8%,#245b91 0%,transparent 38%),
+    radial-gradient(ellipse at 88% 24%,#293d80 0%,transparent 35%),
+    linear-gradient(135deg,#0b2b53 0%,#103968 52%,#172e60 100%)!important;
+  background-attachment:fixed!important;
+}
+body:before{
+  content:"MYREL STORE";
+  position:fixed;
+  z-index:-1;
+  pointer-events:none;
+  top:14%;
+  left:-4%;
+  white-space:nowrap;
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(76px,14vw,190px);
+  line-height:1;
+  font-weight:900;
+  letter-spacing:.12em;
+  color:#dcecff0b;
+  transform:rotate(-13deg);
+  text-shadow:0 0 45px #7bbaff12;
+}
+body:after{
+  content:"MYREL STORE     MYREL STORE     MYREL STORE";
+  position:fixed;
+  z-index:-1;
+  pointer-events:none;
+  right:-12%;
+  bottom:14%;
+  white-space:nowrap;
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(15px,3vw,38px);
+  font-weight:800;
+  letter-spacing:.22em;
+  color:#dcecff12;
+  transform:rotate(-13deg);
+  background-image:
+    repeating-linear-gradient(0deg,transparent 0 39px,#8dc8ff0b 40px,#8dc8ff0b 41px,transparent 42px),
+    repeating-linear-gradient(90deg,transparent 0 39px,#8dc8ff0a 40px,#8dc8ff0a 41px,transparent 42px);
+}
+.brand-ml .game-brand-logo b{display:none!important}
+
 </style>
 </head>
 <body>
