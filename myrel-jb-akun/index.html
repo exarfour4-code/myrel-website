@@ -817,6 +817,28 @@ body{background-color:#06142e!important;background-image:radial-gradient(ellipse
 body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:repeating-linear-gradient(0deg,transparent 0 47px,#68baff12 48px,#68baff12 49px,transparent 50px),repeating-linear-gradient(90deg,transparent 0 47px,#68baff10 48px,#68baff10 49px,transparent 50px),linear-gradient(115deg,transparent 0 47%,#63b8ff0b 47.2%,transparent 47.5% 100%);background-size:50px 50px,50px 50px,100% 100%;mask-image:linear-gradient(180deg,#000 0%,#000b 72%,transparent 100%)}
 body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 18% 36%,#36b8ff18 0 1px,transparent 2px),radial-gradient(circle at 76% 62%,#9c8cff20 0 1px,transparent 2px);background-size:120px 120px,170px 170px}
 
+
+/* GAME-BRANDED CATALOG CARDS — MYREL STORE */
+.product-game-brand{position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;min-height:92px;padding:13px 14px;overflow:hidden;color:#fff;background:linear-gradient(115deg,#081a35,#153d68 65%,#263e76);border-bottom:1px solid #ffffff20}
+.product-game-brand:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.48;background:repeating-linear-gradient(135deg,transparent 0 18px,#ffffff0b 19px 20px),radial-gradient(circle at 82% 40%,#5ab7ff55,transparent 42%)}
+.product-game-brand.brand-ff{background:linear-gradient(115deg,#21170f,#633719 65%,#a45a20)}
+.product-game-brand.brand-ff:before{background:repeating-linear-gradient(135deg,transparent 0 18px,#ffffff0b 19px 20px),radial-gradient(circle at 82% 40%,#ffae3e70,transparent 42%)}
+.game-brand-logo{position:relative;flex:0 0 72px;width:72px;height:62px;display:grid;place-items:center;overflow:hidden;border:1px solid #ffffff38;border-radius:13px;background:#06152b;box-shadow:0 8px 18px #0004}
+.brand-ff .game-brand-logo{background:#f4f0e8}
+.game-brand-logo img{width:100%;height:100%;object-fit:contain;padding:5px;display:block}
+.brand-ml .game-brand-logo img{object-fit:cover;padding:0}
+.game-brand-logo b{display:none;position:absolute;font-size:10px;font-weight:1000;letter-spacing:-.04em;text-align:center}
+.game-brand-logo.logo-fallback b{display:block}
+.game-brand-copy{position:relative;z-index:1;display:flex;flex-direction:column;gap:5px;min-width:0}
+.game-brand-copy strong{font-size:clamp(10px,1.1vw,13px);font-weight:1000;letter-spacing:.025em;line-height:1.15}
+.game-brand-copy small{font-size:8px;font-weight:850;letter-spacing:.12em;color:#c6d9ef}
+.brand-ff .game-brand-copy small{color:#ffd19b}
+.game-brand-mark{position:absolute;right:10px;bottom:7px;font-size:8px;font-weight:1000;letter-spacing:.18em;color:#ffffff42}
+.product-card{border-color:#d9e3ef}
+.product-card .product-image{border-radius:0}
+@media(max-width:760px){.product-game-brand{min-height:78px;padding:10px;gap:9px}.game-brand-logo{flex-basis:58px;width:58px;height:54px}.game-brand-copy strong{font-size:10px}.game-brand-copy small{font-size:7px;letter-spacing:.08em}.game-brand-mark{font-size:7px}}
+@media(max-width:390px){.product-game-brand{min-height:84px}.game-brand-logo{flex-basis:62px;width:62px;height:58px}}
+
 </style>
 </head>
 <body>
@@ -1058,6 +1080,15 @@ let supabaseClient=null;
 const rupiah=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
 function esc(value){return String(value??"").replace(/[&<>\"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
 function initials(game){return String(game||"GAME").split(/\s+/).map(x=>x[0]).join("").slice(0,3).toUpperCase()}
+function gameBrandMarkup(game){
+ const isML=game==="Mobile Legends";
+ const logo=isML
+  ? "https://mmc.tirto.id/image/otf/1240x0/2025/09/16/mobile-legends--2_ratio-16x9.jpg"
+  : "https://freefiremobile-a.akamaihd.net/common/web_event/official2.ff.garena.all/img/20228/ebcec94a33d37c7b957e8a795240f732.jpg";
+ const label=isML?"MOBILE LEGENDS: BANG BANG":"GARENA FREE FIRE";
+ const sub=isML?"5V5 MOBA • ACCOUNT COLLECTION":"BATTLE ROYALE • ACCOUNT COLLECTION";
+ return '<div class="product-game-brand '+(isML?'brand-ml':'brand-ff')+'"><span class="game-brand-glow"></span><span class="game-brand-logo"><img src="'+logo+'" alt="Logo '+label+'" loading="lazy" onerror="this.style.display=\'none\';this.parentElement.classList.add(\'logo-fallback\')"><b>'+ (isML?'MLBB':'FREE FIRE') +'</b></span><span class="game-brand-copy"><strong>'+label+'</strong><small>'+sub+'</small></span><span class="game-brand-mark">'+(isML?'LEGEND':'BOOYAH')+'</span></div>';
+}
 function imageMarkup(a){
  if(a.image_url){
    return '<div class="product-image"><span class="initials">'+esc(initials(a.game))+'</span><img src="'+esc(a.image_url)+'" alt="Foto '+esc(a.title)+'" loading="lazy" onerror="this.remove()"><span class="image-label">MYREL / ACCOUNT</span></div>';
@@ -1084,7 +1115,7 @@ function render(){
   return;
  }
  grid.innerHTML=items.map(function(a){
-  return '<article class="product-card">'+imageMarkup(a)+'<div class="product-info"><span class="product-tag">'+esc(a.game)+'</span><h3>'+esc(a.title)+'</h3><div class="product-summary">'+esc(a.summary||"Tanyakan detail akun kepada admin MYREL.")+'</div><div class="product-price">'+rupiah(a.price)+'</div><div class="product-actions"><a class="btn" href="'+waUrl(a)+'" target="_blank" rel="noopener noreferrer">Pesan ↗</a><button class="btn-soft" type="button" data-open="'+esc(a.id)+'">Detail</button></div></div></article>';
+  return '<article class="product-card">'+gameBrandMarkup(a.game)+imageMarkup(a)+'<div class="product-info"><span class="product-tag">'+esc(a.game)+'</span><h3>'+esc(a.title)+'</h3><div class="product-summary">'+esc(a.summary||"Tanyakan detail akun kepada admin MYREL.")+'</div><div class="product-price">'+rupiah(a.price)+'</div><div class="product-actions"><a class="btn" href="'+waUrl(a)+'" target="_blank" rel="noopener noreferrer">Pesan ↗</a><button class="btn-soft" type="button" data-open="'+esc(a.id)+'">Detail</button></div></div></article>';
  }).join("");
 }
 function openDetail(id){
