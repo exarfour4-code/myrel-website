@@ -601,6 +601,32 @@ body{background:linear-gradient(135deg,#f47b20 0%,#ff9b35 48%,#ffc06b 100%);back
 }
 @media(max-width:390px){.brand-banner{width:184px;min-width:184px}.brand-banner-tag{display:none}.ribbon-inner{font-size:6px}}
 
+
+/* MYREL JB — buyer confidence poster row */
+.assurance-section{padding-top:38px}
+.assurance-heading{margin:0 0 17px}
+.assurance-heading>span{color:#805ce8;font-size:9px;font-weight:1000;letter-spacing:.22em}
+.assurance-heading h2{margin:7px 0 5px;color:#0b2342;font-size:clamp(23px,3vw,32px);letter-spacing:-.045em}
+.assurance-heading p{margin:0;color:#667b94;font-size:11px;line-height:1.7}
+.assurance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.assurance-poster{position:relative;isolation:isolate;display:flex;align-items:center;min-height:190px;overflow:hidden;padding:20px;border:1px solid #ffffff28;border-radius:17px;background:linear-gradient(115deg,#07162c,#102e54);color:#fff;box-shadow:0 14px 30px #0a23451c}
+.assurance-poster:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 83% 42%,#8b69ff38,transparent 42%),linear-gradient(115deg,transparent 35%,#ffffff08)}
+.assurance-poster:after{content:"";position:absolute;z-index:-1;right:-52px;top:-76px;width:220px;height:220px;border:1px solid #a9bfff36;border-radius:50%;box-shadow:0 0 0 18px #ffffff08,0 0 0 42px #ffffff05}
+.assurance-poster:nth-child(2){background:linear-gradient(115deg,#0b2140,#15557a)}
+.assurance-poster:nth-child(2):before{background:radial-gradient(circle at 82% 42%,#38c5dc42,transparent 43%)}
+.assurance-poster:nth-child(3){background:linear-gradient(115deg,#17102e,#31205a)}
+.assurance-poster:nth-child(3):before{background:radial-gradient(circle at 82% 42%,#b07cff45,transparent 43%)}
+.assurance-copy{position:relative;z-index:2;width:72%;max-width:270px}
+.assurance-copy small{display:block;margin-bottom:10px;color:#c6b7ff;font-size:7px;font-weight:1000;letter-spacing:.18em}
+.assurance-copy b{display:block;color:#fff;font-size:clamp(18px,2vw,25px);font-weight:1000;line-height:1.02;letter-spacing:-.035em}
+.assurance-copy span{display:block;margin-top:10px;color:#d4e0f0;font-size:9px;line-height:1.65}
+.assurance-copy a{display:inline-flex;margin-top:12px;padding:7px 10px;border:1px solid #d7c7ff88;border-radius:7px;background:#ffffff12;color:#fff;font-size:8px;font-weight:950;letter-spacing:.1em}
+.assurance-poster img{position:absolute;right:9px;top:50%;width:39%;height:80%;object-fit:contain;transform:translateY(-50%);mix-blend-mode:screen;opacity:.9;filter:drop-shadow(0 8px 18px #0008);transition:transform .35s}
+.assurance-poster:hover img{transform:translateY(-50%) scale(1.08) rotate(-5deg)}
+.assurance-poster>i{position:absolute;right:13px;bottom:12px;color:#b7c6dd99;font-size:7px;font-style:normal;font-weight:900;letter-spacing:.15em}
+.assurance-footnote{margin:12px 2px 0;color:#77889c;font-size:9px;line-height:1.6}
+@media(max-width:760px){.assurance-section{padding-top:29px}.assurance-grid{grid-template-columns:1fr}.assurance-poster{min-height:164px;padding:18px}.assurance-copy{width:70%}.assurance-poster img{width:36%;height:82%}}
+
 </style>
 </head>
 <body>
@@ -647,6 +673,28 @@ body{background:linear-gradient(135deg,#f47b20 0%,#ff9b35 48%,#ffc06b 100%);back
    <div class="trust-item"><span class="trust-icon">💬</span><span><strong>Chat Admin</strong><small>Konfirmasi melalui WhatsApp</small></span></div>
    <div class="trust-item"><span class="trust-icon">🔎</span><span><strong>Cek Detail</strong><small>Tanya sebelum membeli</small></span></div>
   </div>
+ </section>
+
+ <section class="container assurance-section" aria-label="Informasi kepercayaan MYREL JB">
+  <div class="assurance-heading"><span>MYREL BUYER CONFIDENCE</span><h2>Belanja akun dengan lebih yakin.</h2><p>Kenali detailnya, tanyakan yang belum jelas, dan konfirmasi dengan admin sebelum deal.</p></div>
+  <div class="assurance-grid">
+   <article class="assurance-poster assurance-one">
+    <div class="assurance-copy"><small>MYREL TRUST GUIDE / 01</small><b>UTAMAKAN<br>KEJELASAN.</b><span>Informasi akun dibaca dan ditanyakan sebelum transaksi.</span></div>
+    <img src="https://img.magnific.com/premium-psd/3d-golden-shield-with-checkmark-icon-security-verification_812472-3243.jpg?q=80&semt=ais_hybrid&w=740" alt="Ilustrasi perisai tanda centang" loading="lazy">
+    <i>01 / TRUST</i>
+   </article>
+   <article class="assurance-poster assurance-two">
+    <div class="assurance-copy"><small>MYREL BUYER GUIDE / 02</small><b>CEK DETAIL<br>SEBELUM DEAL.</b><span>Periksa foto dan spesifikasi listing. Minta penjelasan jika ada yang kurang.</span></div>
+    <img src="https://images.rawpixel.com/image_png_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI2LTAyL3NyLWltYWdlLTI4MDEyMDI2LW1lLXMwNS0yMTEucG5n.png" alt="Ikon perisai centang" loading="lazy">
+    <i>02 / CHECK</i>
+   </article>
+   <article class="assurance-poster assurance-three">
+    <div class="assurance-copy"><small>MYREL SUPPORT / 03</small><b>ADMIN SIAP<br>DIHUBUNGI.</b><span>Hubungi admin MYREL JB untuk bertanya dan mengonfirmasi informasi akun.</span><a href="https://wa.me/6285196851431" target="_blank" rel="noopener noreferrer">CHAT ADMIN ↗</a></div>
+    <img src="https://p1.hiclipart.com/preview/113/603/658/network-information-security-computer-security-computer-network-information-technology-identity-management-telecommunications-network-logo-png-clipart.jpg" alt="Ilustrasi perlindungan dan kepercayaan" loading="lazy">
+    <i>03 / SUPPORT</i>
+   </article>
+  </div>
+  <p class="assurance-footnote">Kepercayaan dibangun dari detail yang jelas dan komunikasi langsung. MYREL JB tidak menggunakan klaim garansi atau sertifikasi yang belum dapat dibuktikan.</p>
  </section>
 
  <section class="container section" id="kategori">
