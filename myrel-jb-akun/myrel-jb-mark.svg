@@ -1,13 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
-<title id="title">MYREL JB — M Mark</title><desc id="desc">Monogram M geometris berwarna putih dan oranye di atas latar navy.</desc>
+<title id="title">MYREL JB — Signature M</title>
+<desc id="desc">Emblem huruf M futuristik berlapis metal perak dengan aksen oranye di atas bidang navy.</desc>
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#174f83"/><stop offset=".55" stop-color="#0b2b50"/><stop offset="1" stop-color="#07172e"/></linearGradient>
- <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#dceafa"/><stop offset="1" stop-color="#91b8df"/></linearGradient>
- <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd18a"/><stop offset="1" stop-color="#ff8129"/></linearGradient>
-</defs>
-<rect x="3" y="3" width="122" height="122" rx="29" fill="url(#bg)"/>
-<path d="M17 95V32h21l26 31 26-31h21v63H89V62L64 91 39 62v33z" fill="url(#metal)"/>
-<path d="M80 32h31L83 66H65z" fill="url(#orange)"/>
-<path d="M17 103h94" stroke="url(#orange)" stroke-width="5" stroke-linecap="round"/>
-<path d="M17 20h22" stroke="#fff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round"/>
+ <linearGradient id="base" x1="8" y1="4" x2="120" y2="124" gradientUnits="userSpaceOnUse"><stop stop-color="#1d568c"/><stop offset=".48" stop-color="#102e55"/><stop offset="1" stop-color="#06152d"/></linearGradient>
+ <linearGradient id="silver" x1="23" y1="20" x2="102" y2="103" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset=".28" stop-color="#dce9f8"/><stop offset=".58" stop-color="#91b4d8"/><stop offset="1" stop-color="#f8fbff"/></linearGradient>
+ <linearGradient id="hot" x1="74" y1="24" x2="105" y2="91" gradientUnits="userSpaceOnUse"><stop stop-color="#ffe0a8"/><stop offset=".5" stop-color="#ff9b3e"/><stop offset="1" stop-color="#e65b20"/></linearGradient>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ </defs>
+ <rect x="3" y="3" width="122" height="122" rx="30" fill="url(#base)"/>
+ <rect x="4" y="4" width="120" height="120" rx="29" fill="none" stroke="#ffffff" stroke-opacity=".18"/>
+ <path d="M18 99V29h19l27 32 27-32h19v70H91V58L64 88 37 58v41z" fill="url(#silver)"/>
+ <path d="M75 29h35L79 67H62z" fill="url(#hot)" filter="url(#glow)"/>
+ <path d="M18 107h92" stroke="url(#hot)" stroke-width="4" stroke-linecap="round"/>
+ <path d="M18 20h29" stroke="#fff" stroke-opacity=".75" stroke-width="2.5" stroke-linecap="round"/>
+ <circle cx="108" cy="20" r="3" fill="#ffad5b"/>
 </svg>
