@@ -110,6 +110,13 @@ footer strong{color:#fff}
 .float-chat{background:#0d3763;border:2px solid #ffffff30}
 @media(max-width:850px){.game-strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:520px){.nav{padding:9px 12px}nav{gap:9px}.hero{min-height:360px;background-position:58% center}.hero h1{font-size:42px}.game-strip{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.game-chip{font-size:9px;min-height:60px}.game-chip b{font-size:17px}}
+
+/* Actual MYREL JB anime banner image */
+.hero.comic-hero{padding:0;min-height:0;height:auto;background:#071a36;border:1px solid #ffffff22;overflow:hidden}
+.hero.comic-hero:before,.hero.comic-hero:after{display:none;content:none}
+.comic-banner{display:block;width:100%;height:clamp(190px,22vw,310px);object-fit:cover;object-position:center}
+.banner-actions{margin:12px 0 22px}
+@media(max-width:720px){.comic-banner{height:205px;object-position:center}.banner-actions{margin:10px 0 18px}}
 </style>
 </head>
 <body>
@@ -119,12 +126,10 @@ footer strong{color:#fff}
 <a class="btn" style="padding:10px 14px;font-size:11px" href="https://wa.me/6285196851431" target="_blank" rel="noopener noreferrer">Chat MYREL</a>
 </div></header>
 <main class="wrap">
-<section class="hero">
-<span class="eyebrow">👑 MYREL JB • GAME ACCOUNT MARKETPLACE</span>
-<h1>Marketplace <em>akun game</em> pilihanmu!</h1>
-<p>Temukan akun game favorit dengan tampilan katalog yang jelas. Pilih listing, cek foto dan detailnya, lalu lanjutkan pemesanan langsung melalui WhatsApp MYREL JB.</p>
-<div class="actions"><a class="btn" href="#katalog">⚡ Lihat Akun Sekarang</a><a class="btn alt" href="https://wa.me/6285196851431?text=Halo%20MYREL%20JB%2C%20saya%20ingin%20bertanya%20tentang%20akun%20game." target="_blank" rel="noopener noreferrer">🟢 Chat Admin</a></div>
+<section class="hero comic-hero" aria-label="Banner anime MYREL JB">
+<img id="comicBanner" class="comic-banner" alt="Banner anime MYREL JB — Marketplace Akun Game" loading="eager">
 </section>
+<div class="actions banner-actions"><a class="btn" href="#katalog">⚡ Lihat Akun Sekarang</a><a class="btn navy" href="https://wa.me/6285196851431?text=Halo%20MYREL%20JB%2C%20saya%20ingin%20bertanya%20tentang%20akun%20game." target="_blank" rel="noopener noreferrer">🟢 Chat Admin</a></div>
 <div class="game-strip" aria-label="Game tersedia">
 <div class="game-chip"><b>⚔️</b>Honor of Kings</div><div class="game-chip"><b>🔥</b>Free Fire</div><div class="game-chip"><b>💎</b>Genshin Impact</div><div class="game-chip"><b>▣</b>Roblox</div><div class="game-chip"><b>🎯</b>PUBG Mobile</div><div class="game-chip"><b>🛡️</b>Mobile Legends</div><div class="game-chip"><b>⚡</b>Valorant</div><div class="game-chip"><b>🎮</b>Call of Duty</div>
 </div>
@@ -172,5 +177,17 @@ grid.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)o
 search.addEventListener("input",render);filter.addEventListener("change",render);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("detailModal").classList.remove("open")});
 loadAccounts();
+async function loadComicBanner(){
+ try{
+  const pieces=await Promise.all([1,2,3,4].map(async n=>{
+   const response=await fetch("./banner-part"+n+".txt",{cache:"force-cache"});
+   if(!response.ok)throw new Error("Banner part "+n+" unavailable");
+   return (await response.text()).trim();
+  }));
+  const img=document.getElementById("comicBanner");
+  if(img)img.src="data:image/webp;base64,"+pieces.join("");
+ }catch(error){console.error("MYREL JB anime banner could not load",error)}
+}
+loadComicBanner();
 </script>
 </body></html>
