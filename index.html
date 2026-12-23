@@ -28,7 +28,7 @@ footer{border-top:1px solid #15304d;background:#04070c;padding:26px 22px;color:#
 @media(max-width:640px){.nav{height:64px;padding:0 13px}.brand-mark{width:36px;height:36px;border-radius:11px}.brand-name{font-size:15px}.brand-tag{font-size:7px}.nav-links{display:none}.nav-btn{display:none}.nav-actions .btn-primary{padding:9px 10px;font-size:9px}.ticker{padding:8px 13px}.ticker-track{gap:19px;font-size:8px}main{padding:14px 13px 45px}.bento-hero{grid-template-columns:1fr}.hero-main{min-height:300px;padding:27px 20px;border-radius:17px}.hero-main h1{font-size:43px}.hero-main p{font-size:11px}.hero-side{grid-template-columns:1fr 1fr;grid-template-rows:auto;padding:9px;gap:8px}.side-tile{padding:13px;min-height:115px}.side-number{font-size:25px}.side-title{font-size:10px}.side-copy{font-size:9px}.section-head{margin:27px 0 12px;align-items:flex-start;flex-direction:column;gap:5px}.section-side-note{display:none}.promo-shell{padding:7px}.promo-slide{min-height:220px;grid-template-columns:1fr .7fr;padding:18px 13px}.promo-slide h3{font-size:30px}.promo-slide p{font-size:9px}.promo-visual{height:125px}.promo-visual img{max-width:95%;max-height:120px}.promo-art-fallback{font-size:44px}.promo-orbit{width:115px;height:115px}.trust-grid{gap:7px;margin:11px 0 27px}.trust-card{padding:10px;gap:7px}.trust-icon{width:28px;height:28px}.trust-card b{font-size:9px}.trust-card small{font-size:8px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.category-card{min-height:133px;padding:13px;border-radius:14px}.category-card.featured{min-height:150px;grid-column:span 2}.category-symbol{width:38px;height:38px;border-radius:11px}.category-card b{font-size:12px;margin-top:10px}.category-card small{font-size:9px}.panel{padding:13px;border-radius:15px}.stage-toolbar{align-items:flex-start;flex-wrap:wrap}.stage-title h3{font-size:17px}.stage-count{margin-left:0;width:100%}.brand-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.brand-art{height:105px}.brand-info{padding:9px}.brand-info b{font-size:10px}.package-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.package-card{padding:10px}.package-card b{font-size:10px;min-height:31px}.package-price{font-size:13px}.product-tools{flex-direction:column}.feature-bento{grid-template-columns:1fr;margin:26px 0}.feature-card{min-height:135px;padding:17px}.steps{grid-template-columns:1fr}.steps article{padding:14px}.modal{padding:16px}.track-row{flex-direction:column}footer .foot-inner{align-items:flex-start;flex-direction:column;gap:8px}}
 @media(max-width:360px){.hero-main h1{font-size:38px}.promo-slide{grid-template-columns:1fr .55fr}.promo-slide h3{font-size:26px}.promo-slide p{max-width:230px}.promo-visual{height:110px}.brand-art{height:93px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-</style>
+.package-art{position:relative;overflow:hidden;padding:0}.package-art img{position:relative;z-index:2;width:100%;height:100%;object-fit:contain;padding:4px}.package-art .brand-fallback{font-size:12px;letter-spacing:-.04em}</style>
 </head>
 <body>
 <div class="topline"></div>
@@ -208,7 +208,7 @@ function addVisual(container,name,url){
  }
 }
 async function apiCall(fn,body,method){
- const opts={method:method||"POST",headers:{"Content-Type":"application/json"}};
+ const opts={method:method||"POST",headers:{"Content-Type":"application/json","apikey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ3c3RyZnV1Z3Ntc2N6a3B1b2V5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MTQzMDYsImV4cCI6MjExMzE5MDMwNn0.DvZhOO19DWkPWI_Kd9zcd2_ybTwP0G36FxNbU9l0CmI","Authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ3c3RyZnV1Z3Ntc2N6a3B1b2V5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MTQzMDYsImV4cCI6MjExMzE5MDMwNn0.DvZhOO19DWkPWI_Kd9zcd2_ybTwP0G36FxNbU9l0CmI"}};
  if((method||"POST")==="POST")opts.body=JSON.stringify(body||{});
  const response=await fetch(API+fn,opts);
  let data={};
@@ -331,7 +331,7 @@ function renderPackages(){
   items.forEach(function(p){
    const button=document.createElement("button");button.className="package-card";
    const vis=document.createElement("div");vis.className="package-visual";
-   const icon=document.createElement("span");icon.className="package-icon";icon.textContent=initials(brandName(activeBrand));
+   const icon=document.createElement("span");icon.className="package-icon package-art";addVisual(icon,brandName(activeBrand),imageFor(brandName(activeBrand),activeBrand.thumbnail||activeBrand.logo||activeBrand.image));
    const type=document.createElement("span");type.className="package-type";type.textContent=p.type_name||activeCategory;
    vis.append(icon,type);
    const title=document.createElement("b");title.textContent=p.name||"Produk digital";
