@@ -1003,6 +1003,92 @@ p,small,.hero-copy,.product-summary,.feature p,.how-card p,.faq p,.footer-about,
  .product-info h3{font-size:13px!important}
 }
 
+
+/* MOBILE LEGENDS BRAND STRIP — prevent logo/text collision with product photo */
+.product-game-brand{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:60px!important;
+  height:auto!important;
+  padding:8px 10px!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:9px!important;
+  overflow:hidden!important;
+}
+.game-brand-logo{
+  position:relative!important;
+  flex:0 0 40px!important;
+  width:40px!important;
+  height:40px!important;
+  min-width:40px!important;
+  margin:0!important;
+  border-radius:9px!important;
+  overflow:hidden!important;
+}
+.game-brand-logo img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  padding:3px!important;
+}
+.game-brand-copy{
+  position:relative!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  max-width:calc(100% - 50px)!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  gap:3px!important;
+  overflow:hidden!important;
+}
+.game-brand-copy strong{
+  display:block!important;
+  max-width:100%!important;
+  overflow:hidden!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  font-size:clamp(8px,1vw,11px)!important;
+  line-height:1.15!important;
+  letter-spacing:.015em!important;
+}
+.game-brand-copy small{
+  display:block!important;
+  max-width:100%!important;
+  overflow:hidden!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  font-size:7px!important;
+  line-height:1.15!important;
+  letter-spacing:.04em!important;
+}
+.game-brand-mark{display:none!important}
+.brand-ml .game-brand-logo{background:#071a35!important}
+.brand-ml .game-brand-logo img{object-fit:contain!important;padding:3px!important}
+.product-image{
+  position:relative!important;
+  clear:both!important;
+  width:100%!important;
+  margin:0!important;
+  border-top:0!important;
+}
+@media(max-width:760px){
+  .product-game-brand{min-height:56px!important;padding:7px 9px!important;gap:8px!important}
+  .game-brand-logo{flex-basis:38px!important;width:38px!important;height:38px!important;min-width:38px!important}
+  .game-brand-copy{max-width:calc(100% - 46px)!important}
+  .game-brand-copy strong{font-size:8px!important}
+  .game-brand-copy small{font-size:6.5px!important}
+}
+@media(max-width:390px){
+  .product-game-brand{min-height:54px!important;padding:6px 8px!important}
+  .game-brand-logo{flex-basis:36px!important;width:36px!important;height:36px!important;min-width:36px!important}
+  .game-brand-copy{max-width:calc(100% - 44px)!important}
+  .game-brand-copy small{font-size:6px!important}
+}
+
 </style>
 </head>
 <body>
