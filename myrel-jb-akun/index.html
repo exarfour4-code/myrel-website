@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#091d3b">
-<meta name="build-version" content="myrel-jb-official-game-visuals-v8">
+<meta name="build-version" content="myrel-jb-mixed-visual-styles-v9">
 <meta name="description" content="MYREL JB — marketplace akun game. Jelajahi katalog akun dan hubungi admin melalui WhatsApp.">
 <link rel="icon" type="image/svg+xml" href="./myrel-jb-mark.svg?v=4">
 <title>MYREL JB — Marketplace Akun Game</title>
@@ -377,6 +377,53 @@ body{background:radial-gradient(ellipse at 8% 5%,#e2ecf8 0,transparent 30%),radi
  .category-name{left:16px;bottom:49px;max-width:53%;font-size:16px}
  .category-sub{left:17px;bottom:23px;font-size:8px}
  .category-arrow{right:15px;bottom:13px}
+}
+
+
+/* MYREL JB — mixed visual directions: editorial, asymmetric, glass, and premium catalog */
+:root{--editorial-ink:#071a35;--editorial-accent:#f18a2b}
+.section-head{position:relative;padding-left:18px}
+.section-head:before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:4px;border-radius:8px;background:linear-gradient(var(--orange),#ffd39b)}
+.section-head h2{max-width:760px;line-height:1.08}
+.category-grid{grid-template-columns:1.15fr .85fr;align-items:stretch}
+.category:first-child{min-height:260px}
+.category:last-child{min-height:220px;margin-top:40px}
+.category:first-child .category-art{width:clamp(145px,19vw,205px);height:clamp(145px,19vw,205px)}
+.category:last-child .category-art{width:clamp(125px,16vw,170px);height:clamp(125px,16vw,170px)}
+.category{border-radius:22px;clip-path:none}
+.category:focus-visible,.product-card:focus-within{outline:3px solid #ffad55;outline-offset:4px}
+.catalog-panel{background:linear-gradient(145deg,#ffffffed,#f7faffeb);border:1px solid #fff;box-shadow:0 25px 60px #08264a18;backdrop-filter:blur(18px)}
+.catalog-toolbar .field{border-radius:13px;box-shadow:inset 0 1px 2px #10243f08}
+.product-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.product-card{position:relative;border-radius:18px;background:#fff;box-shadow:0 12px 30px #09234410;overflow:hidden}
+.product-card:nth-child(3n + 2){transform:translateY(13px)}
+.product-card:nth-child(3n + 2):hover{transform:translateY(6px)}
+.product-card:nth-child(3n){border-radius:18px 18px 5px 18px}
+.product-image{position:relative}
+.product-image:after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(0deg,#071a3540,transparent);pointer-events:none}
+.product-image .image-label{backdrop-filter:blur(10px);border:1px solid #ffffff30}
+.product-info{padding:17px}
+.product-info h3{letter-spacing:-.02em}
+.product-price{font-variant-numeric:tabular-nums}
+.why-card{border-radius:26px 8px 26px 8px}
+.feature{background:linear-gradient(145deg,#fff,#f6f9fd);border-radius:8px 18px 8px 18px}
+.how-card:nth-child(2){background:linear-gradient(145deg,#fff7ee,#fff)}
+.faq{border-radius:5px 17px 5px 17px}
+.contact-banner{border-radius:8px 28px 8px 28px}
+.float-chat{backdrop-filter:blur(14px)}
+@media(max-width:850px){
+ .category-grid{grid-template-columns:1fr 1fr}
+ .category:first-child,.category:last-child{min-height:190px;margin-top:0}
+ .category:first-child .category-art,.category:last-child .category-art{width:clamp(105px,18vw,145px);height:clamp(105px,18vw,145px)}
+ .product-card:nth-child(3n + 2){transform:none}
+}
+@media(max-width:540px){
+ .category-grid{grid-template-columns:1fr}
+ .category:first-child,.category:last-child{min-height:180px}
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .product-card:nth-child(3n + 2){transform:none}
+ .product-card:nth-child(3n){border-radius:16px}
+ .product-info{padding:12px}
 }
 
 </style>
