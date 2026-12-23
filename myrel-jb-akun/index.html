@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#091d3b">
-<meta name="build-version" content="myrel-jb-logo-and-official-visuals-v10">
+<meta name="build-version" content="myrel-jb-gaming-banner-v11">
 <meta name="description" content="MYREL JB — marketplace akun game. Jelajahi katalog akun dan hubungi admin melalui WhatsApp.">
-<link rel="icon" type="image/svg+xml" href="./myrel-jb-mark.svg?v=4">
+<link rel="icon" type="image/svg+xml" href="./myrel-jb-mark.svg?v=11">
 <title>MYREL JB — Marketplace Akun Game</title>
 <style>
 :root{color-scheme:light;--navy:#091d3b;--navy2:#123e70;--blue:#2870b5;--orange:#ff902e;--orange2:#ffb65e;--ink:#152b48;--muted:#6f7f94;--paper:#f3f6fb;--line:#dce5f0;--white:#fff;--shadow:0 14px 35px #09234412}
@@ -441,13 +441,30 @@ body{background:radial-gradient(ellipse at 8% 5%,#e2ecf8 0,transparent 30%),radi
 .spotlight-label em{margin-top:9px;color:#ffb45d;font-size:9px;font-style:normal;font-weight:1000;letter-spacing:.16em}
 @media(max-width:760px){.spotlight-grid{grid-template-columns:1fr}.spotlight-card,.spotlight-card:first-child{min-height:230px}.spotlight-label{left:18px;bottom:18px}.spotlight-label strong{font-size:27px}}
 
+
+/* MYREL JB GAMING BANNER RAIL */
+.banner-rail-section{padding-top:58px}
+.banner-rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,43%);gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:4px 3px 18px;scrollbar-width:thin;scrollbar-color:#9bb4d0 transparent}
+.banner-rail::-webkit-scrollbar{height:7px}.banner-rail::-webkit-scrollbar-thumb{background:#9bb4d0;border-radius:20px}
+.game-banner{position:relative;display:block;min-height:220px;overflow:hidden;border-radius:22px;background:#071a35;scroll-snap-align:start;isolation:isolate;box-shadow:0 18px 36px #09234420}
+.game-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .55s}
+.game-banner:hover img{transform:scale(1.055)}
+.game-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#06152ff2 0%,#06152f58 54%,#06152f08 100%);z-index:0}
+.game-banner-copy{position:absolute;z-index:1;left:20px;right:18px;bottom:19px;color:#fff}
+.game-banner-copy small{display:inline-block;padding:6px 9px;border:1px solid #ffffff55;border-radius:30px;background:#071a35a8;color:#ffd19a;font-size:8px;font-weight:950;letter-spacing:.15em}
+.game-banner-copy strong{display:block;margin-top:9px;font-size:clamp(19px,2.5vw,29px);font-weight:1000;letter-spacing:-.04em}
+.game-banner-copy em{display:block;margin-top:5px;color:#ffb45d;font-size:9px;font-style:normal;font-weight:950;letter-spacing:.14em}
+.banner-rail-hint{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:3px;color:#71849b;font-size:10px}
+.banner-rail-hint b{color:#1c568c}
+@media(max-width:760px){.banner-rail{grid-auto-columns:84%;gap:12px}.game-banner{min-height:205px}.banner-rail-section{padding-top:44px}}
+
 </style>
 </head>
 <body>
 <div class="topline"></div>
 <header class="site-header">
  <div class="container navbar">
-  <a class="brand" href="#home"><img src="./myrel-jb-mark.svg?v=3" alt="Logo MYREL JB"><span class="brand-name">MYREL<small>JB / GAME ACCOUNTS</small></span></a>
+  <a class="brand" href="#home"><img src="./myrel-jb-mark.svg?v=11" alt="Logo MYREL JB"><span class="brand-name">MYREL<small>JB / GAME ACCOUNTS</small></span></a>
   <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
    <a href="#home">Beranda</a><a href="#kategori">Game</a><a href="#katalog">Katalog Akun</a><a href="#keunggulan">Tentang</a><a href="#kontak">Bantuan</a>
   </nav>
@@ -517,6 +534,20 @@ body{background:radial-gradient(ellipse at 8% 5%,#e2ecf8 0,transparent 30%),radi
   </div>
  </section>
 
+
+ <section class="container section banner-rail-section" id="game-banners">
+  <div class="section-head"><div><span class="section-kicker">GAMING BANNER COLLECTION</span><h2>Masuk ke arena game</h2><p>Kumpulan visual Free Fire dan Mobile Legends. Geser banner ke samping untuk melihat semuanya.</p></div><span class="text-link">SWIPE / SCROLL ↔</span></div>
+  <div class="banner-rail" aria-label="Banner game yang dapat digeser">
+   <a class="game-banner" href="https://ff.garena.com/id/wallpaper/" target="_blank" rel="noopener noreferrer"><img src="https://img.esports.id/img/article/347020250113042334.jpg" alt="Artwork karakter Free Fire" loading="lazy"><span class="game-banner-copy"><small>FREE FIRE / BATTLE ROYALE</small><strong>FIGHT. SURVIVE. BOOYAH.</strong><em>JELAJAHI FREE FIRE ↗</em></span></a>
+   <a class="game-banner" href="https://ff.garena.com/id/wallpaper/" target="_blank" rel="noopener noreferrer"><img src="https://liveatpc.com/wp-content/uploads/2025/10/Flame-Arena-Login-KV.jpg" alt="Artwork event Free Fire Flame Arena" loading="lazy"><span class="game-banner-copy"><small>FREE FIRE / EVENT VISUAL</small><strong>ENTER THE FLAME ARENA</strong><em>LIHAT WALLPAPER ↗</em></span></a>
+   <a class="game-banner" href="https://en.moonton.com/about/index.html" target="_blank" rel="noopener noreferrer"><img src="https://www.diez.hn/binrepository/1200x675/0c0/0d0/none/3014757/MQKP/diseno-sin-titulo-28_6555619_20240123175753.png" alt="Artwork hero Mobile Legends Bang Bang" loading="lazy"><span class="game-banner-copy"><small>MOBILE LEGENDS / 5V5 MOBA</small><strong>CHOOSE YOUR HERO</strong><em>KENALI MOBILE LEGENDS ↗</em></span></a>
+   <a class="game-banner" href="https://en.moonton.com/about/index.html" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/peaD60v4XA8/hq720.jpg" alt="Banner karakter Mobile Legends 2025" loading="lazy"><span class="game-banner-copy"><small>MOBILE LEGENDS / HERO COLLECTION</small><strong>LEGENDS NEVER FALL</strong><em>JELAJAHI DUNIA MLBB ↗</em></span></a>
+   <a class="game-banner" href="https://ff.garena.com/id/wallpaper/" target="_blank" rel="noopener noreferrer"><img src="https://images.hdqwalls.com/wallpapers/garena-free-fire-2025-nn.jpg" alt="Wallpaper karakter Free Fire 2025" loading="lazy"><span class="game-banner-copy"><small>FREE FIRE / CHARACTER ART</small><strong>STYLE YOUR BATTLE</strong><em>LIHAT ARTWORK ↗</em></span></a>
+  </div>
+  <div class="banner-rail-hint"><span><b>← Geser ke samping →</b> untuk melihat banner lainnya</span><span>5 VISUALS</span></div>
+  <p class="asset-note">Gambar banner diambil dari hasil pencarian web dan kanal game terkait. Hak penggunaan komersial masing-masing gambar belum diverifikasi; banner berfungsi sebagai visual promosi, bukan bukti afiliasi resmi.</p>
+ </section>
+
  <section class="container section" id="katalog">
   <div class="section-head"><div><span class="section-kicker">MYREL ACCOUNT COLLECTION</span><h2>Temukan akun pilihanmu</h2><p>Semua listing diambil dari katalog admin. Harga, foto, dan ketersediaan mengikuti data yang diterbitkan.</p></div></div>
   <div class="catalog-panel">
@@ -570,7 +601,7 @@ body{background:radial-gradient(ellipse at 8% 5%,#e2ecf8 0,transparent 30%),radi
 
 <footer class="site-footer">
  <div class="container footer-main">
-  <div><a class="footer-brand" href="#home"><img src="./myrel-jb-mark.svg" alt="">MYREL JB</a><p class="footer-about">Marketplace akun game MYREL JB. Jelajahi katalog, periksa informasi listing, dan hubungi admin untuk konfirmasi sebelum transaksi.</p></div>
+  <div><a class="footer-brand" href="#home"><img src="./myrel-jb-mark.svg?v=11" alt="">MYREL JB</a><p class="footer-about">Marketplace akun game MYREL JB. Jelajahi katalog, periksa informasi listing, dan hubungi admin untuk konfirmasi sebelum transaksi.</p></div>
   <div class="footer-col"><strong>Jelajahi</strong><a href="#home">Beranda</a><a href="#kategori">Kategori Game</a><a href="#katalog">Katalog Akun</a><a href="#cara-beli">Cara Pembelian</a></div>
   <div class="footer-col"><strong>Hubungi Kami</strong><a href="https://wa.me/6285196851431" target="_blank" rel="noopener noreferrer">WhatsApp Admin</a><a href="#faq">Pusat Bantuan</a><p>Jam respons admin mengikuti ketersediaan.</p></div>
  </div>
