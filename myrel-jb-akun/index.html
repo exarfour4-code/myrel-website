@@ -1285,6 +1285,18 @@ body{
 
 /* MYREL STORE — white assurance heading */
 .assurance-heading h2{color:#fff!important}
+
+/* MYREL STORE — dedicated cinematic collaboration poster */
+.myrel-poster-wrap{padding-top:24px!important}
+.myrel-poster{position:relative;display:block;overflow:hidden;width:100%;border:1px solid #55baff88;border-radius:22px;background:#06142e;box-shadow:0 24px 65px #0008,0 0 0 5px #3d8dff16;isolation:isolate}
+.myrel-poster:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#06142e16,transparent 60%),linear-gradient(0deg,#020a1e20,transparent 28%);box-shadow:inset 0 0 60px #030b23aa}
+.myrel-poster img{display:block;width:100%;height:auto;aspect-ratio:1600/720;object-fit:cover;transition:transform .6s ease}
+.myrel-poster:hover img{transform:scale(1.015)}
+.poster-caption{display:flex;align-items:center;gap:13px;padding:13px 5px 0;color:#d9eaff;font-size:10px;font-weight:900;letter-spacing:.18em}
+.poster-caption i{width:5px;height:5px;border-radius:50%;background:#ff9c42;box-shadow:0 0 12px #ff9c42}
+.poster-caption a{margin-left:auto;color:#8ccaff;text-decoration:none}
+@media(max-width:760px){.myrel-poster-wrap{padding-top:14px!important}.myrel-poster{border-radius:13px}.poster-caption{font-size:7px;letter-spacing:.1em;padding-top:9px;gap:7px}.poster-caption a{font-size:7px}}
+
 </style>
 </head>
 <body>
@@ -1302,35 +1314,11 @@ body{
 </header>
 
 <main id="home">
- <section class="container hero-wrap">
-  <div class="hero">
-   <div class="hero-inner">
-    <div class="hero-copy-wrap">
-     <span class="eyebrow">WELCOME TO MYREL STORE</span>
-     <h1>AKUN GAME <em>PILIHANMU.</em></h1>
-     <p class="hero-copy">Jelajahi listing akun Free Fire dan Mobile Legends yang tersedia. Periksa foto dan detail akun, lalu hubungi admin MYREL STORE melalui WhatsApp sebelum order.</p>
-     <div class="hero-actions"><a class="btn" href="#katalog">⚡ ORDER SEKARANG →</a><a class="btn-outline" href="#kategori">PILIH GAME</a></div>
-     <div class="hero-proof"><span><b>⚡</b> Proses cepat</span><span><b>◈</b> Informasi jelas</span><span><b>☏</b> Admin responsif</span></div>
-    </div>
-    <div class="hero-art" aria-label="Visual game dari halaman Google Play">
-     <div class="hero-visual-main">
-      <img src="https://dl.dir.freefiremobile.com/common/web_event/official2.ff.garena.all/20251/66bf5409e8319132b969b1a18497fdb0.jpg" alt="Kolaborasi anime Free Fire x Naruto Shippuden" fetchpriority="high" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >
-      <span class="hero-visual-caption"><b>FREE FIRE</b><small>BATTLE ROYALE</small></span>
-     </div>
-     <div class="hero-visual-mini">
-      <img src="https://www.gamevicio.com/static/imagens_up/big/124/mobile-legends-naruto-123218.webp" alt="Kolaborasi anime Mobile Legends x Naruto Shippuden" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >
-      <span>MOBILE LEGENDS</span>
-     </div>
-     <div class="hero-visual-extra hero-extra-ff"><img src="https://dl.dir.freefiremobile.com/common/web_event/official2.ff.garena.all/20263/8c9c3f8af279f4fb2b743e948592c1cd.jpg" alt="Free Fire x Jujutsu Kaisen anime artwork" loading="lazy"><b>FREE FIRE × JUJUTSU KAISEN</b></div><div class="hero-visual-extra hero-extra-ml"><img src="https://cdn.oneesports.gg/wp-content/uploads/2024/04/MLBB_KOF_featuredimage-1024x576.jpg" alt="Mobile Legends x The King of Fighters artwork" loading="lazy"><b>MOBILE LEGENDS × KOF</b></div><span class="hero-image-source">ANIME & GAME CROSSOVER ARTWORK</span>
-    </div>
-   </div>
-  </div>
-  <div class="trust-strip">
-   <div class="trust-item"><span class="trust-icon">🎮</span><span><strong>2 Game Pilihan</strong><small>Pilihan dari berbagai game</small></span></div>
-   <div class="trust-item"><span class="trust-icon">🖼️</span><span><strong>Foto Listing</strong><small>Lihat gambar akun tersedia</small></span></div>
-   <div class="trust-item"><span class="trust-icon">💬</span><span><strong>Chat Admin</strong><small>Konfirmasi melalui WhatsApp</small></span></div>
-   <div class="trust-item"><span class="trust-icon">🔎</span><span><strong>Cek Detail</strong><small>Tanya sebelum membeli</small></span></div>
-  </div>
+ <section class="container hero-wrap myrel-poster-wrap" aria-label="MYREL STORE gaming poster">
+  <a class="myrel-poster" href="#kategori" aria-label="Jelajahi katalog game MYREL STORE">
+   <img src="myrel-collab-poster.svg" alt="MYREL STORE — One Place Every Game. Game top up dan jual beli akun dengan visual karakter orisinal dari berbagai genre game." fetchpriority="high">
+  </a>
+  <div class="poster-caption"><span>MYREL STORE</span><i></i><span>ONE PLACE. EVERY GAME.</span><a href="#kategori">JELAJAHI GAME ↗</a></div>
  </section>
 
  <section class="container assurance-section" aria-label="Informasi kepercayaan MYREL STORE">
