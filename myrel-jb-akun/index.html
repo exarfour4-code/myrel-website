@@ -888,6 +888,70 @@ body:after{
 }
 .brand-ml .game-brand-logo b{display:none!important}
 
+
+/* CATALOG PHOTO-FIRST LAYOUT — keep game branding clear of account photos */
+.product-game-brand{
+  min-height:54px!important;
+  height:54px!important;
+  padding:7px 12px!important;
+  gap:9px!important;
+  border-bottom:1px solid #ffffff24!important;
+}
+.game-brand-logo{
+  flex:0 0 38px!important;
+  width:38px!important;
+  height:38px!important;
+  border-radius:8px!important;
+  box-shadow:none!important;
+}
+.game-brand-logo img{padding:3px!important;object-fit:contain!important}
+.brand-ml .game-brand-logo img{object-fit:contain!important;padding:3px!important}
+.game-brand-copy{gap:2px!important}
+.game-brand-copy strong{font-size:10px!important;line-height:1.1!important}
+.game-brand-copy small{font-size:7px!important;letter-spacing:.08em!important}
+.game-brand-mark{right:10px!important;bottom:8px!important;font-size:7px!important}
+.product-image{
+  height:230px!important;
+  min-height:230px!important;
+  position:relative!important;
+  display:block!important;
+  overflow:hidden!important;
+  background:linear-gradient(145deg,#102b50,#1c4775)!important;
+}
+.product-image:before{display:none!important}
+.product-image:after{display:none!important}
+.product-image img{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  padding:0!important;
+  z-index:1!important;
+}
+.product-image .initials{
+  position:absolute!important;
+  inset:0!important;
+  display:grid!important;
+  place-items:center!important;
+  z-index:0!important;
+  font-size:26px!important;
+  color:#d9eaff!important;
+  opacity:.7!important;
+}
+.product-image .image-label{z-index:2!important}
+@media(max-width:760px){
+  .product-game-brand{height:50px!important;min-height:50px!important;padding:6px 9px!important}
+  .game-brand-logo{flex-basis:34px!important;width:34px!important;height:34px!important}
+  .game-brand-copy strong{font-size:9px!important}
+  .product-image{height:190px!important;min-height:190px!important}
+}
+@media(max-width:390px){
+  .product-game-brand{height:48px!important;min-height:48px!important}
+  .product-image{height:170px!important;min-height:170px!important}
+}
+
 </style>
 </head>
 <body>
