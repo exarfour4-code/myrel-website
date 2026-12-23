@@ -1089,6 +1089,135 @@ p,small,.hero-copy,.product-summary,.feature p,.how-card p,.faq p,.footer-about,
   .game-brand-copy small{font-size:6px!important}
 }
 
+
+/* MYREL STORE — brighter typography + compact responsive layout */
+:root{
+  --ink:#17395f!important;
+  --muted:#58718e!important;
+  --navy:#123d6b!important;
+  --line:#d3e0ee!important;
+}
+body{color:#17395f!important}
+.section-head h2,
+.product-info h3,
+.feature strong,
+.how-card h3,
+.faq h3,
+.dialog h2,
+.trust-item strong{color:#174777!important}
+.section-head p,
+.product-summary,
+.feature p,
+.how-card p,
+.faq p,
+.results-meta,
+.empty-state,
+.dialog p,
+.trust-item small{color:#58718e!important}
+.product-info h3{font-weight:800!important}
+.product-summary,.feature p,.how-card p,.faq p,.dialog p{line-height:1.55!important}
+.field{color:#17395f!important}
+.field::placeholder{color:#7188a2!important}
+.btn-soft{color:#24547f!important}
+.product-tag{color:#1b5a91!important}
+.section{padding-top:48px!important}
+.section-head{margin-bottom:15px!important;gap:14px!important}
+.catalog-panel{padding:16px!important;border-radius:16px!important}
+.catalog-toolbar{gap:9px!important;margin-bottom:12px!important}
+.results-meta{margin-bottom:11px!important}
+.product-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:11px!important}
+.product-card{border-radius:13px!important}
+.product-info{padding:11px!important}
+.product-info h3{min-height:34px!important;margin:7px 0 4px!important;font-size:12px!important;line-height:1.35!important}
+.product-summary{min-height:28px!important;font-size:10px!important}
+.product-price{margin:9px 0!important;font-size:16px!important}
+.product-actions{gap:6px!important}
+.product-actions .btn,.btn-soft{padding:9px 8px!important;font-size:10px!important}
+.product-image{height:205px!important;min-height:205px!important}
+.trust-strip{padding:13px!important}
+.category-grid{gap:13px!important}
+.category{min-height:205px!important}
+.why-layout{gap:16px!important}
+.why-card{padding:23px!important}
+.feature-list,.how-grid,.faq-grid{gap:10px!important}
+.feature,.how-card,.faq{padding:14px!important}
+.contact-banner{margin-top:48px!important;padding:24px 27px!important}
+.footer-main{gap:25px!important;padding:34px 0 26px!important}
+.site-footer{margin-top:48px!important}
+@media(max-width:1000px){
+ .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+ .section{padding-top:42px!important}
+ .product-image{height:190px!important;min-height:190px!important}
+}
+@media(max-width:760px){
+ .container{width:calc(100% - 26px)!important}
+ .hero-wrap{padding-top:11px!important}
+ .hero-inner{padding:23px 18px 17px!important;gap:12px!important}
+ .hero h1{font-size:clamp(35px,9vw,52px)!important}
+ .hero-copy{font-size:13px!important;line-height:1.6!important}
+ .hero-proof{gap:10px!important;margin-top:16px!important}
+ .trust-strip{gap:8px!important;margin:0 5px!important;padding:11px!important}
+ .trust-item{gap:8px!important;padding:3px 4px!important}
+ .trust-icon{width:31px!important;height:31px!important;flex-basis:31px!important}
+ .trust-item strong{font-size:10px!important}
+ .trust-item small{font-size:8px!important}
+ .section{padding-top:34px!important}
+ .section-head{margin-bottom:12px!important}
+ .section-head h2{font-size:24px!important}
+ .section-head p{font-size:11px!important;line-height:1.5!important}
+ .catalog-panel{padding:10px!important}
+ .catalog-toolbar{grid-template-columns:1fr 130px!important;gap:7px!important}
+ .field{height:40px!important;padding:0 10px!important;font-size:11px!important}
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .product-image{height:148px!important;min-height:148px!important}
+ .product-info{padding:9px!important}
+ .product-info h3{font-size:11px!important;min-height:30px!important}
+ .product-summary{font-size:9px!important;min-height:26px!important}
+ .product-price{font-size:14px!important;margin:7px 0!important}
+ .product-actions{gap:5px!important}
+ .product-actions .btn,.btn-soft{font-size:9px!important;padding:8px 5px!important}
+ .product-game-brand{min-height:48px!important;height:48px!important;padding:5px 7px!important}
+ .game-brand-logo{flex-basis:34px!important;width:34px!important;height:34px!important;min-width:34px!important}
+ .game-brand-copy strong{font-size:8px!important}
+ .game-brand-copy small{font-size:6px!important}
+ .category-grid{gap:9px!important}
+ .category{min-height:165px!important;border-radius:16px!important}
+ .category-art{width:94px!important;height:94px!important;right:12px!important}
+ .category-name{left:14px!important;bottom:42px!important;font-size:16px!important}
+ .category-sub{left:14px!important;bottom:19px!important;font-size:8px!important}
+ .why-layout{gap:11px!important}
+ .why-card{padding:18px!important}
+ .why-card h3{font-size:23px!important}
+ .feature-list{gap:8px!important}
+ .feature{padding:11px!important;gap:8px!important}
+ .feature-icon{width:31px!important;height:31px!important;flex-basis:31px!important}
+ .how-grid,.faq-grid{gap:8px!important}
+ .how-card,.faq{padding:13px!important}
+ .contact-banner{margin-top:32px!important;padding:18px!important;gap:13px!important}
+ .footer-main{gap:17px!important;padding:27px 0 20px!important}
+ .footer-col a,.footer-col p,.footer-about{font-size:10px!important}
+ .site-footer{margin-top:34px!important}
+}
+@media(max-width:390px){
+ .container{width:calc(100% - 20px)!important}
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .product-image{height:132px!important;min-height:132px!important}
+ .product-info{padding:8px!important}
+ .product-info h3{font-size:10px!important}
+ .product-summary{font-size:8.5px!important}
+ .product-actions .btn,.btn-soft{font-size:8px!important;padding:7px 4px!important}
+ .catalog-toolbar{grid-template-columns:1fr 112px!important}
+ .category{min-height:150px!important}
+ .category-art{width:82px!important;height:82px!important}
+ .category-name{font-size:14px!important}
+ .trust-item strong{font-size:9px!important}
+}
+@media(max-width:340px){
+ .product-grid{grid-template-columns:1fr!important}
+ .product-image{height:185px!important;min-height:185px!important}
+ .catalog-toolbar{grid-template-columns:1fr!important}
+}
+
 </style>
 </head>
 <body>
