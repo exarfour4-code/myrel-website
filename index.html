@@ -1,104 +1,480 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08050f"><title>MYREL TOP UP — Top Up Game & Produk Digital</title><link rel="icon" href="myrel-store-favicon.png?v=3"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><style>:root{color-scheme:light;--bg:#f4f7fb;--panel:#fff;--line:#e5ebf2;--navy:#183b65;--blue:#1769c2;--cyan:#16a6cb;--text:#243447;--muted:#748397;--soft:#eaf5ff;--shadow:0 7px 24px rgba(24,59,101,.07);font-family:Inter,"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--text);font-family:inherit;line-height:1.5;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}.top{height:4px;background:linear-gradient(90deg,#155cbd,#24b7d5,#78d7e9)}header{height:72px;position:sticky;top:0;z-index:30;background:#ffffffef;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);box-shadow:0 2px 12px rgba(24,59,101,.04)}.nav{height:100%;max-width:1180px;margin:auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;color:var(--navy);text-decoration:none;font:800 18px 'Space Grotesk',sans-serif;letter-spacing:.08em}.brand img{width:39px;height:39px;object-fit:contain}.brand small{display:block;font:800 8px 'DM Sans',sans-serif;letter-spacing:.22em;color:#8092a5;margin-top:3px}.links{display:flex;align-items:center;gap:24px}.links a{font-size:12px;color:#5d7084;text-decoration:none;cursor:pointer;font-weight:650}.links a:hover{color:var(--blue)}.links button{padding:10px 14px;background:var(--blue);border:1px solid var(--blue);color:#fff;border-radius:9px;font-weight:800;font-size:11px;box-shadow:0 4px 10px #1769c222}main{max-width:1180px;margin:auto;padding:24px 22px 60px}
-.hero{position:relative;overflow:hidden;min-height:280px;padding:clamp(28px,5vw,54px);border:0;border-radius:20px;background:linear-gradient(112deg,#173e70 0%,#176cba 60%,#19a9c8 100%);box-shadow:0 14px 30px rgba(23,93,156,.16);isolation:isolate}.hero:before{content:"";position:absolute;z-index:-1;width:350px;height:350px;border:48px solid #ffffff18;border-radius:50%;right:-82px;top:-140px}.hero:after{content:"";position:absolute;z-index:-1;width:210px;height:210px;border:30px solid #ffffff16;border-radius:50%;right:170px;bottom:-145px}.eyebrow{font-size:10px;letter-spacing:.2em;color:#d9f4ff;font-weight:850}.hero h1{font:800 clamp(34px,5.3vw,59px)/1.06 'Space Grotesk',sans-serif;letter-spacing:-.045em;max-width:670px;margin:13px 0;color:white}.hero h1 span{color:#a9edff}.hero p{max-width:540px;color:#e2f2fc;line-height:1.7;font-size:14px;margin:0}.cta{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}.primary,.ghost{padding:12px 17px;border-radius:9px;font-weight:800;font-size:12px;transition:.18s}.primary{background:#fff;color:#14599a;border:1px solid #fff;box-shadow:0 5px 12px #082d5930}.primary:hover{background:#e9f8ff;transform:translateY(-1px)}.ghost{background:#ffffff18;border:1px solid #ffffff72;color:#fff}.ghost:hover{background:#ffffff2b}
-.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 30px}.trust div{display:flex;align-items:center;gap:9px;padding:14px 16px;border:1px solid var(--line);background:#fff;border-radius:12px;font-size:12px;color:var(--blue);box-shadow:var(--shadow)}.trust b{display:block;color:#31475d;font-size:12px}.trust small{display:block;color:#8291a2;font-size:10px}.heading{margin:32px 0 14px}.heading small{color:var(--blue);letter-spacing:.17em;font-weight:850;font-size:10px}.heading h2{font:800 25px 'Space Grotesk',sans-serif;letter-spacing:-.03em;color:var(--navy);margin:5px 0}.heading p{color:var(--muted);font-size:12px;margin:0}.tools{display:flex;gap:10px;margin:16px 0}.tools input{flex:1}.tools input,.tools select{min-width:0;padding:12px 14px;border:1px solid #dbe4ed;border-radius:9px;background:#fff;color:var(--text);outline:none;font-size:13px;box-shadow:0 2px 6px #183b6508}.tools input:focus,.tools select:focus,.field input:focus,.field select:focus,.trackinput:focus{border-color:#5aa8e5;box-shadow:0 0 0 3px #dcedfc}.chips{display:flex;gap:8px;overflow:auto;padding:3px 0 12px;scrollbar-width:thin}.chip{white-space:nowrap;padding:9px 14px;border-radius:22px;border:1px solid #dbe4ed;background:#fff;color:#64758a;font-size:11px;font-weight:800}.chip:hover,.chip.active{border-color:#83bce9;background:#eaf5ff;color:#155d9f}.meta{display:flex;justify-content:space-between;color:#7b8b9b;font-size:11px;margin:5px 0 13px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.item{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fff;color:var(--text);text-align:left;min-width:0;transition:transform .18s,border-color .18s,box-shadow .18s;box-shadow:0 3px 12px rgba(24,59,101,.035)}.item:hover{transform:translateY(-3px);border-color:#97c9ed;box-shadow:0 12px 22px rgba(24,59,101,.09)}.item .tag{font-size:9px;color:#2876b9;letter-spacing:.1em;background:#edf7ff;border-radius:5px;padding:4px 7px;display:inline-block}.item b{display:block;color:#263f59;font-size:13px;line-height:1.45;min-height:38px;margin:10px 0 5px;overflow-wrap:anywhere}.item small{color:#8392a2;font-size:10px}.price{font:800 16px 'Space Grotesk',sans-serif;color:#1268b8;margin-top:12px}.choose{border-top:1px solid #edf1f5;margin-top:11px;padding-top:10px;display:flex;justify-content:space-between;color:#2c78b7;font-size:10px;font-weight:850}.empty{grid-column:1/-1;text-align:center;padding:30px;border:1px dashed #cbd9e7;border-radius:12px;background:#fff;color:#77879a}.more{display:block;margin:20px auto;padding:11px 21px;border:1px solid #b7d4ec;background:#edf7ff;color:#1a65a7;border-radius:9px;font-weight:850;font-size:12px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.steps article{padding:19px;border:1px solid var(--line);background:#fff;border-radius:12px;box-shadow:var(--shadow)}.steps b{display:block;margin:8px 0 5px;color:#294760;font-size:14px}.steps p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}footer{border-top:1px solid var(--line);padding:24px 20px;background:#fff;color:#8391a1;font-size:11px}footer div{max-width:1180px;margin:auto}footer b{color:#215b91;letter-spacing:.16em}.overlay{display:none;position:fixed;inset:0;z-index:60;background:#152b43aa;backdrop-filter:blur(5px);padding:14px;align-items:center;justify-content:center}.overlay.open{display:flex}.modal{width:min(100%,550px);max-height:92vh;overflow:auto;background:#fff;border:1px solid #dce6ef;border-radius:16px;padding:21px;box-shadow:0 24px 70px #102f4e38}.mh{display:flex;justify-content:space-between;gap:10px}.mh h2{font:800 22px 'Space Grotesk',sans-serif;color:var(--navy);margin:4px 0}.sub{font-size:12px;color:var(--muted);line-height:1.5}.close{width:34px;height:34px;border-radius:8px;border:1px solid #dce5ed;background:#f2f6fa;color:#50657b;font-size:20px}.fields{display:grid;gap:11px;margin-top:15px}.field label{display:block;font-size:11px;color:#536a80;font-weight:800;margin-bottom:6px}.field input,.field select,.trackinput{width:100%;padding:12px;background:#fff;border:1px solid #dbe4ed;border-radius:9px;color:var(--text);outline:none}.summary{margin:16px 0;padding:14px;background:#f5f9fc;border:1px solid #e3ebf2;border-radius:10px}.sum{display:flex;justify-content:space-between;gap:10px;margin:7px 0;color:#718397;font-size:12px}.sum b{color:#314a63;text-align:right}.total{border-top:1px solid #e0e9f1;padding-top:11px;font-size:15px}.total b{color:#1268b8;font:800 18px 'Space Grotesk',sans-serif}.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pay button{padding:11px 4px;background:#f6f9fc;color:#6f8092;border:1px solid #dce5ed;border-radius:8px;font-size:11px;font-weight:800}.pay button.sel{border-color:#69addf;background:#eaf5ff;color:#1c69aa}.note{font-size:10px;color:#7b8b9a;line-height:1.5;margin-top:9px}.alert{display:none;margin-top:12px;padding:12px;border-radius:9px;background:#fff6e9;border:1px solid #f0d6ac;color:#82571c;font-size:12px;line-height:1.6}.alert.show{display:block}.action{width:100%;padding:13px;margin-top:14px;border:0;border-radius:9px;background:linear-gradient(110deg,#1b75c8,#16a6cb);color:#fff;font-weight:900}.action:disabled{opacity:.55;cursor:not-allowed}.trackrow{display:flex;gap:8px;margin-top:15px}.trackrow input{flex:1;min-width:0}.trackresult{display:none;margin-top:13px;padding:13px;background:#f4f8fc;border:1px solid #dce8f1;border-radius:10px;font-size:12px;line-height:1.7;color:#526b83}.trackresult.show{display:block}
-@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:620px){header{height:64px}.nav{padding:0 13px}.brand{font-size:15px}.brand img{width:34px;height:34px}.links{gap:8px}.links a{display:none}.links button{font-size:10px;padding:9px 10px}main{padding:17px 13px 40px}.hero{padding:28px 20px;min-height:320px;border-radius:15px}.hero h1{font-size:40px}.hero p{font-size:13px}.trust{grid-template-columns:1fr;gap:7px;margin:12px 0 24px}.trust div{padding:11px 13px}.tools{flex-direction:column}.tools select{height:43px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.item{padding:11px}.item b{font-size:12px;min-height:36px}.price{font-size:14px}.steps{grid-template-columns:1fr}.modal{padding:16px}.heading h2{font-size:22px}}
-@media(max-width:360px){.grid{grid-template-columns:1fr}}
-/* MYREL TOP UP — FUTURISTIC PURPLE EDITION */
-:root{color-scheme:dark;--bg:#08050f;--panel:#120d20;--line:#39234f;--navy:#f5edff;--blue:#b66cff;--cyan:#d8a7ff;--text:#f7f2ff;--muted:#aa9ab9;--soft:#211331;--shadow:0 12px 34px #0005}
-body{background:radial-gradient(ellipse at 78% -12%,#32105a 0,transparent 36%),radial-gradient(ellipse at 0 48%,#1b1030 0,transparent 32%),#08050f;color:var(--text)}
-.top{background:linear-gradient(90deg,#6f24c8,#c06cff,#7b35db)}
-header{background:#08050fee;border-color:#472461;box-shadow:0 8px 35px #0007}
-.brand{color:#f7f2ff}.brand small{color:#c18aff}.links a{color:#c5b1d9}.links a:hover{color:#e3c7ff}.links button{background:linear-gradient(110deg,#e7d4ff,#a344ff 60%,#7626e9);border-color:#d4a6ff;color:#10071d;box-shadow:0 7px 24px #8a2dff25}
-.hero{background:radial-gradient(circle at 85% 20%,#9b42ff38,transparent 34%),linear-gradient(125deg,#1b102b,#32104f 58%,#170d27);border:1px solid #63318b;box-shadow:0 20px 55px #0006}
-.hero:before,.hero:after{border-color:#d7b2ff18}.eyebrow,.heading small{color:#c18aff}.hero h1 span{color:#d7b2ff}.hero p{color:#e3d4f1}
-.primary,.action{background:linear-gradient(110deg,#e7d4ff,#a344ff 60%,#7626e9);color:#10071d;border-color:#d4a6ff;box-shadow:0 7px 24px #8a2dff25}.ghost{background:#ffffff0c;border-color:#c18aff88;color:#f2e5ff}
-.trust div,.item,.steps article,.tools input,.tools select,.modal,.summary,.trackresult{background:linear-gradient(145deg,#1a1028,#100a19);border-color:#472461;color:#f3eaff;box-shadow:0 10px 28px #0003}
-.trust b,.item b,.steps b,.sum b,.heading h2,.mh h2{color:#f2e7ff}.trust small,.item small,.heading p,.sub,.note,.sum{color:#b5a4c7}
-.chip{background:#160d22;border-color:#4b2b64;color:#c6b2d9}.chip:hover,.chip.active{background:#382052;border-color:#bd75ff;color:#f2ddff}
-.item .tag{background:#2b1740;color:#d7b2ff}.price{color:#dfbaff}.choose{color:#d2a5ff;border-color:#3b2452}
-.more{background:#211331;border-color:#704398;color:#eadcff}.overlay{background:#08050fcc}.modal{border-color:#573070}.close{background:#211331;border-color:#573070;color:#eadcff}
-.field label{color:#d6c3e5}.field input,.field select,.trackinput{background:#10091a;border-color:#4b2b64;color:#f7f1ff}.field input:focus,.field select:focus,.trackinput:focus,.tools input:focus,.tools select:focus{border-color:#bd75ff;box-shadow:0 0 0 3px #a33cff25}
-.pay button{background:#211331;border-color:#704398;color:#eadcff}.pay button.sel{background:#382052;border-color:#bd75ff;color:#f2ddff}
-.alert{background:#2a1b0d;border-color:#80542b;color:#ffdda8}.trackresult{color:#e9dcf5}footer{background:#0c0714;border-color:#39234f;color:#aa9ab9}footer b{color:#d7b2ff}
-@media(max-width:620px){.hero{background:radial-gradient(circle at 95% 5%,#9b42ff35,transparent 35%),linear-gradient(145deg,#1b102b,#32104f 65%,#170d27)}}
-.game-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}.game-card{overflow:hidden;text-align:left;padding:0;border:1px solid #472461;border-radius:14px;background:linear-gradient(145deg,#1a1028,#100a19);color:#f7f2ff;box-shadow:0 10px 28px #0003;transition:.18s}.game-card:hover{transform:translateY(-4px);border-color:#bd75ff;box-shadow:0 15px 32px #0006}.game-card b,.game-card small{display:block;margin:0 13px}.game-card b{font-size:14px;margin-top:12px}.game-card small{font-size:10px;color:#b5a4c7;margin-top:4px;margin-bottom:14px}.game-art{height:112px;display:flex;align-items:center;justify-content:center;font:800 34px 'Space Grotesk',sans-serif;letter-spacing:.04em;color:#fff;text-shadow:0 4px 18px #0008}.ml{background:linear-gradient(135deg,#153c77,#7c45cb)}.ff{background:linear-gradient(135deg,#a43a19,#ef9d32)}.pubg{background:linear-gradient(135deg,#34414c,#a47c40)}.hok{background:linear-gradient(135deg,#174d55,#56a78c)}.gi{background:linear-gradient(135deg,#384e9b,#a2c8e7)}.roblox{background:linear-gradient(135deg,#242424,#777)}.val{background:linear-gradient(135deg,#641d37,#d34a68)}.cod{background:linear-gradient(135deg,#39432a,#a6a45a)}.game-toolbar{display:flex;align-items:center;gap:14px;margin:20px 0 12px}.game-toolbar h3{margin:0;color:#f2e7ff;font:800 21px 'Space Grotesk',sans-serif}.back-games{border:1px solid #704398;background:#211331;color:#eadcff;border-radius:8px;padding:9px 12px;font-size:11px;font-weight:800}@media(max-width:850px){.game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:620px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.game-art{height:94px}.game-card b{font-size:12px}.game-toolbar{align-items:flex-start;flex-direction:column;gap:8px}}.game-card{overflow:hidden;text-align:left;padding:0;border:1px solid #472461;border-radius:14px;background:linear-gradient(145deg,#1a1028,#100a19);color:#f7f2ff;box-shadow:0 10px 28px #0003;transition:.18s;min-width:0}.game-card:hover{transform:translateY(-4px);border-color:#bd75ff;box-shadow:0 15px 32px #0006}.game-cover{height:118px;width:100%;display:block;object-fit:cover;background:linear-gradient(135deg,#36204e,#140d20)}.game-fallback{height:118px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#382052,#130c20);font:800 30px 'Space Grotesk',sans-serif;color:#eadcff}.game-card b,.game-card small{display:block;margin:0 13px}.game-card b{font-size:13px;margin-top:12px;min-height:36px}.game-card small{font-size:10px;color:#b5a4c7;margin-top:4px;margin-bottom:14px}.game-card .game-category{display:block;margin:0 13px 12px;color:#c18aff;font-size:9px;letter-spacing:.12em;text-transform:uppercase}@media(max-width:620px){.game-cover,.game-fallback{height:104px}.game-card b{font-size:12px}}
-/* MYREL artwork and comic promo refresh */
-.game-artwork{height:132px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 35%,#382052,#120b1d 78%)}.game-cover{height:100%;width:100%;display:block;object-fit:contain;object-position:center;padding:9px}.game-artwork .game-fallback{width:100%;height:100%}
-.game-fallback{height:132px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(circle at 72% 20%,#a85cff 0,transparent 34%),linear-gradient(135deg,#24113c,#090610);font:900 34px 'Space Grotesk',sans-serif;color:#fff;text-shadow:0 3px 15px #000;letter-spacing:.06em}
-.game-fallback:before{content:'MYREL';position:absolute;left:10px;bottom:7px;font:800 8px 'Space Grotesk',sans-serif;letter-spacing:.25em;color:#d9b7ff88}
-.promo-section{margin:32px 0 38px}.promo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.promo-card{min-height:180px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:22px;border:1px solid #8051a5;border-radius:16px;text-decoration:none;color:#fff;isolation:isolate;box-shadow:0 12px 28px #0005}.promo-card:before{content:'';position:absolute;inset:0;z-index:-2;background-image:radial-gradient(#ffffff30 1px,transparent 1.5px);background-size:10px 10px;opacity:.6}.promo-card:after{content:'';position:absolute;z-index:-1;width:220px;height:220px;right:-55px;top:-90px;border:24px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 20px #ffffff0b,0 0 0 44px #ffffff08}.promo-one{background:linear-gradient(90deg,#170923 0%,#301044dd 48%,#30104455 100%),url('https://is5-ssl.mzstatic.com/image/thumb/Purple124/v4/00/b7/bc/00b7bc13-9f26-49fa-fdae-225d44bed12b/AppIcon-1606835604-0-0-1x_U007emarketing-0-0-0-7-85-220.png/512x512bb.jpg') right 18% center/auto 145% no-repeat,#291044}.promo-two{background:linear-gradient(90deg,#10152f 0%,#1b2865dd 48%,#1b286555 100%),url('https://play-lh.googleusercontent.com/r3VU-78TGaJWewvEll8oNl0SF-ESsOiS--jQkdcSOSblzu9fY0j3xWA49pIjsGXOfheldafcPQHV_eegp_Z-MQ=w480-h480') right 18% center/auto 145% no-repeat,#101c48}.promo-three{background:linear-gradient(90deg,#21102c 0%,#68244fdd 48%,#68244f55 100%),url('https://st.downzen.com/dzni/photos/pubg-mobile-iphone-430-f8ed8b.jpg') right 18% center/auto 145% no-repeat,#25102e}.promo-kicker{font-size:9px;letter-spacing:.2em;font-weight:900;color:#f0d9ff}.promo-card strong{font:900 clamp(24px,3vw,38px)/.95 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:9px 0;text-shadow:3px 3px 0 #180a2a}.promo-copy{font-size:11px;color:#f5eaff}.promo-sticker{position:absolute;right:13px;bottom:15px;transform:rotate(-8deg);padding:7px 10px;border:2px solid #fff;border-radius:5px;font-size:10px;font-weight:1000;letter-spacing:.08em;background:#170a2b99}.promo-card:hover{transform:translateY(-3px);filter:saturate(1.15)}
-@media(max-width:700px){.promo-grid{grid-template-columns:1fr}.promo-card{min-height:145px}.game-artwork{height:116px}}
-.coc-artwork{flex-direction:column;gap:5px;background:radial-gradient(circle at 50% 25%,#f4bd62 0,#9a4b20 32%,#32140f 78%);color:#fff;text-align:center;text-shadow:0 3px 8px #1b0905}.coc-crest{width:55px;height:55px;border:3px solid #ffe4a0;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#e4a64e,#763016);box-shadow:0 4px 14px #160804aa;font:1000 20px 'Space Grotesk',sans-serif;transform:rotate(-6deg)}.coc-title{font:1000 16px 'Space Grotesk',sans-serif;letter-spacing:.04em}.coc-subtitle{font:800 9px 'Space Grotesk',sans-serif;letter-spacing:.2em;color:#ffe3aa}.selected-game-note{font-size:10px;color:#b5a4c7;margin-top:3px}.game-toolbar{scroll-margin-top:90px}.game-card:focus-visible,.item:focus-visible,.back-games:focus-visible{outline:2px solid #d7b2ff;outline-offset:3px}</style></head><body><div class="top"></div><header><div class="nav"><a class="brand" href="#"><img src="file_00000000c3608211971a82191f50acf5.png" onerror="this.src='assets/myrel-mark.svg'"><span>MYREL STORE<small>DIGITAL COMMERCE</small></span></a><div class="links"><a href="#catalog">Katalog</a><a href="#steps">Cara order</a><a id="trackTop">Lacak pesanan</a><button id="trackTopBtn">CEK PESANAN ↗</button></div></div></header><main>
-<section class="hero"><div class="eyebrow">MYREL TOP UP · OFFICIAL GAME TOP-UP</div><h1>Top up game<br><span>jadi lebih mudah.</span></h1><p>Pilih game, tentukan nominal, masukkan Player ID, lalu selesaikan pembayaran QRIS GoPay Merchant dengan verifikasi admin.</p><div class="cta"><button class="primary" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">JELAJAHI KATALOG ↗</button><button class="ghost" id="trackHero">Lacak pesanan</button></div></section>
-<section class="trust"><div>▦ <span><b>Katalog produk</b><small>Game dan kebutuhan digital</small></span></div><div>✓ <span><b>Harga transparan</b><small>Periksa sebelum membuat pesanan</small></span></div><div>⌕ <span><b>Lacak pesanan</b><small>Pantau status dengan kode order</small></span></div></section>
-<section class="promo-section" aria-label="Promo MYREL"><div class="heading"><small>MYREL COMIC DROP</small><h2>Promo yang bikin semangat main</h2><p>Temukan game favorit dan cek katalog paket yang tersedia.</p></div><div class="promo-grid"><a class="promo-card promo-one" href="#catalog"><span class="promo-kicker">FREE FIRE • MYREL TOP UP</span><strong>TOP UP<br>FREE FIRE!</strong><span class="promo-copy">Aman • Praktis • Cek pesanan</span><span class="promo-sticker">TERPERCAYA</span></a><a class="promo-card promo-two" href="#catalog"><span class="promo-kicker">MOBILE LEGENDS</span><strong>LEVEL<br>UP!</strong><span class="promo-copy">Pilih paket sebelum checkout.</span><span class="promo-sticker">POWER UP</span></a><a class="promo-card promo-three" href="#catalog"><span class="promo-kicker">PUBG MOBILE</span><strong>SIAP<br>TEMPUR?</strong><span class="promo-copy">Cari top up yang kamu butuhkan.</span><span class="promo-sticker">MYREL STORE</span></a></div></section>
-<section id="catalog"><div class="heading"><small>KATALOG MYREL</small><h2>Pilih produk favoritmu</h2><p>Temukan top up game favoritmu dengan pilihan nominal dan harga yang ditampilkan sebelum checkout.</p></div><div class="game-grid" id="gameGrid"></div><div id="gameProducts" hidden><div class="game-toolbar"><button class="back-games" id="backGames">← Semua game</button><div><h3 id="selectedGame">Pilih game</h3><div class="selected-game-note">Pilih nominal khusus game ini</div></div></div><div class="tools"><input id="search" placeholder="Cari nominal / paket..." autocomplete="off"></div><div class="meta"><span id="count">Memuat pilihan nominal...</span><span id="shown"></span></div><div class="grid" id="products"></div><button class="more" id="more" hidden>Muat pilihan lainnya</button></div></section>
-<section id="steps"><div class="heading"><small>CARA PEMESANAN</small><h2>Pesan dalam tiga langkah</h2></div><div class="steps"><article><b>01 · Pilih produk</b><p>Cari produk dan pilih nominal yang sesuai.</p></article><article><b>02 · Isi detail</b><p>Lengkapi data tujuan sesuai form supplier.</p></article><article><b>03 · Bayar dan lacak</b><p>Bayar melalui QRIS GoPay Merchant. Pesanan diproses setelah pembayaran diverifikasi admin.</p></article></div></section>
-</main><footer><div><b>MYREL STORE</b><p>Digital commerce, made clearer. © 2026 MYREL TOP UP.</p></div></footer>
-<div class="overlay" id="productModal"><div class="modal"><div class="mh"><div><div class="eyebrow">PRODUCT DETAIL</div><h2 id="pname">Produk</h2><div class="sub" id="pcat"></div></div><button class="close" data-close="productModal">×</button></div><div class="fields" id="fields"><div class="empty">Memuat form produk...</div></div><div class="summary"><div class="sum"><span>Produk</span><b id="sname">—</b></div><div class="sum"><span>Harga</span><b id="sprice">—</b></div><div class="sum total"><span>Total</span><b id="stotal">—</b></div></div><div class="sub" style="font-weight:800;margin-bottom:8px">PEMBAYARAN MYREL</div><div class="summary" style="margin:0"><div class="sum"><span>Metode</span><b>QRIS GoPay Merchant</b></div><div class="sum"><span>Verifikasi</span><b>Manual oleh admin</b></div></div><div class="note">QRIS dinamis dibuat dari aplikasi GoPay Merchant setelah pesanan tercatat. Pembayaran dapat dilakukan dari aplikasi apa pun yang mendukung QRIS. Pesanan hanya diproses setelah transaksi terlihat di riwayat GoPay Merchant.</div><div class="alert" id="checkoutAlert"></div><button class="action" id="checkout" disabled>CHECKOUT BELUM AKTIF</button></div></div>
-<div class="overlay" id="trackModal"><div class="modal"><div class="mh"><div><div class="eyebrow">ORDER TRACKING</div><h2>Lacak pesanan</h2><div class="sub">Masukkan kode pesanan MYR-.</div></div><button class="close" data-close="trackModal">×</button></div><div class="trackrow"><input class="trackinput" id="trackCode" placeholder="MYR-XXXXXXXXXXXX"><button class="primary" id="trackGo">LACAK</button></div><div class="trackresult" id="trackResult"></div></div></div>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05080e">
+<meta name="description" content="MYREL STORE — top up game, pulsa, paket data, e-wallet, dan voucher digital.">
+<title>MYREL STORE — Digital Top Up</title>
+<link rel="icon" href="myrel-store-favicon.png?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05080e;--panel:#0a111d;--panel2:#0d1726;--line:#142943;--line2:#1e4167;--blue:#238cff;--cyan:#45d5ff;--white:#eff7ff;--muted:#8da5bf;--soft:#0b1d34;--radius:18px;--shadow:0 20px 55px #0008;font-family:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;min-height:100vh;background-color:var(--bg);background-image:linear-gradient(#0c24401c 1px,transparent 1px),linear-gradient(90deg,#0c24401c 1px,transparent 1px),linear-gradient(135deg,transparent 49.7%,#16406a16 50%,transparent 50.3%);background-size:44px 44px,44px 44px,140px 140px;color:var(--white);line-height:1.5;-webkit-font-smoothing:antialiased}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 80% 0%,#0b4d8b27,transparent 42%),radial-gradient(ellipse at 0% 55%,#07356a25,transparent 38%)}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.topline{height:3px;background:linear-gradient(90deg,#0866ce,#42c8ff,#1473e8)}
+header{position:sticky;top:0;z-index:40;background:#05080eeF;border-bottom:1px solid #15304d;backdrop-filter:blur(18px);box-shadow:0 10px 30px #0006}.nav{height:72px;max-width:1240px;margin:auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;min-width:0}.brand-mark{width:42px;height:42px;flex:none;display:grid;place-items:center;border:1px solid #2c9aff;border-radius:13px;background:linear-gradient(145deg,#0f2e50,#06101e);color:#57b6ff;font:900 19px "Space Grotesk";box-shadow:0 0 22px #087ce933,inset 0 0 15px #1688ff22}.brand-name{font:900 18px "Space Grotesk";letter-spacing:.12em;color:#40aaff;text-shadow:0 0 19px #147fe866;white-space:nowrap}.brand-tag{font-size:8px;letter-spacing:.29em;color:#7694b3;font-weight:900;margin-top:2px}.nav-links{display:flex;align-items:center;gap:22px}.nav-links a{font-size:11px;color:#b1c7dd;font-weight:800}.nav-links a:hover{color:#55b6ff}.nav-actions{display:flex;gap:8px;align-items:center}.nav-btn,.btn-primary,.btn-ghost{border:1px solid #24527e;border-radius:10px;padding:10px 14px;background:#0d1b2c;color:#dceeff;font-size:10px;font-weight:900;letter-spacing:.05em}.nav-btn:hover,.btn-ghost:hover{border-color:#319fff;color:white}.btn-primary{background:linear-gradient(110deg,#1181ee,#24b4ff);border-color:#49baff;color:#04101d;box-shadow:0 7px 22px #0078dd44}.btn-primary:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.ticker{max-width:1240px;margin:0 auto;padding:9px 22px 11px;overflow:hidden;border-bottom:1px solid #0f263e}.ticker-track{display:flex;align-items:center;gap:28px;width:max-content;animation:ticker 32s linear infinite;color:#6f91b4;font-size:9px;font-weight:900;letter-spacing:.2em}.ticker-track span{display:flex;align-items:center;gap:9px;white-space:nowrap}.ticker-track i{width:5px;height:5px;border-radius:50%;background:#2c9cff;box-shadow:0 0 12px #249dff}@keyframes ticker{to{transform:translateX(-50%)}}
+main{max-width:1240px;margin:auto;padding:23px 22px 70px}.bento-hero{display:grid;grid-template-columns:1.35fr .65fr;gap:14px}.hero-main,.hero-side,.promo-shell,.panel,.category-card,.feature-card,.steps article{border:1px solid var(--line2);background:linear-gradient(145deg,#0d1b2c,#070c14);border-radius:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero-main{min-height:340px;padding:clamp(27px,5vw,52px);display:flex;flex-direction:column;justify-content:center;isolation:isolate}.hero-main:before,.hero-main:after{content:"";position:absolute;z-index:-1;border:1px solid #228be53a;transform:rotate(-32deg);pointer-events:none}.hero-main:before{width:390px;height:190px;right:-20px;top:10px;box-shadow:0 0 0 17px #1475c411,0 0 0 34px #1475c40b}.hero-main:after{width:260px;height:130px;right:80px;bottom:-65px}.eyebrow{font-size:9px;letter-spacing:.25em;color:#47b7ff;font-weight:1000}.hero-main h1{font:900 clamp(36px,5.5vw,65px)/.99 "Space Grotesk";letter-spacing:-.055em;max-width:720px;margin:14px 0 13px;color:#f1f8ff}.hero-main h1 em{font-style:normal;color:#35a6ff;text-shadow:0 0 28px #078bff4d}.hero-main p{max-width:570px;margin:0;color:#9cb5cf;font-size:13px;line-height:1.8}.hero-cta{display:flex;flex-wrap:wrap;gap:9px;margin-top:23px}.hero-side{padding:18px;display:grid;grid-template-rows:1fr 1fr;gap:12px;background:linear-gradient(160deg,#0b1a2c,#060b13)}.side-tile{border:1px solid #1c3b5d;border-radius:16px;padding:18px;position:relative;overflow:hidden;background:linear-gradient(140deg,#0e2138,#08111d)}.side-tile:after{content:"";position:absolute;width:120px;height:120px;border:1px solid #2c91e755;border-radius:50%;right:-27px;bottom:-44px;box-shadow:0 0 0 12px #1482dc11,0 0 0 26px #1482dc0b}.side-number{font:900 32px "Space Grotesk";color:#52b6ff}.side-title{font-size:12px;font-weight:900;color:#e6f3ff;margin-top:3px}.side-copy{font-size:10px;color:#819bb5;margin-top:5px;max-width:210px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:35px 0 14px}.section-head .kicker{font-size:9px;letter-spacing:.24em;color:#399eff;font-weight:1000}.section-head h2{font:800 clamp(22px,3vw,29px) "Space Grotesk";margin:4px 0 0;letter-spacing:-.035em}.section-head p{font-size:11px;color:#88a2bd;margin:5px 0 0;max-width:650px}.section-side-note{font-size:9px;color:#6f8ba9;letter-spacing:.12em;font-weight:900}
+.promo-shell{padding:12px;background:linear-gradient(140deg,#081422,#070b12)}.promo-viewport{overflow:hidden;border-radius:15px;position:relative}.promo-track{display:flex;transition:transform .65s cubic-bezier(.2,.75,.25,1)}.promo-slide{flex:0 0 100%;min-height:235px;position:relative;overflow:hidden;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;padding:clamp(20px,4vw,38px);background:linear-gradient(105deg,#071326,#0c3261 56%,#07111f)}.promo-slide:nth-child(2){background:linear-gradient(105deg,#0b1423,#123f6d 56%,#0b1626)}.promo-slide:nth-child(3){background:linear-gradient(105deg,#101626,#18365a 56%,#0a1220)}.promo-slide:nth-child(4){background:linear-gradient(105deg,#10182a,#0f4777 56%,#0a1220)}.promo-slide:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 28px,#7cc9ff09 29px 30px);pointer-events:none}.promo-copy{position:relative;z-index:2}.promo-kicker{font-size:9px;letter-spacing:.24em;color:#83caff;font-weight:1000}.promo-slide h3{font:900 clamp(30px,5vw,49px)/.98 "Space Grotesk";letter-spacing:-.05em;margin:9px 0 10px;max-width:540px}.promo-slide p{font-size:11px;color:#b4c9df;margin:0;max-width:410px}.promo-chip{display:inline-flex;margin-top:15px;padding:7px 10px;border:1px solid #4ab3ff88;border-radius:7px;background:#06172c99;color:#bfe7ff;font-size:9px;font-weight:1000;letter-spacing:.12em}.promo-visual{height:180px;position:relative;display:flex;align-items:center;justify-content:center}.promo-visual img{max-width:78%;max-height:175px;object-fit:contain;filter:drop-shadow(0 18px 30px #000b);position:relative;z-index:2}.promo-art-fallback{position:absolute;inset:4px 0;display:grid;place-items:center;color:#6cc1ff;font:900 clamp(45px,8vw,88px) "Space Grotesk";letter-spacing:-.08em;text-shadow:0 0 30px #008cff66}.promo-orbit{position:absolute;width:180px;height:180px;border:1px solid #4ab3ff66;border-radius:50%;box-shadow:0 0 0 18px #1c8be211,0 0 0 38px #1c8be20b}.promo-controls{display:flex;align-items:center;justify-content:space-between;padding:11px 4px 0}.promo-dots{display:flex;gap:6px}.promo-dot{width:7px;height:7px;border-radius:99px;border:0;background:#25415f;padding:0}.promo-dot.active{width:24px;background:#36a9ff}.promo-arrows{display:flex;gap:7px}.promo-arrows button{width:30px;height:30px;border-radius:8px;border:1px solid #24486c;background:#0b1a2c;color:#a9d8ff}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 32px}.trust-card{display:flex;align-items:center;gap:10px;padding:13px 14px;border:1px solid #193553;border-radius:13px;background:#091320}.trust-icon{width:32px;height:32px;flex:none;border-radius:10px;background:#0e2c4b;color:#4db4ff;display:grid;place-items:center;font-size:15px}.trust-card b{display:block;font-size:10px;color:#d8eaff}.trust-card small{display:block;font-size:9px;color:#7893ae;margin-top:2px}
+.category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.category-card{min-height:145px;text-align:left;padding:17px;cursor:pointer;transition:.2s;background:linear-gradient(145deg,#0d1a2a,#070c14)}.category-card:hover{transform:translateY(-3px);border-color:#298ee3;box-shadow:0 15px 35px #0009}.category-card.active{border-color:#40a9ff;box-shadow:inset 0 0 0 1px #238cff44,0 0 25px #117ee522}.category-card.featured{grid-column:span 2;min-height:170px;background:radial-gradient(circle at 85% 30%,#0c6dc038,transparent 38%),linear-gradient(145deg,#102641,#07101c)}.category-top{display:flex;justify-content:space-between;align-items:start}.category-symbol{width:45px;height:45px;border:1px solid #24669c;border-radius:14px;background:linear-gradient(145deg,#0e3155,#091526);display:grid;place-items:center;color:#51b5ff;font:900 17px "Space Grotesk";box-shadow:inset 0 0 18px #168bff20}.category-arrow{font-size:16px;color:#568bb9}.category-card b{display:block;font:800 15px "Space Grotesk";margin-top:13px}.category-card small{display:block;color:#809bb6;font-size:10px;margin-top:4px;max-width:250px}.category-badge{display:inline-block;margin-top:11px;padding:4px 7px;border-radius:5px;background:#102b47;border:1px solid #1d4c78;color:#74c6ff;font-size:8px;font-weight:1000;letter-spacing:.14em}
+.catalog-panel{margin-top:20px;scroll-margin-top:92px}.catalog-panel[hidden],.brand-stage[hidden],.product-stage[hidden]{display:none!important}.panel{padding:20px;background:linear-gradient(145deg,#0b1523,#070b12)}.stage-toolbar{display:flex;align-items:center;gap:11px;margin-bottom:17px}.back-btn{padding:9px 12px;border:1px solid #224b72;background:#0b1b2d;color:#bfe4ff;border-radius:9px;font-size:10px;font-weight:1000;white-space:nowrap}.stage-title{min-width:0}.stage-title h3{font:800 20px "Space Grotesk";margin:0}.stage-title p{font-size:10px;color:#829cb6;margin:3px 0 0}.stage-count{margin-left:auto;font-size:9px;color:#7898b7;font-weight:900;white-space:nowrap}.brand-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.brand-card{min-width:0;border:1px solid #1c3b5c;background:linear-gradient(145deg,#0e1b2b,#080e17);border-radius:13px;padding:0;color:#e8f3ff;text-align:left;overflow:hidden;transition:.18s}.brand-card:hover{transform:translateY(-2px);border-color:#329ef0;box-shadow:0 10px 28px #0008}.brand-art{height:104px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 70% 20%,#155b92,#0b1726 65%)}.brand-art:after{content:"";position:absolute;width:100px;height:100px;border:1px solid #4bb3ff44;border-radius:50%;box-shadow:0 0 0 12px #1785d60c}.brand-art img{width:100%;height:100%;object-fit:contain;padding:10px;position:relative;z-index:2}.brand-fallback{position:absolute;inset:0;display:grid;place-items:center;color:#8ed3ff;font:900 32px "Space Grotesk";letter-spacing:-.06em;text-shadow:0 0 23px #0988ff77}.brand-info{padding:11px}.brand-info b{font-size:11px;display:block;line-height:1.3}.brand-info small{font-size:9px;color:#7995b0;display:block;margin-top:4px}
+.type-row{display:flex;gap:7px;overflow:auto;padding:2px 0 12px;margin-bottom:6px}.type-pill{white-space:nowrap;padding:8px 12px;border:1px solid #23496d;border-radius:99px;background:#0a1727;color:#a6c1dc;font-size:9px;font-weight:900}.type-pill.active{color:#061321;background:#5bbdff;border-color:#5bbdff}.product-tools{display:flex;gap:9px;margin:12px 0}.product-tools input{flex:1;min-width:0;padding:12px 14px;border:1px solid #1f3e5d;background:#07111d;color:#eaf6ff;border-radius:10px;outline:none;font-size:11px}.product-tools input:focus{border-color:#3aaaff;box-shadow:0 0 0 3px #168cff22}.package-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.package-card{border:1px solid #1e3b58;border-radius:13px;background:linear-gradient(145deg,#0c1a2a,#070d15);padding:12px;color:#e9f4ff;text-align:left;min-width:0;transition:.18s}.package-card:hover{border-color:#349fff;transform:translateY(-2px);box-shadow:0 9px 23px #0008}.package-visual{height:48px;display:flex;align-items:center;gap:9px;border-bottom:1px solid #18314b;padding-bottom:9px;margin-bottom:10px}.package-icon{width:39px;height:39px;border-radius:11px;background:linear-gradient(145deg,#0c3b67,#0b1a2b);border:1px solid #245d8c;color:#71c8ff;display:grid;place-items:center;font:900 13px "Space Grotesk";flex:none}.package-type{font-size:8px;color:#7798b8;font-weight:900;letter-spacing:.1em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.package-card b{display:block;font-size:11px;min-height:32px;line-height:1.45;overflow-wrap:anywhere}.package-price{font:900 15px "Space Grotesk";color:#54b5ff;margin-top:9px}.package-action{display:flex;justify-content:space-between;align-items:center;color:#8ecfff;border-top:1px solid #18314b;padding-top:9px;margin-top:10px;font-size:8px;font-weight:1000;letter-spacing:.1em}.empty{grid-column:1/-1;border:1px dashed #244666;border-radius:12px;background:#091421;text-align:center;padding:27px;color:#8ca8c2;font-size:11px}.more-btn{display:block;margin:17px auto 0;border:1px solid #285782;border-radius:9px;background:#0d2034;color:#a9d8ff;padding:10px 17px;font-size:10px;font-weight:1000}
+.feature-bento{display:grid;grid-template-columns:1.15fr .85fr;gap:12px;margin:34px 0}.feature-card{padding:22px;min-height:155px}.feature-card h3{font:800 19px "Space Grotesk";margin:7px 0}.feature-card p{font-size:11px;color:#879fb8;margin:0;max-width:520px}.feature-card.blue{background:radial-gradient(circle at 88% 22%,#087dcb43,transparent 43%),linear-gradient(145deg,#0c2947,#07111d)}.feature-card.dark{background:repeating-linear-gradient(135deg,#0a1420 0 18px,#0e1d2e 19px 20px)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.steps article{padding:17px;background:#091320}.steps strong{font:800 13px "Space Grotesk";display:block;margin:8px 0 5px}.steps p{font-size:10px;color:#829bb5;margin:0;line-height:1.7}.step-num{font:900 18px "Space Grotesk";color:#43aaff}
+footer{border-top:1px solid #15304d;background:#04070c;padding:26px 22px;color:#7892ac;font-size:10px}footer .foot-inner{max-width:1240px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}footer b{color:#42aaff;font:900 14px "Space Grotesk";letter-spacing:.14em}
+.overlay{display:none;position:fixed;inset:0;z-index:70;background:#02060ddd;backdrop-filter:blur(10px);padding:14px;align-items:center;justify-content:center}.overlay.open{display:flex}.modal{width:min(100%,560px);max-height:92vh;overflow:auto;border:1px solid #28517a;border-radius:18px;background:linear-gradient(145deg,#0d1b2c,#060b12);padding:21px;box-shadow:0 30px 80px #000c}.modal-head{display:flex;justify-content:space-between;gap:10px}.modal-head h2{font:800 22px "Space Grotesk";margin:5px 0}.close{width:35px;height:35px;border:1px solid #315273;background:#0b1b2b;color:#b9dfff;border-radius:9px;font-size:20px}.sub{font-size:10px;color:#829bb5;line-height:1.6}.form-fields{display:grid;gap:10px;margin-top:14px}.field label{display:block;font-size:10px;color:#b4cbe0;font-weight:900;margin-bottom:6px}.field input,.field select{width:100%;padding:12px;border:1px solid #21415f;background:#07111d;color:#eaf5ff;border-radius:9px;outline:none}.field input:focus,.field select:focus{border-color:#3baaff;box-shadow:0 0 0 3px #168cff22}.summary{margin:14px 0;padding:13px;background:#091523;border:1px solid #1e3d5b;border-radius:10px}.sum{display:flex;justify-content:space-between;gap:10px;margin:7px 0;color:#819bb5;font-size:10px}.sum b{color:#e8f4ff;text-align:right}.sum.total{border-top:1px solid #23425e;padding-top:10px;font-size:13px}.sum.total b{color:#50b4ff;font:900 17px "Space Grotesk"}.payment-status{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid #6a4d26;background:#21190c;border-radius:10px;color:#ffd78b;font-size:10px;line-height:1.6}.payment-status strong{display:block;color:#ffe3af;font-size:11px}.disabled-action{width:100%;padding:13px;margin-top:13px;border:1px solid #28445f;border-radius:10px;background:#142235;color:#7b93aa;font-size:10px;font-weight:1000;letter-spacing:.08em;cursor:not-allowed}.note{font-size:9px;color:#829bb5;line-height:1.6;margin-top:9px}.track-row{display:flex;gap:8px;margin-top:14px}.track-row input{flex:1;min-width:0;padding:12px;border:1px solid #244563;background:#07111d;color:#eaf5ff;border-radius:9px}.track-result{display:none;margin-top:12px;padding:13px;background:#0a1928;border:1px solid #244563;border-radius:10px;color:#b3cce4;font-size:11px;line-height:1.7}.track-result.show{display:block}
+@media(max-width:900px){.brand-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.package-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.trust-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.nav{height:64px;padding:0 13px}.brand-mark{width:36px;height:36px;border-radius:11px}.brand-name{font-size:15px}.brand-tag{font-size:7px}.nav-links{display:none}.nav-btn{display:none}.nav-actions .btn-primary{padding:9px 10px;font-size:9px}.ticker{padding:8px 13px}.ticker-track{gap:19px;font-size:8px}main{padding:14px 13px 45px}.bento-hero{grid-template-columns:1fr}.hero-main{min-height:300px;padding:27px 20px;border-radius:17px}.hero-main h1{font-size:43px}.hero-main p{font-size:11px}.hero-side{grid-template-columns:1fr 1fr;grid-template-rows:auto;padding:9px;gap:8px}.side-tile{padding:13px;min-height:115px}.side-number{font-size:25px}.side-title{font-size:10px}.side-copy{font-size:9px}.section-head{margin:27px 0 12px;align-items:flex-start;flex-direction:column;gap:5px}.section-side-note{display:none}.promo-shell{padding:7px}.promo-slide{min-height:220px;grid-template-columns:1fr .7fr;padding:18px 13px}.promo-slide h3{font-size:30px}.promo-slide p{font-size:9px}.promo-visual{height:125px}.promo-visual img{max-width:95%;max-height:120px}.promo-art-fallback{font-size:44px}.promo-orbit{width:115px;height:115px}.trust-grid{gap:7px;margin:11px 0 27px}.trust-card{padding:10px;gap:7px}.trust-icon{width:28px;height:28px}.trust-card b{font-size:9px}.trust-card small{font-size:8px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.category-card{min-height:133px;padding:13px;border-radius:14px}.category-card.featured{min-height:150px;grid-column:span 2}.category-symbol{width:38px;height:38px;border-radius:11px}.category-card b{font-size:12px;margin-top:10px}.category-card small{font-size:9px}.panel{padding:13px;border-radius:15px}.stage-toolbar{align-items:flex-start;flex-wrap:wrap}.stage-title h3{font-size:17px}.stage-count{margin-left:0;width:100%}.brand-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.brand-art{height:105px}.brand-info{padding:9px}.brand-info b{font-size:10px}.package-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.package-card{padding:10px}.package-card b{font-size:10px;min-height:31px}.package-price{font-size:13px}.product-tools{flex-direction:column}.feature-bento{grid-template-columns:1fr;margin:26px 0}.feature-card{min-height:135px;padding:17px}.steps{grid-template-columns:1fr}.steps article{padding:14px}.modal{padding:16px}.track-row{flex-direction:column}footer .foot-inner{align-items:flex-start;flex-direction:column;gap:8px}}
+@media(max-width:360px){.hero-main h1{font-size:38px}.promo-slide{grid-template-columns:1fr .55fr}.promo-slide h3{font-size:26px}.promo-slide p{max-width:230px}.promo-visual{height:110px}.brand-art{height:93px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header>
+ <div class="nav">
+  <a class="brand" href="#" aria-label="MYREL STORE Beranda">
+   <span class="brand-mark">M</span>
+   <span><span class="brand-name">MYREL STORE</span><span class="brand-tag">DIGITAL TOP UP ECOSYSTEM</span></span>
+  </a>
+  <nav class="nav-links"><a href="#catalog">KATALOG</a><a href="#howto">CARA ORDER</a><a href="#" id="trackTop">LACAK PESANAN</a></nav>
+  <div class="nav-actions"><button class="nav-btn" id="trackTopBtn">CEK ORDER ↗</button><a class="btn-primary" href="#catalog">MULAI TOP UP</a></div>
+ </div>
+ <div class="ticker" aria-label="Kategori MYREL Store"><div class="ticker-track">
+  <span><i></i> MYREL STORE</span><span>GAME CREDIT</span><span><i></i> PULSA & DATA</span><span>VOUCHER DIGITAL</span><span><i></i> E-WALLET</span><span>SUBSCRIPTION</span><span><i></i> MYREL STORE</span><span>GAME CREDIT</span><span><i></i> PULSA & DATA</span><span>VOUCHER DIGITAL</span><span><i></i> E-WALLET</span><span>SUBSCRIPTION</span>
+ </div></div>
+</header>
+<main>
+ <section class="bento-hero">
+  <div class="hero-main">
+   <div class="eyebrow">MYREL STORE / DIGITAL GOODS PLATFORM</div>
+   <h1>ALL YOUR<br><em>DIGITAL NEEDS.</em></h1>
+   <p>Satu tempat untuk top up game, isi pulsa, paket data, voucher, dan produk digital lainnya. Pilih kategori, pilih brand, lalu cek paket yang tersedia.</p>
+   <div class="hero-cta"><a class="btn-primary" href="#catalog">JELAJAHI KATALOG ↗</a><button class="btn-ghost" id="trackHero">LACAK PESANAN</button></div>
+  </div>
+  <div class="hero-side">
+   <div class="side-tile"><div class="side-number">01</div><div class="side-title">PILIH PRODUK</div><div class="side-copy">Kategori dan brand dipisahkan agar pencarian lebih jelas.</div></div>
+   <div class="side-tile"><div class="side-number">02</div><div class="side-title">CEK DETAIL</div><div class="side-copy">Harga dan data tujuan ditampilkan sebelum pembayaran.</div></div>
+  </div>
+ </section>
+
+ <section class="section-head"><div><div class="kicker">MYREL SPOTLIGHT</div><h2>Latest drops & promotions</h2><p>Banner pilihan MYREL. Geser sendiri atau tunggu carousel berpindah otomatis.</p></div><div class="section-side-note">AUTO SLIDE · 5 PROMO PANELS</div></section>
+ <section class="promo-shell" aria-label="Banner promosi MYREL">
+  <div class="promo-viewport"><div class="promo-track" id="promoTrack">
+   <article class="promo-slide"><div class="promo-copy"><div class="promo-kicker">GAME TOP UP / FEATURED</div><h3>LEVEL UP.<br>PLAY MORE.</h3><p>Pilih diamond, coins, credits, dan item game favorit dari katalog supplier.</p><span class="promo-chip">GAME CATALOG • MYREL</span></div><div class="promo-visual"><span class="promo-orbit"></span><span class="promo-art-fallback">GAME</span><img alt="Ilustrasi game top up" data-promo-img="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d6/8f/47/d68f4742-5a10-b375-2114-0f840bd49ec1/AppIcon-1781539049-0-0-1x_U007emarketing-0-0-0-85-220.png/512x512bb.jpg"></div></article>
+   <article class="promo-slide"><div class="promo-copy"><div class="promo-kicker">FREE FIRE / TOP UP</div><h3>DROP IN.<br>POWER UP.</h3><p>Temukan pilihan paket Free Fire. Nominal yang muncul mengikuti katalog aktif.</p><span class="promo-chip">FREE FIRE • DIAMONDS</span></div><div class="promo-visual"><span class="promo-orbit"></span><span class="promo-art-fallback">FF</span><img alt="Free Fire app artwork" data-promo-img="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d6/8f/47/d68f4742-5a10-b375-2114-0f840bd49ec1/AppIcon-1781539049-0-0-1x_U007emarketing-0-0-0-85-220.png/512x512bb.jpg"></div></article>
+   <article class="promo-slide"><div class="promo-copy"><div class="promo-kicker">MOBILE LEGENDS / DIAMONDS</div><h3>READY FOR<br>THE NEXT MATCH?</h3><p>Cek diamonds dan paket lain yang tersedia untuk brand pilihanmu.</p><span class="promo-chip">MOBA • DIGITAL CREDIT</span></div><div class="promo-visual"><span class="promo-orbit"></span><span class="promo-art-fallback">MLBB</span><img alt="Mobile Legends artwork" data-promo-img="https://play-lh.googleusercontent.com/r3VU-78TGaJWewvEll8oNl0SF-ESsOiS--jQkdcSOSblzu9fY0j3xWA49pIjsGXOfheldafcPQHV_eegp_Z-MQ=w480-h480"></div></article>
+   <article class="promo-slide"><div class="promo-copy"><div class="promo-kicker">PULSA & DATA / DAILY NEEDS</div><h3>STAY<br>CONNECTED.</h3><p>Isi ulang pulsa dan cari paket data dari operator yang tersedia.</p><span class="promo-chip">PULSA • DATA PACKAGE</span></div><div class="promo-visual"><span class="promo-orbit"></span><span class="promo-art-fallback">DATA</span><img alt="Logo operator seluler Indonesia" data-promo-img="https://digipaysatu.kemenkeu.go.id/hotlink/digipay-assets/produk/2022/810461-paket-data-all-operator-wilkerstat.png"></div></article>
+   <article class="promo-slide"><div class="promo-copy"><div class="promo-kicker">VOUCHER & DIGITAL WALLET</div><h3>ONE STORE.<br>MORE OPTIONS.</h3><p>Jelajahi voucher digital, e-wallet, aplikasi, dan langganan.</p><span class="promo-chip">VOUCHER • E-WALLET</span></div><div class="promo-visual"><span class="promo-orbit"></span><span class="promo-art-fallback">VOUCHER</span><img alt="Digital gift cards" data-promo-img="https://mena-uploads.storage.googleapis.com/app/uploads/2023/09/Prepaid-Game-Kaarten-Recharge.jpg"></div></article>
+  </div></div>
+  <div class="promo-controls"><div class="promo-dots" id="promoDots"></div><div class="promo-arrows"><button id="promoPrev" aria-label="Banner sebelumnya">←</button><button id="promoNext" aria-label="Banner berikutnya">→</button></div></div>
+ </section>
+
+ <section class="trust-grid" aria-label="Informasi MYREL">
+  <div class="trust-card"><span class="trust-icon">◈</span><span><b>Katalog terstruktur</b><small>Game, pulsa, data, voucher</small></span></div>
+  <div class="trust-card"><span class="trust-icon">⌕</span><span><b>Pencarian paket</b><small>Filter brand dan nominal</small></span></div>
+  <div class="trust-card"><span class="trust-icon">▣</span><span><b>Detail sebelum bayar</b><small>Periksa data tujuan</small></span></div>
+  <div class="trust-card"><span class="trust-icon">↗</span><span><b>Lacak order</b><small>Gunakan kode pesanan</small></span></div>
+ </section>
+
+ <section id="catalog">
+  <div class="section-head"><div><div class="kicker">EXPLORE MYREL</div><h2>Choose your category</h2><p>Klik salah satu kategori. Brand ditampilkan lebih dulu; daftar nominal baru muncul setelah brand dipilih.</p></div><div class="section-side-note">BENTO CATALOG / RESPONSIVE GRID</div></div>
+  <div class="category-grid" id="categoryGrid">
+   <button class="category-card featured" data-category="Game"><div class="category-top"><span class="category-symbol">GG</span><span class="category-arrow">↗</span></div><b>Game Top Up</b><small>Diamond, UC, VP, Robux, coins, credits, dan banyak lagi.</small><span class="category-badge">GAME CREDIT</span></button>
+   <button class="category-card" data-category="Pulsa"><div class="category-top"><span class="category-symbol">01</span><span class="category-arrow">↗</span></div><b>Pulsa</b><small>Isi pulsa untuk operator yang tersedia.</small><span class="category-badge">AIRTIME</span></button>
+   <button class="category-card" data-category="Paket Data"><div class="category-top"><span class="category-symbol">5G</span><span class="category-arrow">↗</span></div><b>Paket Data</b><small>Pilih kuota dan masa aktif sesuai kebutuhan.</small><span class="category-badge">DATA PACKAGE</span></button>
+   <button class="category-card" data-category="Voucher & Gift Card"><div class="category-top"><span class="category-symbol">VC</span><span class="category-arrow">↗</span></div><b>Voucher & Gift Card</b><small>Voucher digital dan gift card.</small><span class="category-badge">DIGITAL CODE</span></button>
+   <button class="category-card" data-category="E-Wallet"><div class="category-top"><span class="category-symbol">EW</span><span class="category-arrow">↗</span></div><b>E-Wallet</b><small>Isi saldo dompet digital yang tersedia.</small><span class="category-badge">WALLET</span></button>
+   <button class="category-card" data-category="Aplikasi & Langganan"><div class="category-top"><span class="category-symbol">APP</span><span class="category-arrow">↗</span></div><b>Aplikasi & Langganan</b><small>Paket aplikasi dan subscription digital.</small><span class="category-badge">SUBSCRIPTION</span></button>
+   <button class="category-card" data-category="PLN"><div class="category-top"><span class="category-symbol">⚡</span><span class="category-arrow">↗</span></div><b>PLN</b><small>Produk token listrik jika tersedia di supplier.</small><span class="category-badge">UTILITY</span></button>
+  </div>
+
+  <div class="catalog-panel panel" id="catalogPanel" hidden>
+   <div class="brand-stage" id="brandStage">
+    <div class="stage-toolbar"><button class="back-btn" id="backCategories">← KATEGORI</button><div class="stage-title"><h3 id="brandHeading">Pilih brand</h3><p id="brandSubheading">Pilih brand untuk melihat paket yang tersedia.</p></div><span class="stage-count" id="brandCount"></span></div>
+    <div class="type-row" id="categoryTypes" hidden></div>
+    <div class="brand-grid" id="brandGrid"><div class="empty">Memuat daftar brand...</div></div>
+   </div>
+   <div class="product-stage" id="productStage" hidden>
+    <div class="stage-toolbar"><button class="back-btn" id="backBrands">← BRAND</button><div class="stage-title"><h3 id="packageHeading">Pilih paket</h3><p id="packageSubheading">Pilih paket yang tersedia.</p></div><span class="stage-count" id="packageCount"></span></div>
+    <div class="type-row" id="productTypes" hidden></div>
+    <div class="product-tools"><input id="productSearch" type="search" placeholder="Cari nominal atau nama paket..." autocomplete="off"></div>
+    <div class="package-grid" id="packageGrid"><div class="empty">Memuat paket...</div></div>
+    <button class="more-btn" id="loadMore" hidden>Muat lebih banyak</button>
+   </div>
+  </div>
+ </section>
+
+ <section class="feature-bento">
+  <article class="feature-card blue"><div class="eyebrow">MYREL PAYMENT STATUS</div><h3>Checkout QRIS masih dikunci.</h3><p>MYREL belum menerima pembayaran otomatis dari GoPay Merchant. Jangan transfer sebelum halaman menampilkan tagihan resmi dan kode pesanan yang valid.</p></article>
+  <article class="feature-card dark"><div class="eyebrow">ORDER CONTROL</div><h3>Setiap tahap harus jelas.</h3><p>Website akan menampilkan status pesanan melalui kode order. Konfirmasi pembayaran hanya boleh dilakukan setelah transaksi benar-benar terlihat di riwayat merchant.</p></article>
+ </section>
+
+ <section id="howto">
+  <div class="section-head"><div><div class="kicker">HOW MYREL WORKS</div><h2>Order flow</h2><p>Alur penggunaan katalog MYREL.</p></div></div>
+  <div class="steps">
+   <article><span class="step-num">01</span><strong>Pilih kategori & brand</strong><p>Masuk ke game, pulsa, data, voucher, e-wallet, atau kategori lainnya.</p></article>
+   <article><span class="step-num">02</span><strong>Pilih paket & isi data</strong><p>Paket dan form tujuan dimuat dari katalog supplier yang aktif.</p></article>
+   <article><span class="step-num">03</span><strong>Pembayaran & lacak</strong><p>Checkout akan dibuka setelah koneksi pembayaran resmi tersedia dan diuji.</p></article>
+  </div>
+ </section>
+</main>
+<footer><div class="foot-inner"><div><b>MYREL STORE</b><p>Digital goods, clearer choices. © 2026 MYREL.</p></div><div>GAME · PULSA · DATA · VOUCHER · E-WALLET</div></div></footer>
+
+<div class="overlay" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductName">
+ <div class="modal">
+  <div class="modal-head"><div><div class="eyebrow">PRODUCT DETAILS</div><h2 id="modalProductName">Produk</h2><div class="sub" id="modalProductMeta"></div></div><button class="close" data-close="productModal" aria-label="Tutup">×</button></div>
+  <div class="form-fields" id="formFields"><div class="empty">Memuat form produk...</div></div>
+  <div class="summary"><div class="sum"><span>Produk</span><b id="summaryName">—</b></div><div class="sum"><span>Brand</span><b id="summaryBrand">—</b></div><div class="sum total"><span>Harga</span><b id="summaryPrice">—</b></div></div>
+  <div class="payment-status"><span>!</span><span><strong>QRIS GoPay Merchant belum aktif di website.</strong> Checkout otomatis saat ini masih terkunci. MYREL tidak akan membuat invoice palsu atau mengarahkan pembeli ke penyedia pembayaran yang berbeda.</span></div>
+  <button class="disabled-action" id="checkoutButton" disabled>PEMBAYARAN BELUM TERHUBUNG</button>
+  <div class="note">Jangan mengirim uang ke rekening atau nomor pribadi berdasarkan instruksi di luar website. Tombol pembayaran baru diaktifkan setelah sistem tagihan resmi, konfirmasi admin, dan proses supplier diuji.</div>
+ </div>
+</div>
+
+<div class="overlay" id="trackModal" role="dialog" aria-modal="true" aria-labelledby="trackTitle">
+ <div class="modal">
+  <div class="modal-head"><div><div class="eyebrow">ORDER TRACKING</div><h2 id="trackTitle">Lacak pesanan</h2><div class="sub">Masukkan kode pesanan MYR-.</div></div><button class="close" data-close="trackModal" aria-label="Tutup">×</button></div>
+  <div class="track-row"><input id="trackCode" placeholder="MYR-XXXXXXXXXXXX" autocomplete="off"><button class="btn-primary" id="trackGo">LACAK</button></div>
+  <div class="track-result" id="trackResult"></div>
+ </div>
+</div>
+
 <script>
-const API='https://rwstrfuugsmsczkpuoey.supabase.co/functions/v1/';const $=x=>document.getElementById(x);const rp=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0);let cat='Game',q='',offset=0,total=0,more=false,busy=false,chosen=null,form=[],method='gopay',debounce,selectedGame='',catalogProducts=[];
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const gameArt=(title,tag,c1,c2,mark)=>'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient><radialGradient id="r"><stop stop-color="#ffffff" stop-opacity=".32"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs><rect width="640" height="360" fill="url(#g)"/><circle cx="480" cy="90" r="190" fill="url(#r)"/><path d="M0 290L180 130l100 90 120-150 240 210v80H0Z" fill="#080611" opacity=".42"/><path d="M60 60h180M60 76h105" stroke="#fff" stroke-opacity=".5" stroke-width="5"/><text x="56" y="205" fill="#fff" font-family="Arial,sans-serif" font-size="70" font-weight="900">'+mark+'</text><text x="58" y="265" fill="#fff" font-family="Arial,sans-serif" font-size="29" font-weight="800">'+title+'</text><text x="60" y="310" fill="#fff" fill-opacity=".75" font-family="Arial,sans-serif" font-size="17" letter-spacing="5">'+tag+'</text><path d="M530 30l70 0 0 70" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4"/></svg>');
-const GAME_LIST=[
-{name:'Mobile Legends',sub:'Diamond & Weekly Pass',tag:'MOBA',abbr:'ML',img:'https://play-lh.googleusercontent.com/r3VU-78TGaJWewvEll8oNl0SF-ESsOiS--jQkdcSOSblzu9fY0j3xWA49pIjsGXOfheldafcPQHV_eegp_Z-MQ=w480-h480'},
-{name:'Free Fire',sub:'Diamond & Membership',tag:'Battle Royale',abbr:'FF',img:'https://is5-ssl.mzstatic.com/image/thumb/Purple124/v4/00/b7/bc/00b7bc13-9f26-49fa-fdae-225d44bed12b/AppIcon-1606835604-0-0-1x_U007emarketing-0-0-0-7-85-220.png/512x512bb.jpg'},
-{name:'PUBG Mobile',sub:'UC',tag:'Battle Royale',abbr:'PUBG',img:'https://st.downzen.com/dzni/photos/pubg-mobile-iphone-430-f8ed8b.jpg'},
-{name:'Honor of Kings',sub:'Tokens',tag:'MOBA',abbr:'HOK',img:'https://app.offerratings.com/websiteimages/app/applogos/5a46d98e06ee018eb08490f517054563.png'},
-{name:'Genshin Impact',sub:'Genesis Crystal',tag:'Action RPG',abbr:'GI',img:'https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/58/a4/6f/58a46f7f-3244-effe-1f45-d07360d5cd6c/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg'},
-{name:'Roblox',sub:'Robux / Gift Card',tag:'Sandbox',abbr:'R',img:'https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9e/e8/7d/9ee87de6-bc7f-11b8-6abe-4c5e1da495d1/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg'},
-{name:'Valorant',sub:'Valorant Points',tag:'PC Game',abbr:'V',img:'https://scdn-stc.vnggames.com/mainsite/images/valorant-icon-2.png'},
-{name:'Call of Duty Mobile',sub:'CP',tag:'Shooter',abbr:'COD',img:gameArt('CALL OF DUTY','MOBILE • CP','#1e293b','#9a6b25','COD')},
-{name:'Honkai: Star Rail',sub:'Oneiric Shard',tag:'RPG',abbr:'HSR',img:'https://gigaplus.makeshop.jp/fantasy2021/imgs/icon/houkai3rdicon600.png'},
-{name:'Zenless Zone Zero',sub:'Monochrome',tag:'Action RPG',abbr:'ZZZ',img:'https://fastcdn.hoyoverse.com/static-resource-v2/2023/11/02/bf82c4f8573eb6292f338a3ec41c1615_6171503094506184079.png'},
-{name:'Wuthering Waves',sub:'Lunite',tag:'Action RPG',abbr:'WW',img:'https://i.pinimg.com/474x/72/49/ed/7249ed3028d0ab136c98bb260a24e982.jpg'},
-{name:'Delta Force',sub:'Delta Coins',tag:'Shooter',abbr:'DF',img:'https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9c/35/31/9c353123-57f9-2a12-c12f-b1634de21bc1/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/512x512bb.jpg'},
-{name:'Arena Breakout',sub:'Bonds',tag:'Shooter',abbr:'AB',img:'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/09/a2/8a/09a28a00-e716-f9a1-7879-2ad1220a33b3/Placeholder.mill/512x512bb.jpg'},
-{name:'Blood Strike',sub:'Gold',tag:'Shooter',abbr:'BS',img:'https://img.utdstc.com/icon/431/478/431478e1ddeb472b48855b0a476fd8f11a3f35dd64a13e5224202a569f9da8b1%3A600'},
-{name:'EA SPORTS FC Mobile',sub:'FC Points',tag:'Sports',abbr:'FC',img:'https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/85/9f/49/859f494a-360c-e345-231a-8e4b21d3b163/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/512x512bb.png'},
-{name:'eFootball',sub:'eFootball Coins',tag:'Sports',abbr:'eF',img:'https://is4-ssl.mzstatic.com/image/thumb/Purple112/v4/32/b0/76/32b07671-1d66-1f5b-7308-68ed6e56ab1c/PesMobile-1x_U007emarketing-0-7-0-85-220.png/512x512bb.png'},
-{name:'Magic Chess: Go Go',sub:'Diamonds',tag:'Strategy',abbr:'MC',img:'https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e3/db/fb/e3dbfb2e-a8f9-94d9-2610-be1d3975e665/AppIcon-1x_U007emarketing-0-7-0-85-220-0.png/512x512bb.jpg'},
-{name:'League of Legends: Wild Rift',sub:'Wild Cores',tag:'MOBA',abbr:'WR',img:gameArt('WILD RIFT','LEAGUE OF LEGENDS','#123d64','#28a8b8','WR')},
-{name:'Clash of Clans',sub:'Gems',tag:'Strategy',abbr:'COC',img:gameArt('CLASH OF CLANS','SUPERCELL • GEMS','#6a3218','#d89b35','COC')},
-{name:'Minecraft',sub:'Minecoins / Gift Card',tag:'Sandbox',abbr:'MC',img:'https://is4-ssl.mzstatic.com/image/thumb/Purple123/v4/10/29/2f/10292fd0-d87a-6856-7523-f67fa8051df7/AppIcon-0-1x_U007emarketing-0-85-220-9.png/512x512bb.png'},
-{name:'Point Blank',sub:'Cash / Voucher',tag:'PC Game',abbr:'PB',img:'https://sektetopup.com/assets/images/games/point-blank.jpg'},
-{name:'Steam Wallet',sub:'Steam Wallet Code',tag:'PC Voucher',abbr:'STEAM',img:'https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/00/5d/8a/005d8ad8-a874-707e-c7b0-66f3b730f128/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.png'},
-{name:'Garena Shell',sub:'Shell',tag:'Voucher',abbr:'GS',img:'https://static-src.vocagame.com/gamestoreindonesia/Garena%20Shell-8f10e.webp'}
+"use strict";
+const API = "https://rwstrfuugsmsczkpuoey.supabase.co/functions/v1/";
+const $ = function(id){ return document.getElementById(id); };
+const rupiah = function(value){ return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(value)||0); };
+const esc = function(value){ return String(value === null || value === undefined ? "" : value).replace(/[&<>"']/g,function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; }); };
+const CATEGORIES = {
+ "Game":{api:"Game",parent:["game","games"],desc:"Pilih game untuk melihat nominal yang aktif.",type:""},
+ "Pulsa":{api:"Airtime & Data (Pulsa & Data)",parent:["airtime & data","airtime & data (pulsa & data)","pulsa & data"],desc:"Pilih operator untuk melihat pilihan pulsa.",type:"Airtime"},
+ "Paket Data":{api:"Airtime & Data (Pulsa & Data)",parent:["airtime & data","airtime & data (pulsa & data)","pulsa & data"],desc:"Pilih operator untuk melihat paket data.",type:"Data Package"},
+ "Voucher & Gift Card":{api:"Gift Card",parent:["gift card","gift cards","voucher"],desc:"Pilih brand voucher digital.",type:""},
+ "E-Wallet":{api:"Ewallet",parent:["ewallet","e-wallet","e wallet"],desc:"Pilih layanan e-wallet.",type:""},
+ "Aplikasi & Langganan":{api:"Aplikasi & Langganan",parent:["aplikasi & langganan","apps & subscriptions","subscriptions"],desc:"Pilih produk aplikasi dan subscription.",type:""},
+ "PLN":{api:"PLN",parent:["pln","utilities"],desc:"Pilih produk listrik yang tersedia.",type:""}
+};
+const IMAGE_MAP = [
+ ["mobile legends","https://play-lh.googleusercontent.com/r3VU-78TGaJWewvEll8oNl0SF-ESsOiS--jQkdcSOSblzu9fY0j3xWA49pIjsGXOfheldafcPQHV_eegp_Z-MQ=w480-h480"],
+ ["free fire","https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d6/8f/47/d68f4742-5a10-b375-2114-0f840bd49ec1/AppIcon-1781539049-0-0-1x_U007emarketing-0-0-0-85-220.png/512x512bb.jpg"],
+ ["pubg mobile","https://syimg.3dmgame.com/uploadimg/ico/2025/0515/1747294853476299.png"],
+ ["honor of kings","https://app.offerratings.com/websiteimages/app/applogos/5a46d98e06ee018eb08490f517054563.png"],
+ ["genshin impact","https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/58/a4/6f/58a46f7f-3244-effe-1f45-d07360d5cd6c/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"],
+ ["roblox","https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9e/e8/7d/9ee87de6-bc7f-11b8-6abe-4c5e1da495d1/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"],
+ ["valorant","https://scdn-stc.vnggames.com/mainsite/images/valorant-icon-2.png"],
+ ["call of duty","https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9c/35/31/9c353123-57f9-2a12-c12f-b1634de21bc1/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/512x512bb.jpg"],
+ ["genshin","https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/58/a4/6f/58a46f7f-3244-effe-1f45-d07360d5cd6c/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"],
+ ["clash of clans","https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cc/5e/50/cc5e50b7-74fd-a2e1-19c7-44f72fbadf92/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg"],
+ ["steam","https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/00/5d/8a/005d8ad8-a874-707e-c7b0-66f3b730f128/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.png"]
 ];
-function renderGameCards(){
- const grid=$('gameGrid');grid.innerHTML='';
- GAME_LIST.forEach(g=>{
-  const b=document.createElement('button');b.className='game-card';b.dataset.game=g.name;
-  const art=document.createElement('div');art.className='game-artwork';
-  if(g.name==='Clash of Clans'){
-   art.classList.add('coc-artwork');art.setAttribute('role','img');art.setAttribute('aria-label','Clash of Clans artwork');
-   const crest=document.createElement('div');crest.className='coc-crest';crest.textContent='COC';
-   const title=document.createElement('div');title.className='coc-title';title.textContent='CLASH OF CLANS';
-   const sub=document.createElement('div');sub.className='coc-subtitle';sub.textContent='GEMS • TOP UP';
-   art.append(crest,title,sub);
-  }else{
-   const fallback=document.createElement('div');fallback.className='game-fallback';fallback.setAttribute('role','img');fallback.setAttribute('aria-label','Artwork '+g.name);fallback.textContent=g.abbr;
-   const img=document.createElement('img');img.className='game-cover';img.loading='lazy';img.decoding='async';img.alt=g.name;
-   img.addEventListener('error',()=>{img.remove();art.appendChild(fallback);},{once:true});
-   img.addEventListener('load',()=>{fallback.remove();},{once:true});
-   if(g.img){img.src=g.img;art.appendChild(img);}else{art.appendChild(fallback);}
-  }
-  b.appendChild(art);
-  const info=document.createElement('div');info.innerHTML='<b>'+esc(g.name)+'</b><small>'+esc(g.sub)+'</small><span class="game-category">'+esc(g.tag)+'</span>';b.appendChild(info);
-  b.onclick=()=>{selectedGame=g.name;q='';catalogProducts=[];$('search').value='';$('gameGrid').hidden=true;$('gameProducts').hidden=false;$('selectedGame').textContent=g.name;$('count').textContent='Menghubungkan katalog...';$('shown').textContent='';$('products').innerHTML='<div class="empty">Memuat produk '+esc(g.name)+'...</div>';$('catalog').scrollIntoView({behavior:'smooth',block:'start'});catalog(true)};
-  grid.appendChild(b);
+let brandDirectory = [];
+let activeCategory = "";
+let activeBrand = null;
+let activeType = "";
+let allProducts = [];
+let visibleProducts = [];
+let listOffset = 0;
+let listTotal = 0;
+let hasMore = false;
+let loading = false;
+let searchTimer = null;
+let selectedProduct = null;
+let productFields = [];
+const initials = function(name){ const words=String(name||"MYREL").replace(/[^A-Za-z0-9 ]/g," ").trim().split(/\s+/).filter(Boolean);return (words.length>1?words[0][0]+words[1][0]:String(words[0]||"M").slice(0,2)).toUpperCase(); };
+const slugKey = function(value){return String(value||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();};
+function imageFor(name, explicit){
+ if(explicit && /^https?:\/\//i.test(explicit)) return explicit;
+ const key=slugKey(name);
+ for(let i=0;i<IMAGE_MAP.length;i++){if(key.includes(IMAGE_MAP[i][0]))return IMAGE_MAP[i][1];}
+ return "";
+}
+function addVisual(container,name,url){
+ const fallback=document.createElement("span");
+ fallback.className="brand-fallback";
+ fallback.textContent=initials(name);
+ container.appendChild(fallback);
+ if(url){
+  const img=document.createElement("img");
+  img.alt=name+" artwork";
+  img.loading="lazy";
+  img.decoding="async";
+  img.referrerPolicy="no-referrer";
+  img.onload=function(){fallback.style.display="none";};
+  img.onerror=function(){img.remove();fallback.style.display="grid";};
+  img.src=url;
+  container.appendChild(img);
+ }
+}
+async function apiCall(fn,body,method){
+ const opts={method:method||"POST",headers:{"Content-Type":"application/json"}};
+ if((method||"POST")==="POST")opts.body=JSON.stringify(body||{});
+ const response=await fetch(API+fn,opts);
+ let data={};
+ try{data=await response.json();}catch(e){}
+ return {ok:response.ok,status:response.status,data:data};
+}
+function normalizeParent(brand){
+ const cat=brand && brand.category;
+ if(cat && typeof cat==="object")return String(cat.name||"");
+ return String(brand.category_name||brand.category||brand.parent_category||"");
+}
+function brandId(brand){return String(brand.brand_id||brand.id||"");}
+function brandName(brand){return String(brand.name||brand.brand_name||brand.title||"Brand digital");}
+function categoryMatches(brand,config){
+ const parent=slugKey(normalizeParent(brand));
+ return config.parent.some(function(name){return parent===slugKey(name)||parent.includes(slugKey(name));});
+}
+async function loadBrandDirectory(){
+ if(brandDirectory.length)return brandDirectory;
+ const result=await apiCall("melo_-brands",null,"GET");
+ if(!result.ok||!result.data||result.data.success!==true||!Array.isArray(result.data.brands))throw new Error((result.data&&result.data.error)||"Daftar brand supplier belum dapat dimuat.");
+ brandDirectory=result.data.brands;
+ return brandDirectory;
+}
+function showCatalogPanel(){
+ $("catalogPanel").hidden=false;
+ $("catalogPanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function resetCatalog(){
+ activeCategory="";activeBrand=null;activeType="";allProducts=[];visibleProducts=[];listOffset=0;
+ $("catalogPanel").hidden=true;$("brandStage").hidden=false;$("productStage").hidden=true;
+ document.querySelectorAll(".category-card").forEach(function(card){card.classList.remove("active");});
+}
+function categoryCards(){
+ document.querySelectorAll(".category-card").forEach(function(card){
+  card.addEventListener("click",function(){openCategory(card.dataset.category,card);});
  });
 }
-async function call(fn,body){const r=await fetch(API+fn,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});let d={};try{d=await r.json()}catch{}return{ok:r.ok,status:r.status,data:d}}
-function renderCatalogProducts(){const term=q.toLocaleLowerCase('id-ID');const items=catalogProducts.filter(p=>!term||(`${p.name||''} ${p.category_name||''}`).toLocaleLowerCase('id-ID').includes(term));$('products').innerHTML='';if(!items.length){$('products').innerHTML='<div class="empty">'+(catalogProducts.length?'Tidak ada paket yang cocok dengan pencarianmu.':'Belum ada paket '+esc(selectedGame)+' yang aktif di katalog supplier.')+'</div>';}else{items.forEach(p=>{const b=document.createElement('button');b.className='item';b.innerHTML='<span class="tag">'+esc(selectedGame.toUpperCase())+'</span><b>'+esc(p.name)+'</b><small>'+esc(p.category_name||'Digital Product')+'</small><div class="price">'+rp(p.price)+'</div><div class="choose"><span>PILIH PRODUK</span><span>↗</span></div>';b.onclick=()=>product(p);$('products').appendChild(b)});} $('shown').textContent='Menampilkan '+items.length+' dari '+catalogProducts.length+' paket';}
-async function catalog(reset=true){if(busy||!selectedGame)return;busy=true;if(reset){offset=0;catalogProducts=[];$('products').innerHTML='<div class="empty">Memuat produk '+esc(selectedGame)+'...</div>'}try{const r=await call('melo_catalog',{category:cat,search:selectedGame,limit:48,offset});if(!r.ok||!r.data.success)throw Error(r.data.error||'Katalog belum tersedia');const d=r.data,items=d.products||[];total=Number(d.total)||items.length;more=!!d.has_more;catalogProducts=reset?items:catalogProducts.concat(items);offset+=items.length;renderCatalogProducts();$('count').textContent=total.toLocaleString('id-ID')+' produk untuk '+selectedGame;$('more').hidden=!more;}catch(e){$('products').innerHTML='<div class="empty">'+esc(e.message)+'<br><button class="more" onclick="catalog(true)">Coba lagi</button></div>';$('count').textContent='Katalog tidak tersambung';$('more').hidden=true;}finally{busy=false}}
-renderGameCards();$('backGames').onclick=()=>{$('gameProducts').hidden=true;$('gameGrid').hidden=false;selectedGame='';q='';catalogProducts=[];$('search').value='';$('catalog').scrollIntoView({behavior:'smooth',block:'start'});};$('search').oninput=e=>{q=e.target.value.trim();renderCatalogProducts()};$('more').onclick=()=>catalog(false);
-function open(id){$(id).classList.add('open')}function close(id){$(id).classList.remove('open')}document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>close(b.dataset.close));document.querySelectorAll('.overlay').forEach(o=>o.onclick=e=>{if(e.target===o)close(o.id)});
-async function product(p){chosen=p;form=[];$('pname').textContent=p.name;$('pcat').textContent=p.category_name+' · SKU '+p.sku_code;$('sname').textContent=p.name;$('sprice').textContent=rp(p.price);$('stotal').textContent=rp(p.price);$('fields').innerHTML='<div class="empty">Memuat form supplier...</div>';$('checkoutAlert').classList.remove('show');$('checkout').disabled=true;open('productModal');const r=await call('melo_product_form',{sku_code:p.sku_code});if(!r.ok||!r.data.success){$('fields').innerHTML='<div class="alert show">'+esc(r.data.error||'Form tidak tersedia')+'</div>';return}form=r.data.fields||[];$('fields').innerHTML='';form.forEach(f=>{const w=document.createElement('div');w.className='field';const l=document.createElement('label');l.textContent=f.label+(f.required?' *':'');w.appendChild(l);let el;if(f.options?.length){el=document.createElement('select');el.innerHTML='<option value="">Pilih '+esc(f.label)+'</option>';f.options.forEach(o=>{const op=document.createElement('option');op.value=o.value;op.textContent=o.label;el.appendChild(op)})}else{el=document.createElement('input');el.placeholder=f.placeholder||f.label;el.type='text'}el.dataset.key=f.key;el.required=f.required;w.appendChild(el);$('fields').appendChild(w)});$('checkout').disabled=true}
+async function openCategory(name,card){
+ resetCatalog();
+ activeCategory=name;
+ const config=CATEGORIES[name];
+ if(!config)return;
+ if(card)card.classList.add("active");
+ $("brandHeading").textContent=name;
+ $("brandSubheading").textContent=config.desc;
+ $("brandCount").textContent="MEMUAT BRAND...";
+ $("brandGrid").innerHTML='<div class="empty">Menghubungkan katalog supplier...</div>';
+ $("categoryTypes").hidden=true;
+ showCatalogPanel();
+ try{
+  const directory=await loadBrandDirectory();
+  const found=directory.filter(function(item){return categoryMatches(item,config)&&brandId(item);});
+  $("brandGrid").innerHTML="";
+  if(!found.length){
+   $("brandGrid").innerHTML='<div class="empty">Belum ada brand '+esc(name)+' yang terdaftar di katalog supplier untuk akun MYREL.</div>';
+   $("brandCount").textContent="0 BRAND";
+   return;
+  }
+  found.sort(function(a,b){return brandName(a).localeCompare(brandName(b),"id");});
+  $("brandCount").textContent=found.length+" BRAND";
+  found.forEach(function(brand){
+   const button=document.createElement("button");
+   button.className="brand-card";
+   const art=document.createElement("div");art.className="brand-art";
+   addVisual(art,brandName(brand),imageFor(brandName(brand),brand.thumbnail||brand.logo||brand.image));
+   const info=document.createElement("div");info.className="brand-info";
+   info.innerHTML="<b>"+esc(brandName(brand))+"</b><small>"+esc(name)+" · "+(Array.isArray(brand.type)?brand.type.length+" jenis paket":"pilih brand")+"</small>";
+   button.append(art,info);
+   button.addEventListener("click",function(){openBrand(brand);});
+   $("brandGrid").appendChild(button);
+  });
+  const types=new Set();
+  found.forEach(function(brand){(Array.isArray(brand.type)?brand.type:[]).forEach(function(t){if(t&&t.name)types.add(t.name);});});
+  if(types.size && name==="Game"){
+   const row=$("categoryTypes");row.innerHTML="";
+   const all=document.createElement("button");all.className="type-pill active";all.textContent="SEMUA JENIS";all.onclick=function(){activeType="";document.querySelectorAll("#categoryTypes .type-pill").forEach(x=>x.classList.remove("active"));all.classList.add("active");};row.appendChild(all);
+   Array.from(types).sort().forEach(function(type){const pill=document.createElement("button");pill.className="type-pill";pill.textContent=type;pill.onclick=function(){activeType=type;document.querySelectorAll("#categoryTypes .type-pill").forEach(x=>x.classList.remove("active"));pill.classList.add("active");};row.appendChild(pill);});
+   row.hidden=false;
+  }
+ }catch(error){
+  $("brandGrid").innerHTML='<div class="empty">'+esc(error.message)+'<br><br>Periksa koneksi katalog supplier, lalu muat ulang halaman.</div>';
+  $("brandCount").textContent="KATALOG OFFLINE";
+ }
+}
+function openBrand(brand){
+ activeBrand=brand;activeType=CATEGORIES[activeCategory].type||"";
+ allProducts=[];visibleProducts=[];listOffset=0;hasMore=false;
+ $("brandStage").hidden=true;$("productStage").hidden=false;
+ $("packageHeading").textContent=brandName(brand);
+ $("packageSubheading").textContent="Pilih nominal atau paket yang ingin dibeli.";
+ $("packageCount").textContent="MEMUAT PAKET...";
+ $("productSearch").value="";
+ $("packageGrid").innerHTML='<div class="empty">Memuat paket '+esc(brandName(brand))+'...</div>';
+ const types=Array.isArray(brand.type)?brand.type:[];
+ const row=$("productTypes");row.innerHTML="";
+ if(types.length>1){
+  const all=document.createElement("button");all.className="type-pill";all.textContent="SEMUA";
+  all.onclick=function(){activeType=CATEGORIES[activeCategory].type||"";setActiveType(all);loadProducts(true);};row.appendChild(all);
+  types.forEach(function(t){
+   const btn=document.createElement("button");btn.className="type-pill";btn.textContent=t.name;
+   btn.onclick=function(){activeType=t.name;setActiveType(btn);loadProducts(true);};row.appendChild(btn);
+  });
+  row.hidden=false;
+ }else row.hidden=true;
+ if(activeType){
+  const chosen=Array.from(row.children).find(x=>x.textContent===activeType);
+  if(chosen)setActiveType(chosen);
+ }
+ loadProducts(true);
+}
+function setActiveType(button){document.querySelectorAll("#productTypes .type-pill").forEach(function(x){x.classList.remove("active");});button.classList.add("active");}
+function renderPackages(){
+ const term=$("productSearch").value.trim().toLowerCase();
+ const items=allProducts.filter(function(p){return !term||(String(p.name||"")+" "+String(p.type_name||"")).toLowerCase().includes(term);});
+ $("packageGrid").innerHTML="";
+ if(!items.length){
+  $("packageGrid").innerHTML='<div class="empty">'+(allProducts.length?"Tidak ada paket yang cocok dengan pencarian.":"Belum ada paket aktif untuk brand ini.")+'</div>';
+ }else{
+  items.forEach(function(p){
+   const button=document.createElement("button");button.className="package-card";
+   const vis=document.createElement("div");vis.className="package-visual";
+   const icon=document.createElement("span");icon.className="package-icon";icon.textContent=initials(brandName(activeBrand));
+   const type=document.createElement("span");type.className="package-type";type.textContent=p.type_name||activeCategory;
+   vis.append(icon,type);
+   const title=document.createElement("b");title.textContent=p.name||"Produk digital";
+   const price=document.createElement("div");price.className="package-price";price.textContent=rupiah(p.price);
+   const action=document.createElement("div");action.className="package-action";action.innerHTML="<span>PILIH PAKET</span><span>↗</span>";
+   button.append(vis,title,price,action);
+   button.addEventListener("click",function(){openProduct(p);});
+   $("packageGrid").appendChild(button);
+  });
+ }
+ $("packageCount").textContent=items.length+" PAKET DITAMPILKAN";
+}
+async function loadProducts(reset){
+ if(loading||!activeBrand)return;
+ loading=true;
+ if(reset){listOffset=0;allProducts=[];$("packageGrid").innerHTML='<div class="empty">Memuat paket...</div>';}
+ $("loadMore").hidden=true;
+ try{
+  const config=CATEGORIES[activeCategory];
+  const body={category:config.api,brand_id:brandId(activeBrand),limit:100,offset:listOffset};
+  if(activeType)body.type_name=activeType;
+  const result=await apiCall("melo_catalog",body,"POST");
+  if(!result.ok||!result.data||result.data.success!==true)throw new Error((result.data&&result.data.error)||"Katalog produk belum tersedia.");
+  const products=Array.isArray(result.data.products)?result.data.products:[];
+  allProducts=reset?products:allProducts.concat(products);
+  listTotal=Number(result.data.total)||allProducts.length;
+  hasMore=!!result.data.has_more;
+  listOffset+=products.length;
+  renderPackages();
+  $("packageCount").textContent=allProducts.length+" / "+listTotal+" PRODUK AKTIF";
+  $("loadMore").hidden=!hasMore;
+ }catch(error){
+  $("packageGrid").innerHTML='<div class="empty">'+esc(error.message)+'</div>';
+  $("packageCount").textContent="GAGAL MEMUAT";
+ }finally{loading=false;}
+}
+function openProduct(product){
+ selectedProduct=product;
+ productFields=[];
+ $("modalProductName").textContent=product.name||"Produk digital";
+ $("modalProductMeta").textContent=brandName(activeBrand)+" · "+(product.type_name||activeCategory);
+ $("summaryName").textContent=product.name||"Produk digital";
+ $("summaryBrand").textContent=brandName(activeBrand);
+ $("summaryPrice").textContent=rupiah(product.price);
+ $("formFields").innerHTML='<div class="empty">Memuat form tujuan dari supplier...</div>';
+ $("productModal").classList.add("open");
+ loadProductForm(product);
+}
+async function loadProductForm(product){
+ try{
+  const result=await apiCall("melo_product_form",{sku_code:product.sku_code},"POST");
+  if(!result.ok||!result.data||result.data.success!==true)throw new Error((result.data&&result.data.error)||"Form produk gagal dimuat.");
+  productFields=result.data.fields||[];
+  $("formFields").innerHTML="";
+  if(!productFields.length){
+   const note=document.createElement("div");note.className="empty";note.textContent="Tidak ada data tambahan yang diminta supplier untuk produk ini."; $("formFields").appendChild(note);return;
+  }
+  productFields.forEach(function(field){
+   const wrap=document.createElement("div");wrap.className="field";
+   const label=document.createElement("label");label.textContent=field.label+(field.required?" *":"");wrap.appendChild(label);
+   let input;
+   if(Array.isArray(field.options)&&field.options.length){
+    input=document.createElement("select");
+    const first=document.createElement("option");first.value="";first.textContent="Pilih "+field.label;input.appendChild(first);
+    field.options.forEach(function(option){const op=document.createElement("option");op.value=option.value;op.textContent=option.label;input.appendChild(op);});
+   }else{
+    input=document.createElement("input");input.type=field.type==="number"?"number":"text";input.placeholder=field.placeholder||field.label;input.autocomplete="off";
+   }
+   input.dataset.key=field.key;input.required=!!field.required;wrap.appendChild(input);$("formFields").appendChild(wrap);
+  });
+  if(result.data.notice){
+   const n=document.createElement("div");n.className="note";n.textContent=typeof result.data.notice==="string"?result.data.notice:(result.data.notice.id||result.data.notice.en||"");$("formFields").appendChild(n);
+  }
+ }catch(error){
+  $("formFields").innerHTML='<div class="empty">'+esc(error.message)+'</div>';
+ }
+}
+function openModal(id){$(id).classList.add("open");}
+function closeModal(id){$(id).classList.remove("open");}
+document.querySelectorAll("[data-close]").forEach(function(button){button.addEventListener("click",function(){closeModal(button.dataset.close);});});
+document.querySelectorAll(".overlay").forEach(function(overlay){overlay.addEventListener("click",function(event){if(event.target===overlay)closeModal(overlay.id);});});
+$("backCategories").addEventListener("click",resetCatalog);
+$("backBrands").addEventListener("click",function(){
+ $("productStage").hidden=true;$("brandStage").hidden=false;activeBrand=null;activeType=CATEGORIES[activeCategory].type||"";
+ $("catalogPanel").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("productSearch").addEventListener("input",function(){renderPackages();});
+$("loadMore").addEventListener("click",function(){loadProducts(false);});
+categoryCards();
 
-$('checkout').onclick=async()=>{if(!chosen)return;const values={};let bad=false;$('fields').querySelectorAll('input,select').forEach(e=>{if(e.required&&!e.value.trim())bad=true;values[e.dataset.key]=e.value.trim()});if(bad){$('checkoutAlert').textContent='Lengkapi data wajib terlebih dahulu.';$('checkoutAlert').classList.add('show');return}const b=$('checkout');b.disabled=true;b.textContent='MEMERIKSA CHECKOUT...';const r=await call('melo_live_create_invoice',{sku_code:chosen.sku_code,method,form_values:values,client_request_id:crypto.randomUUID()});if(r.ok&&r.data.success&&r.data.pay_url){$('checkoutAlert').innerHTML='Invoice <b>'+esc(r.data.order_code)+'</b> dibuat. Total '+rp(r.data.total)+' · <a href="'+esc(r.data.pay_url)+'" target="_blank" rel="noopener" style="color:#b8f1ff">Buka pembayaran ↗</a>'}else{$('checkoutAlert').textContent=(r.data.error||'Checkout belum tersedia')+(r.data.order_code?' · '+r.data.order_code:'')+' (HTTP '+r.status+'). Jangan transfer melalui tautan di luar invoice resmi.'}$('checkoutAlert').classList.add('show');b.disabled=true;b.textContent='CHECKOUT BELUM AKTIF'};
-function track(){open('trackModal');$('trackResult').classList.remove('show');$('trackCode').focus()}$('trackTop').onclick=track;$('trackTopBtn').onclick=track;$('trackHero').onclick=track;$('trackGo').onclick=async()=>{const code=$('trackCode').value.trim().toUpperCase(),box=$('trackResult');box.classList.add('show');if(!/^MYR-[A-Z0-9-]{8,40}$/.test(code)){box.textContent='Format kode tidak valid.';return}const b=$('trackGo');b.disabled=true;b.textContent='MENCARI';const r=await call('melo_public_track',{order_code:code});if(!r.ok||!r.data.success)box.textContent=r.data.error||'Pesanan tidak ditemukan';else box.textContent='Pesanan '+(r.data.order_code||code)+' · '+(r.data.package_name||r.data.product||'Produk digital')+' · Status: '+(r.data.status||'Diproses')+(r.data.payment_status?' · Pembayaran: '+r.data.payment_status:'');b.disabled=false;b.textContent='LACAK'};$('trackCode').onkeydown=e=>{if(e.key==='Enter')$('trackGo').click()};
-</script></body></html>
+function initPromo(){
+ const track=$("promoTrack");const slides=Array.from(track.children);const dots=$("promoDots");
+ let index=0;let timer=null;
+ slides.forEach(function(slide,i){
+  const img=slide.querySelector("[data-promo-img]");
+  if(img){
+   const fallback=slide.querySelector(".promo-art-fallback");
+   img.onload=function(){if(fallback)fallback.style.display="none";};
+   img.onerror=function(){img.remove();if(fallback)fallback.style.display="grid";};
+   const url=img.dataset.promoImg;img.removeAttribute("data-promo-img");img.src=url;
+  }
+  const dot=document.createElement("button");dot.className="promo-dot"+(i===0?" active":"");dot.setAttribute("aria-label","Lihat promo "+(i+1));dot.addEventListener("click",function(){go(i);});dots.appendChild(dot);
+ });
+ function go(next){
+  index=(next+slides.length)%slides.length;
+  track.style.transform="translateX(-"+(index*100)+"%)";
+  Array.from(dots.children).forEach(function(dot,i){dot.classList.toggle("active",i===index);});
+ }
+ function start(){if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;stop();timer=setInterval(function(){go(index+1);},5200);}
+ function stop(){if(timer){clearInterval(timer);timer=null;}}
+ $("promoNext").addEventListener("click",function(){go(index+1);start();});
+ $("promoPrev").addEventListener("click",function(){go(index-1);start();});
+ $("promoTrack").parentElement.addEventListener("mouseenter",stop);
+ $("promoTrack").parentElement.addEventListener("mouseleave",start);
+ $("promoTrack").parentElement.addEventListener("touchstart",stop,{passive:true});
+ $("promoTrack").parentElement.addEventListener("touchend",start,{passive:true});
+ document.addEventListener("visibilitychange",function(){if(document.hidden)stop();else start();});
+ start();
+}
+initPromo();
+
+function openTracking(){
+ openModal("trackModal");$("trackResult").classList.remove("show");$("trackCode").focus();
+}
+$("trackTop").addEventListener("click",function(e){e.preventDefault();openTracking();});
+$("trackTopBtn").addEventListener("click",openTracking);
+$("trackHero").addEventListener("click",openTracking);
+$("trackGo").addEventListener("click",async function(){
+ const code=$("trackCode").value.trim().toUpperCase();const result=$("trackResult");
+ result.classList.add("show");
+ if(!/^MYR-[A-Z0-9-]{8,40}$/.test(code)){result.textContent="Format kode pesanan tidak valid.";return;}
+ const button=$("trackGo");button.disabled=true;button.textContent="MENCARI...";
+ try{
+  const response=await apiCall("melo_public_track",{order_code:code},"POST");
+  if(!response.ok||!response.data||response.data.success!==true){result.textContent=(response.data&&response.data.error)||"Pesanan tidak ditemukan.";}
+  else{
+   const data=response.data;
+   result.textContent="Pesanan "+(data.order_code||code)+" · "+(data.package_name||data.product||"Produk digital")+" · Status: "+(data.status||"Diproses")+(data.payment_status?" · Pembayaran: "+data.payment_status:"");
+  }
+ }catch(error){result.textContent="Koneksi pelacakan sedang bermasalah. Coba kembali.";}
+ finally{button.disabled=false;button.textContent="LACAK";}
+});
+$("trackCode").addEventListener("keydown",function(event){if(event.key==="Enter")$("trackGo").click();});
+</script>
+</body>
+</html>
