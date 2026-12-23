@@ -293,6 +293,7 @@ td{border-color:#39264d!important}
 .message,.empty{border-radius:12px}
 @media(max-width:650px){main{padding:16px 12px 34px}.panel{padding:16px!important}header{padding:14px!important}}
 
+.qris-manual{margin:14px 0;padding:15px;border:1px solid #6c4b2c;border-radius:12px;background:#2b1c12}.qris-manual strong{color:#ffd99a;font-size:13px}.qris-manual p{margin:7px 0 10px}.qris-manual input{margin-bottom:9px}.qris-manual button{width:100%}
 </style>
 </head>
 <body>
@@ -493,7 +494,8 @@ function renderOrders(){
           <div><small>Tanggal</small>${escapeHTML(new Date(order.created_at).toLocaleString("id-ID"))}</div>
         </div>
         ${supplierDetails(order)}
-        ${order.payment_status==="paid" && ["dispatch_blocked","submission_unknown","dispatching"].includes(order.supplier_status) ? '<div style="margin:12px 0"><button type="button" class="secondary" data-reconcile-order="'+escapeHTML(order.order_code)+'">Sinkronkan status supplier</button></div>' : ''}
+        ${order.payment_status==="paid" && ["awaiting_payment","dispatch_blocked","submission_unknown","dispatching"].includes(order.supplier_status) ? '<div style="margin:12px 0"><button type="button" class="secondary" data-reconcile-order="'+escapeHTML(order.order_code)+'">Kirim / sinkronkan ke supplier</button></div>' : ''}
+        ${order.payment_status==="pending" && order.supplier_status==="awaiting_payment" ? '<div class="qris-manual"><strong>Konfirmasi QRIS GoPay Merchant</strong><p class="muted">Periksa transaksi di aplikasi GoPay Merchant dan cocokkan nominalnya sebelum menandai lunas.</p><input id="qris-ref-'+safeId+'" placeholder="Nomor / referensi transaksi GoPay" maxlength="100" autocomplete="off"><button type="button" class="secondary" data-confirm-qris="'+escapeHTML(order.order_code)+'">Konfirmasi pembayaran lunas</button></div>' : ''}
         ${liveManaged
           ? '<div class="muted" style="margin-top:12px">Pesanan supplier LIVE: status pengiriman hanya berubah setelah callback resmi supplier terverifikasi.</div>'
           : '<div class="status-row" aria-label="Kelola status pesanan"><select id="order-status-'+safeId+'" aria-label="Status pesanan '+escapeHTML(order.order_code)+'"><option value="pending" '+(order.status==="pending"?"selected":"")+' >Menunggu</option><option value="processing" '+(order.status==="processing"?"selected":"")+' >Diproses</option><option value="completed" '+(order.status==="completed"?"selected":"")+' >Selesai</option><option value="cancelled" '+(order.status==="cancelled"?"selected":"")+' >Dibatalkan</option></select><button type="button" class="secondary" data-update-status="'+safeId+'">Simpan status</button></div><div class="muted" style="margin-top:9px">Hanya status pesanan yang diubah. Status pembayaran tidak dapat diubah dari dashboard ini.</div>'}
@@ -603,6 +605,10 @@ $("ordersList").addEventListener("click",async event=>{
   }
 });
 $("ordersList").addEventListener("click",async event=>{
+  const confirmButton=event.target.closest("[data-confirm-qris]");
+  if(confirmButton){await confirmManualQris(confirmButton.dataset.confirmQris,confirmButton);return;}
+});
+$("ordersList").addEventListener("click",async event=>{
   const button=event.target.closest("[data-reconcile-order]");
   if(!button)return;
   const orderCode=button.dataset.reconcileOrder;
@@ -667,6 +673,23 @@ async function restoreSession(){
   }
 }
 restoreSession();
+
+async function confirmManualQris(orderCode,button){
+  const safe=String(orderCode||"");
+  const input=$("qris-ref-"+safe);
+  const reference=input?.value.trim()||"";
+  if(reference.length<4||reference.length>100){showMessage("orderMessage","Masukkan referensi transaksi GoPay Merchant yang terlihat di riwayat (4–100 karakter).","error");input?.focus();return;}
+  if(!window.confirm("Pastikan transaksi "+safe+" sudah terlihat di riwayat GoPay Merchant dan nominalnya cocok. Konfirmasi ini menandai pesanan LUNAS. Lanjutkan?"))return;
+  const previous=button.textContent;button.disabled=true;button.textContent="Memverifikasi...";
+  showMessage("orderMessage","Mencatat konfirmasi pembayaran manual...");
+  try{
+    const result=await api("/functions/v1/myrel_admin_confirm_manual_qris",{method:"POST",body:JSON.stringify({order_code:safe,merchant_transaction_reference:reference})});
+    if(!result?.success)throw new Error(result?.error||"Konfirmasi pembayaran gagal.");
+    showMessage("orderMessage","Pembayaran "+safe+" ditandai LUNAS. Selanjutnya tekan Kirim / sinkronkan ke supplier.","success");
+    await loadOrders();
+  }catch(error){showMessage("orderMessage","Gagal konfirmasi: "+error.message,"error");}
+  finally{button.disabled=false;button.textContent=previous;}
+}
 </script>
 </body>
 </html>
