@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+<title id="title">MYREL JB — Cyber Gaming Crest</title>
+<desc id="desc">Lambang kepala serigala cyber futuristik berwarna silver dengan garis biru dan ungu di dalam perisai hitam.</desc>
+<defs>
+ <linearGradient id="shield" x1="10" y1="4" x2="116" y2="124" gradientUnits="userSpaceOnUse"><stop stop-color="#182c60"/><stop offset=".52" stop-color="#090f20"/><stop offset="1" stop-color="#251b58"/></linearGradient>
+ <linearGradient id="silver" x1="25" y1="20" x2="104" y2="106" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset=".25" stop-color="#cbd5e4"/><stop offset=".53" stop-color="#71839f"/><stop offset=".78" stop-color="#f4f7ff"/><stop offset="1" stop-color="#8799b5"/></linearGradient>
+ <linearGradient id="blue" x1="18" y1="30" x2="110" y2="90" gradientUnits="userSpaceOnUse"><stop stop-color="#8ceaff"/><stop offset=".5" stop-color="#2868ff"/><stop offset="1" stop-color="#4c3bdb"/></linearGradient>
+ <linearGradient id="violet" x1="26" y1="18" x2="102" y2="112" gradientUnits="userSpaceOnUse"><stop stop-color="#d8caff"/><stop offset=".5" stop-color="#9b7cff"/><stop offset="1" stop-color="#6244d8"/></linearGradient>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<path d="M64 4 116 23v39c0 29-19 49-52 62C31 111 12 91 12 62V23L64 4Z" fill="url(#shield)" stroke="url(#blue)" stroke-width="2.5"/>
+<path d="M64 11 108 27v34c0 25-16 42-44 54C36 103 20 86 20 61V27L64 11Z" fill="none" stroke="#b8c4d8" stroke-opacity=".48" stroke-width="1.5"/>
+<path d="m29 49 5-26 22 16 8-15 8 15 22-16 5 26-12 35-23 22-23-22-12-35Z" fill="url(#silver)" stroke="#eef3ff" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="m34 50 13-8 12 9-7 22-17-8Z" fill="#111a30"/>
+<path d="m94 50-13-8-12 9 7 22 17-8Z" fill="#111a30"/>
+<path d="m42 54 13 3-8 7Z" fill="url(#blue)" filter="url(#glow)"/>
+<path d="m86 54-13 3 8 7Z" fill="url(#violet)" filter="url(#glow)"/>
+<path d="m53 75 11-9 11 9-11 15Z" fill="#11182b" stroke="#aab8cc" stroke-width="1.5"/>
+<path d="m55 80 9 5 9-5" fill="none" stroke="url(#blue)" stroke-width="3" stroke-linecap="round"/>
+<path d="m25 96 17-7M103 96l-17-7" stroke="url(#violet)" stroke-width="3" stroke-linecap="round"/>
+<path d="M48 108h32" stroke="url(#blue)" stroke-width="3" stroke-linecap="round" filter="url(#glow)"/>
+</svg>
