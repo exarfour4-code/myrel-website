@@ -1,17 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
-<title id="title">MYREL JB — Monogram M</title>
-<desc id="desc">Monogram M geometris berlapis metal dengan aksen oranye, di dalam emblem perisai navy.</desc>
+<title id="title">MYREL JB — Gaming Emblem</title>
+<desc id="desc">Emblem gaming futuristik berupa gamepad metalik dan mahkota dengan aksen biru neon dan oranye.</desc>
 <defs>
- <linearGradient id="shield" x1="10" y1="6" x2="118" y2="124" gradientUnits="userSpaceOnUse"><stop stop-color="#174d7e"/><stop offset=".48" stop-color="#0a2548"/><stop offset="1" stop-color="#041329"/></linearGradient>
- <linearGradient id="steel" x1="24" y1="17" x2="103" y2="108" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset=".22" stop-color="#dce8f4"/><stop offset=".5" stop-color="#8ba9c7"/><stop offset=".76" stop-color="#f8fbff"/><stop offset="1" stop-color="#9bb5d0"/></linearGradient>
- <linearGradient id="orange" x1="76" y1="22" x2="105" y2="104" gradientUnits="userSpaceOnUse"><stop stop-color="#ffe0a8"/><stop offset=".48" stop-color="#ff9a3c"/><stop offset="1" stop-color="#df5b20"/></linearGradient>
- <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="3"/><feComponentTransfer><feFuncA type="linear" slope=".42"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="bg" x1="12" y1="8" x2="116" y2="122" gradientUnits="userSpaceOnUse"><stop stop-color="#123d79"/><stop offset=".48" stop-color="#071b39"/><stop offset="1" stop-color="#020916"/></linearGradient>
+ <linearGradient id="metal" x1="26" y1="28" x2="102" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset=".28" stop-color="#c9d8e9"/><stop offset=".58" stop-color="#718ba9"/><stop offset=".82" stop-color="#f4f8ff"/><stop offset="1" stop-color="#8ca6c4"/></linearGradient>
+ <linearGradient id="blue" x1="18" y1="28" x2="108" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#65eaff"/><stop offset=".5" stop-color="#087bff"/><stop offset="1" stop-color="#1644d5"/></linearGradient>
+ <linearGradient id="orange" x1="68" y1="10" x2="103" y2="70" gradientUnits="userSpaceOnUse"><stop stop-color="#ffe1a2"/><stop offset=".5" stop-color="#ff9b32"/><stop offset="1" stop-color="#ed5b16"/></linearGradient>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<path d="M64 3 116 22v42c0 29-20 49-52 61C32 113 12 93 12 64V22L64 3Z" fill="url(#shield)"/>
-<path d="M64 7 112 25v39c0 26-18 44-48 56C34 108 16 90 16 64V25L64 7Z" fill="none" stroke="#ffffff" stroke-opacity=".23" stroke-width="1.5"/>
-<path d="m25 91 0-55 15 0 24 30 24-30h15v55H86V59L64 85 42 59v32Z" fill="url(#steel)" filter="url(#shadow)"/>
-<path d="m76 36 27 0-23 29-12-11Z" fill="url(#orange)"/>
-<path d="m24 100 80 0" stroke="url(#orange)" stroke-width="4" stroke-linecap="round"/>
-<path d="m28 19 22 0" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
-<circle cx="101" cy="18" r="3" fill="#ffb45d"/>
+<path d="M64 4 116 22v42c0 29-20 49-52 60C32 113 12 93 12 64V22L64 4Z" fill="url(#bg)" stroke="#2d75d5" stroke-width="2"/>
+<path d="M64 10 109 26v37c0 25-17 42-45 53C36 105 19 88 19 63V26L64 10Z" fill="none" stroke="#6edfff" stroke-opacity=".35" stroke-width="1.5"/>
+<path d="m34 38 7-19 23 14 23-14 7 19-30-8Z" fill="url(#metal)" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="m59 30 5-12 5 12-5 6Z" fill="url(#orange)" stroke="#ffca78" stroke-width="1"/>
+<path d="M28 58c2-9 10-14 20-14h32c10 0 18 5 20 14l6 22c2 8-5 14-13 11L78 82H50L35 91c-8 3-15-3-13-11l6-22Z" fill="#07172e" stroke="url(#metal)" stroke-width="4"/>
+<path d="M42 57v18M33 66h18" stroke="url(#metal)" stroke-width="5" stroke-linecap="round"/>
+<circle cx="83" cy="60" r="5" fill="url(#orange)"/><circle cx="94" cy="71" r="5" fill="url(#blue)"/>
+<path d="M64 47v-5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+<path d="m21 99 19-5M107 99l-19-5" stroke="url(#orange)" stroke-width="3" stroke-linecap="round"/>
+<path d="M48 105h32" stroke="url(#blue)" stroke-width="3" stroke-linecap="round" filter="url(#glow)"/>
 </svg>
