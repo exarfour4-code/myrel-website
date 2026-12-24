@@ -219,7 +219,7 @@ async function bootstrapGameCatalog(){
    const key=String(b.game_key||b.slug||b.name).toLowerCase();
    return {name:String(b.name),key,brand_id:b.brand_id,sub:String(b.type||"Game · Produk digital"),image:String(b.image||fallbackGameImages[key]||"")};
   }).filter(g=>{const k=String(g.brand_id);if(seen.has(k))return false;seen.add(k);return true;})
-   .sort((a,b)=>a.name.localeCompare(b.name,"id"));
+   .sort((a,b)=>{const priority=["mobile-legends","free-fire","pubg-mobile","roblox","genshin-impact","honor-of-kings","valorant","call-of-duty-mobile"];const ai=priority.indexOf(a.key),bi=priority.indexOf(b.key);return (ai<0?999:ai)-(bi<0?999:bi)||a.name.localeCompare(b.name,"id")});
   renderGameLists();
   if(!games.length)document.getElementById("featuredGrid").innerHTML='<div class="empty-state">Belum ada game aktif dari supplier.</div>';
  }catch(error){
