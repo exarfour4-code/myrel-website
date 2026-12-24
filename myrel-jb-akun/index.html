@@ -1576,19 +1576,19 @@ body{
   <div class="section-head"><div><span class="section-kicker">SIMPLE ORDER PROCESS</span><h2>Bagaimana cara membeli?</h2><p>Ikuti langkah berikut dan pastikan semua detail sudah jelas sebelum melakukan pembayaran.</p></div></div>
   <div class="how-grid">
    <article class="how-card"><span class="how-number">01</span><h3>Pilih akun</h3><p>Pilih listing yang tersedia, periksa foto, harga, dan deskripsinya, lalu buka detail produk.</p></article>
-   <article class="how-card"><span class="how-number">02</span><h3>Buat pesanan</h3><p>Isi nama dan nomor kontak. Website membuat kode pesanan dan halaman pembayaran khusus.</p></article>
-   <article class="how-card"><span class="how-number">03</span><h3>Bayar dengan QRIS</h3><p>Admin memasang QRIS dinamis sesuai total pesanan. Bayar dengan nominal yang tepat dan simpan bukti transaksi.</p></article>
-   <article class="how-card"><span class="how-number">04</span><h3>Terima detail akun</h3><p>Admin memeriksa transaksi GoPay Merchant. Setelah status LUNAS dikonfirmasi, email dan password akun tampil di halaman pesanan.</p></article>
+   <article class="how-card"><span class="how-number">02</span><h3>Buat pesanan</h3><p>Isi nama dan nomor kontak. WhatsApp terbuka dengan informasi listing dan harga yang sudah terisi.</p></article>
+   <article class="how-card"><span class="how-number">03</span><h3>Bayar dengan QRIS</h3><p>Admin memberikan instruksi pembayaran setelah stok dan detail akun dikonfirmasi.</p></article>
+   <article class="how-card"><span class="how-number">04</span><h3>Terima detail akun</h3><p>Admin memeriksa transaksi GoPay Merchant. Setelah pembayaran terkonfirmasi, admin menyerahkan detail akun kepada pembeli.</p></article>
   </div>
  </section>
 
  <section class="container section" id="faq">
   <div class="section-head"><div><span class="section-kicker">HELP CENTER</span><h2>Pertanyaan yang sering ditanyakan</h2></div></div>
   <div class="faq-grid">
-   <article class="faq"><h3>Bagaimana alur pembayaran?</h3><p>Buat pesanan dari detail akun. Admin memasang QRIS dinamis sesuai nominal pesanan, lalu memeriksa pembayaran melalui GoPay Merchant. Status LUNAS baru aktif setelah admin mengonfirmasi transaksi.</p></article>
+   <article class="faq"><h3>Bagaimana alur pembayaran?</h3><p>Hubungi admin melalui WhatsApp dari listing akun. Admin akan mengonfirmasi stok, harga, dan detail akun sebelum pembayaran.</p></article>
    <article class="faq"><h3>Bagaimana cara mengecek stok?</h3><p>Katalog hanya menampilkan akun berstatus tersedia. Stok akan ditahan sementara saat pesanan dibuat dan dikembalikan jika batas pembayaran berakhir tanpa pembayaran.</p></article>
    <article class="faq"><h3>Apakah foto setiap akun ditampilkan?</h3><p>Foto akan tampil apabila admin mengunggah foto pada listing tersebut. Jika belum ada foto, kartu akan menampilkan ilustrasi kategori.</p></article>
-   <article class="faq"><h3>Kapan email dan password akun diberikan?</h3><p>Setelah admin mengonfirmasi pembayaran sebagai LUNAS, detail email dan password akan muncul di halaman pelacakan pesanan. Halaman tersebut memperbarui status secara otomatis saat tetap dibuka.</p></article>
+   <article class="faq"><h3>Kapan email dan password akun diberikan?</h3><p>Setelah pembayaran terkonfirmasi, admin akan menyerahkan detail akun melalui WhatsApp atau email sesuai kesepakatan. Halaman tersebut memperbarui status secara otomatis saat tetap dibuka.</p></article>
    <article class="faq"><h3>Informasi apa yang perlu diperiksa?</h3><p>Pastikan kondisi akun, bukti kepemilikan, detail serah terima, batasan pemulihan akun, dan aturan penerbit game sudah jelas.</p></article>
   </div>
  </section>
@@ -1689,9 +1689,10 @@ function render(){
 function openDetail(id){
  const a=accounts.find(function(item){return String(item.id)===String(id)});
  if(!a)return;
- document.getElementById("detailContent").innerHTML=imageMarkup(a)+'<span class="product-tag">'+esc(a.game)+'</span><h2 id="detailTitle">'+esc(a.title)+'</h2><div class="product-price">'+rupiah(a.price)+'</div><p>'+esc(a.summary||"Detail tambahan dapat ditanyakan kepada admin MYREL.")+'</p><form id="jbCheckoutForm" class="jb-checkout-form" data-account-id="'+esc(a.id)+'"><h3>Checkout akun</h3><label for="jbBuyerName">Nama pembeli</label><input id="jbBuyerName" name="buyer_name" maxlength="100" placeholder="Nama kamu" required><label for="jbBuyerContact">Nomor WhatsApp aktif</label><input id="jbBuyerContact" name="buyer_contact" maxlength="40" inputmode="tel" placeholder="08xxxxxxxxxx" required><label for="jbBuyerEmail">Email (opsional)</label><input id="jbBuyerEmail" name="buyer_email" type="email" maxlength="180" placeholder="nama@email.com"><button class="btn" type="submit" style="width:100%">Buat Pesanan • '+rupiah(a.price)+'</button><p class="checkout-note">Pembayaran melalui QRIS dinamis GoPay Merchant. Setelah admin mengonfirmasi status LUNAS, email dan password akun tampil di halaman pesanan. WhatsApp hanya untuk konsultasi.</p><div id="jbCheckoutMessage" role="status" aria-live="polite"></div></form><a class="btn-soft" style="width:100%;display:block;text-align:center;margin-top:12px" href="'+waUrl(a)+'" target="_blank" rel="noopener noreferrer">Konsultasi via WhatsApp ↗</a>';
+ document.getElementById("detailContent").innerHTML=imageMarkup(a)+'<span class="product-tag">'+esc(a.game)+'</span><h2 id="detailTitle">'+esc(a.title)+'</h2><div class="product-price">'+rupiah(a.price)+'</div><p>'+esc(a.summary||"Detail tambahan dapat ditanyakan kepada admin MYREL.")+'</p><a class="btn" style="width:100%;display:flex;text-align:center;margin-top:18px" href="'+waUrl(a)+'" target="_blank" rel="noopener noreferrer">Beli via WhatsApp ↗</a><p class="checkout-note">Pesanan dan pembayaran dikonfirmasi langsung bersama admin melalui WhatsApp. Jangan melakukan pembayaran sebelum stok, harga, dan detail akun dikonfirmasi.</p>';
  document.getElementById("detailModal").classList.add("open");
 }
+
 async function loadAccounts(){
  document.getElementById("count").textContent="Menghubungkan katalog...";
  if(!window.supabase){
