@@ -35,7 +35,7 @@ footer{background:#0e1e30;color:#a9b7c5;padding:35px 0 22px;margin-top:10px}.foo
 <header><div class="shell nav">
 <a class="brand" href="#"><img src="assets/myrel-mark.svg" alt="MYREL"><span><strong>MYREL STORE</strong><small>GAME & DIGITAL MARKETPLACE</small></span></a>
 <nav class="navlinks"><a href="#games">Game populer</a><a href="#catalog">Katalog</a><a href="#how">Cara order</a><a href="#footer">Bantuan</a></nav>
-<div class="navactions"><button class="navbtn" id="trackNav">LACAK PESANAN</button><button class="navbtn hot" id="exploreNav">TOP UP SEKARANG ↗</button></div>
+<div class="navactions"><a class="navbtn" href="/myrel-topup/account/">AKUN</a><button class="navbtn" id="trackNav">LACAK PESANAN</button><button class="navbtn hot" id="exploreNav">TOP UP SEKARANG ↗</button></div>
 </div></header>
 <main class="shell">
 <section class="hero" aria-label="Promosi MYREL STORE">
@@ -51,13 +51,17 @@ footer{background:#0e1e30;color:#a9b7c5;padding:35px 0 22px;margin-top:10px}.foo
 <footer id="footer"><div class="shell"><div class="footer-grid"><div><div class="footer-brand"><img src="assets/myrel-mark.svg" alt=""> MYREL STORE</div><p>Marketplace game dan produk digital dengan katalog supplier, informasi harga yang jelas, dan pelacakan pesanan.</p></div><div><h4>JELAJAHI</h4><a href="#games">Game populer</a><a href="#catalog">Katalog produk</a><a href="#how">Cara pemesanan</a></div><div><h4>LAYANAN</h4><a href="#" id="footerTrack">Lacak pesanan</a><a href="https://myrelstore.my.id/">MYREL STORE</a><a href="mailto:support@myrelstore.my.id">Hubungi dukungan</a></div></div><div class="copyright">© 2026 MYREL STORE. Semua hak dilindungi.</div></div></footer>
 <div class="overlay" id="productModal"><div class="modal"><div class="modal-head"><div><div class="eyebrow">DETAIL PRODUK</div><h2 id="pname">Produk</h2><div class="modal-sub" id="pcat"></div></div><button class="close" data-close="productModal" aria-label="Tutup">×</button></div><div class="fields" id="fields"><div class="empty">Memuat form produk...</div></div><div class="summary"><div class="sum"><span>Produk</span><b id="sname">—</b></div><div class="sum"><span>Harga katalog</span><b id="sprice">—</b></div><div class="sum total"><span>Total sementara</span><b id="stotal">—</b></div></div><div class="alert show" id="checkoutAlert">Checkout produksi belum dibuka. Jangan melakukan transfer di luar invoice resmi MYREL.</div><button class="checkout-btn" id="checkout" disabled>CHECKOUT LIVE BELUM AKTIF</button></div></div>
 <div class="overlay" id="trackModal"><div class="modal"><div class="modal-head"><div><div class="eyebrow">ORDER TRACKING</div><h2>Lacak pesanan</h2><div class="modal-sub">Masukkan kode pesanan MYR- untuk melihat status terbaru.</div></div><button class="close" data-close="trackModal" aria-label="Tutup">×</button></div><div class="track-row"><input class="track-input" id="trackCode" placeholder="MYR-XXXXXXXXXXXX" autocomplete="off"><button class="btn-primary" id="trackGo">LACAK</button></div><div class="track-result" id="trackResult"></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL="https://rwstrfuugsmsczkpuoey.supabase.co";
+const SUPABASE_KEY="sb_publishable_afcByuN5moVm0LarYIYjpA_kShaGVw0";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const API="https://rwstrfuugsmsczkpuoey.supabase.co/functions/v1/";
 const $=id=>document.getElementById(id);
 const rp=n=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(n)||0);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let brands=[],selectedBrand=null,products=[],offset=0,total=0,hasMore=false,busy=false,searchTimer=null,gameQuery="",chosen=null,formFields=[];
-async function request(fn,body,method="POST"){const opts={method,headers:{"Content-Type":"application/json"}};if(method!=="GET")opts.body=JSON.stringify(body||{});const res=await fetch(API+fn,opts);let data={};try{data=await res.json()}catch{}return{ok:res.ok,status:res.status,data}}
+async function request(fn,body,method="POST"){const opts={method,headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY}};const {data:{session}}=await supabaseClient.auth.getSession();if(session?.access_token)opts.headers.Authorization="Bearer "+session.access_token;if(method!=="GET")opts.body=JSON.stringify(body||{});const res=await fetch(API+fn,opts);let data={};try{data=await res.json()}catch{}return{ok:res.ok,status:res.status,data}}
 function openModal(id){$(id).classList.add("open")}function closeModal(id){$(id).classList.remove("open")}
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeModal(b.dataset.close)));
 document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)closeModal(o.id)}));
