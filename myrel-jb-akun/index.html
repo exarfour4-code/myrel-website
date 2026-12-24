@@ -1491,6 +1491,48 @@ body{
  .game-picker-grid .category-sub{left:12px!important;right:92px!important;bottom:11px!important;font-size:6px!important}
 }
 
+
+
+/* MYREL CODASHOP-LIKE STORE FLOW — responsive catalog layout */
+#kategori .section-head{margin-bottom:18px}
+.game-picker-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important;max-width:none!important}
+.game-picker-grid .category{height:auto!important;min-height:0!important;aspect-ratio:1.08/1!important;border:1px solid #e0e7f0!important;border-radius:13px!important;background:#fff!important;color:#172b46!important;box-shadow:0 4px 14px #10243f0d!important}
+.game-picker-grid .category:before{display:none!important}
+.game-picker-grid .category-art{position:absolute!important;inset:0 0 36px!important;width:auto!important;height:auto!important;right:0!important;top:0!important;transform:none!important;border:0!important;border-radius:12px 12px 0 0!important;background:#f1f5fa!important;box-shadow:none!important;padding:0!important}
+.game-picker-grid .category-art img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;padding:0!important;filter:none!important}
+.game-picker-grid .category-name{left:8px!important;right:8px!important;top:auto!important;bottom:10px!important;transform:none!important;color:#172b46!important;text-shadow:none!important;font-size:12px!important;font-weight:850!important;text-align:left!important;line-height:1.2!important}
+.game-picker-grid .category-sub{display:none!important}
+.game-picker-grid .category.active{border:2px solid #18a9a2!important;box-shadow:0 0 0 2px #18a9a222!important}
+.topup-game-summary{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:15px;border:1px solid #e1e8f0;border-radius:13px;background:#fff}
+.topup-game-summary[hidden]{display:none!important}
+.topup-game-thumb{width:66px;height:66px;flex:0 0 66px;overflow:hidden;border-radius:10px;background:#edf2f7;display:grid;place-items:center;color:#1d557e;font-weight:900}
+.topup-game-thumb img{width:100%;height:100%;object-fit:cover}
+.topup-game-summary small{color:#718197;font-size:9px;font-weight:900;letter-spacing:.12em}
+.topup-game-summary h3{margin:4px 0;color:#172b46;font-size:18px}
+.topup-game-summary p{margin:0;color:#718197;font-size:11px}
+.summary-back{margin-left:auto;border:1px solid #dce5ef;border-radius:8px;background:#fff;padding:9px 12px;color:#34536f;font-size:11px;font-weight:800;white-space:nowrap}
+.topup-steps{display:flex;align-items:center;gap:10px;margin:0 0 16px;padding:12px 15px;border:1px solid #e3eaf2;border-radius:11px;background:#fff;color:#8290a2;font-size:10px;font-weight:800}
+.topup-steps span{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.topup-steps b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#edf2f7;color:#728196;font-size:10px}
+.topup-steps .step-current{color:#147f7c}
+.topup-steps .step-current b{background:#dff7f3;color:#087f79}
+.topup-steps i{height:1px;flex:1;background:#e4eaf1}
+#listingGrid.codashop-style-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+#listingGrid .codashop-product{min-height:88px!important;grid-template-columns:44px minmax(0,1fr) auto 12px!important;padding:13px!important;border:1px solid #e1e7ee!important;border-radius:11px!important;box-shadow:none!important}
+#listingGrid .codashop-product:hover{border-color:#14aaa2!important;box-shadow:0 4px 14px #0b8d8717!important;transform:translateY(-1px)!important}
+#listingGrid .codashop-product-icon{width:42px!important;height:42px!important;border-radius:9px!important;background:#e7f6f5!important;color:#078c87!important;font-size:13px!important;font-weight:950!important}
+#listingGrid .codashop-product-main strong{font-size:12px!important;color:#233c57!important}
+#listingGrid .codashop-product-main small{font-size:9px!important}
+#listingGrid .codashop-product-price{display:grid;gap:4px;text-align:right;color:#1c405d!important;font-size:12px!important}
+#listingGrid .codashop-product-price small{font-size:8px;color:#8a99a9;font-weight:700}
+#listingGrid .codashop-product-arrow{color:#9aa8b7!important}
+body.catalog-page{background:#f3f6fa!important}
+body.catalog-page #katalog{padding-top:22px!important}
+body.catalog-page #katalog .section-head h2{font-size:26px!important}
+body.catalog-page #katalog .catalog-panel{border-radius:13px!important;box-shadow:0 5px 20px #10243f0a!important}
+body.catalog-page #katalog .notice{font-size:10px}
+@media(max-width:760px){.game-picker-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}.game-picker-grid .category-name{font-size:10px!important}.topup-game-thumb{width:54px;height:54px;flex-basis:54px}.topup-game-summary{padding:11px;gap:10px}.topup-game-summary h3{font-size:15px}.summary-back{padding:8px;font-size:10px}.topup-steps{gap:6px;padding:10px 9px;font-size:8px}.topup-steps span{gap:4px}.topup-steps b{width:19px;height:19px}}
+@media(max-width:460px){.game-picker-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.game-picker-grid .category{border-radius:10px!important}.game-picker-grid .category-art{inset:0 0 30px!important}.game-picker-grid .category-name{left:6px!important;right:5px!important;bottom:8px!important;font-size:9px!important}.topup-steps{font-size:7px}.topup-steps span{white-space:normal}.topup-steps i{min-width:8px}#listingGrid.codashop-style-grid{grid-template-columns:1fr!important;gap:9px!important}#listingGrid .codashop-product{grid-template-columns:40px minmax(0,1fr) auto 10px!important;padding:11px!important}#listingGrid .codashop-product-price{font-size:11px!important}#listingGrid .codashop-product-icon{width:38px!important;height:38px!important}.catalog-toolbar{grid-template-columns:1fr 116px!important}}
 </style>
 <style>
 .jb-checkout-form{margin-top:22px;padding:18px;border:1px solid #6d3a91;border-radius:16px;background:linear-gradient(145deg,#1a1028,#100a19)}
@@ -1678,6 +1720,12 @@ body.catalog-page #katalog .notice{margin-top:14px}
 
  <section class="container section" id="katalog">
   <div class="section-head"><div><span class="section-kicker">MYREL GAME TOP UP</span><h2 id="catalogTitle">Pilih game untuk top up</h2><p id="catalogDescription">Pilih game, lalu tentukan nominal top up yang tersedia dari katalog supplier MYREL.</p></div></div>
+  <div class="topup-game-summary" id="topupGameSummary" hidden>
+   <div class="topup-game-thumb" id="topupGameThumb"></div>
+   <div><small>TOP UP GAME</small><h3 id="topupGameName">Pilih game</h3><p>Pilih paket nominal yang tersedia dari katalog MYREL.</p></div>
+   <button type="button" id="summaryBack" class="summary-back">Ganti game</button>
+  </div>
+  <div class="topup-steps"><span class="step-current"><b>1</b> Pilih nominal</span><i></i><span><b>2</b> Isi data game</span><i></i><span><b>3</b> Pembayaran</span></div>
   <div class="catalog-panel">
    <div class="catalog-toolbar">
     <input class="field" id="search" type="search" placeholder="⌕  Cari nominal atau produk...">
@@ -1860,6 +1908,13 @@ const gameKeys={"Free Fire":"free-fire","Mobile Legends":"mobile-legends","PUBG 
 async function loadGame(game,updateHistory=true){
  selectedGame=game;search.value="";
  document.body.classList.add("catalog-page");
+ const gameButton=document.querySelector('.game-picker-grid [data-game="'+CSS.escape(game)+'"]');
+ const gameImage=gameButton?.querySelector("img")?.getAttribute("src")||"";
+ const summary=document.getElementById("topupGameSummary");
+ summary.hidden=false;
+ document.getElementById("topupGameName").textContent=game;
+ document.getElementById("topupGameThumb").innerHTML=gameImage?'<img src="'+esc(gameImage)+'" alt="'+esc(game)+'">':'<span>'+esc(game.slice(0,2).toUpperCase())+'</span>';
+ document.getElementById("catalogTitle").textContent="Top up "+game;
  if(updateHistory){const nextUrl=new URL(window.location.href);nextUrl.searchParams.set("game",game);history.pushState({myrelGame:game},"",nextUrl);}
  document.querySelectorAll(".game-picker-grid .category").forEach(el=>el.classList.toggle("active",el.dataset.game===game));
  document.getElementById("catalogTitle").textContent="Pilih nominal "+game;
@@ -1882,10 +1937,11 @@ async function loadGame(game,updateHistory=true){
 function renderProducts(){
  const query=search.value.trim().toLowerCase();
  const shown=products.map((p,index)=>({p,index})).filter(({p})=>!query||String(p.name||"").toLowerCase().includes(query));
- document.getElementById("count").textContent=shown.length+" nominal ditemukan";
- if(!shown.length){setEmpty("Belum ada nominal "+selectedGame+" yang cocok di katalog supplier. Produk akan muncul setelah tersedia dari supplier.");return}
+ document.getElementById("count").textContent=shown.length+" nominal tersedia";
+ if(!shown.length){setEmpty("Nominal untuk "+selectedGame+" belum ditemukan. Coba kata kunci lain atau cek kembali nanti.");return}
  grid.classList.add("codashop-style-grid");
- grid.innerHTML=shown.map(({p,index})=>'<button class="codashop-product" type="button" data-product="'+index+'" aria-label="Pilih '+esc(p.name)+' seharga '+rupiah(p.price)+'"><span class="codashop-product-icon" aria-hidden="true"><span>◆</span></span><span class="codashop-product-main"><strong>'+esc(p.name)+'</strong><small>'+esc(p.category_name||selectedGame)+'</small></span><span class="codashop-product-price">'+rupiah(p.price)+'</span><span class="codashop-product-arrow" aria-hidden="true">›</span></button>').join("");
+ const symbol=selectedGame==="PUBG Mobile"?"UC":selectedGame==="Valorant"?"VP":selectedGame==="Roblox"?"R$":"◆";
+ grid.innerHTML=shown.map(({p,index})=>'<button class="codashop-product" type="button" data-product="'+index+'" aria-label="Pilih '+esc(p.name)+' seharga '+rupiah(p.price)+'"><span class="codashop-product-icon" aria-hidden="true"><b>'+symbol+'</b></span><span class="codashop-product-main"><strong>'+esc(p.name)+'</strong><small>'+esc(p.category_name||selectedGame)+'</small></span><span class="codashop-product-price"><b>'+rupiah(p.price)+'</b><small>Pilih paket</small></span><span class="codashop-product-arrow" aria-hidden="true">›</span></button>').join("");
 }
 async function openProduct(index){
  const p=products[index];if(!p)return;selectedProduct=p;supplierFields=[];
@@ -1901,7 +1957,7 @@ async function openProduct(index){
 grid.addEventListener("click",e=>{const b=e.target.closest("[data-product]");if(b)openProduct(Number(b.dataset.product))});
 document.getElementById("categoryGrid").addEventListener("click",e=>{const b=e.target.closest("[data-game]");if(b)loadGame(b.dataset.game)});
 function showGameHome(updateHistory=true){
- selectedGame="";products=[];search.value="";document.body.classList.remove("catalog-page");
+ selectedGame="";products=[];search.value="";document.body.classList.remove("catalog-page");document.getElementById("topupGameSummary").hidden=true;
  if(updateHistory){const nextUrl=new URL(window.location.href);nextUrl.searchParams.delete("game");history.pushState({myrelHome:true},"",nextUrl);}
  document.getElementById("catalogTitle").textContent="Pilih game untuk top up";
  document.getElementById("catalogDescription").textContent="Pilih game, lalu tentukan nominal top up yang tersedia dari katalog supplier MYREL.";
@@ -1910,6 +1966,7 @@ function showGameHome(updateHistory=true){
  window.scrollTo({top:0,behavior:"smooth"});
 }
 document.getElementById("backGames").addEventListener("click",showGameHome);
+document.getElementById("summaryBack").addEventListener("click",showGameHome);
 window.addEventListener("popstate",()=>{const game=new URLSearchParams(location.search).get("game");if(game&&games.includes(game)){if(game!==selectedGame)loadGame(game,false);else document.body.classList.add("catalog-page")}else showGameHome(false)});
 search.addEventListener("input",()=>{clearTimeout(searchTimer);searchTimer=setTimeout(renderProducts,180)});
 document.getElementById("menuToggle").addEventListener("click",function(){const nav=document.getElementById("navLinks");const open=nav.classList.toggle("open");this.setAttribute("aria-expanded",String(open))});
