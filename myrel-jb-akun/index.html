@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#091d3b">
-<meta name="build-version" content="myrel-store-blue-purple-v14">
+<meta name="build-version" content="myrel-game-topup-v15">
 <meta name="description" content="MYREL STORE — marketplace akun game Free Fire dan Mobile Legends. Jelajahi katalog dan hubungi admin melalui WhatsApp.">
 <link rel="icon" type="image/png" sizes="64x64" href="../myrel-store-favicon.png?v=2">
-<title>MYREL STORE — Marketplace Akun Game</title>
+<title>MYREL STORE — Top Up Game</title>
 <style>
 :root{color-scheme:light;--navy:#091d3b;--navy2:#123e70;--blue:#2870b5;--orange:#ff902e;--orange2:#ffb65e;--ink:#152b48;--muted:#6f7f94;--paper:#f3f6fb;--line:#dce5f0;--white:#fff;--shadow:0 14px 35px #09234412}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}a{color:inherit;text-decoration:none}button{cursor:pointer}
@@ -1403,6 +1403,24 @@ body{
  .assurance-copy{width:69%!important}
 }
 
+
+/* MYREL game top-up catalog */
+.game-picker-grid{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}
+.game-picker-grid .category{min-height:178px;cursor:pointer}
+.game-picker-grid .category-art{width:clamp(92px,11vw,132px);height:clamp(92px,11vw,132px);border-radius:22px}
+.game-picker-grid .category-art img{object-fit:contain;background:#ffffff12}
+.game-picker-grid .category-name{max-width:58%;font-size:clamp(14px,1.7vw,20px)}
+.game-picker-grid .category-sub{font-size:8px;letter-spacing:.12em}
+.topup-product .product-image{height:108px;background:linear-gradient(140deg,#e5effb,#c4d9ef)}
+.topup-product .product-info h3{min-height:0}
+.topup-product .product-summary{min-height:0}
+.topup-product .product-actions .btn{width:100%}
+.topup-fields{display:grid;gap:12px;margin-top:15px}
+.topup-fields label{display:block;margin-bottom:6px;font-size:11px;font-weight:850;color:#536a80}
+.topup-fields input,.topup-fields select{width:100%;height:44px;padding:0 12px;border:1px solid #d6e0ec;border-radius:9px;background:#fbfcfe;color:#152b48}
+.topup-warning{margin-top:14px;padding:12px;border-radius:10px;background:#fff6e9;border:1px solid #f0d6ac;color:#82571c;font-size:11px;line-height:1.6}
+@media(max-width:850px){.game-picker-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.game-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.game-picker-grid .category{min-height:160px;border-radius:16px}.game-picker-grid .category-art{right:12px;width:86px;height:86px;border-radius:17px}.game-picker-grid .category-name{left:13px;bottom:42px;font-size:14px;max-width:58%}.game-picker-grid .category-sub{left:14px;bottom:19px;font-size:7px}.catalog-toolbar{grid-template-columns:1fr 125px}}
 </style>
 <style>
 .jb-checkout-form{margin-top:22px;padding:18px;border:1px solid #6d3a91;border-radius:16px;background:linear-gradient(145deg,#1a1028,#100a19)}
@@ -1476,32 +1494,30 @@ body{
  </section>
 
  <section class="container section" id="katalog">
-  <div class="section-head"><div><span class="section-kicker">MYREL ACCOUNT COLLECTION</span><h2>Temukan akun pilihanmu</h2><p>Semua listing diambil dari katalog admin. Harga, foto, dan ketersediaan mengikuti data yang diterbitkan.</p></div></div>
+  <div class="section-head"><div><span class="section-kicker">MYREL GAME TOP UP</span><h2 id="catalogTitle">Pilih game untuk top up</h2><p id="catalogDescription">Pilih game, lalu tentukan nominal top up yang tersedia dari katalog supplier MYREL.</p></div></div>
   <div class="catalog-panel">
    <div class="catalog-toolbar">
-    <input class="field" id="search" type="search" placeholder="⌕  Cari nama akun atau game...">
-    <select class="field" id="gameFilter"><option value="">Semua game</option><option>Free Fire</option><option>Mobile Legends</option></select>
+    <input class="field" id="search" type="search" placeholder="⌕  Cari nominal atau produk...">
+    <button class="field" id="backGames" type="button" style="cursor:pointer;font-weight:900;color:#205c91">← Ganti game</button>
    </div>
-   <div class="results-meta"><span id="count">Menghubungkan katalog...</span><span>Listing yang tersedia</span></div>
-   <div class="product-grid" id="listingGrid" aria-live="polite"><div class="empty-state">Sedang memuat katalog akun MYREL STORE...</div></div>
+   <div class="results-meta"><span id="count">Pilih game terlebih dahulu</span><span>Harga mengikuti katalog supplier</span></div>
+   <div class="product-grid" id="listingGrid" aria-live="polite"><div class="empty-state">Pilih salah satu game di atas untuk melihat nominal top up.</div></div>
   </div>
-  <div class="notice"><strong>Informasi transaksi:</strong> Pesanan dibuat melalui website dan dibayar dengan QRIS dinamis sesuai nominal pesanan. Verifikasi pembayaran masih dilakukan manual oleh admin melalui riwayat GoPay Merchant. Setelah status LUNAS dikonfirmasi, email dan password akun akan tampil di halaman pesanan. WhatsApp hanya untuk konsultasi; MYREL tidak menyediakan escrow/Rekber. Periksa detail akun dan aturan penerbit game sebelum membeli.</div>
+  <div class="notice"><strong>Informasi checkout:</strong> Katalog dan harga diambil dari supplier MYREL. Pembayaran otomatis belum diaktifkan pada halaman ini, jadi jangan melakukan transfer di luar instruksi invoice resmi. Jika nominal belum tersedia, berarti produk tersebut belum dipublikasikan oleh supplier.</div>
  </section>
 
- 
-<section class="container section" id="kategori">
-  <div class="section-head"><div><span class="section-kicker">PILIH FAVORITMU</span><h2>Jelajahi berdasarkan game</h2><p>Saat ini MYREL STORE membuka dua kategori: Free Fire dan Mobile Legends.</p></div><a class="text-link" href="#katalog">Lihat semua akun ↗</a></div>
-  <div class="category-grid" id="categoryGrid">
-   <a class="category" href="/myrel-jb-akun/free-fire/" aria-label="Buka katalog akun Free Fire">
-    <span class="category-art"><img src="https://arabhardware.net/storage/uploads/2023-02/free-fire-2main63fb5fa16c478.jpg" alt="Visual Free Fire dari Google Play" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ></span>
-    <span class="category-name">FREE FIRE</span><span class="category-sub">BATTLE ROYALE</span><span class="category-arrow">↗</span>
-   </a>
-   <a class="category" href="/myrel-jb-akun/mobile-legends/" aria-label="Buka katalog akun Mobile Legends">
-    <span class="category-art"><img src="https://berita.teknologi.id/uploads/article/1726115653_ZkNZ0iol0Zci9G7H_MobileLegendsheroes.jpg" alt="Visual Mobile Legends dari Google Play" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" ></span>
-    <span class="category-name">MOBILE LEGENDS</span><span class="category-sub">5V5 MOBA</span><span class="category-arrow">↗</span>
-   </a>
+ <section class="container section" id="kategori">
+  <div class="section-head"><div><span class="section-kicker">PILIH GAME FAVORITMU</span><h2>Top up game favorit</h2><p>Semua kategori di bawah khusus game. Pilih salah satu untuk melihat nominal yang tersedia.</p></div></div>
+  <div class="category-grid game-picker-grid" id="categoryGrid">
+   <button class="category" type="button" data-game="Free Fire"><span class="category-art"><img src="https://freefiremobile-a.akamaihd.net/common/web_event/official2.ff.garena.all/img/20228/ebcec94a33d37c7b957e8a795240f732.jpg" alt="Free Fire official game artwork" loading="lazy"></span><span class="category-name">FREE FIRE</span><span class="category-sub">GARENA · BATTLE ROYALE</span></button>
+   <button class="category" type="button" data-game="Mobile Legends"><span class="category-art"><img src="https://www.mobilelegends.com/" alt="Mobile Legends Bang Bang" loading="lazy" onerror="this.style.display='none'"></span><span class="category-name">MOBILE LEGENDS</span><span class="category-sub">MOONTON · 5V5 MOBA</span></button>
+   <button class="category" type="button" data-game="PUBG Mobile"><span class="category-art"><img src="https://press.levelinfinite.com/content/dam/levelinfinite/press-extranet/pubg-mobile/logo/pubg_mobile_logo_-_new.png" alt="PUBG Mobile official logo" loading="lazy" onerror="this.style.display='none'"></span><span class="category-name">PUBG MOBILE</span><span class="category-sub">LEVEL INFINITE</span></button>
+   <button class="category" type="button" data-game="Genshin Impact"><span class="category-art"><img src="../GEnshin-logo.png" alt="Genshin Impact game logo" loading="lazy"></span><span class="category-name">GENSHIN IMPACT</span><span class="category-sub">HOYOVERSE · RPG</span></button>
+   <button class="category" type="button" data-game="Honor of Kings"><span class="category-art"><img src="https://www.honorofkings.com/images/logo.png" alt="Honor of Kings official logo" loading="lazy" onerror="this.style.display='none'"></span><span class="category-name">HONOR OF KINGS</span><span class="category-sub">TENCENT · MOBA</span></button>
+   <button class="category" type="button" data-game="Roblox"><span class="category-art"><img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Roblox_Logo_2022.jpg" alt="Roblox logo" loading="lazy"></span><span class="category-name">ROBLOX</span><span class="category-sub">ROBLOX CREDITS</span></button>
+   <button class="category" type="button" data-game="Valorant"><span class="category-art"><img src="https://www.riotgames.com/darkroom/1440/6b1f5f5e9c7d7f3f6a6f0e5b5c5a5f5f:4f8b7c6d8e9f0a1b2c3d4e5f6a7b8c9d/valorant-logo.png" alt="Valorant logo" loading="lazy" onerror="this.style.display='none'"></span><span class="category-name">VALORANT</span><span class="category-sub">RIOT GAMES</span></button>
+   <button class="category" type="button" data-game="Call of Duty Mobile"><span class="category-art"><img src="https://www.callofduty.com/content/dam/atvi/callofduty/mobile/home/codm-og-image.jpg" alt="Call of Duty Mobile official artwork" loading="lazy" onerror="this.style.display='none'"></span><span class="category-name">CALL OF DUTY</span><span class="category-sub">CALL OF DUTY MOBILE</span></button>
   </div>
-  <p class="asset-note">Artwork game ditampilkan sebagai visual. Foto setiap akun pada katalog tetap berasal dari listing yang dipasang admin MYREL STORE.</p>
  </section>
 
  <section class="container section spotlight-section" id="spotlight">
@@ -1611,7 +1627,7 @@ body{
 <a class="float-chat" href="https://wa.me/6285196851431" target="_blank" rel="noopener noreferrer"><b>●</b> WhatsApp MYREL</a>
 
 <div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
- <div class="dialog"><div class="dialog-top"><span class="section-kicker">DETAIL LISTING</span><button class="close-btn" id="closeModal" type="button">Tutup ✕</button></div><div id="detailContent"></div></div>
+ <div class="dialog"><div class="dialog-top"><span class="section-kicker">TOP UP GAME</span><button class="close-btn" id="closeModal" type="button">Tutup ✕</button></div><div id="detailContent"></div></div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
@@ -1638,144 +1654,64 @@ document.addEventListener("pointerdown",function(e){
 "use strict";
 const SUPABASE_URL="https://rwstrfuugsmsczkpuoey.supabase.co";
 const SUPABASE_KEY="sb_publishable_afcByuN5moVm0LarYIYjpA_kShaGVw0";
-const WHATSAPP_NUMBER="6285196851431";
+const API=SUPABASE_URL+"/functions/v1/";
 const grid=document.getElementById("listingGrid");
 const search=document.getElementById("search");
-const filter=document.getElementById("gameFilter");
-let accounts=[];
-let supabaseClient=null;
-
+let selectedGame="";
+let products=[];
+let supplierFields=[];
+let selectedProduct=null;
+let searchTimer=null;
+const games=["Free Fire","Mobile Legends","PUBG Mobile","Genshin Impact","Honor of Kings","Roblox","Valorant","Call of Duty Mobile"];
 const rupiah=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
-function esc(value){return String(value??"").replace(/[&<>\"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
-function initials(game){return String(game||"GAME").split(/\s+/).map(x=>x[0]).join("").slice(0,3).toUpperCase()}
-function gameBrandMarkup(game){
- const isML=game==="Mobile Legends";
- const logo=isML
-  ? "https://mmc.tirto.id/image/otf/1240x0/2025/09/16/mobile-legends--2_ratio-16x9.jpg"
-  : "https://freefiremobile-a.akamaihd.net/common/web_event/official2.ff.garena.all/img/20228/ebcec94a33d37c7b957e8a795240f732.jpg";
- const label=isML?"MOBILE LEGENDS: BANG BANG":"GARENA FREE FIRE";
- const sub=isML?"5V5 MOBA • ACCOUNT COLLECTION":"BATTLE ROYALE • ACCOUNT COLLECTION";
- return '<div class="product-game-brand '+(isML?'brand-ml':'brand-ff')+'"><span class="game-brand-glow"></span><span class="game-brand-logo"><img src="'+logo+'" alt="Logo '+label+'" loading="lazy" onerror="this.style.display=\'none\';this.parentElement.classList.add(\'logo-fallback\')"><b>'+ (isML?'MLBB':'FREE FIRE') +'</b></span><span class="game-brand-copy"><strong>'+label+'</strong><small>'+sub+'</small></span><span class="game-brand-mark">'+(isML?'LEGEND':'BOOYAH')+'</span></div>';
-}
-function imageMarkup(a){
- if(a.image_url){
-   return '<div class="product-image"><span class="initials">'+esc(initials(a.game))+'</span><img src="'+esc(a.image_url)+'" alt="Foto '+esc(a.title)+'" loading="lazy" onerror="this.remove()"><span class="image-label">MYREL / ACCOUNT</span></div>';
- }
- return '<div class="product-image"><span class="initials">'+esc(initials(a.game))+'</span><span class="image-label">MYREL / ACCOUNT</span></div>';
-}
-function waUrl(a){
- const message=["Halo MYREL STORE, saya ingin menanyakan listing akun ini:","Game: "+a.game,"Nama listing: "+a.title,"Harga tertera: "+rupiah(a.price),"Mohon konfirmasi stok dan detail akun. Terima kasih."].join("\n");
- return "https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
-}
-function visibleAccounts(){
- const q=search.value.toLowerCase().trim();
- const game=filter.value;
- return accounts.filter(function(a){
-  const searchable=(a.title+" "+a.game+" "+(a.summary||"")).toLowerCase();
-  return (!game||a.game===game)&&(!q||searchable.includes(q));
- });
-}
-function render(){
- const items=visibleAccounts();
- document.getElementById("count").textContent=items.length+" akun ditemukan";
- if(!items.length){
-  grid.innerHTML='<div class="empty-state"><strong>Belum ada akun yang cocok.</strong><br>Coba kata pencarian lain atau pilih kategori Semua game.</div>';
-  return;
- }
- grid.innerHTML=items.map(function(a){
-  return '<article class="product-card">'+gameBrandMarkup(a.game)+imageMarkup(a)+'<div class="product-info"><span class="product-tag">'+esc(a.game)+'</span><h3>'+esc(a.title)+'</h3><div class="product-summary">'+esc(a.summary||"Tanyakan detail akun kepada admin MYREL.")+'</div><div class="product-price">'+rupiah(a.price)+'</div><div class="product-actions"><button class="btn" type="button" data-open="'+esc(a.id)+'">Beli Sekarang • '+rupiah(a.price)+'</button></div></div></article>';
- }).join("");
-}
-function openDetail(id){
- const a=accounts.find(function(item){return String(item.id)===String(id)});
- if(!a)return;
- document.getElementById("detailContent").innerHTML=imageMarkup(a)+'<span class="product-tag">'+esc(a.game)+'</span><h2 id="detailTitle">'+esc(a.title)+'</h2><div class="product-price">'+rupiah(a.price)+'</div><p>'+esc(a.summary||"Detail tambahan dapat ditanyakan kepada admin MYREL.")+'</p><a class="btn" style="width:100%;display:flex;text-align:center;margin-top:18px" href="'+waUrl(a)+'" target="_blank" rel="noopener noreferrer">Beli via WhatsApp ↗</a><p class="checkout-note">Pesanan dan pembayaran dikonfirmasi langsung bersama admin melalui WhatsApp. Jangan melakukan pembayaran sebelum stok, harga, dan detail akun dikonfirmasi.</p>';
- document.getElementById("detailModal").classList.add("open");
-}
-
-async function loadAccounts(){
- document.getElementById("count").textContent="Menghubungkan katalog...";
- if(!window.supabase){
-  document.getElementById("count").textContent="Katalog belum terhubung";
-  grid.innerHTML='<div class="empty-state">Layanan katalog belum dapat dimuat. Coba muat ulang halaman atau hubungi admin MYREL.</div>';
-  return;
- }
- try{
-  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-  const result=await supabaseClient.from("jb_account_catalog").select("id,game,title,price,summary,image_url,status,created_at").order("created_at",{ascending:false});
-  if(result.error)throw result.error;
-  accounts=(result.data||[]).filter(function(a){return (!a.status||a.status==="available")&&["Free Fire","Mobile Legends"].includes(a.game)});
-  render();
- }catch(error){
-  document.getElementById("count").textContent="Katalog tidak tersedia";
-  grid.innerHTML='<div class="empty-state"><strong>Katalog belum dapat dimuat.</strong><br>Silakan hubungi admin MYREL melalui WhatsApp untuk bantuan.</div>';
-  console.error("MYREL STORE catalog error:",error);
- }
-}
-
-document.getElementById("menuToggle").addEventListener("click",function(){
- const nav=document.getElementById("navLinks");
- const open=nav.classList.toggle("open");
- this.setAttribute("aria-expanded",String(open));
-});
-document.getElementById("navLinks").addEventListener("click",function(e){
- if(e.target.closest("a")){this.classList.remove("open");document.getElementById("menuToggle").setAttribute("aria-expanded","false")}
-});
-document.getElementById("closeModal").addEventListener("click",function(){document.getElementById("detailModal").classList.remove("open")});
-document.getElementById("detailModal").addEventListener("click",function(e){if(e.target.id==="detailModal")this.classList.remove("open")});
-grid.addEventListener("click",function(e){const button=e.target.closest("[data-open]");if(button)openDetail(button.dataset.open)});
-
-document.getElementById("detailContent").addEventListener("submit",async function(e){
- const form=e.target.closest("#jbCheckoutForm");if(!form)return;e.preventDefault();
- const button=form.querySelector("button[type='submit']"),message=document.getElementById("jbCheckoutMessage");
- const payload={action:"create",account_id:Number(form.dataset.accountId),buyer_name:form.elements.buyer_name.value.trim(),buyer_contact:form.elements.buyer_contact.value.trim(),buyer_email:form.elements.buyer_email.value.trim()||null};
- button.disabled=true;button.textContent="Membuat pesanan...";
- message.textContent="Memeriksa ketersediaan akun...";
- try{
-  const response=await fetch(SUPABASE_URL+"/functions/v1/jb-public-checkout",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY},body:JSON.stringify(payload)});
-  const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||"Pesanan belum dapat dibuat.");
-  location.href="/jb-payment.html?code="+encodeURIComponent(data.order_code);
- }catch(error){message.textContent=error.message;button.disabled=false;button.textContent="Coba buat pesanan lagi";}
-});
-
-search.addEventListener("input",render);
-filter.addEventListener("change",render);
-document.getElementById("categoryGrid").addEventListener("click",function(e){
- const button=e.target.closest("[data-game]");
- if(!button)return;
- const current=filter.value===button.dataset.game;
- filter.value=current?"":button.dataset.game;
- document.querySelectorAll(".category").forEach(function(item){item.classList.toggle("active",!current&&item===button)});
- render();
+function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]))}
+async function api(fn,body){const response=await fetch(API+fn,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body||{})});let data={};try{data=await response.json()}catch{}return{ok:response.ok,status:response.status,data}}
+function gameMatches(product,game){const n=String(product.name||"").toLowerCase();const aliases={"Free Fire":["free fire","ff"],"Mobile Legends":["mobile legends","mlbb"],"PUBG Mobile":["pubg mobile","pubgm"],"Genshin Impact":["genshin impact","genshin"],"Honor of Kings":["honor of kings","hok"],"Roblox":["roblox"],"Valorant":["valorant"],"Call of Duty Mobile":["call of duty mobile","cod mobile","codm"]};return (aliases[game]||[game.toLowerCase()]).some(x=>n.includes(x))}
+function setEmpty(message){grid.innerHTML='<div class="empty-state">'+esc(message)+'</div>'}
+async function loadGame(game){
+ selectedGame=game;search.value="";
+ document.querySelectorAll(".game-picker-grid .category").forEach(el=>el.classList.toggle("active",el.dataset.game===game));
+ document.getElementById("catalogTitle").textContent="Pilih nominal "+game;
+ document.getElementById("catalogDescription").textContent="Nominal yang tampil berasal dari katalog supplier MYREL. Pilih produk untuk melihat data tujuan top up.";
+ document.getElementById("count").textContent="Mengambil produk supplier...";
+ setEmpty("Memuat nominal "+game+"...");
  document.getElementById("katalog").scrollIntoView({behavior:"smooth"});
-});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("detailModal").classList.remove("open")});
+ try{
+  const result=await api("melo_catalog",{category:"Game",search:game,limit:100,offset:0});
+  if(!result.ok||!result.data.success)throw new Error(result.data.error||"Katalog supplier belum tersedia.");
+  products=(result.data.products||[]).filter(p=>gameMatches(p,game));
+  renderProducts();
+ }catch(error){products=[];document.getElementById("count").textContent="Katalog belum tersedia";setEmpty(error.message+" Coba lagi beberapa saat.");console.error("MYREL top-up catalog:",error)}
+}
+function renderProducts(){
+ const query=search.value.trim().toLowerCase();
+ const shown=products.filter(p=>!query||String(p.name||"").toLowerCase().includes(query));
+ document.getElementById("count").textContent=shown.length+" nominal ditemukan";
+ if(!shown.length){setEmpty("Belum ada nominal "+selectedGame+" yang cocok di katalog supplier. Produk akan muncul setelah tersedia dari supplier.");return}
+ grid.innerHTML=shown.map((p,i)=>'<article class="product-card topup-product"><div class="product-image"><span class="initials">'+esc(selectedGame.split(" ").map(x=>x[0]).join("").slice(0,3).toUpperCase())+'</span><span class="image-label">MYREL GAME TOP UP</span></div><div class="product-info"><span class="product-tag">'+esc(selectedGame)+'</span><h3>'+esc(p.name)+'</h3><div class="product-summary">'+esc(p.category_name||"Produk game")+'</div><div class="product-price">'+rupiah(p.price)+'</div><div class="product-actions"><button class="btn" type="button" data-product="'+i+'">Pilih nominal ↗</button></div></div></article>').join("");
+}
+async function openProduct(index){
+ const p=products[index];if(!p)return;selectedProduct=p;supplierFields=[];
+ document.getElementById("detailContent").innerHTML='<h2 id="detailTitle">'+esc(p.name)+'</h2><div class="product-price">'+rupiah(p.price)+'</div><p class="product-summary">Isi data akun/game tujuan dengan benar sebelum melanjutkan.</p><form id="topupForm" class="topup-fields"><div class="empty-state">Memuat form tujuan dari supplier...</div></form><div class="topup-warning">Pembayaran otomatis MYREL belum diaktifkan. Tombol pemesanan akan tetap terkunci sampai integrasi pembayaran resmi selesai diuji. Jangan mengirim uang melalui rekening pribadi.</div><button class="btn" type="button" disabled style="width:100%;margin-top:14px;opacity:.55">CHECKOUT BELUM AKTIF</button>';
+ document.getElementById("detailModal").classList.add("open");
+ const form=await api("melo_product_form",{sku_code:p.sku_code});
+ const formEl=document.getElementById("topupForm");
+ if(!form.ok||!form.data.success){formEl.innerHTML='<div class="topup-warning">'+esc(form.data.error||"Form produk belum tersedia.")+'</div>';return}
+ supplierFields=form.data.fields||[];
+ if(!supplierFields.length){formEl.innerHTML='<div class="topup-warning">Supplier belum memberikan kolom data tujuan untuk produk ini.</div>';return}
+ formEl.innerHTML=supplierFields.map(f=>'<div><label>'+esc(f.label)+(f.required?' *':'')+'</label>'+(f.options&&f.options.length?'<select name="'+esc(f.key)+'" '+(f.required?'required':'')+'><option value="">Pilih '+esc(f.label)+'</option>'+f.options.map(o=>'<option value="'+esc(o.value)+'">'+esc(o.label)+'</option>').join("")+'</select>':'<input name="'+esc(f.key)+'" type="text" placeholder="'+esc(f.placeholder||f.label)+'" '+(f.required?'required':'')+'>')+'</div>').join("");
+}
+grid.addEventListener("click",e=>{const b=e.target.closest("[data-product]");if(b)openProduct(Number(b.dataset.product))});
+document.getElementById("categoryGrid").addEventListener("click",e=>{const b=e.target.closest("[data-game]");if(b)loadGame(b.dataset.game)});
+document.getElementById("backGames").addEventListener("click",()=>{selectedGame="";products=[];document.getElementById("catalogTitle").textContent="Pilih game untuk top up";document.getElementById("catalogDescription").textContent="Pilih game, lalu tentukan nominal top up yang tersedia dari katalog supplier MYREL.";document.getElementById("count").textContent="Pilih game terlebih dahulu";setEmpty("Pilih salah satu game di atas untuk melihat nominal top up.");document.getElementById("kategori").scrollIntoView({behavior:"smooth"})});
+search.addEventListener("input",()=>{clearTimeout(searchTimer);searchTimer=setTimeout(renderProducts,180)});
+document.getElementById("menuToggle").addEventListener("click",function(){const nav=document.getElementById("navLinks");const open=nav.classList.toggle("open");this.setAttribute("aria-expanded",String(open))});
+document.getElementById("navLinks").addEventListener("click",function(e){if(e.target.closest("a")){this.classList.remove("open");document.getElementById("menuToggle").setAttribute("aria-expanded","false")}});
+document.getElementById("closeModal").addEventListener("click",()=>document.getElementById("detailModal").classList.remove("open"));
+document.getElementById("detailModal").addEventListener("click",e=>{if(e.target.id==="detailModal")e.currentTarget.classList.remove("open")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("detailModal").classList.remove("open")});
 document.getElementById("year").textContent=new Date().getFullYear();
-(function(){
- const slider=document.querySelector("[data-promo-slider]");
- if(!slider)return;
- const slides=Array.from(slider.querySelectorAll(".promo-slide"));
- const dots=Array.from(slider.querySelectorAll("[data-promo-dot]"));
- let index=0,timer=null;
- function show(next){
-  index=(next+slides.length)%slides.length;
-  slides.forEach((slide,i)=>slide.classList.toggle("is-active",i===index));
-  dots.forEach((dot,i)=>dot.setAttribute("aria-current",String(i===index)));
- }
- function stop(){if(timer){clearInterval(timer);timer=null}}
- function start(){stop();timer=setInterval(()=>show(index+1),5200)}
- slider.querySelector("[data-promo-prev]").addEventListener("click",()=>{show(index-1);start()});
- slider.querySelector("[data-promo-next]").addEventListener("click",()=>{show(index+1);start()});
- dots.forEach((dot,i)=>dot.addEventListener("click",()=>{show(i);start()}));
- slider.addEventListener("mouseenter",stop);
- slider.addEventListener("mouseleave",start);
- slider.addEventListener("focusin",stop);
- slider.addEventListener("focusout",start);
- document.addEventListener("visibilitychange",()=>document.hidden?stop():start());
- start();
-})(); 
-
-loadAccounts();
+(function(){const slider=document.querySelector("[data-promo-slider]");if(!slider)return;const slides=Array.from(slider.querySelectorAll(".promo-slide"));const dots=Array.from(slider.querySelectorAll("[data-promo-dot]"));let index=0,timer=null;function show(next){index=(next+slides.length)%slides.length;slides.forEach((slide,i)=>slide.classList.toggle("is-active",i===index));dots.forEach((dot,i)=>dot.setAttribute("aria-current",String(i===index)))}function stop(){if(timer){clearInterval(timer);timer=null}}function start(){stop();timer=setInterval(()=>show(index+1),5200)}slider.querySelector("[data-promo-prev]").addEventListener("click",()=>{show(index-1);start()});slider.querySelector("[data-promo-next]").addEventListener("click",()=>{show(index+1);start()});dots.forEach((dot,i)=>dot.addEventListener("click",()=>{show(i);start()}));slider.addEventListener("mouseenter",stop);slider.addEventListener("mouseleave",start);slider.addEventListener("focusin",stop);slider.addEventListener("focusout",start);document.addEventListener("visibilitychange",()=>document.hidden?stop():start());start()})();
 </script>
 </body>
 </html>
