@@ -1496,11 +1496,11 @@ body{
  </section>
 
  <section class="container section spotlight-section" id="spotlight">
-  <div class="section-head"><div><span class="section-kicker">GAME VISUAL SPOTLIGHT</span><h2>Dua game. Dua karakter visual.</h2><p>Kenali dunia game pilihan MYREL STORE melalui artwork yang bersumber dari kanal resmi penerbit.</p></div></div>
+  <div class="section-head"><div><span class="section-kicker">GAME VISUAL SPOTLIGHT</span><h2>Dua game. Dua karakter visual.</h2><p>Kenali dunia Free Fire dan Mobile Legends melalui pilihan wallpaper game.</p></div></div>
   <div class="spotlight-grid">
    <div class="spotlight-card spotlight-fire">
-    <img src="https://cdn.wallpapersafari.com/1/56/qWMLNd.jpg" alt="Artwork Free Fire dari situs resmi Garena" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >
-    <span class="spotlight-overlay"></span><span class="spotlight-label"><small>GARENA / OFFICIAL WALLPAPER</small><strong>FREE FIRE</strong><em>GAME ARTWORK</em></span>
+    <img src="https://images.hdqwalls.com/download/gareena-free-fire-x-naruto-shippuden-sa-3840x2160.jpg?dl=1" alt="Wallpaper Free Fire x Naruto Shippuden dari HDQWalls" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')">
+    <span class="spotlight-overlay"></span><span class="spotlight-label"><small>FREE FIRE × NARUTO SHIPPUDEN</small><strong>FREE FIRE</strong><em>GAME WALLPAPER</em></span>
    </div>
    <div class="spotlight-card spotlight-ml">
     <img src="https://www.diez.hn/binrepository/1200x675/0c0/0d0/none/3014757/MQKP/diseno-sin-titulo-28_6555619_20240123175753.png" alt="Artwork Mobile Legends dari situs resmi MOONTON" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >
@@ -1672,7 +1672,7 @@ function render(){
   return;
  }
  grid.innerHTML=items.map(function(a){
-  return '<article class="product-card">'+gameBrandMarkup(a.game)+imageMarkup(a)+'<div class="product-info"><span class="product-tag">'+esc(a.game)+'</span><h3>'+esc(a.title)+'</h3><div class="product-summary">'+esc(a.summary||"Tanyakan detail akun kepada admin MYREL.")+'</div><div class="product-price">'+rupiah(a.price)+'</div><div class="product-actions"><a class="btn" href="'+waUrl(a)+'" target="_blank" rel="noopener noreferrer">Pesan ↗</a><button class="btn-soft" type="button" data-open="'+esc(a.id)+'">Detail</button></div></div></article>';
+  return '<article class="product-card">'+gameBrandMarkup(a.game)+imageMarkup(a)+'<div class="product-info"><span class="product-tag">'+esc(a.game)+'</span><h3>'+esc(a.title)+'</h3><div class="product-summary">'+esc(a.summary||"Tanyakan detail akun kepada admin MYREL.")+'</div><div class="product-price">'+rupiah(a.price)+'</div><div class="product-actions"><a class="btn" href="'+waUrl(a)+'" target="_blank" rel="noopener noreferrer">Tanya via WhatsApp ↗</a><button class="btn-soft" type="button" data-open="'+esc(a.id)+'">Detail</button></div></div></article>';
  }).join("");
 }
 function openDetail(id){
