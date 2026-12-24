@@ -1533,6 +1533,12 @@ body.catalog-page #katalog .catalog-panel{border-radius:13px!important;box-shado
 body.catalog-page #katalog .notice{font-size:10px}
 @media(max-width:760px){.game-picker-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}.game-picker-grid .category-name{font-size:10px!important}.topup-game-thumb{width:54px;height:54px;flex-basis:54px}.topup-game-summary{padding:11px;gap:10px}.topup-game-summary h3{font-size:15px}.summary-back{padding:8px;font-size:10px}.topup-steps{gap:6px;padding:10px 9px;font-size:8px}.topup-steps span{gap:4px}.topup-steps b{width:19px;height:19px}}
 @media(max-width:460px){.game-picker-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.game-picker-grid .category{border-radius:10px!important}.game-picker-grid .category-art{inset:0 0 30px!important}.game-picker-grid .category-name{left:6px!important;right:5px!important;bottom:8px!important;font-size:9px!important}.topup-steps{font-size:7px}.topup-steps span{white-space:normal}.topup-steps i{min-width:8px}#listingGrid.codashop-style-grid{grid-template-columns:1fr!important;gap:9px!important}#listingGrid .codashop-product{grid-template-columns:40px minmax(0,1fr) auto 10px!important;padding:11px!important}#listingGrid .codashop-product-price{font-size:11px!important}#listingGrid .codashop-product-icon{width:38px!important;height:38px!important}.catalog-toolbar{grid-template-columns:1fr 116px!important}}
+
+/* Image recovery: keep game cards clean if a remote image host blocks hotlinking. */
+.category-art.image-fallback,#topupGameThumb.image-fallback{display:grid!important;place-items:center!important;background:linear-gradient(145deg,#172b52,#563c86)!important;color:#fff!important}
+.category-art.image-fallback:after,#topupGameThumb.image-fallback:after{content:attr(data-fallback);display:grid;place-items:center;width:100%;height:100%;font-size:clamp(24px,4vw,42px);font-weight:1000;letter-spacing:.04em;text-shadow:0 3px 14px #0008}
+.category-art.image-fallback{border:1px solid #ffffff22!important}
+
 </style>
 <style>
 .jb-checkout-form{margin-top:22px;padding:18px;border:1px solid #6d3a91;border-radius:16px;background:linear-gradient(145deg,#1a1028,#100a19)}
@@ -1879,6 +1885,19 @@ document.addEventListener("pointerdown",function(e){
  target.appendChild(ripple);
  ripple.addEventListener("animationend",function(){ripple.remove()},{once:true});
 });
+
+
+/* Remote game artwork can fail because some hosts block external embedding. */
+document.addEventListener("error",function(event){
+ const img=event.target;
+ if(!(img instanceof HTMLImageElement))return;
+ const holder=img.closest(".category-art")|| (img.parentElement?.id==="topupGameThumb"?img.parentElement:null);
+ if(!holder)return;
+ const game=img.alt||holder.closest("[data-game]")?.dataset.game||document.getElementById("topupGameName")?.textContent||"MY";
+ holder.dataset.fallback=game.split(/\\s+/).map(part=>part[0]||"").join("").slice(0,3).toUpperCase();
+ holder.classList.add("image-fallback");
+ img.remove();
+},true);
 
 </script>
 <script>
