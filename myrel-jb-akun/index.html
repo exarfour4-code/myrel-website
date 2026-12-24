@@ -200,6 +200,13 @@ main.container{padding-bottom:46px}
  .footer-inner{flex-direction:column}
 }
 
+
+/* MYREL marketplace discovery controls */
+.market-search{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:24px 0 4px;padding:18px 20px;background:#fff;border:1px solid #e8ebef;border-radius:10px;box-shadow:0 3px 14px rgba(25,39,55,.045)}
+.market-search-copy{display:grid;gap:4px}.market-search-copy strong{font:800 15px "Sora",sans-serif;color:#202b38}.market-search-copy span{font-size:11px;color:#7a8795}
+.game-search-box{display:flex;align-items:center;gap:10px;width:min(470px,52%);height:44px;padding:0 13px;border:1px solid #e0e5eb;border-radius:7px;background:#fbfcfd;color:#8793a0}.game-search-box:focus-within{border-color:#f0522b;box-shadow:0 0 0 3px #f0522b18}.game-search-box>span{font-size:25px;line-height:1;color:#f0522b}.game-search-box input{width:100%;border:0;outline:0;background:transparent;color:#263648;font:600 12px "Plus Jakarta Sans",sans-serif}.game-search-box input::placeholder{color:#9aa4af}
+.game-count{font-size:11px;font-weight:700;color:#84909d}.game-filters{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 13px}.filter-chip{padding:8px 13px;border:1px solid #e2e6eb;border-radius:99px;background:#fff;color:#657384;font:700 10px "Plus Jakarta Sans",sans-serif;cursor:pointer}.filter-chip:hover,.filter-chip.active{border-color:#f0522b;background:#fff3ef;color:#d84423}
+@media(max-width:620px){.market-search{display:grid;gap:12px;margin:16px 0 2px;padding:14px}.market-search-copy strong{font-size:13px}.game-search-box{width:100%;height:42px}.game-filters{flex-wrap:nowrap;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.game-filters::-webkit-scrollbar{display:none}.filter-chip{white-space:nowrap}.game-count{font-size:10px}}
 </style>
 </head>
 <body>
@@ -215,8 +222,9 @@ main.container{padding-bottom:46px}
 <div class="hero-art"><img id="promoImage" src="https://en.moonton.com/upload/image/20251128/6e7b3e6f0fb91c697f39f92967e3fe8f.png" alt="Banner event game" fetchpriority="high"></div>
 <div class="promo-bottom"><span id="promoIndex">01 / 06</span><div class="promo-dots" id="promoDots"></div><div class="promo-arrows"><button type="button" id="promoPrev" aria-label="Banner sebelumnya">‹</button><button type="button" id="promoNext" aria-label="Banner berikutnya">›</button></div></div>
 </section>
-<section class="section" id="featured"><div class="section-head"><h2>Unggulan</h2><a href="#allGames">Lihat semua game ›</a></div><div class="game-row" id="featuredGrid"></div></section>
-<section class="section" id="allGames"><div class="section-head"><h2>Top Up Langsung</h2><a href="#allGames">Pilih game ›</a></div><div class="game-row" id="allGameGrid"></div></section>
+<section class="market-search" aria-label="Cari game"><div class="market-search-copy"><strong>Cari game favoritmu</strong><span>Pilih game dan temukan produk top up yang tersedia.</span></div><label class="game-search-box"><span aria-hidden="true">⌕</span><input id="gameSearch" type="search" placeholder="Cari Mobile Legends, Free Fire, Roblox..." autocomplete="off" aria-label="Cari nama game"></label></section>
+<section class="section" id="featured"><div class="section-head"><h2>Game populer</h2><a href="#allGames">Lihat semua game ›</a></div><div class="game-row" id="featuredGrid"></div></section>
+<section class="section" id="allGames"><div class="section-head"><h2>Semua game</h2><span class="game-count" id="gameCount">Memuat katalog...</span></div><div class="game-filters" id="gameFilters" aria-label="Filter kategori game"></div><div class="game-row" id="allGameGrid"></div></section>
 <div class="catalog-note" id="help">Harga dan pilihan nominal mengikuti katalog supplier yang tersedia. Pembayaran otomatis MYREL belum aktif. Jangan melakukan transfer sebelum instruksi pembayaran resmi tersedia.</div>
 </main>
 <main class="container" id="gameDetail">
@@ -283,8 +291,21 @@ async function api(fn,body){const response=await fetch(API+fn,{method:"POST",hea
 let selectedGame=null,products=[],selectedProduct=null,supplierFields=[],brandCatalogPromise=null,searchTimer=null;
 const grid=document.getElementById("listingGrid"),search=document.getElementById("search");
 function gameCard(g){const art=g.image?'<img src="'+esc(g.image)+'" alt="'+esc(g.name)+'" loading="lazy">':'<span class="game-fallback">'+esc(g.name.slice(0,2).toUpperCase())+'</span>';return '<button class="game-card" type="button" data-game="'+esc(g.name)+'"><span class="game-art">'+art+'</span><span class="game-copy"><strong>'+esc(g.name)+'</strong><small>'+esc(g.sub||"Game · Produk digital")+'</small></span><span class="game-arrow">›</span></button>'}
-function renderGameLists(){document.getElementById("featuredGrid").innerHTML=games.slice(0,4).map(gameCard).join("");document.getElementById("allGameGrid").innerHTML=games.map(gameCard).join("");document.querySelectorAll(".game-art img").forEach(img=>img.addEventListener("error",()=>{img.parentElement.textContent=img.alt.slice(0,2).toUpperCase();img.parentElement.classList.add("game-fallback")},{once:true}));}
+let activeGameType="all";
+function renderGameLists(){
+ const q=(document.getElementById("gameSearch")?.value||"").trim().toLowerCase();
+ const types=[...new Set(games.map(g=>g.sub).filter(Boolean))];
+ const filtered=games.filter(g=>(!q||g.name.toLowerCase().includes(q))&&(activeGameType==="all"||g.sub===activeGameType));
+ const popular=filtered.slice(0,4);
+ document.getElementById("featuredGrid").innerHTML=popular.length?popular.map(gameCard).join(""):'<div class="empty-state">Game tidak ditemukan. Coba kata kunci lain.</div>';
+ document.getElementById("allGameGrid").innerHTML=filtered.length?filtered.map(gameCard).join(""):'<div class="empty-state">Tidak ada game yang cocok dengan pencarian ini.</div>';
+ document.getElementById("gameCount").textContent=filtered.length+" game tersedia";
+ document.getElementById("gameFilters").innerHTML='<button type="button" class="filter-chip '+(activeGameType==="all"?"active":"")+'" data-game-type="all">Semua</button>'+types.map(t=>'<button type="button" class="filter-chip '+(activeGameType===t?"active":"")+'" data-game-type="'+esc(t)+'">'+esc(t)+'</button>').join("");
+ document.querySelectorAll(".game-art img").forEach(img=>img.addEventListener("error",()=>{img.parentElement.textContent=img.alt.slice(0,2).toUpperCase();img.parentElement.classList.add("game-fallback")},{once:true}));
+}
 document.getElementById("featuredGrid").innerHTML='<div class="empty-state">Memuat katalog game...</div>';
+document.getElementById("gameSearch").addEventListener("input",()=>renderGameLists());
+document.getElementById("gameFilters").addEventListener("click",e=>{const b=e.target.closest("[data-game-type]");if(b){activeGameType=b.dataset.gameType;renderGameLists()}});
 
 renderPromo();
 document.getElementById("promoPrev").addEventListener("click",()=>{promoIndex=(promoIndex+gameEvents.length-1)%gameEvents.length;renderPromo()});
