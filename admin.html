@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#170b0b">
-<link rel="icon" type="image/svg+xml" href="file_00000000c3608211971a82191f50acf5.png">
+<link rel="icon" type="image/svg+xml" href="myrel-topup/assets/myrel-mark.svg">
 <title>MYREL — Command Center</title>
 <style>
 :root{
@@ -294,13 +294,33 @@ td{border-color:#39264d!important}
 @media(max-width:650px){main{padding:16px 12px 34px}.panel{padding:16px!important}header{padding:14px!important}}
 
 .qris-manual{margin:14px 0;padding:15px;border:1px solid #6c4b2c;border-radius:12px;background:#2b1c12}.qris-manual strong{color:#ffd99a;font-size:13px}.qris-manual p{margin:7px 0 10px}.qris-manual input{margin-bottom:9px}.qris-manual button{width:100%}.qris-upload{display:grid;gap:8px;margin:12px 0;padding:12px;border:1px dashed #8b6746;border-radius:10px;background:#1c140f}.qris-upload input[type=file]{width:100%;font-size:12px}.qris-preview{display:block;width:min(100%,260px);max-height:280px;object-fit:contain;background:#fff;border:1px solid #ffffff25;border-radius:10px;padding:7px;margin:10px 0}.qris-hint{font-size:11px;color:#d9c4ad;line-height:1.6}
+
+/* MYREL STORE unified brand system */
+:root{--bg:#081321;--panel:#111f2d;--panel2:#0c1824;--purple:#f0522b;--light:#ff9a78;--text:#f5f7fa;--muted:#9aabba;--border:#2b4052;--green:#86e0b2;--yellow:#f4d38b;--red:#ffaaa4;--blue:#9bd7f4}
+body{background:radial-gradient(ellipse at 78% -18%,#4a251f 0,transparent 35%),radial-gradient(ellipse at 0 55%,#172c42 0,transparent 35%),#081321;color:#f5f7fa}
+header{background:#0b1725ed!important;border-color:#33495c!important}
+header h1{color:#fff1eb!important;letter-spacing:.17em}
+header p{color:#f29a7b!important}
+.myrel-logo{display:block!important;width:44px;height:44px;object-fit:contain;filter:drop-shadow(0 0 13px #f0522b42)}
+.login-mark .myrel-logo{width:82px;height:82px;filter:drop-shadow(0 0 18px #f0522b55)}
+.login-wordmark{color:#fff4ef!important;letter-spacing:.22em}
+.login-wordmark span{color:#ff9a78!important}
+.panel{background:linear-gradient(145deg,#142536,#0d1926)!important;border-color:#2c4356!important}
+input,select{background:#0b1724!important;border-color:#30485b!important;color:#f5f7fa!important}
+input:focus,select:focus{border-color:#ff805b!important;box-shadow:0 0 0 3px #f0522b25!important}
+button.primary,.primary,button:not(.secondary):not(.danger){background:linear-gradient(110deg,#ff8159,#e84729)!important;color:#fff!important}
+.secondary{background:#203246!important;border:1px solid #3c566c!important;color:#e7f0f7!important}
+.danger{background:#7e3037!important;color:#fff!important}
+a{color:#ff9a78}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ff9a78!important;outline-offset:2px}
+
 </style>
 </head>
 <body>
 <header>
   <div class="header-inner">
     <div class="brand">
-      <img class="myrel-logo" src="file_00000000c3608211971a82191f50acf5.png" alt="MYREL STORE logo">
+      <img class="myrel-logo" src="myrel-topup/assets/myrel-mark.svg" alt="MYREL STORE logo">
       <div><h1>MYREL</h1><p>COMMAND CENTER / ADMINISTRATOR</p></div>
     </div>
     <a href="/jb-admin.html" style="color:#d7b2ff;text-decoration:none;font-size:12px;font-weight:800">Kelola pesanan JB ↗</a>
@@ -308,7 +328,7 @@ td{border-color:#39264d!important}
 </header>
 <main>
 <section id="loginPanel" class="login-wrap">
-  <div class="login-mark"><img class="myrel-logo" src="file_00000000c3608211971a82191f50acf5.png" alt="MYREL STORE logo"><div class="login-wordmark">MYREL<span>COMMAND CENTER</span></div></div>
+  <div class="login-mark"><img class="myrel-logo" src="myrel-topup/assets/myrel-mark.svg" alt="MYREL STORE logo"><div class="login-wordmark">MYREL<span>COMMAND CENTER</span></div></div>
   <div class="panel">
     <h2>Login Admin</h2>
     <p class="muted">Masuk menggunakan akun admin MYREL STORE.</p>
