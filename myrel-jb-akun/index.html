@@ -350,6 +350,41 @@ async function bootstrapGameCatalog(){
   document.getElementById("allGameGrid").innerHTML='<div class="empty-state">Katalog game sedang tidak dapat dimuat.</div>';
  }
 }
+const CODASHOP_PACKAGES={
+ "mobile-legends":["5 Diamonds","12 Diamonds","19 Diamonds","28 Diamonds","44 Diamonds","59 Diamonds","85 Diamonds","170 Diamonds","240 Diamonds","296 Diamonds","408 Diamonds","568 Diamonds","875 Diamonds","2010 Diamonds","4830 Diamonds","Weekly Diamond Pass"],
+ "free-fire":["5 Diamonds","12 Diamonds","50 Diamonds","70 Diamonds","140 Diamonds","355 Diamonds","720 Diamonds","1450 Diamonds","2180 Diamonds","3640 Diamonds","7290 Diamonds","36500 Diamonds","73100 Diamonds"],
+ "honor-of-kings":["16 Tokens","80 Tokens","240 Tokens","400 Tokens","560 Tokens","830 Tokens","1245 Tokens","2508 Tokens","4180 Tokens","8360 Tokens"],
+ "roblox":["50 Robux","100 Robux","150 Robux","500 Robux","1000 Robux","1500 Robux","2000 Robux","3625 Robux","5250 Robux","11000 Robux","24000 Robux"],
+ "valorant":["475 VP","1000 VP","2050 VP","3650 VP","5350 VP","11000 VP"],
+ "call-of-duty-mobile":["31 CP","63 CP","128 CP","321 CP","645 CP","800 CP","1373 CP","2060 CP","2750 CP","3564 CP","5619 CP","7656 CP","15312 CP","38280 CP","76560 CP"],
+ "pubg-mobile":["60 UC","325 UC","660 UC","1800 UC","3850 UC","8100 UC"]
+};
+function codashopPackagesFor(key){
+ const value=String(key||"").toLowerCase();
+ for(const [slug,names] of Object.entries(CODASHOP_PACKAGES)){
+  if(value===slug||value.startsWith(slug+"-")||value.includes(slug))return names;
+ }
+ if(value.includes("codm")||value.includes("call-of-duty"))return CODASHOP_PACKAGES["call-of-duty-mobile"];
+ if(value.includes("freefire")||value==="ff")return CODASHOP_PACKAGES["free-fire"];
+ if(value.includes("pubg"))return CODASHOP_PACKAGES["pubg-mobile"];
+ return null;
+}
+function dedupeSupplierPackages(items){
+ const byName=new Map();
+ for(const item of items){
+  const key=String(item.name||"").trim().toLowerCase();
+  if(!key)continue;
+  const previous=byName.get(key);
+  if(!previous||Number(item.price)<Number(previous.price))byName.set(key,item);
+ }
+ return [...byName.values()].sort((a,b)=>{
+  if(/weekly diamond pass/i.test(a.name))return 1;
+  if(/weekly diamond pass/i.test(b.name))return -1;
+  const an=Number(String(a.name).replace(/,/g,"").match(/^\s*([\d.]+)/)?.[1]||0);
+  const bn=Number(String(b.name).replace(/,/g,"").match(/^\s*([\d.]+)/)?.[1]||0);
+  return an-bn||String(a.name).localeCompare(String(b.name),"id");
+ });
+}
 function setEmpty(message){grid.innerHTML='<div class="empty-state">'+esc(message)+'</div>'}
 async function loadGame(gameName,updateHistory=true){
  selectedGame=games.find(g=>g.name===gameName);if(!selectedGame)return;
@@ -366,9 +401,10 @@ async function loadGame(gameName,updateHistory=true){
  try{
   const brands=await loadGameBrands(),matches=brands.filter(b=>b.game_key===selectedGame.key);
   if(!matches.length)throw new Error("Brand "+selectedGame.name+" belum ditemukan pada daftar supplier.");
-  const results=await Promise.all(matches.slice(0,8).map(b=>api("melo_catalog",{category:"Game",brand_id:b.brand_id,limit:100,offset:0})));
+  const packageNames=codashopPackagesFor(selectedGame.key);
+  const results=await Promise.all(matches.slice(0,8).map(b=>api("melo_catalog",{category:"Game",brand_id:b.brand_id,limit:500,offset:0,...(packageNames?{package_names:packageNames}:{})})));
   const failed=results.find(x=>!x.ok||!x.data.success);if(failed)throw new Error(failed.data.error||"Katalog supplier belum tersedia.");
-  const seen=new Set();products=results.flatMap(x=>x.data.products||[]).filter(p=>{const k=String(p.sku_code||p.id||p.name);if(seen.has(k))return false;seen.add(k);return true});
+  products=dedupeSupplierPackages(results.flatMap(x=>x.data.products||[]));
   renderProducts();
  }catch(e){products=[];document.getElementById("count").textContent="Katalog belum tersedia";setEmpty(e.message+" Coba lagi beberapa saat.");console.error("MYREL catalog:",e)}
 }
