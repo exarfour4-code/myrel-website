@@ -1285,6 +1285,69 @@ body{
 
 /* MYREL STORE — white assurance heading */
 .assurance-heading h2{color:#fff!important}
+
+/* HERO EVENT GALLERY — replace empty blue hero space with current game artwork */
+.hero-art{
+  min-height:360px!important;
+  height:360px!important;
+  max-width:560px!important;
+  width:100%!important;
+  margin-left:auto!important;
+  isolation:isolate;
+  border-radius:24px;
+  background:radial-gradient(ellipse at 60% 50%,#5146a7aa,transparent 68%);
+}
+.hero-visual-main{
+  inset:8px 36% 8px 0!important;
+  border:1px solid #b7a7ff99!important;
+  border-radius:22px!important;
+  transform:rotate(-1deg)!important;
+}
+.hero-visual-main img{object-position:center!important}
+.hero-visual-mini{
+  top:8px!important;right:0!important;bottom:auto!important;
+  width:33%!important;height:47%!important;
+  border:1px solid #ffffffa8!important;border-radius:17px!important;
+  transform:rotate(1.4deg)!important;
+}
+.hero-visual-extra{
+  width:33%!important;height:43%!important;
+  border:1px solid #ffffffa8!important;border-radius:17px!important;
+}
+.hero-extra-ff{left:auto!important;right:0!important;bottom:8px!important;transform:rotate(-1.2deg)!important}
+.hero-extra-ml{right:38%!important;top:auto!important;bottom:8px!important;width:25%!important;height:35%!important;transform:rotate(1.5deg)!important}
+.hero-image-source{
+  left:12px!important;top:12px!important;bottom:auto!important;
+  z-index:8!important;padding:7px 10px!important;
+  border:1px solid #ffffff45;border-radius:8px;
+  background:#07152bd9!important;color:#fff!important;
+  font-size:8px!important;letter-spacing:.12em!important;
+}
+.hero-visual-main:after{background:linear-gradient(0deg,#06162ff0,transparent 62%)!important}
+.hero-visual-caption{left:17px!important;bottom:17px!important}
+.hero-visual-caption b{font-size:19px!important}
+.hero-visual-mini span,.hero-visual-extra b{font-size:7px!important;letter-spacing:.04em!important}
+@media(max-width:850px){
+ .hero-art{height:330px!important;min-height:330px!important;max-width:600px!important;margin:12px auto 0!important}
+ .hero-visual-main{inset:8px 36% 8px 0!important}
+ .hero-visual-mini{width:33%!important;height:47%!important}
+ .hero-visual-extra{width:33%!important;height:43%!important}
+ .hero-extra-ml{right:38%!important;width:25%!important;height:35%!important}
+}
+@media(max-width:540px){
+ .hero-art{height:260px!important;min-height:260px!important;margin-top:8px!important;border-radius:17px}
+ .hero-visual-main{inset:7px 36% 7px 0!important;border-radius:15px!important}
+ .hero-visual-mini{top:7px!important;width:33%!important;height:46%!important;border-radius:12px!important}
+ .hero-visual-extra{width:33%!important;height:43%!important;border-radius:12px!important}
+ .hero-extra-ff{bottom:7px!important}
+ .hero-extra-ml{right:38%!important;bottom:7px!important;width:25%!important;height:35%!important}
+ .hero-visual-caption{left:10px!important;bottom:10px!important}
+ .hero-visual-caption b{font-size:14px!important}
+ .hero-visual-caption small{font-size:6px!important}
+ .hero-image-source{left:8px!important;top:8px!important;font-size:5px!important;padding:5px 7px!important}
+ .hero-visual-mini span,.hero-visual-extra b{font-size:5px!important;padding:12px 4px 4px!important}
+}
+
 </style>
 </head>
 <body>
@@ -1312,14 +1375,14 @@ body{
      <div class="hero-actions"><a class="btn" href="#katalog">⚡ ORDER SEKARANG →</a><a class="btn-outline" href="#kategori">PILIH GAME</a></div>
      <div class="hero-proof"><span><b>⚡</b> Proses cepat</span><span><b>◈</b> Informasi jelas</span><span><b>☏</b> Admin responsif</span></div>
     </div>
-    <div class="hero-art" aria-label="Visual game dari halaman Google Play">
+    <div class="hero-art" aria-label="Galeri artwork event terbaru Free Fire dan Mobile Legends">
      <div class="hero-visual-main">
       <img src="https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/202612/1ef21b8695c71537739af3a06079bfc5.jpeg" alt="Event Winterlands: Before Dawn Free Fire" fetchpriority="high" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >
-      <span class="hero-visual-caption"><b>FREE FIRE</b><small>BATTLE ROYALE</small></span>
+      <span class="hero-visual-caption"><b>FREE FIRE</b><small>WINTERLANDS · EVENT AKTIF</small></span>
      </div>
      <div class="hero-visual-mini">
       <img src="https://en.moonton.com/upload/image/20261204/9ad24c386a99d27419377bd90eb6c881.PNG" alt="Event Friend Fest Mobile Legends x Avatar: The Last Airbender" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >
-      <span>MOBILE LEGENDS</span>
+      <span>MLBB · FRIEND FEST × AVATAR</span>
      </div>
      <div class="hero-visual-extra hero-extra-ff"><img src="https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/202612/c195d1fb251be34fd7929fe716cd57a1.jpeg" alt="Karakter Frey di event Winterlands Free Fire" loading="lazy"><b>FREE FIRE / NEW CHARACTER FREY</b></div><div class="hero-visual-extra hero-extra-ml"><img src="https://en.moonton.com/upload/image/20261204/cca1dde7f4e1174573d45be9fbc85b8d.PNG" alt="Mobile Legends x Avatar: The Last Airbender event artwork" loading="lazy"><b>MLBB × AVATAR: THE LAST AIRBENDER</b></div><span class="hero-image-source">ACTIVE EVENT ARTWORK · DECEMBER 2026</span>
     </div>
