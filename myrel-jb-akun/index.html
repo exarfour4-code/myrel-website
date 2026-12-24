@@ -79,6 +79,40 @@ body{font-family:"Plus Jakarta Sans",Arial,sans-serif;font-weight:500;letter-spa
 .footer{border-top:1px solid #713d37}
 @media(max-width:620px){.nav-links{background:#092746;border-bottom:1px solid #f0522b}.hero:before{background:linear-gradient(90deg,rgba(4,17,34,.97),rgba(34,28,42,.78) 58%,rgba(79,31,27,.3)),linear-gradient(0deg,rgba(3,16,34,.35),transparent)}}
 
+
+/* Event banners: rotating homepage campaign + game-specific detail campaign */
+.promo-hero{min-height:300px;padding:36px 42px 62px}
+.promo-hero .hero-copy{max-width:510px}
+.promo-hero .hero-art img{object-position:center;opacity:.9}
+.promo-cta{margin-top:19px;border:0;border-radius:5px;padding:12px 17px;background:#f0522b;color:#fff;font:800 11px "Plus Jakarta Sans",sans-serif;letter-spacing:.045em;cursor:pointer;box-shadow:0 8px 22px #f0522b55}
+.promo-cta span{font-size:17px;margin-left:12px;vertical-align:-1px}
+.promo-bottom{position:absolute;z-index:3;left:42px;right:42px;bottom:18px;display:flex;align-items:center;gap:14px}
+#promoIndex{font:700 10px "Barlow Condensed",sans-serif;letter-spacing:.12em;color:#f5d9d1}
+.promo-dots{display:flex;align-items:center;gap:6px}
+.promo-dots button{width:7px;height:7px;border:0;border-radius:20px;padding:0;background:#ffffff70;cursor:pointer}
+.promo-dots button.active{width:23px;background:#f0522b}
+.promo-arrows{display:flex;gap:6px;margin-left:auto}
+.promo-arrows button{width:29px;height:29px;border:1px solid #ffffff75;border-radius:50%;background:#071b35a8;color:white;font-size:20px;line-height:1;cursor:pointer}
+.game-event-banner{position:relative;display:flex;align-items:center;min-height:174px;overflow:hidden;margin-top:14px;border:1px solid #e35a36;border-radius:10px;background:linear-gradient(100deg,#101f34 0%,#382b37 52%,#7e3529 100%);color:#fff;box-shadow:0 12px 26px #020d1f50}
+.game-event-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#09182bed 0%,#101f34d9 42%,#101f3430 100%);pointer-events:none}
+.event-banner-copy{position:relative;z-index:2;padding:22px 25px;max-width:62%}
+.event-label{font:800 10px "Barlow Condensed",sans-serif;letter-spacing:.2em;color:#ff9b7b}
+.event-banner-copy h2{font:700 22px "Sora",sans-serif;letter-spacing:-.04em;margin:7px 0}
+.event-banner-copy p{font-size:11px;line-height:1.65;color:#e3eaf3;margin:0 0 7px}
+.event-banner-copy small{font-size:10px;color:#ffb69f}
+.game-event-banner img{position:absolute;right:0;top:0;width:55%;height:100%;object-fit:cover;object-position:center;opacity:.92}
+@media(max-width:620px){
+ .promo-hero{min-height:235px;padding:23px 20px 60px}
+ .promo-hero .hero-art img{object-position:58% center}
+ .promo-bottom{left:20px;right:20px;bottom:15px}
+ .promo-cta{margin-top:12px;padding:10px 13px;font-size:10px}
+ .game-event-banner{min-height:155px}
+ .event-banner-copy{padding:16px;max-width:72%}
+ .event-banner-copy h2{font-size:17px}
+ .event-banner-copy p{font-size:10px}
+ .game-event-banner img{width:62%}
+}
+
 </style>
 </head>
 <body>
@@ -89,14 +123,18 @@ body{font-family:"Plus Jakarta Sans",Arial,sans-serif;font-weight:500;letter-spa
 <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
 </div></header>
 <main class="container" id="homePage">
-<section class="hero"><div class="hero-copy"><span class="hero-kicker">SELAMAT DATANG DI MYREL STORE</span><h1>MYREL STORE</h1><p>TOP UP GAME FAVORITMU · PILIH GAME, TENTUKAN NOMINAL, DAN LANJUTKAN DENGAN MUDAH.</p></div><div class="hero-art"><img src="https://www.diez.hn/binrepository/1200x675/0c0/0d0/none/3014757/MQKP/diseno-sin-titulo-28_6555619_20240123175753.png" alt="" fetchpriority="high"></div></section>
+<section class="hero promo-hero" id="promoHero" aria-label="Event game terbaru">
+<div class="hero-copy"><span class="hero-kicker" id="promoKicker">EVENT GAME TERBARU</span><h1 id="promoTitle">PROMO GAME PILIHAN</h1><p id="promoDescription">Temukan event terbaru dari game favoritmu.</p><button class="promo-cta" id="promoAction" type="button">TOP UP SEKARANG <span>→</span></button></div>
+<div class="hero-art"><img id="promoImage" src="https://en.moonton.com/upload/image/20251128/6e7b3e6f0fb91c697f39f92967e3fe8f.png" alt="Banner event game" fetchpriority="high"></div>
+<div class="promo-bottom"><span id="promoIndex">01 / 06</span><div class="promo-dots" id="promoDots"></div><div class="promo-arrows"><button type="button" id="promoPrev" aria-label="Banner sebelumnya">‹</button><button type="button" id="promoNext" aria-label="Banner berikutnya">›</button></div></div>
+</section>
 <section class="section" id="featured"><div class="section-head"><h2>Unggulan</h2><a href="#allGames">Lihat semua game ›</a></div><div class="game-row" id="featuredGrid"></div></section>
 <section class="section" id="allGames"><div class="section-head"><h2>Top Up Langsung</h2><a href="#allGames">Pilih game ›</a></div><div class="game-row" id="allGameGrid"></div></section>
 <div class="catalog-note" id="help">Harga dan pilihan nominal mengikuti katalog supplier yang tersedia. Pembayaran otomatis MYREL belum aktif. Jangan melakukan transfer sebelum instruksi pembayaran resmi tersedia.</div>
 </main>
 <main class="container" id="gameDetail">
 <div class="detail-breadcrumb"><button type="button" id="backHome">‹ Semua game</button>　/　<span id="breadcrumbGame">Game</span></div>
-<div class="detail-heading"><div class="game-art" id="detailArtwork"></div><div><h1 id="detailGameName">Pilih game</h1><p id="detailGameSub">Pilih nominal yang tersedia.</p></div></div>
+<div class="detail-heading"><div class="game-art" id="detailArtwork"></div><div><h1 id="detailGameName">Pilih game</h1><p id="detailGameSub">Pilih nominal yang tersedia.</p></div></div><section class="game-event-banner" id="gameEventBanner" aria-live="polite"><div class="event-banner-copy"><span class="event-label">EVENT TERBARU</span><h2 id="gameEventTitle">Event Game</h2><p id="gameEventDescription"></p><small id="gameEventDates"></small></div><img id="gameEventImage" alt="Visual event game" loading="lazy"></section>
 <div class="detail-columns">
 <section class="panel"><h2 class="panel-title"><span class="step-no">1</span> Masukkan data akun</h2><div id="accountFields"><p class="helper">Pilih nominal terlebih dahulu agar MYREL dapat memuat form data dari supplier.</p></div>
 <div class="package-area"><h2 class="panel-title"><span class="step-no">2</span> Pilih nominal</h2><input class="field" id="search" type="search" placeholder="Cari nominal..."><div class="results-meta"><span id="count">Memuat katalog...</span><span>Harga supplier</span></div><div class="package-grid" id="listingGrid"><div class="empty-state">Memuat produk game...</div></div></div></section>
@@ -119,6 +157,38 @@ const games=[
 {name:"Valorant",key:"valorant",sub:"Riot Games",image:"https://www.washingtonpost.com/resizer/L-FezVuIJTTa89o_Wqt5HbWWnUs%3D/arc-anglerfish-washpost-prod-washpost/public/5RSLEPTG25GRZKEN6ITNF6R4MM.jpg"},
 {name:"Call of Duty Mobile",key:"call-of-duty-mobile",sub:"Call of Duty Mobile",image:"https://9to5mac.com/wp-content/uploads/sites/6/2019/10/Call-of-Duty-Mobile-becomes-1-iOS-app.jpg?quality=82&strip=all&w=1500"}
 ];
+
+const gameEvents=[
+{game:"Mobile Legends",title:"FRIEND FEST · SPONGEBOB",description:"Kumpulkan Friendship Coins dan tukarkan hadiah kolaborasi di Event Shop.",dates:"Event Shop tersedia hingga 26 Januari 2027",image:"https://en.moonton.com/upload/image/20251128/6e7b3e6f0fb91c697f39f92967e3fe8f.png",source:"https://t.me/s/Mobilelegendsgameofficial/2026"},
+{game:"Free Fire",title:"WINTERLANDS: BEFORE DAWN",description:"Masuki Bermuda bersalju, selesaikan misi Winterlands, dan sambut hadiah akhir tahun.",dates:"16 Desember 2026 – 5 Januari 2027",image:"https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/202612/1ef21b8695c71537739af3a06079bfc5.jpeg",source:"https://ff.garena.com/en/article/1750/"},
+{game:"PUBG Mobile",title:"V4.7 · ARCTIC CHRONICLES",description:"Erangel membeku dalam event Break Its Hold dan mode bertema Arctic Chronicles.",dates:"Break Its Hold: 3 Desember 2026 – 13 Januari 2027",image:"https://www.pubgmobile.com/images/event/Break-Its-Hold2/s1_box/pic2/en.png?v=4.7.47",source:"https://www.pubgmobile.com/en/event/Break-Its-Hold/"},
+{game:"Genshin Impact",title:"VERSION 7.3 · THE WORLD SHE LOVES",description:"Jelajahi konten versi terbaru dan ikuti event web Winter Nears Its End.",dates:"Event web hingga 29 Desember 2026 (UTC+8)",image:"https://www.bleepstatic.com/content/hl-images/2022/08/25/genshin-impact.jpg",source:"https://genshin.hoyoverse.com/en/news/398"},
+{game:"Call of Duty Mobile",title:"SEASON 11 · WINTER WASTELAND",description:"Fallout hadir di CODM dengan Wasteland 141, event musiman, dan Battle Pass baru.",dates:"Season 11 dimulai 9 Desember 2026",image:"https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/codm/s11-winter-wasteland/CODM-S11-ANNOUNCE-26-001.webp",source:"https://www.callofduty.com/blog/2026/12/call-of-duty-mobile-season-11-winter-wasteland"},
+{game:"Valorant",title:"OPERATION NIGHTFALL",description:"Ikuti kabar film pendek VALORANT dan klaim Player Card Night Ride.",dates:"Kode Player Card tersedia hingga 21 Januari 2027",image:"https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/12e0c29568d87758a1656a0eb3bfc9829125579f-1920x1080.jpg",source:"https://playvalorant.com/id-id/news/game-updates/watch-the-operation-nightfall-trailer-and-claim-a-new-player-card/"},
+{game:"Honor of Kings",title:"SEASON 17 · UNBOUND",description:"Cek pembaruan Season 17 dan catatan patch terbaru Honor of Kings.",dates:"Patch notes dipublikasikan 21 Desember 2026",image:"https://cdnmedia.webthethao.vn/uploads/2023-03-03/vuong-gia-vinh-dieu-quoc-te.jpg",source:"https://www.honorofkings.com/global-en/news-detail.html?content_id=816e8fa2aa38ca4550ab076a54e8750ce058"},
+{game:"Roblox",title:"GIFTSPLOSION",description:"Rayakan musim liburan lewat pengalaman dan aktivitas hadiah di Roblox.",dates:"Event liburan berlangsung hingga 31 Desember 2026",image:"https://prod.assets.earlygamecdn.com/images/RobloxActiveCodes_2023-04-03-130932_hzxi.jpg?transform=Article+Webp",source:"https://www.roblox.com/"}
+];
+let promoIndex=0;
+function renderPromo(){
+ const p=gameEvents[promoIndex];if(!p)return;
+ document.getElementById("promoKicker").textContent="EVENT GAME TERBARU · "+p.game.toUpperCase();
+ document.getElementById("promoTitle").textContent=p.title;
+ document.getElementById("promoDescription").textContent=p.description+"  "+p.dates+".";
+ document.getElementById("promoImage").src=p.image;
+ document.getElementById("promoImage").alt=p.game+" — "+p.title;
+ document.getElementById("promoIndex").textContent=String(promoIndex+1).padStart(2,"0")+" / "+String(gameEvents.length).padStart(2,"0");
+ document.getElementById("promoDots").innerHTML=gameEvents.map((x,i)=>'<button type="button" class="'+(i===promoIndex?'active':'')+'" data-promo="'+i+'" aria-label="Banner '+(i+1)+'"></button>').join("");
+}
+function showGameEvent(gameName){
+ const p=gameEvents.find(x=>x.game===gameName);const box=document.getElementById("gameEventBanner");
+ if(!p){box.style.display="none";return}
+ box.style.display="flex";document.getElementById("gameEventTitle").textContent=p.title;
+ document.getElementById("gameEventDescription").textContent=p.description;
+ document.getElementById("gameEventDates").textContent=p.dates;
+ document.getElementById("gameEventImage").src=p.image;
+ document.getElementById("gameEventImage").alt=p.game+" — "+p.title;
+}
+
 const rupiah=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;","'":"&#39;"}[c]))}
 async function api(fn,body){const response=await fetch(API+fn,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body||{})});let data={};try{data=await response.json()}catch{}return{ok:response.ok,status:response.status,data}}
@@ -126,6 +196,13 @@ let selectedGame=null,products=[],selectedProduct=null,supplierFields=[],brandCa
 const grid=document.getElementById("listingGrid"),search=document.getElementById("search");
 function gameCard(g){return '<button class="game-card" type="button" data-game="'+esc(g.name)+'"><span class="game-art"><img src="'+esc(g.image)+'" alt="'+esc(g.name)+'" loading="lazy"></span><span class="game-copy"><strong>'+esc(g.name)+'</strong><small>'+esc(g.sub)+'</small></span><span class="game-arrow">›</span></button>'}
 document.getElementById("featuredGrid").innerHTML=games.slice(0,4).map(gameCard).join("");
+
+renderPromo();
+document.getElementById("promoPrev").addEventListener("click",()=>{promoIndex=(promoIndex+gameEvents.length-1)%gameEvents.length;renderPromo()});
+document.getElementById("promoNext").addEventListener("click",()=>{promoIndex=(promoIndex+1)%gameEvents.length;renderPromo()});
+document.getElementById("promoDots").addEventListener("click",e=>{const b=e.target.closest("[data-promo]");if(b){promoIndex=Number(b.dataset.promo);renderPromo()}});
+document.getElementById("promoAction").addEventListener("click",()=>loadGame(gameEvents[promoIndex].game));
+
 document.getElementById("allGameGrid").innerHTML=games.map(gameCard).join("");
 async function loadGameBrands(){if(!brandCatalogPromise)brandCatalogPromise=fetch(API+"melo_public_game_brands",{method:"GET",headers:{"Accept":"application/json"}}).then(async r=>{const d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||"Daftar game supplier belum tersedia.");return d.brands||[]}).catch(e=>{brandCatalogPromise=null;throw e});return brandCatalogPromise}
 function setEmpty(message){grid.innerHTML='<div class="empty-state">'+esc(message)+'</div>'}
@@ -134,6 +211,7 @@ async function loadGame(gameName,updateHistory=true){
  products=[];selectedProduct=null;supplierFields=[];search.value="";
  document.getElementById("homePage").style.display="none";document.getElementById("gameDetail").style.display="block";
  document.getElementById("detailGameName").textContent=selectedGame.name;document.getElementById("breadcrumbGame").textContent=selectedGame.name;document.getElementById("detailGameSub").textContent=selectedGame.sub+" · Pilih paket yang tersedia.";
+ showGameEvent(selectedGame.name);
  document.getElementById("detailArtwork").innerHTML='<img src="'+esc(selectedGame.image)+'" alt="'+esc(selectedGame.name)+'">';
  document.getElementById("accountFields").innerHTML='<p class="helper">Pilih nominal terlebih dahulu. Form data akun akan dimuat sesuai produk dari supplier.</p>';
  document.getElementById("selectedName").textContent="Belum ada paket";document.getElementById("selectedPrice").textContent="—";
