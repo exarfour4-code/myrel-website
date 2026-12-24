@@ -437,7 +437,15 @@ async function createManualOrder(){
  const button=document.getElementById("checkoutButton");button.disabled=true;const oldText=button.textContent;button.textContent="MEMBUAT PESANAN...";
  try{
   const result=await api("myrel_manual_create_order",{...payload,client_request_id:checkoutRequestId});
-  if(!result.ok||!result.data?.success)throw new Error(result.data?.error||"Pesanan belum berhasil dibuat.");
+  if(!result.ok||!result.data?.success){
+   if(result.data?.price_changed){
+    const gameName=selectedGame.name;
+    alert(result.data.error||"Harga berubah. Katalog nominal akan dimuat ulang.");
+    await loadGame(gameName,false);
+    return;
+   }
+   throw new Error(result.data?.error||"Pesanan belum berhasil dibuat.");
+  }
   location.href="/topup-payment/?order="+encodeURIComponent(result.data.order_code);
  }catch(error){alert(error.message);button.disabled=false;button.textContent=oldText;}
 }
