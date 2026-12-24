@@ -376,11 +376,11 @@ function renderProducts(){
  const q=search.value.trim().toLowerCase(),shown=products.map((p,i)=>({p,i})).filter(x=>!q||String(x.p.name||"").toLowerCase().includes(q));
  document.getElementById("count").textContent=shown.length+" nominal tersedia";
  if(!shown.length){setEmpty("Nominal belum ditemukan. Coba kata kunci lain.");return}
- grid.innerHTML=shown.map(({p,i})=>'<button class="package'+(selectedProduct&&selectedProduct.sku_code===p.sku_code?' selected':'')+'" type="button" data-product="'+i+'"><span><strong>'+esc(p.name)+'</strong><small>'+esc(p.category_name||selectedGame.name)+'</small></span><b>'+rupiah(Math.ceil(Number(p.price)*1.05))+'</b></button>').join("");
+ grid.innerHTML=shown.map(({p,i})=>'<button class="package'+(selectedProduct&&selectedProduct.sku_code===p.sku_code?' selected':'')+'" type="button" data-product="'+i+'"><span><strong>'+esc(p.name)+'</strong><small>'+esc(p.category_name||selectedGame.name)+'</small></span><b>'+rupiah(Number(p.price))+'</b></button>').join("");
 }
 async function selectProduct(index){
  const p=products[index];if(!p)return;selectedProduct=p;supplierFields=[];document.getElementById("checkoutButton").disabled=true;
- document.getElementById("selectedName").textContent=p.name;document.getElementById("selectedPrice").textContent=rupiah(Math.ceil(Number(p.price)*1.05));
+ document.getElementById("selectedName").textContent=p.name;document.getElementById("selectedPrice").textContent=rupiah(Number(p.price));
  document.querySelectorAll("[data-product]").forEach(el=>el.classList.toggle("selected",Number(el.dataset.product)===index));
  const holder=document.getElementById("accountFields");holder.innerHTML='<p class="helper">Memuat form data akun dari supplier...</p>';
  const form=await api("melo_product_form",{sku_code:p.sku_code});
