@@ -207,6 +207,12 @@ main.container{padding-bottom:46px}
 .game-search-box{display:flex;align-items:center;gap:10px;width:min(470px,52%);height:44px;padding:0 13px;border:1px solid #e0e5eb;border-radius:7px;background:#fbfcfd;color:#8793a0}.game-search-box:focus-within{border-color:#f0522b;box-shadow:0 0 0 3px #f0522b18}.game-search-box>span{font-size:25px;line-height:1;color:#f0522b}.game-search-box input{width:100%;border:0;outline:0;background:transparent;color:#263648;font:600 12px "Plus Jakarta Sans",sans-serif}.game-search-box input::placeholder{color:#9aa4af}
 .game-count{font-size:11px;font-weight:700;color:#84909d}.game-filters{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 13px}.filter-chip{padding:8px 13px;border:1px solid #e2e6eb;border-radius:99px;background:#fff;color:#657384;font:700 10px "Plus Jakarta Sans",sans-serif;cursor:pointer}.filter-chip:hover,.filter-chip.active{border-color:#f0522b;background:#fff3ef;color:#d84423}
 @media(max-width:620px){.market-search{display:grid;gap:12px;margin:16px 0 2px;padding:14px}.market-search-copy strong{font-size:13px}.game-search-box{width:100%;height:42px}.game-filters{flex-wrap:nowrap;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.game-filters::-webkit-scrollbar{display:none}.filter-chip{white-space:nowrap}.game-count{font-size:10px}}
+
+.image-fallback{display:grid!important;place-items:center!important;overflow:hidden!important;background:radial-gradient(circle at 70% 20%,#f0522b55,transparent 42%),linear-gradient(135deg,#102b49,#071b35)!important;color:#fff!important;border:1px solid #ffffff20!important;text-align:center!important;padding:12px!important}
+.image-fallback::after{content:attr(data-label);font:800 clamp(12px,2vw,20px)/1.2 Inter,Arial,sans-serif;letter-spacing:.08em;text-shadow:0 2px 12px #000;max-width:90%;overflow-wrap:anywhere}
+.game-art.image-fallback{font-size:12px;padding:4px!important}
+.hero-art.image-fallback{min-height:100%;width:37%;opacity:1}
+#gameEventImage.image-fallback{min-width:38%;min-height:120px;border-radius:8px}
 </style>
 </head>
 <body>
@@ -308,6 +314,18 @@ document.getElementById("featuredGrid").innerHTML='<div class="empty-state">Memu
 document.getElementById("gameSearch").addEventListener("input",()=>renderGameLists());
 document.getElementById("gameFilters").addEventListener("click",e=>{const b=e.target.closest("[data-game-type]");if(b){activeGameType=b.dataset.gameType;renderGameLists()}});
 
+// Safe image fallback: never leave a broken-image icon in the storefront.
+document.addEventListener("error",function(event){
+ const img=event.target;
+ if(!(img instanceof HTMLImageElement)||img.dataset.fallbackApplied==="1")return;
+ img.dataset.fallbackApplied="1";
+ const parent=img.parentElement;
+ if(!parent)return;
+ const label=(img.alt||"GAME").trim().slice(0,48);
+ img.remove();
+ parent.classList.add("image-fallback");
+ parent.setAttribute("data-label",label);
+},true);
 renderPromo();
 document.getElementById("promoPrev").addEventListener("click",()=>{promoIndex=(promoIndex+gameEvents.length-1)%gameEvents.length;renderPromo()});
 document.getElementById("promoNext").addEventListener("click",()=>{promoIndex=(promoIndex+1)%gameEvents.length;renderPromo()});
