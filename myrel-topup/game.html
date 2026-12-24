@@ -32,6 +32,7 @@ footer{background:#0e1e30;color:#9aabba;padding:23px 0;font-size:9px}footer .foo
 </main>
 <footer><div class="shell foot"><span>© 2026 MYREL STORE</span><span>WhatsApp hanya untuk konsultasi · Checkout melalui website</span></div></footer>
 <div class="overlay" id="productModal"><div class="modal"><div class="modal-head"><div><div class="eyebrow" style="color:#e65a36">DETAIL PRODUK</div><h2 id="pname">Produk</h2><div class="sub" id="pcat"></div></div><button class="close" id="closeModal">×</button></div><div class="fields" id="fields"><div class="empty">Memuat form produk...</div></div><div class="summary"><div class="sum"><span>Produk</span><b id="sname">—</b></div><div class="sum"><span>Harga Melo</span><b id="sprice">—</b></div><div class="sum total"><span>Total</span><b id="stotal">—</b></div></div><div class="alert" id="alert">Setelah pesanan dibuat, admin akan memasang QRIS GoPay Merchant dinamis pada halaman pembayaran.</div><button class="checkout" id="checkout" disabled>BUAT PESANAN & TAMPILKAN QRIS</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL="https://rwstrfuugsmsczkpuoey.supabase.co",SUPABASE_KEY="sb_publishable_afcByuN5moVm0LarYIYjpA_kShaGVw0",API=SUPABASE_URL+"/functions/v1/";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -50,5 +51,5 @@ async function openProduct(p){chosen=p;requestId=null;checkoutBusy=false;$("pnam
 async function submitOrder(){if(checkoutBusy||!chosen)return;const controls=[...$("fields").querySelectorAll("input,select")];if(!controls.length||!controls[0].value.trim()||controls.some(el=>el.required&&!String(el.value||"").trim()))return;const values={};controls.forEach(el=>values[el.dataset.key]=String(el.value||"").trim());if(!requestId){if(!globalThis.crypto?.randomUUID){$("alert").textContent="Browser belum mendukung checkout aman. Perbarui Chrome.";return}requestId=crypto.randomUUID()}checkoutBusy=true;updateButton();$("alert").textContent="Menyimpan pesanan...";try{const r=await request("myrel_manual_create_order",{sku_code:chosen.sku_code,game_name:brand.name,client_request_id:requestId,form_values:values});if(!r.ok||!r.data.success)throw Error(r.data.error||"Pesanan gagal dibuat");if(!r.data.payment_page||!r.data.order_code)throw Error("Kode pesanan: "+(r.data.order_code||"-")+". Halaman pembayaran belum tersedia.");location.href=r.data.payment_page}catch(e){$("alert").textContent=e.message;checkoutBusy=false;updateButton()}}
 $("checkout").onclick=submitOrder;init();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 </body></html>
