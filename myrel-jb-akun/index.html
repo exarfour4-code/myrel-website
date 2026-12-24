@@ -1404,6 +1404,15 @@ body{
 }
 
 </style>
+<style>
+.jb-checkout-form{margin-top:22px;padding:18px;border:1px solid #6d3a91;border-radius:16px;background:linear-gradient(145deg,#1a1028,#100a19)}
+.jb-checkout-form h3{margin:0 0 12px;color:#e7d4ff}
+.jb-checkout-form label{display:block;margin:12px 0 6px;font-size:13px;color:#d7c5e8}
+.jb-checkout-form input{width:100%;padding:12px;border:1px solid #593575;border-radius:10px;background:#0c0813;color:#fff;box-sizing:border-box}
+.jb-checkout-form button{margin-top:16px;min-height:46px}
+.checkout-note{font-size:12px;line-height:1.55;color:#bcaaca}
+#jbCheckoutMessage{margin-top:10px;font-size:13px;color:#ffc1d2}
+</style>
 </head>
 <body>
 <div class="topline"></div>
@@ -1678,7 +1687,7 @@ function render(){
 function openDetail(id){
  const a=accounts.find(function(item){return String(item.id)===String(id)});
  if(!a)return;
- document.getElementById("detailContent").innerHTML=imageMarkup(a)+'<span class="product-tag">'+esc(a.game)+'</span><h2 id="detailTitle">'+esc(a.title)+'</h2><div class="product-price">'+rupiah(a.price)+'</div><p>'+esc(a.summary||"Detail tambahan dapat ditanyakan kepada admin MYREL.")+'</p><p>Konfirmasikan ketersediaan, bukti kepemilikan, kondisi akun, dan proses serah terima kepada admin sebelum melakukan pembayaran.</p><a class="btn" style="width:100%" href="'+waUrl(a)+'" target="_blank" rel="noopener noreferrer">Tanyakan akun ini via WhatsApp ↗</a>';
+ document.getElementById("detailContent").innerHTML=imageMarkup(a)+'<span class="product-tag">'+esc(a.game)+'</span><h2 id="detailTitle">'+esc(a.title)+'</h2><div class="product-price">'+rupiah(a.price)+'</div><p>'+esc(a.summary||"Detail tambahan dapat ditanyakan kepada admin MYREL.")+'</p><form id="jbCheckoutForm" class="jb-checkout-form" data-account-id="'+esc(a.id)+'"><h3>Checkout akun</h3><label for="jbBuyerName">Nama pembeli</label><input id="jbBuyerName" name="buyer_name" maxlength="100" placeholder="Nama kamu" required><label for="jbBuyerContact">Nomor WhatsApp aktif</label><input id="jbBuyerContact" name="buyer_contact" maxlength="40" inputmode="tel" placeholder="08xxxxxxxxxx" required><label for="jbBuyerEmail">Email (opsional)</label><input id="jbBuyerEmail" name="buyer_email" type="email" maxlength="180" placeholder="nama@email.com"><button class="btn" type="submit" style="width:100%">Buat Pesanan • '+rupiah(a.price)+'</button><p class="checkout-note">Pembayaran melalui QRIS GoPay Merchant. Pesanan diproses setelah admin memverifikasi pembayaran. WhatsApp hanya untuk konsultasi.</p><div id="jbCheckoutMessage" role="status" aria-live="polite"></div></form><a class="btn-soft" style="width:100%;display:block;text-align:center;margin-top:12px" href="'+waUrl(a)+'" target="_blank" rel="noopener noreferrer">Konsultasi via WhatsApp ↗</a>';
  document.getElementById("detailModal").classList.add("open");
 }
 async function loadAccounts(){
@@ -1712,6 +1721,20 @@ document.getElementById("navLinks").addEventListener("click",function(e){
 document.getElementById("closeModal").addEventListener("click",function(){document.getElementById("detailModal").classList.remove("open")});
 document.getElementById("detailModal").addEventListener("click",function(e){if(e.target.id==="detailModal")this.classList.remove("open")});
 grid.addEventListener("click",function(e){const button=e.target.closest("[data-open]");if(button)openDetail(button.dataset.open)});
+
+document.getElementById("detailContent").addEventListener("submit",async function(e){
+ const form=e.target.closest("#jbCheckoutForm");if(!form)return;e.preventDefault();
+ const button=form.querySelector("button[type='submit']"),message=document.getElementById("jbCheckoutMessage");
+ const payload={action:"create",account_id:Number(form.dataset.accountId),buyer_name:form.elements.buyer_name.value.trim(),buyer_contact:form.elements.buyer_contact.value.trim(),buyer_email:form.elements.buyer_email.value.trim()||null};
+ button.disabled=true;button.textContent="Membuat pesanan...";
+ message.textContent="Memeriksa ketersediaan akun...";
+ try{
+  const response=await fetch(SUPABASE_URL+"/functions/v1/jb-public-checkout",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY},body:JSON.stringify(payload)});
+  const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||"Pesanan belum dapat dibuat.");
+  location.href="/jb-payment.html?code="+encodeURIComponent(data.order_code);
+ }catch(error){message.textContent=error.message;button.disabled=false;button.textContent="Coba buat pesanan lagi";}
+});
+
 search.addEventListener("input",render);
 filter.addEventListener("change",render);
 document.getElementById("categoryGrid").addEventListener("click",function(e){
