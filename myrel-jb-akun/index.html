@@ -1548,6 +1548,16 @@ body{
  #listingGrid .codashop-product-arrow{display:none}
 }
 
+/* Separate game product screen: catalog only after a game is selected */
+body.catalog-page #home>section:not(#katalog),
+body.catalog-page .site-footer,
+body.catalog-page .float-chat{display:none!important}
+body.catalog-page #katalog{display:block!important;padding-top:24px!important;min-height:calc(100vh - 95px)}
+body.catalog-page .site-header .nav-links,
+body.catalog-page .site-header .nav-cta{display:none!important}
+body.catalog-page #katalog .section-head{margin-bottom:16px}
+body.catalog-page #katalog .catalog-panel{max-width:100%;margin:0 auto}
+body.catalog-page #katalog .notice{margin-top:14px}
 </style>
 </head>
 <body>
@@ -1794,12 +1804,14 @@ async function loadGameBrands(){
 const gameKeys={"Free Fire":"free-fire","Mobile Legends":"mobile-legends","PUBG Mobile":"pubg-mobile","Genshin Impact":"genshin-impact","Honor of Kings":"honor-of-kings","Roblox":"roblox","Valorant":"valorant","Call of Duty Mobile":"call-of-duty-mobile"};
 async function loadGame(game){
  selectedGame=game;search.value="";
+ document.body.classList.add("catalog-page");
+ const nextUrl=new URL(window.location.href);nextUrl.searchParams.set("game",game);history.pushState({myrelGame:game},"",nextUrl);
  document.querySelectorAll(".game-picker-grid .category").forEach(el=>el.classList.toggle("active",el.dataset.game===game));
  document.getElementById("catalogTitle").textContent="Pilih nominal "+game;
- document.getElementById("catalogDescription").textContent="Nominal yang tampil berasal dari katalog supplier MYREL. Pilih produk untuk melihat data tujuan top up.";
+ document.getElementById("catalogDescription").textContent="Pilih nominal dan harga untuk "+game+". Ketuk produk untuk melihat form data tujuan.";
  document.getElementById("count").textContent="Mengambil produk supplier...";
  setEmpty("Memuat nominal "+game+"...");
- document.getElementById("katalog").scrollIntoView({behavior:"smooth"});
+ window.scrollTo({top:0,behavior:"instant"});
  try{
   const brands=await loadGameBrands();
   const matches=brands.filter(brand=>brand.game_key===gameKeys[game]);
@@ -1833,7 +1845,17 @@ async function openProduct(index){
 }
 grid.addEventListener("click",e=>{const b=e.target.closest("[data-product]");if(b)openProduct(Number(b.dataset.product))});
 document.getElementById("categoryGrid").addEventListener("click",e=>{const b=e.target.closest("[data-game]");if(b)loadGame(b.dataset.game)});
-document.getElementById("backGames").addEventListener("click",()=>{selectedGame="";products=[];document.getElementById("catalogTitle").textContent="Pilih game untuk top up";document.getElementById("catalogDescription").textContent="Pilih game, lalu tentukan nominal top up yang tersedia dari katalog supplier MYREL.";document.getElementById("count").textContent="Pilih game terlebih dahulu";setEmpty("Pilih salah satu game di atas untuk melihat nominal top up.");document.getElementById("kategori").scrollIntoView({behavior:"smooth"})});
+function showGameHome(){
+ selectedGame="";products=[];search.value="";document.body.classList.remove("catalog-page");
+ const nextUrl=new URL(window.location.href);nextUrl.searchParams.delete("game");history.pushState({myrelHome:true},"",nextUrl);
+ document.getElementById("catalogTitle").textContent="Pilih game untuk top up";
+ document.getElementById("catalogDescription").textContent="Pilih game, lalu tentukan nominal top up yang tersedia dari katalog supplier MYREL.";
+ document.getElementById("count").textContent="Pilih game terlebih dahulu";
+ setEmpty("Pilih salah satu game di atas untuk melihat nominal top up.");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.getElementById("backGames").addEventListener("click",showGameHome);
+window.addEventListener("popstate",()=>{const game=new URLSearchParams(location.search).get("game");if(game&&games.includes(game)){if(game!==selectedGame)loadGame(game);else document.body.classList.add("catalog-page")}else showGameHome()});
 search.addEventListener("input",()=>{clearTimeout(searchTimer);searchTimer=setTimeout(renderProducts,180)});
 document.getElementById("menuToggle").addEventListener("click",function(){const nav=document.getElementById("navLinks");const open=nav.classList.toggle("open");this.setAttribute("aria-expanded",String(open))});
 document.getElementById("navLinks").addEventListener("click",function(e){if(e.target.closest("a")){this.classList.remove("open");document.getElementById("menuToggle").setAttribute("aria-expanded","false")}});
@@ -1841,6 +1863,8 @@ document.getElementById("closeModal").addEventListener("click",()=>document.getE
 document.getElementById("detailModal").addEventListener("click",e=>{if(e.target.id==="detailModal")e.currentTarget.classList.remove("open")});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("detailModal").classList.remove("open")});
 document.getElementById("year").textContent=new Date().getFullYear();
+const initialGame=new URLSearchParams(window.location.search).get("game");
+if(initialGame&&games.includes(initialGame))loadGame(initialGame);
 (function(){const slider=document.querySelector("[data-promo-slider]");if(!slider)return;const slides=Array.from(slider.querySelectorAll(".promo-slide"));const dots=Array.from(slider.querySelectorAll("[data-promo-dot]"));let index=0,timer=null;function show(next){index=(next+slides.length)%slides.length;slides.forEach((slide,i)=>slide.classList.toggle("is-active",i===index));dots.forEach((dot,i)=>dot.setAttribute("aria-current",String(i===index)))}function stop(){if(timer){clearInterval(timer);timer=null}}function start(){stop();timer=setInterval(()=>show(index+1),5200)}slider.querySelector("[data-promo-prev]").addEventListener("click",()=>{show(index-1);start()});slider.querySelector("[data-promo-next]").addEventListener("click",()=>{show(index+1);start()});dots.forEach((dot,i)=>dot.addEventListener("click",()=>{show(i);start()}));slider.addEventListener("mouseenter",stop);slider.addEventListener("mouseleave",start);slider.addEventListener("focusin",stop);slider.addEventListener("focusout",start);document.addEventListener("visibilitychange",()=>document.hidden?stop():start());start()})();
 </script>
 </body>
