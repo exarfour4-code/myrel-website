@@ -19,7 +19,7 @@
 <body>
 <header><div class="nav"><a class="brand" href="/"><img src="../myrel-topup/assets/myrel-mark.svg" alt=""><div>MYREL <span>STORE</span><small>GAME TOP UP</small></div></a><a href="/myrel-topup/">Kembali ke toko</a></div></header>
 <main class="wrap">
-  <div class="heading"><div class="eyebrow">MYREL CHECKOUT</div><h1>Pembayaran pesanan</h1><p>Periksa detail pesanan dan status pembayaran GoPay Merchant lu di halaman ini.</p></div>
+  <div class="heading"><div class="eyebrow">MYREL CHECKOUT</div><h1>Pembayaran pesanan</h1><p>Pantau tagihan QRIS GoPay Merchant dan status pesanan MYREL di halaman ini.</p></div>
   <section class="card" id="orderCard">
     <div class="order-top"><span class="order-code" id="orderCode">Memuat kode pesanan...</span><span class="status" id="orderStatus">Memuat</span></div>
     <div class="details">
@@ -38,7 +38,7 @@
       <li><span class="step">1</span><span>Tunggu sampai QRIS dinamis GoPay Merchant tampil di kotak ini. Jangan membayar ke QR dari sumber lain.</span></li>
       <li><span class="step">2</span><span>Bayar dengan nominal yang sama persis seperti total pesanan. Sebelum lanjut, cocokkan nominal di aplikasi pembayaran.</span></li>
       <li><span class="step">3</span><span>Simpan bukti pembayaran. Admin akan memeriksa transaksi di GoPay Merchant dan memperbarui status pesanan.</span></li>
-      <li><span class="step">4</span><span>Setelah pembayaran terverifikasi, MYREL meneruskan pesanan ke supplier dan status dapat dipantau dari halaman ini.</span></li>
+      <li><span class="step">4</span><span>Setelah pembayaran terverifikasi, admin memproses top-up secara manual melalui MeloCash. Status pesanan dapat dipantau dari halaman ini.</span></li>
     </ol>
     <div class="warning" id="paymentWarning">Jangan tutup halaman sebelum menyimpan kode pesanan. QRIS belum dapat digunakan sebelum gambar QR yang sesuai pesanan muncul di atas.</div>
     <div class="action"><button class="primary" id="refreshButton" type="button">PERBARUI STATUS</button><button class="secondary" id="backButton" type="button">KEMBALI KE TOKO</button></div>
@@ -110,7 +110,7 @@ async function refresh(){
   finally{$("refreshButton").disabled=false;$("refreshButton").textContent="PERBARUI STATUS";}
 }
 $("refreshButton").addEventListener("click",refresh);
-$("backButton").addEventListener("click",()=>location.href="/myrel-jb-akun/");
+$("backButton").addEventListener("click",()=>location.href="/myrel-topup/");
 $("copyCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(code);$("copyCode").textContent="KODE TERSALIN";}catch{$("copyCode").textContent=code;}setTimeout(()=>$("copyCode").textContent="SALIN KODE PESANAN",1800);});
 if(!/^MYR-[A-Z0-9-]{8,40}$/.test(code)){showError("Kode pesanan tidak valid. Kembali ke toko dan buat pesanan baru.");$("qrWrap").innerHTML="<div class='qr-empty'><b>Kode pesanan tidak valid</b>URL pembayaran harus memiliki parameter order=MYR-...</div>";$("refreshButton").disabled=true;}else refresh();
 </script>
