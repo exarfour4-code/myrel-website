@@ -1635,6 +1635,60 @@ body{
  .hero-proof{font-size:9px!important}
 }
 
+
+/* FIX DUPLICATED HERO ART: keep each event image in the collage exactly once */
+.hero{
+ background-image:
+  radial-gradient(ellipse at 78% 44%,rgba(91,79,220,.28),transparent 44%),
+  linear-gradient(110deg,#050a18 0%,#08152d 48%,#101b42 100%)!important;
+}
+.hero-backdrop-art,.hero-backdrop-art img,.hero-backdrop-label{display:none!important}
+.hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,.92fr)!important}
+.hero-art{
+ position:relative!important;isolation:isolate!important;min-height:380px!important;
+ padding:20px 8px!important;
+}
+.hero-visual-main{
+ position:absolute!important;right:5%!important;top:7%!important;
+ width:72%!important;height:72%!important;overflow:hidden!important;
+ border:1px solid #c5baff88!important;border-radius:24px!important;
+ box-shadow:0 25px 60px #020617bb,0 0 30px #8671ff2b!important;
+ transform:rotate(4deg)!important;
+}
+.hero-visual-main img{width:100%!important;height:100%!important;object-fit:cover!important}
+.hero-visual-mini{
+ position:absolute!important;left:2%!important;bottom:7%!important;
+ width:47%!important;height:42%!important;overflow:hidden!important;
+ border:4px solid #dcd9ff!important;border-radius:17px!important;
+ box-shadow:0 18px 42px #020617bb!important;transform:rotate(-6deg)!important;
+}
+.hero-visual-mini img{width:100%!important;height:100%!important;object-fit:cover!important}
+.hero-visual-extra{
+ width:36%!important;height:28%!important;z-index:6!important;
+ border:3px solid #dcd9ff!important;border-radius:13px!important;
+ box-shadow:0 16px 35px #020617bb!important;
+}
+.hero-extra-ff{left:2%!important;top:2%!important;bottom:auto!important;transform:rotate(-7deg)!important}
+.hero-extra-ml{right:0!important;top:auto!important;bottom:0!important;transform:rotate(7deg)!important}
+.hero-image-source{
+ top:auto!important;left:50%!important;bottom:2%!important;
+ transform:translateX(-50%)!important;white-space:nowrap!important;
+ padding:7px 11px!important;border:1px solid #b9a7ff66!important;border-radius:30px!important;
+ background:#070d22dd!important;color:#e4ddff!important;
+}
+@media(max-width:760px){
+ .hero-inner{grid-template-columns:1fr!important}
+ .hero-art{min-height:310px!important;height:310px!important;margin-top:0!important}
+ .hero-visual-main{right:7%!important;top:4%!important;width:67%!important;height:69%!important}
+ .hero-visual-mini{left:3%!important;bottom:7%!important;width:45%!important;height:42%!important}
+ .hero-visual-extra{width:35%!important;height:28%!important}
+}
+@media(max-width:420px){
+ .hero-art{min-height:260px!important;height:260px!important}
+ .hero-visual-main{width:68%!important;height:65%!important}
+ .hero-visual-mini{width:47%!important;height:39%!important}
+}
+
 </style>
 </head>
 <body>
@@ -1654,11 +1708,6 @@ body{
 <main id="home">
  <section class="container hero-wrap">
   <div class="hero">
-   <div class="hero-backdrop-art" aria-hidden="true">
-    <img class="hero-backdrop-ff" src="https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/202612/1ef21b8695c71537739af3a06079bfc5.jpeg" alt="" loading="eager">
-    <img class="hero-backdrop-ml" src="https://en.moonton.com/upload/image/20261204/9ad24c386a99d27419377bd90eb6c881.PNG" alt="" loading="eager">
-    <span class="hero-backdrop-label">MYREL / GAME ACCOUNT MARKETPLACE</span>
-   </div>
    <div class="hero-inner">
     <div class="hero-copy-wrap">
      <span class="eyebrow">WELCOME TO MYREL STORE</span>
