@@ -1320,6 +1320,89 @@ body{
  .promo-arrow{width:29px;height:29px;font-size:15px}
 }
 
+
+/* MYREL STORE — COLORFUL BANNER + BRAND REFRESH */
+.brand-banner{
+ width:276px!important;min-width:276px!important;height:60px!important;padding:0 10px!important;gap:7px!important;
+ border:1px solid #b5a0ff!important;border-radius:13px!important;
+ background:linear-gradient(112deg,#07142b 0%,#18285a 38%,#41206b 72%,#123c68 100%)!important;
+ box-shadow:inset 0 0 24px #9c59ff38,0 0 0 2px #31c9ff18,0 8px 26px #0008!important;
+}
+.brand-banner:before{
+ z-index:0!important;opacity:.9;
+ background:repeating-linear-gradient(128deg,transparent 0 18px,#ffffff12 19px,#ffffff12 20px,transparent 21px 39px),linear-gradient(105deg,#07142bdb 0%,#25154dd0 64%,#0b5783a8 100%)!important;
+}
+.brand-banner:after{
+ right:-20px!important;top:-31px!important;width:92px!important;height:115px!important;
+ border:1px solid #53d9ff9c!important;box-shadow:0 0 0 8px #ff4ec21c,0 0 30px #57caff88!important;
+}
+.brand-banner-copy{z-index:2!important;flex:1;min-width:0}
+.brand-banner-copy b{
+ font-size:17px!important;letter-spacing:.1em!important;
+ background:linear-gradient(90deg,#fff 0%,#9feaff 38%,#dfb7ff 72%,#ff9fce 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent!important;
+ text-shadow:0 0 18px #a77bff55!important;
+}
+.brand-banner-copy small{color:#a9e8ff!important;font-size:7px!important;letter-spacing:.17em!important}
+.brand-banner-mosaic{position:relative;z-index:2;display:flex;align-items:center;justify-content:flex-end;flex:0 0 82px;height:43px;padding-right:4px}
+.brand-banner-mosaic img{
+ display:block;width:30px;height:39px;object-fit:cover;border:1px solid #ffffffc9;border-radius:7px;
+ box-shadow:0 4px 12px #0009;transform:rotate(-7deg);background:#172044;
+}
+.brand-banner-mosaic img+img{margin-left:-8px;transform:rotate(3deg);border-color:#8deaff}
+.brand-banner-mosaic img:last-child{transform:rotate(9deg);border-color:#ffb2e4}
+.brand-banner-tag{display:none!important}
+.assurance-poster{
+ min-height:216px!important;border-radius:21px!important;padding:20px!important;
+ border:1px solid #ffffff48!important;box-shadow:0 17px 38px #030b1d50,0 0 0 1px #8d68ff18!important;
+}
+.assurance-poster:before{
+ z-index:1!important;inset:0!important;
+ background:linear-gradient(90deg,#050817f2 0%,#101634d9 43%,#10163448 100%),linear-gradient(130deg,#ff4c9b25,#36d8ff22,#ffc04b20)!important;
+}
+.assurance-poster:after{
+ z-index:1!important;right:-34px!important;top:-54px!important;width:210px!important;height:210px!important;
+ border:1px solid #ffffff48!important;box-shadow:0 0 0 17px #ffffff10,0 0 0 43px #ffffff08,0 0 38px #9b6dff55!important;
+}
+.assurance-art{
+ z-index:0!important;right:0!important;top:0!important;width:100%!important;height:100%!important;
+ object-fit:cover!important;object-position:center!important;opacity:.78!important;
+ mix-blend-mode:normal!important;mask-image:none!important;filter:saturate(1.32) contrast(1.08)!important;
+}
+.assurance-one{background:linear-gradient(125deg,#1a1045,#213f8f 54%,#a52d7c)!important}
+.assurance-one:before{background:linear-gradient(90deg,#080b1df5 0%,#1b164acb 45%,#1b164a20 100%),linear-gradient(125deg,#ff3e9e2e,#55cfff35)!important}
+.assurance-two{background:linear-gradient(125deg,#071e4d,#50218d 55%,#d34c9a)!important}
+.assurance-two:before{background:linear-gradient(90deg,#06142df5 0%,#15265fc9 44%,#18224b22 100%),linear-gradient(130deg,#31d9ff25,#ff48bd35,#ffd35a24)!important}
+.assurance-three{background:linear-gradient(125deg,#30104c,#682477 52%,#f07837)!important}
+.assurance-three:before{background:linear-gradient(90deg,#150d2bf5 0%,#301543cf 43%,#30154320 100%),linear-gradient(130deg,#ff4fb52b,#ffb34c35,#4deaff24)!important}
+.assurance-copy{z-index:2!important;width:66%!important;max-width:315px!important}
+.assurance-copy small{color:#bfeaff!important;font-size:8px!important}
+.assurance-copy b{font-size:clamp(19px,2.4vw,27px)!important;text-shadow:0 3px 15px #0009}
+.assurance-copy span{color:#f0f3ff!important;font-size:10px!important;text-shadow:0 2px 8px #0009}
+.assurance-copy a{border-color:#ffffffa8!important;background:linear-gradient(100deg,#8d53ffb8,#ed54a5a8)!important;box-shadow:0 6px 18px #0005}
+.assurance-poster>i{z-index:2!important;color:#ffffffb8!important}
+.assurance-footnote{color:#aebbd0!important}
+@media(max-width:760px){
+ .brand-banner{width:230px!important;min-width:230px!important;height:50px!important}
+ .brand-banner-copy b{font-size:15px!important}
+ .brand-banner-copy small{font-size:6px!important}
+ .brand-banner-mosaic{flex-basis:70px;height:37px}
+ .brand-banner-mosaic img{width:26px;height:33px}
+ .assurance-grid{grid-template-columns:1fr!important;gap:13px!important}
+ .assurance-poster{min-height:220px!important;padding:19px!important}
+ .assurance-art{width:100%!important;height:100%!important;object-fit:cover!important;opacity:.76!important}
+ .assurance-copy{width:66%!important;max-width:300px!important}
+ .assurance-copy b{font-size:clamp(20px,6vw,27px)!important}
+ .assurance-copy span{font-size:10px!important}
+}
+@media(max-width:390px){
+ .brand-banner{width:214px!important;min-width:214px!important}
+ .brand-banner-mosaic{flex-basis:62px}
+ .brand-banner-mosaic img{width:23px;height:31px}
+ .assurance-poster{min-height:210px!important}
+ .assurance-copy{width:69%!important}
+}
+
 </style>
 </head>
 <body>
@@ -1327,7 +1410,7 @@ body{
 <header class="site-header">
  <div class="header-ribbon"><div class="container ribbon-inner"><span class="ribbon-mark">◆</span><span>MYREL STORE</span><i></i><span>GAME TOP-UP & DIGITAL GOODS</span><i></i><span class="ribbon-live"><b></b> ONLINE</span><span class="ribbon-side">PLAY MORE. LEVEL UP.</span></div></div>
  <div class="container navbar">
-  <a class="brand brand-banner" href="#home" aria-label="MYREL STORE"><span class="brand-banner-copy"><b>MYREL STORE</b><small>YOUR GAMING DESTINATION</small></span><span class="brand-banner-tag">OFFICIAL STORE</span></a>
+  <a class="brand brand-banner" href="#home" aria-label="MYREL STORE"><span class="brand-banner-copy"><b>MYREL STORE</b><small>YOUR GAMING DESTINATION</small></span><span class="brand-banner-mosaic" aria-hidden="true"><img src="https://prod.assets.earlygamecdn.com/images/Free-Fire-Codes_2025-11-20-093139_akqi.jpg?transform=Card+Publication+Webp" alt=""><img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/a44778ea-3457-40e0-8979-b7e3685d23d0/dfa7h4z-ad5a7aed-03f8-4c5f-bccc-92dc5ff71a30.png/v1/fill/w_1280%2Ch_720%2Cq_80%2Cstrp/mlbb_heroes_4k_wallpaper_by_newjer53_dfa7h4z-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9" alt=""><img src="https://static.wixstatic.com/media/ff9926_f2888a62afd445e8802020a216da7759~mv2.png/v1/fill/w_749%2Ch_396%2Cal_c%2Clg_1%2Cq_85/ff9926_f2888a62afd445e8802020a216da7759~mv2.png" alt=""></span><span class="brand-banner-tag">GAME MARKET</span></a>
   <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
    <a href="#home">Beranda</a><a href="#kategori">Game</a><a href="#katalog">Katalog Akun</a><a href="#keunggulan">Tentang</a><a href="#kontak">Bantuan</a>
   </nav>
@@ -1365,22 +1448,22 @@ body{
   <div class="assurance-heading"><span>MYREL BUYER CONFIDENCE</span><h2>Belanja akun dengan lebih yakin.</h2><p>Kenali detailnya, tanyakan yang belum jelas, dan konfirmasi dengan admin sebelum deal.</p></div>
   <div class="assurance-grid">
    <article class="assurance-poster assurance-one">
-    <img class="assurance-art" src="https://app15.kashx.company/static/img/login_hero_new.png?v=1777718332" alt="Ilustrasi perisai keamanan digital" loading="lazy" onerror="this.remove()">
+    <img class="assurance-art" src="https://static.wixstatic.com/media/ff9926_f2888a62afd445e8802020a216da7759~mv2.png/v1/fill/w_749%2Ch_396%2Cal_c%2Clg_1%2Cq_85/ff9926_f2888a62afd445e8802020a216da7759~mv2.png" alt="Ilustrasi gaming berwarna dengan controller dan perisai keamanan" loading="lazy" onerror="this.remove()">
     <div class="assurance-copy"><small>MYREL TRUST GUIDE / 01</small><b>UTAMAKAN<br>KEJELASAN.</b><span>Baca informasi listing dan tanyakan hal yang belum jelas sebelum transaksi.</span></div>
 <i>01 / CLARITY</i>
    </article>
    <article class="assurance-poster assurance-two">
-    <img class="assurance-art" src="https://www.battlepay.com/_next/image?q=75&url=%2F_next%2Fstatic%2Fmedia%2Fcommitment-shield.b98a9022.png&w=1080" alt="Ilustrasi perisai dan proteksi digital" loading="lazy" onerror="this.remove()">
+    <img class="assurance-art" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/a44778ea-3457-40e0-8979-b7e3685d23d0/dfa7h4z-ad5a7aed-03f8-4c5f-bccc-92dc5ff71a30.png/v1/fill/w_1280%2Ch_720%2Cq_80%2Cstrp/mlbb_heroes_4k_wallpaper_by_newjer53_dfa7h4z-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9" alt="Kolase fan art hero Mobile Legends dengan warna cerah" loading="lazy" onerror="this.remove()">
     <div class="assurance-copy"><small>MYREL BUYER GUIDE / 02</small><b>CEK DETAIL<br>SEBELUM DEAL.</b><span>Periksa foto, spesifikasi, dan bukti kepemilikan akun bersama admin.</span></div>
 <i>02 / CHECK</i>
    </article>
    <article class="assurance-poster assurance-three">
-    <img class="assurance-art" src="https://invokegamingstudio.com/images/sliderImg_1.png" alt="Ilustrasi layanan bantuan gaming" loading="lazy" onerror="this.remove()">
+    <img class="assurance-art" src="https://119next.com/assets/crm-support-mBBl69B2.png" alt="Ilustrasi layanan customer support gaming neon" loading="lazy" onerror="this.remove()">
     <div class="assurance-copy"><small>MYREL SUPPORT / 03</small><b>ADMIN SIAP<br>DIHUBUNGI.</b><span>Hubungi admin MYREL STORE untuk bertanya dan mengonfirmasi informasi akun.</span><a href="https://wa.me/6285196851431" target="_blank" rel="noopener noreferrer">CHAT ADMIN ↗</a></div>
 <i>03 / SUPPORT</i>
    </article>
   </div>
-  <p class="assurance-footnote">Kepercayaan dibangun dari detail yang jelas dan komunikasi langsung. MYREL STORE tidak menggunakan klaim garansi atau sertifikasi yang belum dapat dibuktikan.</p>
+  <p class="assurance-footnote">Artwork banner bersumber dari hasil pencarian web: ilustrasi gaming security, fan art hero Mobile Legends, dan ilustrasi customer support. Visual pihak ketiga bukan aset resmi MYREL STORE; hak penggunaan komersial mengikuti pemilik masing-masing.</p>
  </section>
 
  <section class="container section" id="katalog">
