@@ -1952,6 +1952,25 @@ body.catalog-page #katalog .notice{border-radius:12px!important;background:#fff8
  body.catalog-page #katalog{padding:26px 16px!important}
 }
 
+
+/* MYREL x Codashop product-selection refinement */
+#listingGrid .codashop-product-icon{position:relative!important;overflow:hidden!important;display:grid!important;place-items:center!important;background:#edf4fc!important}
+#listingGrid .codashop-product-icon img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+#listingGrid .codashop-product-icon b{font-size:11px!important}
+.myrel-checkout-steps{display:flex;align-items:center;gap:9px;margin:12px 0 20px;padding:12px 13px;border-radius:11px;background:#f0f6fd;color:#718198;font-size:10px;font-weight:750}
+.myrel-checkout-steps span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.myrel-checkout-steps span b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e0e9f4;color:#62748a;font-size:10px}
+.myrel-checkout-steps span.active{color:#126bd0}
+.myrel-checkout-steps span.active b{background:#1677e8;color:white}
+.myrel-checkout-steps i{height:1px;flex:1;background:#d9e4f1}
+.myrel-selected-package{padding:17px 18px;border:1px solid #e2eaf4;border-radius:13px;background:#fff}
+.myrel-selected-package small{display:block;color:#1677e8;font-size:9px;font-weight:850;letter-spacing:.1em}
+.myrel-selected-package h2{margin:7px 0 4px!important;color:#183657!important;font-size:19px!important}
+.myrel-selected-package>strong{display:block;color:#126bd0;font-size:20px}
+.dialog .product-summary{margin:14px 0;color:#667a92;font-size:12px;line-height:1.7}
+.myrel-disabled-checkout{width:100%;min-height:46px;margin-top:14px;border:0;border-radius:999px;background:#dce5ef!important;color:#74849a!important;font-size:11px;font-weight:850;cursor:not-allowed}
+@media(max-width:430px){.myrel-checkout-steps{gap:5px;padding:10px 8px;font-size:9px}.myrel-checkout-steps span{gap:4px}.myrel-checkout-steps span b{width:19px;height:19px}.myrel-checkout-steps i{min-width:7px}}
+
 </style>
 </head>
 <body>
@@ -2252,11 +2271,13 @@ function renderProducts(){
  if(!shown.length){setEmpty("Nominal untuk "+selectedGame+" belum ditemukan. Coba kata kunci lain atau cek kembali nanti.");return}
  grid.classList.add("codashop-style-grid");
  const symbol=selectedGame==="PUBG Mobile"?"UC":selectedGame==="Valorant"?"VP":selectedGame==="Roblox"?"R$":"◆";
- grid.innerHTML=shown.map(({p,index})=>'<button class="codashop-product" type="button" data-product="'+index+'" aria-label="Pilih '+esc(p.name)+' seharga '+rupiah(p.price)+'"><span class="codashop-product-icon" aria-hidden="true"><b>'+symbol+'</b></span><span class="codashop-product-main"><strong>'+esc(p.name)+'</strong><small>'+esc(p.category_name||selectedGame)+'</small></span><span class="codashop-product-price"><b>'+rupiah(p.price)+'</b><small>Pilih paket</small></span><span class="codashop-product-arrow" aria-hidden="true">›</span></button>').join("");
+ const gameButton=document.querySelector('.game-picker-grid [data-game="'+CSS.escape(selectedGame)+'"]');
+ const gameImage=gameButton?.querySelector("img")?.getAttribute("src")||"";
+ grid.innerHTML=shown.map(({p,index})=>'<button class="codashop-product" type="button" data-product="'+index+'" aria-label="Pilih '+esc(p.name)+' seharga '+rupiah(p.price)+'"><span class="codashop-product-icon" aria-hidden="true">'+(gameImage?'<img src="'+esc(gameImage)+'" alt="" loading="lazy" onerror="this.remove();this.nextElementSibling.hidden=false">':'')+'<b '+(gameImage?'hidden':'')+'>'+symbol+'</b></span><span class="codashop-product-main"><strong>'+esc(p.name)+'</strong><small>'+esc(p.category_name||selectedGame)+'</small></span><span class="codashop-product-price"><b>'+rupiah(p.price)+'</b><small>Pilih paket</small></span><span class="codashop-product-arrow" aria-hidden="true">›</span></button>').join("");
 }
 async function openProduct(index){
  const p=products[index];if(!p)return;selectedProduct=p;supplierFields=[];
- document.getElementById("detailContent").innerHTML='<h2 id="detailTitle">'+esc(p.name)+'</h2><div class="product-price">'+rupiah(p.price)+'</div><p class="product-summary">Isi data tujuan game dengan benar sebelum melanjutkan.</p><form id="topupForm" class="topup-fields"><div class="empty-state">Memuat form tujuan dari supplier...</div></form><div class="topup-warning">Pembayaran otomatis MYREL belum diaktifkan. Tombol pemesanan akan tetap terkunci sampai integrasi pembayaran resmi selesai diuji. Jangan mengirim uang melalui rekening pribadi.</div><button class="btn" type="button" disabled style="width:100%;margin-top:14px;opacity:.55">CHECKOUT BELUM AKTIF</button>';
+ document.getElementById("detailContent").innerHTML='<div class="myrel-checkout-steps"><span class="active"><b>1</b> Paket</span><i></i><span><b>2</b> Data game</span><i></i><span><b>3</b> Pembayaran</span></div><div class="myrel-selected-package"><small>'+esc(selectedGame)+' · PAKET DIPILIH</small><h2 id="detailTitle">'+esc(p.name)+'</h2><strong>'+rupiah(p.price)+'</strong></div><p class="product-summary">Masukkan data akun game tujuan dengan benar. Periksa kembali sebelum melanjutkan.</p><form id="topupForm" class="topup-fields"><div class="empty-state">Memuat form tujuan dari supplier...</div></form><div class="topup-warning"><b>Pembayaran belum aktif.</b> MYREL masih menyiapkan integrasi pembayaran resmi. Jangan melakukan transfer sebelum invoice dan instruksi pembayaran tersedia.</div><button class="btn myrel-disabled-checkout" type="button" disabled>PEMBAYARAN BELUM TERSEDIA</button>';
  document.getElementById("detailModal").classList.add("open");
  const form=await api("melo_product_form",{sku_code:p.sku_code});
  const formEl=document.getElementById("topupForm");
