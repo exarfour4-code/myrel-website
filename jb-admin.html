@@ -26,7 +26,7 @@
  <div class="product-tools"><b>Produk aktif di katalog</b><button id="refreshProducts" class="secondary" type="button">Muat ulang produk</button></div>
  <div id="productList"><div class="muted">Memuat produk...</div></div>
 </div>
-<div class="panel top"><div><h1>Pesanan JB</h1><p class="muted">Pasang QRIS GoPay Merchant, lalu verifikasi pembayaran dari riwayat transaksi GoPay Merchant.</p></div><div class="row" style="flex:0 1 auto"><button id="refresh" class="secondary">Muat ulang</button><button id="logout" class="danger">Keluar</button></div></div><div id="listMsg" class="msg"></div><div id="orders"><div class="panel muted">Memuat pesanan...</div></div></section>
+<div class="panel top"><div><h1>Pesanan JB • Upload QRIS</h1><p class="muted">QRIS diunggah per pesanan di bawah ini. Buka aplikasi GoPay Merchant, buat QRIS dinamis sesuai nominal pesanan, lalu pilih file QRIS pada kartu pesanan berstatus menunggu pembayaran dan tekan “Unggah & tampilkan QRIS”. Pembeli akan melihat QRIS di halaman pembayaran MYREL. WhatsApp hanya untuk konsultasi.</p></div><div class="row" style="flex:0 1 auto"><button id="refresh" class="secondary">Muat ulang</button><button id="logout" class="danger">Keluar</button></div></div><div id="listMsg" class="msg"></div><div id="orders"><div class="panel muted">Memuat pesanan...</div></div></section>
 </main><script>
 const URL="https://rwstrfuugsmsczkpuoey.supabase.co",KEY="sb_publishable_afcByuN5moVm0LarYIYjpA_kShaGVw0",BUCKET="myrel-jb-images";
 const $=id=>document.getElementById(id);let token=sessionStorage.getItem("myrel_admin_token")||"";
