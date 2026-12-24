@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#091d3b">
-<meta name="build-version" content="myrel-game-topup-v15">
+<meta name="build-version" content="myrel-game-topup-v16">
 <meta name="description" content="MYREL STORE — marketplace akun game Free Fire dan Mobile Legends. Jelajahi katalog dan hubungi admin melalui WhatsApp.">
 <link rel="icon" type="image/png" sizes="64x64" href="../myrel-store-favicon.png?v=2">
 <title>MYREL STORE — Top Up Game</title>
@@ -1668,6 +1668,12 @@ function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;"
 async function api(fn,body){const response=await fetch(API+fn,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body||{})});let data={};try{data=await response.json()}catch{}return{ok:response.ok,status:response.status,data}}
 function gameMatches(product,game){const n=String(product.name||"").toLowerCase();const aliases={"Free Fire":["free fire","ff"],"Mobile Legends":["mobile legends","mlbb"],"PUBG Mobile":["pubg mobile","pubgm"],"Genshin Impact":["genshin impact","genshin"],"Honor of Kings":["honor of kings","hok"],"Roblox":["roblox"],"Valorant":["valorant"],"Call of Duty Mobile":["call of duty mobile","cod mobile","codm"]};return (aliases[game]||[game.toLowerCase()]).some(x=>n.includes(x))}
 function setEmpty(message){grid.innerHTML='<div class="empty-state">'+esc(message)+'</div>'}
+let brandCatalogPromise=null;
+async function loadGameBrands(){
+ if(!brandCatalogPromise)brandCatalogPromise=fetch(API+"melo_public_game_brands",{method:"GET",headers:{"Accept":"application/json"}}).then(async response=>{const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||"Daftar game supplier belum tersedia.");return data.brands||[]}).catch(error=>{brandCatalogPromise=null;throw error});
+ return brandCatalogPromise;
+}
+const gameKeys={"Free Fire":"free-fire","Mobile Legends":"mobile-legends","PUBG Mobile":"pubg-mobile","Genshin Impact":"genshin-impact","Honor of Kings":"honor-of-kings","Roblox":"roblox","Valorant":"valorant","Call of Duty Mobile":"call-of-duty-mobile"};
 async function loadGame(game){
  selectedGame=game;search.value="";
  document.querySelectorAll(".game-picker-grid .category").forEach(el=>el.classList.toggle("active",el.dataset.game===game));
@@ -1677,9 +1683,14 @@ async function loadGame(game){
  setEmpty("Memuat nominal "+game+"...");
  document.getElementById("katalog").scrollIntoView({behavior:"smooth"});
  try{
-  const result=await api("melo_catalog",{category:"Game",search:game,limit:100,offset:0});
-  if(!result.ok||!result.data.success)throw new Error(result.data.error||"Katalog supplier belum tersedia.");
-  products=result.data.products||[];
+  const brands=await loadGameBrands();
+  const matches=brands.filter(brand=>brand.game_key===gameKeys[game]);
+  if(!matches.length)throw new Error("Brand "+game+" belum ditemukan pada daftar resmi supplier.");
+  const results=await Promise.all(matches.slice(0,8).map(brand=>api("melo_catalog",{category:"Game",brand_id:brand.brand_id,limit:100,offset:0})));
+  const failed=results.find(result=>!result.ok||!result.data.success);
+  if(failed)throw new Error(failed.data.error||"Katalog supplier belum tersedia.");
+  const seen=new Set();
+  products=results.flatMap(result=>result.data.products||[]).filter(product=>{const key=String(product.sku_code||product.id||product.name);if(seen.has(key))return false;seen.add(key);return true});
   renderProducts();
  }catch(error){products=[];document.getElementById("count").textContent="Katalog belum tersedia";setEmpty(error.message+" Coba lagi beberapa saat.");console.error("MYREL top-up catalog:",error)}
 }
