@@ -622,8 +622,8 @@ $("ordersList").addEventListener("click",async event=>{
   button.disabled=true;const oldLabel=button.textContent;button.textContent="Mengunggah QRIS...";showMessage("orderMessage","Mengunggah QRIS ke penyimpanan MYREL...");
   try{
     const extension=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
-    const objectPath="topup-qris/"+order.order_code+"."+extension;
-    const upload=await fetch(SUPABASE_URL+"/storage/v1/object/myrel-jb-images/"+objectPath,{method:"POST",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+accessToken,"Content-Type":file.type,"x-upsert":"true"},body:file});
+    const objectPath="topup-qris/"+order.order_code+"-"+Date.now()+"."+extension;
+    const upload=await fetch(SUPABASE_URL+"/storage/v1/object/myrel-jb-images/"+objectPath,{method:"POST",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+accessToken,"Content-Type":file.type,"x-upsert":"false"},body:file});
     if(!upload.ok){const detail=await upload.text();throw new Error("Upload storage gagal ("+upload.status+"): "+detail.slice(0,180));}
     const imageUrl=SUPABASE_URL+"/storage/v1/object/public/myrel-jb-images/"+objectPath+"?v="+Date.now();
     const metadata={...(payment.provider_metadata||{}),method:"GoPay Merchant QRIS (konfirmasi manual)",qris_object_path:objectPath,qris_uploaded_at:new Date().toISOString()};
