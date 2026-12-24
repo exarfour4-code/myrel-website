@@ -12,8 +12,10 @@
 const URL="https://rwstrfuugsmsczkpuoey.supabase.co",KEY="sb_publishable_afcByuN5moVm0LarYIYjpA_kShaGVw0";
 const $=id=>document.getElementById(id),code=new URLSearchParams(location.search).get("code")||"";
 $("code").value=code;
+let pollingTimer=null,loading=false;
 function rp(n){return "Rp"+Number(n||0).toLocaleString("id-ID")}
 async function load(){
+ if(loading)return;loading=true;
  $("error").textContent="";const button=$("trackButton");button.disabled=true;
  try{
   const response=await fetch(URL+"/functions/v1/jb-public-checkout",{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"track",order_code:$("code").value.trim(),buyer_contact:$("contact").value.trim()})});
@@ -30,8 +32,13 @@ async function load(){
    $("paid").classList.add("hidden");$("delivery").classList.add("hidden");$("deliveryPending").classList.add("hidden");
    if(o.qris_image_url){$("qris").src=o.qris_image_url;$("qrisWrap").classList.remove("hidden");$("wait").classList.add("hidden")}else{$("qrisWrap").classList.add("hidden");$("wait").classList.remove("hidden")}
   }
+  if(o.payment_status==="paid"||o.payment_status==="expired"){
+   if(pollingTimer){clearInterval(pollingTimer);pollingTimer=null}
+  }else if(!pollingTimer){
+   pollingTimer=setInterval(()=>{if(!document.hidden)load()},12000);
+  }
  }catch(e){$("error").textContent=e.message;$("order").classList.add("hidden")}
- finally{button.disabled=false}
+ finally{button.disabled=false;loading=false}
 }
 $("trackForm").addEventListener("submit",e=>{e.preventDefault();load()});$("refresh").addEventListener("click",load);
 document.addEventListener("click",async e=>{
