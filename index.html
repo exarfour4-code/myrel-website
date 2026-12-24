@@ -1348,6 +1348,71 @@ body{
  .hero-visual-mini span,.hero-visual-extra b{font-size:5px!important;padding:12px 4px 4px!important}
 }
 
+
+/* FINAL FIX: use stable image-search CDN URLs and make all hero artwork visible */
+.hero-art{
+ position:relative!important;display:block!important;isolation:isolate!important;
+ width:100%!important;max-width:620px!important;min-height:390px!important;height:390px!important;
+ margin:18px auto 0!important;overflow:visible!important;
+ background:radial-gradient(ellipse at 55% 50%,#37348e 0%,#101c45 52%,transparent 78%)!important;
+}
+.hero-visual-main{
+ position:absolute!important;display:block!important;visibility:visible!important;opacity:1!important;
+ inset:12px 30% 12px 0!important;overflow:hidden!important;
+ border:1px solid #b8a5ff!important;border-radius:22px!important;background:#14254a!important;
+ transform:none!important;
+}
+.hero-visual-main img,.hero-visual-mini img,.hero-visual-extra img{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;
+ padding:0!important;border:0!important;border-radius:0!important;filter:none!important;
+}
+.hero-visual-main img{object-position:center 40%!important}
+.hero-visual-mini{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ top:14px!important;right:0!important;bottom:auto!important;width:34%!important;height:43%!important;
+ overflow:hidden!important;border:4px solid #fff!important;border-radius:16px!important;
+ background:#152a54!important;transform:rotate(2deg)!important;
+}
+.hero-visual-extra{display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;
+ width:31%!important;height:37%!important;overflow:hidden!important;border:3px solid #fff!important;
+ border-radius:15px!important;background:#152a54!important;z-index:5!important}
+.hero-extra-ff{left:2%!important;bottom:0!important;top:auto!important;transform:rotate(-3deg)!important}
+.hero-extra-ml{right:0!important;top:auto!important;bottom:4px!important;transform:rotate(2deg)!important}
+.hero-visual-main:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(0deg,#06152ff0,transparent)!important}
+.hero-visual-caption{z-index:3!important;left:16px!important;bottom:15px!important}
+.hero-image-source{z-index:8!important;left:10px!important;top:10px!important;bottom:auto!important}
+.assurance-art{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:absolute!important;right:3%!important;top:7%!important;bottom:auto!important;
+ width:48%!important;height:86%!important;max-width:none!important;object-fit:contain!important;
+ mix-blend-mode:normal!important;filter:drop-shadow(0 8px 24px #0008)!important;
+}
+.assurance-poster{overflow:hidden!important;background-color:#091a37!important}
+.assurance-one{background-image:radial-gradient(ellipse at 78% 45%,#263f91 0%,#0a1c3b 65%)!important}
+.assurance-two{background-image:radial-gradient(ellipse at 78% 45%,#075d76 0%,#0a1c3b 68%)!important}
+.assurance-three{background-image:radial-gradient(ellipse at 78% 45%,#52217d 0%,#0a1c3b 68%)!important}
+@media(max-width:850px){
+ .hero-art{width:100%!important;max-width:620px!important;height:360px!important;min-height:360px!important;margin:20px auto 0!important}
+ .hero-visual-main{inset:12px 30% 12px 0!important}
+ .hero-visual-mini{top:12px!important;right:0!important;width:34%!important;height:43%!important}
+ .hero-visual-extra{width:31%!important;height:37%!important}
+ .hero-extra-ff{left:2%!important;bottom:0!important}
+ .hero-extra-ml{right:0!important;bottom:4px!important}
+ .assurance-art{width:44%!important;height:82%!important;right:2%!important;top:9%!important}
+}
+@media(max-width:540px){
+ .hero-art{height:340px!important;min-height:340px!important;margin-top:16px!important}
+ .hero-visual-main{inset:10px 30% 10px 0!important;border-radius:17px!important}
+ .hero-visual-mini{top:10px!important;width:34%!important;height:42%!important;border-width:3px!important;border-radius:12px!important}
+ .hero-visual-extra{width:31%!important;height:35%!important;border-width:3px!important;border-radius:11px!important}
+ .hero-visual-caption{left:11px!important;bottom:11px!important}
+ .hero-visual-caption b{font-size:14px!important}
+ .hero-visual-caption small{font-size:6px!important}
+ .hero-image-source{font-size:6px!important;top:8px!important;left:8px!important}
+ .assurance-art{width:43%!important;height:78%!important;right:2%!important;top:11%!important}
+}
+
 </style>
 </head>
 <body>
@@ -1377,14 +1442,14 @@ body{
     </div>
     <div class="hero-art" aria-label="Galeri artwork event terbaru Free Fire dan Mobile Legends">
      <div class="hero-visual-main">
-      <img src="https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/202612/1ef21b8695c71537739af3a06079bfc5.jpeg" alt="Event Winterlands: Before Dawn Free Fire" fetchpriority="high" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >
+      <img src="https://img2.kuybeli.com/other/2026/04/16/b0ce05f6-115b-4e60-bf9d-6f2a96d60bc7.jpg" alt="Event Winterlands: Before Dawn Free Fire" fetchpriority="high" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >
       <span class="hero-visual-caption"><b>FREE FIRE</b><small>WINTERLANDS · EVENT AKTIF</small></span>
      </div>
      <div class="hero-visual-mini">
-      <img src="https://en.moonton.com/upload/image/20261204/9ad24c386a99d27419377bd90eb6c881.PNG" alt="Event Friend Fest Mobile Legends x Avatar: The Last Airbender" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >
+      <img src="https://pbs.twimg.com/media/G8boRVza0AE-2Kg?format=jpg&name=large" alt="Event Friend Fest Mobile Legends x Avatar: The Last Airbender" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')" >
       <span>MLBB · FRIEND FEST × AVATAR</span>
      </div>
-     <div class="hero-visual-extra hero-extra-ff"><img src="https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/202612/c195d1fb251be34fd7929fe716cd57a1.jpeg" alt="Karakter Frey di event Winterlands Free Fire" loading="lazy"><b>FREE FIRE / NEW CHARACTER FREY</b></div><div class="hero-visual-extra hero-extra-ml"><img src="https://en.moonton.com/upload/image/20261204/cca1dde7f4e1174573d45be9fbc85b8d.PNG" alt="Mobile Legends x Avatar: The Last Airbender event artwork" loading="lazy"><b>MLBB × AVATAR: THE LAST AIRBENDER</b></div><span class="hero-image-source">ACTIVE EVENT ARTWORK · DECEMBER 2026</span>
+     <div class="hero-visual-extra hero-extra-ff"><img src="https://img2.kuybeli.com/other/2026/04/16/b0ce05f6-115b-4e60-bf9d-6f2a96d60bc7.jpg" alt="Karakter Frey di event Winterlands Free Fire" loading="lazy"><b>FREE FIRE / NEW CHARACTER FREY</b></div><div class="hero-visual-extra hero-extra-ml"><img src="https://pbs.twimg.com/media/G8boRVza0AE-2Kg?format=jpg&name=large" alt="Mobile Legends x Avatar: The Last Airbender event artwork" loading="lazy"><b>MLBB × AVATAR: THE LAST AIRBENDER</b></div><span class="hero-image-source">ACTIVE EVENT ARTWORK · DECEMBER 2026</span>
     </div>
    </div>
   </div>
@@ -1400,17 +1465,17 @@ body{
   <div class="assurance-heading"><span>MYREL BUYER CONFIDENCE</span><h2>Belanja akun dengan lebih yakin.</h2><p>Kenali detailnya, tanyakan yang belum jelas, dan konfirmasi dengan admin sebelum deal.</p></div>
   <div class="assurance-grid">
    <article class="assurance-poster assurance-one">
-    <img class="assurance-art" src="https://app15.kashx.company/static/img/login_hero_new.png?v=1777718332" alt="Ilustrasi perisai keamanan digital" loading="lazy" onerror="this.remove()">
+    <img class="assurance-art" src="https://res.cloudinary.com/armis/images/f_auto%2Cq_auto/v1737666026/shield-with-lock-sign-and-flowing-binary-code-94701-sq1200/shield-with-lock-sign-and-flowing-binary-code-94701-sq1200.?_i=AA" alt="Ilustrasi perisai keamanan digital" loading="lazy" onerror="this.remove()">
     <div class="assurance-copy"><small>MYREL TRUST GUIDE / 01</small><b>UTAMAKAN<br>KEJELASAN.</b><span>Baca informasi listing dan tanyakan hal yang belum jelas sebelum transaksi.</span></div>
 <i>01 / CLARITY</i>
    </article>
    <article class="assurance-poster assurance-two">
-    <img class="assurance-art" src="https://www.battlepay.com/_next/image?q=75&url=%2F_next%2Fstatic%2Fmedia%2Fcommitment-shield.b98a9022.png&w=1080" alt="Ilustrasi perisai dan proteksi digital" loading="lazy" onerror="this.remove()">
+    <img class="assurance-art" src="https://media2.dev.to/dynamic/image/width%3D1280%2Cheight%3D720%2Cfit%3Dcover%2Cgravity%3Dauto%2Cformat%3Dauto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fed4w8e1kzbr6ompnv7u1.png" alt="Ilustrasi perisai dan proteksi digital" loading="lazy" onerror="this.remove()">
     <div class="assurance-copy"><small>MYREL BUYER GUIDE / 02</small><b>CEK DETAIL<br>SEBELUM DEAL.</b><span>Periksa foto, spesifikasi, dan bukti kepemilikan akun bersama admin.</span></div>
 <i>02 / CHECK</i>
    </article>
    <article class="assurance-poster assurance-three">
-    <img class="assurance-art" src="https://invokegamingstudio.com/images/sliderImg_1.png" alt="Ilustrasi layanan bantuan gaming" loading="lazy" onerror="this.remove()">
+    <img class="assurance-art" src="https://www.paid2play.de/assets/images/cs-image.png" alt="Ilustrasi layanan bantuan gaming" loading="lazy" onerror="this.remove()">
     <div class="assurance-copy"><small>MYREL SUPPORT / 03</small><b>ADMIN SIAP<br>DIHUBUNGI.</b><span>Hubungi admin MYREL STORE untuk bertanya dan mengonfirmasi informasi akun.</span><a href="https://wa.me/6285196851431" target="_blank" rel="noopener noreferrer">CHAT ADMIN ↗</a></div>
 <i>03 / SUPPORT</i>
    </article>
