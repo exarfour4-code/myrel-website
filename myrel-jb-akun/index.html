@@ -118,6 +118,88 @@ body{font-family:"Plus Jakarta Sans",Arial,sans-serif;font-weight:500;letter-spa
  .game-event-banner img{width:62%}
 }
 
+
+/* MYREL Game Top-Up Marketplace UI refresh */
+:root{--ink:#202b38;--muted:#718096;--line:#e7eaf0;--paper:#f5f6f8;--blue:#f0522b;--blue2:#d94322;--white:#fff;--shadow:0 3px 14px rgba(25,39,55,.06)}
+html{background:#f5f6f8}
+body{background:#f5f6f8;color:#202b38;font-family:"Plus Jakarta Sans",Arial,sans-serif}
+.container{width:min(1180px,calc(100% - 40px))}
+.site-header{height:66px;background:#fff;border-bottom:1px solid #eceff3;box-shadow:0 2px 10px #14263a0a}
+.brand{color:#182536;text-shadow:none;font-size:20px}
+.brand small{color:#f0522b}
+.nav-links a{color:#435164;font-weight:700}
+.nav-links a:hover{color:#f0522b}
+.country{color:#596779}
+.login,.menu-toggle{background:#f0522b;border:0;border-radius:6px;color:#fff}
+main.container{padding-bottom:46px}
+.hero.promo-hero{margin-top:22px;min-height:280px;border:0;border-radius:12px;background:#15253a;box-shadow:0 8px 25px #1a2b4018}
+.promo-hero:before{background:linear-gradient(90deg,rgba(8,20,35,.96),rgba(8,20,35,.78) 48%,rgba(8,20,35,.14) 100%)}
+.promo-hero:after{border-color:#ffffff20;box-shadow:0 0 0 48px #ffffff08,0 0 0 96px #ffffff05}
+.promo-hero .hero-copy{max-width:540px}
+.hero-kicker{color:#ffb49d}
+.hero-kicker:before{background:#ff7950;box-shadow:0 0 12px #ff7950}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.08;letter-spacing:-.055em}
+.hero p{font-size:13px;line-height:1.7;letter-spacing:0;color:#f0f2f5;max-width:460px}
+.promo-cta{background:#f0522b;border-radius:6px;padding:12px 18px;box-shadow:none}
+.promo-bottom{bottom:17px}
+.promo-dots button.active{background:#f0522b}
+.section{margin-top:30px}
+.section-head{margin-bottom:14px}
+.section-head h2{font-size:20px;color:#202b38;font-weight:800;letter-spacing:-.04em}
+.section-head a{color:#e84c29}
+.game-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.game-card{min-height:100px;padding:12px;background:#fff;border:1px solid #e7eaf0;border-radius:9px;box-shadow:0 2px 9px #18283a08;color:#202b38}
+.game-card:hover{border-color:#f0522b;transform:translateY(-2px);box-shadow:0 7px 18px #18283a12}
+.game-art{width:72px;height:72px;flex-basis:72px;border-radius:8px;background:#edf0f4}
+.game-copy strong{font-size:13px;color:#202b38}
+.game-copy small{font-size:10px;color:#8993a0}
+.game-arrow{color:#9aa4af}
+.catalog-note{background:#fff;border:1px solid #e7eaf0;border-left:3px solid #f0522b;color:#687586;border-radius:7px}
+#gameDetail{margin-top:20px}
+.detail-breadcrumb{color:#7b8794}
+.detail-breadcrumb button{color:#e94e2b}
+.detail-heading{background:#fff;border:1px solid #e7eaf0;border-radius:9px;color:#202b38}
+.detail-heading h1{color:#202b38}
+.detail-heading p{color:#778391}
+.game-event-banner{border:0;border-radius:9px;background:#18283c}
+.game-event-banner:after{background:linear-gradient(90deg,#0c1d32f2 0%,#12253bd9 45%,#12253b30 100%)}
+.event-label{color:#ff9b7b}
+.panel{background:#fff;border:1px solid #e7eaf0;border-radius:9px;box-shadow:0 3px 14px #18283a08;color:#202b38}
+.panel-title{color:#263648}
+.step-no{background:#fff0ea;color:#e14b29}
+.field,.topup-fields input,.topup-fields select{border-color:#dfe4ea;border-radius:6px}
+.field:focus,.topup-fields input:focus,.topup-fields select:focus{border-color:#f0522b;box-shadow:0 0 0 3px #f0522b16}
+.package{border-color:#e5e9ee;border-radius:7px}
+.package:hover{border-color:#f0522b}
+.package.selected{border:2px solid #f0522b;background:#fff6f2}
+.package b,.selected-summary b{color:#e34a28}
+.selected-summary{background:#f8f9fb;border-color:#e9edf1}
+.notice{background:#fff8ec;border-color:#f0dfbd;color:#795f30}
+.footer{background:#fff;border-top:1px solid #e7eaf0;color:#748092}
+.footer strong{color:#263648}
+@media(max-width:850px){.game-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+ .container{width:calc(100% - 24px)}
+ .site-header{height:60px}
+ .nav-links{background:#fff;border-bottom:1px solid #eceff3;box-shadow:0 8px 16px #14263a12}
+ .nav-links a{color:#344256}
+ .hero.promo-hero{margin-top:13px;min-height:220px;padding:22px 20px 58px}
+ .promo-hero:before{background:linear-gradient(90deg,rgba(8,20,35,.96),rgba(8,20,35,.78) 60%,rgba(8,20,35,.3))}
+ .hero h1{font-size:clamp(27px,8vw,39px)}
+ .hero p{font-size:10px}
+ .section{margin-top:24px}
+ .section-head h2{font-size:17px}
+ .game-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .game-card{min-height:82px;padding:8px;gap:8px}
+ .game-art{width:54px;height:54px;flex-basis:54px}
+ .game-copy strong{font-size:11px}
+ .game-copy small{font-size:9px}
+ .game-arrow{font-size:16px}
+ .panel{padding:13px}
+ .package-grid{grid-template-columns:1fr}
+ .footer-inner{flex-direction:column}
+}
+
 </style>
 </head>
 <body>
