@@ -81,7 +81,12 @@ body{font-family:"Plus Jakarta Sans",Arial,sans-serif;font-weight:500;letter-spa
 
 
 /* Event banners: rotating homepage campaign + game-specific detail campaign */
-.promo-hero{min-height:300px;padding:36px 42px 62px}
+.promo-hero{min-height:300px;padding:36px 42px 62px;isolation:isolate}
+.promo-hero:before{z-index:1}
+.promo-hero .hero-art{z-index:0}
+.promo-hero:after{z-index:1}
+.promo-hero .hero-copy{z-index:2}
+.promo-hero .promo-bottom{z-index:3}
 .promo-hero .hero-copy{max-width:510px}
 .promo-hero .hero-art img{object-position:center;opacity:.9}
 .promo-cta{margin-top:19px;border:0;border-radius:5px;padding:12px 17px;background:#f0522b;color:#fff;font:800 11px "Plus Jakarta Sans",sans-serif;letter-spacing:.045em;cursor:pointer;box-shadow:0 8px 22px #f0522b55}
