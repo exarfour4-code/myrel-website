@@ -1679,7 +1679,7 @@ async function loadGame(game){
  try{
   const result=await api("melo_catalog",{category:"Game",search:game,limit:100,offset:0});
   if(!result.ok||!result.data.success)throw new Error(result.data.error||"Katalog supplier belum tersedia.");
-  products=(result.data.products||[]).filter(p=>gameMatches(p,game));
+  products=result.data.products||[];
   renderProducts();
  }catch(error){products=[];document.getElementById("count").textContent="Katalog belum tersedia";setEmpty(error.message+" Coba lagi beberapa saat.");console.error("MYREL top-up catalog:",error)}
 }
