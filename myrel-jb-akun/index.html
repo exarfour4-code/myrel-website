@@ -1683,7 +1683,7 @@ function render(){
   return;
  }
  grid.innerHTML=items.map(function(a){
-  return '<article class="product-card">'+gameBrandMarkup(a.game)+imageMarkup(a)+'<div class="product-info"><span class="product-tag">'+esc(a.game)+'</span><h3>'+esc(a.title)+'</h3><div class="product-summary">'+esc(a.summary||"Tanyakan detail akun kepada admin MYREL.")+'</div><div class="product-price">'+rupiah(a.price)+'</div><div class="product-actions"><a class="btn" href="'+waUrl(a)+'" target="_blank" rel="noopener noreferrer">Tanya via WhatsApp ↗</a><button class="btn-soft" type="button" data-open="'+esc(a.id)+'">Detail</button></div></div></article>';
+  return '<article class="product-card">'+gameBrandMarkup(a.game)+imageMarkup(a)+'<div class="product-info"><span class="product-tag">'+esc(a.game)+'</span><h3>'+esc(a.title)+'</h3><div class="product-summary">'+esc(a.summary||"Tanyakan detail akun kepada admin MYREL.")+'</div><div class="product-price">'+rupiah(a.price)+'</div><div class="product-actions"><button class="btn" type="button" data-open="'+esc(a.id)+'">Beli Sekarang • '+rupiah(a.price)+'</button></div></div></article>';
  }).join("");
 }
 function openDetail(id){
