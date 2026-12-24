@@ -1286,16 +1286,39 @@ body{
 /* MYREL STORE — white assurance heading */
 .assurance-heading h2{color:#fff!important}
 
-/* MYREL STORE — dedicated cinematic collaboration poster */
-.myrel-poster-wrap{padding-top:24px!important}
-.myrel-poster{position:relative;display:block;overflow:hidden;width:100%;border:1px solid #55baff88;border-radius:22px;background:#06142e;box-shadow:0 24px 65px #0008,0 0 0 5px #3d8dff16;isolation:isolate}
-.myrel-poster:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#06142e16,transparent 60%),linear-gradient(0deg,#020a1e20,transparent 28%);box-shadow:inset 0 0 60px #030b23aa}
-.myrel-poster img{display:block;width:100%;height:auto;aspect-ratio:1600/720;object-fit:cover;transition:transform .6s ease}
-.myrel-poster:hover img{transform:scale(1.015)}
-.poster-caption{display:flex;align-items:center;gap:13px;padding:13px 5px 0;color:#d9eaff;font-size:10px;font-weight:900;letter-spacing:.18em}
-.poster-caption i{width:5px;height:5px;border-radius:50%;background:#ff9c42;box-shadow:0 0 12px #ff9c42}
-.poster-caption a{margin-left:auto;color:#8ccaff;text-decoration:none}
-@media(max-width:760px){.myrel-poster-wrap{padding-top:14px!important}.myrel-poster{border-radius:13px}.poster-caption{font-size:7px;letter-spacing:.1em;padding-top:9px;gap:7px}.poster-caption a{font-size:7px}}
+/* MYREL STORE — carousel memakai artwork game asli dari web */
+.myrel-promo-wrap{padding-top:24px!important}
+.myrel-promo-slider{position:relative;isolation:isolate;overflow:hidden;width:100%;height:clamp(270px,39vw,500px);min-height:270px;border:1px solid #5aaeff66;border-radius:22px;background:#050a15;box-shadow:0 24px 65px #0008,0 0 0 5px #3d8dff16}
+.promo-slide{position:absolute;inset:0;display:block;overflow:hidden;opacity:0;pointer-events:none;transform:scale(1.015);transition:opacity .9s ease,transform 5.5s ease}
+.promo-slide.is-active{opacity:1;pointer-events:auto;transform:scale(1)}
+.promo-slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.promo-slide:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#030812ed 0%,#030812b8 32%,#03081218 75%),linear-gradient(0deg,#0206119c,transparent 60%);pointer-events:none}
+.promo-copy{position:absolute;z-index:2;left:clamp(22px,5vw,70px);top:50%;width:min(54%,620px);transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;color:white;text-shadow:0 3px 18px #000b}
+.promo-eyebrow{display:inline-flex;gap:9px;align-items:center;color:#ffbd70;font-size:10px;font-weight:950;letter-spacing:.22em;text-transform:uppercase}
+.promo-eyebrow:before{content:"";width:25px;height:2px;background:currentColor}
+.promo-copy strong{display:block;margin:15px 0 10px;font-size:clamp(29px,5vw,63px);line-height:.98;letter-spacing:-.055em;text-transform:uppercase}
+.promo-copy em{font-style:normal;color:#ffd28f}
+.promo-copy small{max-width:430px;color:#e2eaf5;font-size:clamp(10px,1.15vw,13px);font-weight:650;line-height:1.7}
+.promo-cta{display:inline-flex;margin-top:19px;padding:12px 17px;border:1px solid #ffffff80;border-radius:9px;background:#ffffff16;color:#fff;font-size:10px;font-weight:950;letter-spacing:.1em;backdrop-filter:blur(8px)}
+.promo-source{position:absolute;z-index:2;right:18px;top:17px;padding:8px 11px;border:1px solid #ffffff55;border-radius:999px;background:#050a1590;color:#f4f7fc;font-size:8px;font-weight:900;letter-spacing:.14em}
+.promo-controls{position:absolute;z-index:5;right:20px;bottom:18px;display:flex;align-items:center;gap:8px}
+.promo-arrow{width:34px;height:34px;border:1px solid #ffffff70;border-radius:50%;background:#071326aa;color:white;font-size:18px;cursor:pointer;backdrop-filter:blur(8px)}
+.promo-dots{display:flex;gap:6px;margin:0 3px}
+.promo-dot{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:#ffffff70;cursor:pointer;transition:width .2s,background .2s}
+.promo-dot[aria-current="true"]{width:22px;background:#ffc17d}
+@media(max-width:760px){
+ .myrel-promo-wrap{padding-top:14px!important}
+ .myrel-promo-slider{height:clamp(245px,72vw,370px);min-height:245px;border-radius:14px}
+ .promo-slide:after{background:linear-gradient(90deg,#030812e8 0%,#0308129c 45%,#03081220 100%),linear-gradient(0deg,#02061175,transparent 60%)}
+ .promo-copy{left:18px;width:73%}
+ .promo-eyebrow{font-size:8px;letter-spacing:.15em}
+ .promo-copy strong{font-size:clamp(28px,8vw,43px);margin:12px 0 8px}
+ .promo-copy small{font-size:10px}
+ .promo-cta{margin-top:13px;padding:10px 12px;font-size:9px}
+ .promo-source{top:10px;right:10px;padding:6px 8px;font-size:7px}
+ .promo-controls{right:10px;bottom:10px;gap:5px}
+ .promo-arrow{width:29px;height:29px;font-size:15px}
+}
 
 </style>
 </head>
@@ -1314,11 +1337,33 @@ body{
 </header>
 
 <main id="home">
- <section class="container hero-wrap myrel-poster-wrap" aria-label="MYREL STORE gaming poster">
-  <a class="myrel-poster" href="#kategori" aria-label="Jelajahi katalog game MYREL STORE">
-   <img src="myrel-collab-poster.svg" alt="MYREL STORE — One Place Every Game. Game top up dan jual beli akun dengan visual karakter orisinal dari berbagai genre game." fetchpriority="high">
-  </a>
-  <div class="poster-caption"><span>MYREL STORE</span><i></i><span>ONE PLACE. EVERY GAME.</span><a href="#kategori">JELAJAHI GAME ↗</a></div>
+ <section class="container hero-wrap myrel-promo-wrap" aria-label="Banner promosi MYREL STORE">
+  <div class="myrel-promo-slider" data-promo-slider aria-roledescription="carousel">
+   <a class="promo-slide is-active" href="#kategori" aria-label="Lihat akun Free Fire di MYREL STORE">
+    <img src="https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/img/20228/09d54b4426b623dde923aa83beeccbe5.jpg" alt="Artwork Free Fire dari halaman wallpaper resmi Garena" fetchpriority="high">
+    <span class="promo-copy"><span class="promo-eyebrow">MYREL STORE / GAME ACCOUNT</span><strong>FREE FIRE<br><em>ACCOUNT MARKET</em></strong><small>Temukan listing akun Free Fire dan cek detailnya sebelum deal.</small><span class="promo-cta">JELAJAHI AKUN FREE FIRE ↗</span></span>
+    <span class="promo-source">ARTWORK: GARENA FREE FIRE</span>
+   </a>
+   <a class="promo-slide" href="#kategori" aria-label="Lihat akun Mobile Legends di MYREL STORE">
+    <img src="https://en.moonton.com/upload/image/20260904/37ce82b6e6bcf523b232de69de356286.JPEG" alt="Artwork kampanye ALL IN MLBB dari situs resmi MOONTON Games" loading="lazy">
+    <span class="promo-copy"><span class="promo-eyebrow">MYREL STORE / GAME ACCOUNT</span><strong>MOBILE<br><em>LEGENDS</em></strong><small>Jelajahi pilihan akun Mobile Legends dan tanyakan detailnya kepada admin.</small><span class="promo-cta">JELAJAHI AKUN MLBB ↗</span></span>
+    <span class="promo-source">ARTWORK: MOONTON GAMES</span>
+   </a>
+   <a class="promo-slide" href="#kategori" aria-label="Lihat katalog akun Mobile Legends di MYREL STORE">
+    <img src="https://en.moonton.com/upload/image/20260904/012859e6070b8dc58e5cfbc00a61485b.JPEG" alt="Artwork jajaran hero Mobile Legends dari kampanye ulang tahun resmi MOONTON Games" loading="lazy">
+    <span class="promo-copy"><span class="promo-eyebrow">MYREL STORE / ACCOUNT COLLECTION</span><strong>CHOOSE<br><em>YOUR HERO</em></strong><small>Lihat koleksi akun game yang tersedia di MYREL STORE.</small><span class="promo-cta">LIHAT KATALOG ↗</span></span>
+    <span class="promo-source">ARTWORK: MOONTON GAMES</span>
+   </a>
+   <div class="promo-controls" aria-label="Kontrol banner">
+    <button class="promo-arrow" type="button" data-promo-prev aria-label="Banner sebelumnya">‹</button>
+    <div class="promo-dots">
+     <button class="promo-dot" type="button" data-promo-dot="0" aria-label="Tampilkan banner 1" aria-current="true"></button>
+     <button class="promo-dot" type="button" data-promo-dot="1" aria-label="Tampilkan banner 2" aria-current="false"></button>
+     <button class="promo-dot" type="button" data-promo-dot="2" aria-label="Tampilkan banner 3" aria-current="false"></button>
+    </div>
+    <button class="promo-arrow" type="button" data-promo-next aria-label="Banner berikutnya">›</button>
+   </div>
+  </div>
  </section>
 
  <section class="container assurance-section" aria-label="Informasi kepercayaan MYREL STORE">
@@ -1602,6 +1647,30 @@ document.getElementById("categoryGrid").addEventListener("click",function(e){
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("detailModal").classList.remove("open")});
 document.getElementById("year").textContent=new Date().getFullYear();
+(function(){
+ const slider=document.querySelector("[data-promo-slider]");
+ if(!slider)return;
+ const slides=Array.from(slider.querySelectorAll(".promo-slide"));
+ const dots=Array.from(slider.querySelectorAll("[data-promo-dot]"));
+ let index=0,timer=null;
+ function show(next){
+  index=(next+slides.length)%slides.length;
+  slides.forEach((slide,i)=>slide.classList.toggle("is-active",i===index));
+  dots.forEach((dot,i)=>dot.setAttribute("aria-current",String(i===index)));
+ }
+ function stop(){if(timer){clearInterval(timer);timer=null}}
+ function start(){stop();timer=setInterval(()=>show(index+1),5200)}
+ slider.querySelector("[data-promo-prev]").addEventListener("click",()=>{show(index-1);start()});
+ slider.querySelector("[data-promo-next]").addEventListener("click",()=>{show(index+1);start()});
+ dots.forEach((dot,i)=>dot.addEventListener("click",()=>{show(i);start()}));
+ slider.addEventListener("mouseenter",stop);
+ slider.addEventListener("mouseleave",start);
+ slider.addEventListener("focusin",stop);
+ slider.addEventListener("focusout",start);
+ document.addEventListener("visibilitychange",()=>document.hidden?stop():start());
+ start();
+})(); 
+
 loadAccounts();
 </script>
 </body>
