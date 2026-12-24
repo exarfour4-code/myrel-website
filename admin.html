@@ -293,7 +293,7 @@ td{border-color:#39264d!important}
 .message,.empty{border-radius:12px}
 @media(max-width:650px){main{padding:16px 12px 34px}.panel{padding:16px!important}header{padding:14px!important}}
 
-.qris-manual{margin:14px 0;padding:15px;border:1px solid #6c4b2c;border-radius:12px;background:#2b1c12}.qris-manual strong{color:#ffd99a;font-size:13px}.qris-manual p{margin:7px 0 10px}.qris-manual input{margin-bottom:9px}.qris-manual button{width:100%}
+.qris-manual{margin:14px 0;padding:15px;border:1px solid #6c4b2c;border-radius:12px;background:#2b1c12}.qris-manual strong{color:#ffd99a;font-size:13px}.qris-manual p{margin:7px 0 10px}.qris-manual input{margin-bottom:9px}.qris-manual button{width:100%}.qris-upload{display:grid;gap:8px;margin:12px 0;padding:12px;border:1px dashed #8b6746;border-radius:10px;background:#1c140f}.qris-upload input[type=file]{width:100%;font-size:12px}.qris-preview{display:block;width:min(100%,260px);max-height:280px;object-fit:contain;background:#fff;border:1px solid #ffffff25;border-radius:10px;padding:7px;margin:10px 0}.qris-hint{font-size:11px;color:#d9c4ad;line-height:1.6}
 </style>
 </head>
 <body>
@@ -377,6 +377,7 @@ const $ = id => document.getElementById(id);
 let accessToken = sessionStorage.getItem("myrel_admin_token");
 let currentEmail = "";
 let allOrders = [];
+let allPayments = [];
 
 function headers(){
   return {"apikey":SUPABASE_KEY,"Authorization":"Bearer "+accessToken,"Content-Type":"application/json"};
@@ -445,7 +446,7 @@ function supplierDetails(order){
       '<div><small>Harga jual MYREL</small>'+rupiah(salePrice)+'</div>'+
       '<div><small>Laba kotor</small><span style="color:var(--green);font-weight:800">'+rupiah(grossProfit)+'</span></div>'+
       '<div><small>Markup aktual</small>'+markupPercent.toFixed(2)+'%</div>'+
-      '</div><div class="muted" style="margin-top:7px">Laba kotor sebelum biaya pembayaran Emy Cash dan biaya operasional.</div>'
+      '</div><div class="muted" style="margin-top:7px">Laba kotor sebelum biaya operasional.</div>'
     : '';
   const supplierFailed=(responseData.dispatch_result&&responseData.dispatch_result.status==='failed')||(responseData.final_webhook&&responseData.final_webhook.status==='failed')||order.supplier_status==='failed';
   const issue=responseData.dispatch_issue||(supplierFailed?{reason:'Supplier menyatakan transaksi gagal. Pembayaran pelanggan sudah tercatat; periksa dan proses refund melalui provider pembayaran.'}:null);
@@ -477,6 +478,7 @@ function renderOrders(){
   $("ordersList").innerHTML=orders.map(order=>{
     const server=order.server_id?escapeHTML(order.server_id):"-";
     const safeId=Number(order.id);
+    const payment=allPayments.find(tx=>Number(tx.order_id)===safeId&&tx.provider==='gopay_manual_qris');
     const liveManaged=order.supplier_name==="MeloStore"&&order.supplier_is_sandbox===false;
     return `
       <article class="order">
@@ -495,7 +497,7 @@ function renderOrders(){
         </div>
         ${supplierDetails(order)}
         ${order.payment_status==="paid" && ["awaiting_payment","dispatch_blocked","submission_unknown","dispatching"].includes(order.supplier_status) ? '<div style="margin:12px 0"><button type="button" class="secondary" data-reconcile-order="'+escapeHTML(order.order_code)+'">Kirim / sinkronkan ke supplier</button></div>' : ''}
-        ${order.payment_status==="pending" && order.supplier_status==="awaiting_payment" ? '<div class="qris-manual"><strong>Konfirmasi QRIS GoPay Merchant</strong><p class="muted">Periksa transaksi di aplikasi GoPay Merchant dan cocokkan nominalnya sebelum menandai lunas.</p><input id="qris-ref-'+safeId+'" placeholder="Nomor / referensi transaksi GoPay" maxlength="100" autocomplete="off"><button type="button" class="secondary" data-confirm-qris="'+escapeHTML(order.order_code)+'">Konfirmasi pembayaran lunas</button></div>' : ''}
+        ${order.payment_status==='pending' && order.supplier_status==='awaiting_payment' ? '<div class="qris-manual"><strong>GoPay Merchant · QRIS manual</strong><p class="qris-hint">Buat QRIS dinamis sebesar <b>'+rupiah(order.price)+'</b> di aplikasi GoPay Merchant. Unggah gambar QRIS di sini agar pembeli dapat membayar di halaman MYREL. Pastikan nominal QR sama persis.</p><div class="qris-upload"><label for="qris-file-'+safeId+'">Gambar QRIS GoPay (PNG/JPG/WebP, maks. 5 MB)</label><input id="qris-file-'+safeId+'" type="file" accept="image/png,image/jpeg,image/webp"><button type="button" class="secondary" data-upload-qris="'+safeId+'" data-order-code="'+escapeHTML(order.order_code)+'">'+(payment?.checkout_url?'Ganti QRIS':'Unggah & tampilkan QRIS ke pembeli')+'</button>'+(payment?.checkout_url?'<img class="qris-preview" src="'+escapeHTML(payment.checkout_url)+'" alt="QRIS pembayaran MYREL">':'<span class="qris-hint">QRIS belum dipasang. Pembeli belum dapat melakukan pembayaran.</span>')+'</div><label for="qris-ref-'+safeId+'">Referensi transaksi GoPay Merchant (diisi setelah pembayaran terverifikasi)</label><input id="qris-ref-'+safeId+'" placeholder="Nomor / referensi transaksi GoPay" maxlength="100" autocomplete="off"><button type="button" class="secondary" data-confirm-qris="'+escapeHTML(order.order_code)+'">Verifikasi & tandai LUNAS</button></div>' : ''}
         ${liveManaged
           ? '<div class="muted" style="margin-top:12px">Pesanan supplier LIVE: status pengiriman hanya berubah setelah callback resmi supplier terverifikasi.</div>'
           : '<div class="status-row" aria-label="Kelola status pesanan"><select id="order-status-'+safeId+'" aria-label="Status pesanan '+escapeHTML(order.order_code)+'"><option value="pending" '+(order.status==="pending"?"selected":"")+' >Menunggu</option><option value="processing" '+(order.status==="processing"?"selected":"")+' >Diproses</option><option value="completed" '+(order.status==="completed"?"selected":"")+' >Selesai</option><option value="cancelled" '+(order.status==="cancelled"?"selected":"")+' >Dibatalkan</option></select><button type="button" class="secondary" data-update-status="'+safeId+'">Simpan status</button></div><div class="muted" style="margin-top:9px">Hanya status pesanan yang diubah. Status pembayaran tidak dapat diubah dari dashboard ini.</div>'}
@@ -503,6 +505,7 @@ function renderOrders(){
   }).join("");
 }
 const ORDERS_QUERY="/rest/v1/orders?select=id,order_code,game,package_name,player_id,server_id,price,status,payment_status,created_at,supplier_name,supplier_transaction_id,supplier_buyer_trx_id,supplier_sku_code,supplier_status,supplier_serial_number,supplier_is_sandbox,supplier_updated_at,supplier_response&order=created_at.desc";
+const PAYMENTS_QUERY="/rest/v1/payment_transactions?select=id,order_id,provider,merchant_reference,amount,status,checkout_url,provider_metadata&provider=eq.gopay_manual_qris&order=created_at.desc";
 function updateMeloBalanceAlert(balance){
   const alert=$("meloBalanceAlert");
   if(!alert)return;
@@ -572,7 +575,8 @@ async function runMeloPreflight(){
 async function loadOrders(){
   $("ordersList").innerHTML='<div class="empty">Memuat pesanan...</div>';showMessage("orderMessage","");
   try{
-    allOrders=await api(ORDERS_QUERY);
+    const [orders,payments]=await Promise.all([api(ORDERS_QUERY),api(PAYMENTS_QUERY)]);
+    allOrders=orders;allPayments=payments;
     $("totalOrders").textContent=allOrders.length;
     $("pendingOrders").textContent=allOrders.filter(o=>o.status==="pending").length;
     $("completedOrders").textContent=allOrders.filter(o=>o.status==="completed").length;
@@ -603,6 +607,30 @@ $("ordersList").addEventListener("click",async event=>{
   }finally{
     button.disabled=false;button.textContent=previous;
   }
+});
+$("ordersList").addEventListener("click",async event=>{
+  const button=event.target.closest("[data-upload-qris]");
+  if(!button)return;
+  const orderId=Number(button.dataset.uploadQris);
+  const order=allOrders.find(item=>Number(item.id)===orderId);
+  const payment=allPayments.find(item=>Number(item.order_id)===orderId&&item.provider==="gopay_manual_qris");
+  const file=$("qris-file-"+orderId)?.files?.[0];
+  if(!order||!payment||payment.status!=="pending"||Number(payment.amount)!==Number(order.price)){showMessage("orderMessage","Catatan pembayaran tidak cocok dengan pesanan. Muat ulang dashboard dan periksa kembali.","error");return;}
+  if(!file){showMessage("orderMessage","Pilih gambar QRIS GoPay Merchant terlebih dahulu.","error");return;}
+  if(!["image/png","image/jpeg","image/webp"].includes(file.type)||file.size>5*1024*1024){showMessage("orderMessage","File harus PNG/JPG/WebP dengan ukuran maksimal 5 MB.","error");return;}
+  if(!window.confirm("Pastikan gambar ini adalah QRIS dinamis GoPay Merchant untuk nominal "+rupiah(order.price)+" dan pesanan "+order.order_code+". Tampilkan kepada pembeli?"))return;
+  button.disabled=true;const oldLabel=button.textContent;button.textContent="Mengunggah QRIS...";showMessage("orderMessage","Mengunggah QRIS ke penyimpanan MYREL...");
+  try{
+    const extension=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+    const objectPath="topup-qris/"+order.order_code+"."+extension;
+    const upload=await fetch(SUPABASE_URL+"/storage/v1/object/myrel-jb-images/"+objectPath,{method:"POST",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+accessToken,"Content-Type":file.type,"x-upsert":"true"},body:file});
+    if(!upload.ok){const detail=await upload.text();throw new Error("Upload storage gagal ("+upload.status+"): "+detail.slice(0,180));}
+    const imageUrl=SUPABASE_URL+"/storage/v1/object/public/myrel-jb-images/"+objectPath+"?v="+Date.now();
+    const metadata={...(payment.provider_metadata||{}),method:"GoPay Merchant QRIS (konfirmasi manual)",qris_object_path:objectPath,qris_uploaded_at:new Date().toISOString()};
+    await api("/rest/v1/payment_transactions?id=eq."+payment.id+"&provider=eq.gopay_manual_qris",{method:"PATCH",headers:{"Prefer":"return=minimal"},body:JSON.stringify({checkout_url:imageUrl,provider_metadata:metadata,updated_at:new Date().toISOString()})});
+    showMessage("orderMessage","QRIS GoPay untuk "+order.order_code+" sudah dipasang. Halaman pembayaran pembeli sekarang dapat menampilkannya.","success");await loadOrders();
+  }catch(error){showMessage("orderMessage","QRIS gagal dipasang: "+error.message,"error");}
+  finally{button.disabled=false;button.textContent=oldLabel;}
 });
 $("ordersList").addEventListener("click",async event=>{
   const confirmButton=event.target.closest("[data-confirm-qris]");
