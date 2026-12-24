@@ -293,6 +293,19 @@ td{border-color:#39264d!important}
 .message,.empty{border-radius:12px}
 @media(max-width:650px){main{padding:16px 12px 34px}.panel{padding:16px!important}header{padding:14px!important}}
 
+.payment-tools{margin:14px 0;padding:15px;border:1px solid #3d3159;border-radius:13px;background:linear-gradient(145deg,#18122b,#100b1c)}
+.payment-tools h3{margin:0 0 6px;color:#e8d7ff;font-size:13px;letter-spacing:.04em}
+.payment-tools p{margin:5px 0 10px;color:#b6a9c9;font-size:11px;line-height:1.65}
+.payment-tools .qris-preview{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin:11px 0;padding:10px;border:1px solid #3c3152;border-radius:10px;background:#0c0915}
+.payment-tools .qris-preview img{width:112px;height:112px;object-fit:contain;border-radius:8px;background:#fff}
+.payment-tools a{color:#cda8ff;font-size:11px;font-weight:800;text-decoration:underline}
+.payment-tools input[type=file]{display:block;width:100%;margin:8px 0;color:#d8cde8;font-size:11px}
+.payment-tools input[type=text]{width:100%;min-height:42px;margin:8px 0;padding:10px 12px;border:1px solid #513b6c;border-radius:9px;background:#0b0812;color:#fff}
+.payment-tools .tool-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}
+.payment-tools .tool-row button{width:auto;min-width:145px;margin:0}
+.payment-tools .payment-ok{color:#91e5c3;font-size:11px;font-weight:800}
+.payment-tools .payment-wait{color:#f5d58a;font-size:11px;font-weight:800}
+.payment-tools button:disabled{opacity:.55;cursor:wait}
 </style>
 </head>
 <body>
@@ -476,7 +489,25 @@ function renderOrders(){
   $("ordersList").innerHTML=orders.map(order=>{
     const server=order.server_id?escapeHTML(order.server_id):"-";
     const safeId=Number(order.id);
-    const liveManaged=order.supplier_name==="MeloStore"&&order.supplier_is_sandbox===false;
+    const payment=Array.isArray(order.payment_transactions)
+      ? order.payment_transactions.find(tx=>tx.provider==="gopay_manual_qris")
+      : null;
+    const paymentLabel=({not_configured:"Belum dikonfigurasi",pending:"Menunggu pembayaran",paid:"Sudah dibayar",failed:"Gagal",expired:"Kedaluwarsa",refunded:"Dikembalikan"})[order.payment_status]||"Tidak diketahui";
+    let paymentPanel='';
+    if(order.payment_status==="paid"){
+      paymentPanel='<div class="payment-tools"><h3>PEMBAYARAN GOPAY MERCHANT</h3><div class="payment-ok">✓ Pembayaran sudah dikonfirmasi manual.</div><p>Referensi transaksi: '+escapeHTML(payment?.provider_transaction_id||payment?.merchant_reference||"-")+'</p><p>Selanjutnya proses top-up secara manual melalui MeloCash, lalu ubah status pesanan menjadi Diproses atau Selesai.</p></div>';
+    }else if(order.payment_status==="pending"){
+      const qrPreview=payment?.checkout_url
+        ? '<div class="qris-preview"><img src="'+escapeHTML(payment.checkout_url)+'" alt="QRIS GoPay untuk '+escapeHTML(order.order_code)+'"><div><div class="payment-ok">QRIS sudah terpasang</div><a href="'+escapeHTML(payment.checkout_url)+'" target="_blank" rel="noopener noreferrer">Buka gambar QRIS</a><p>Nominal: '+rupiah(payment.amount)+'</p></div></div>'
+        : '<p class="payment-wait">QRIS belum diunggah. Buat tagihan dinamis di aplikasi GoPay Merchant sesuai nominal pesanan: '+rupiah(order.price)+'.</p>';
+      const uploadControl=payment&&payment.status==="pending"
+        ? '<label style="display:block;color:#d9c8f2;font-size:10px;font-weight:800;margin-top:12px">UNGGAH GAMBAR QRIS DINAMIS (PNG/JPG/WEBP)</label><input type="file" accept="image/png,image/jpeg,image/webp" data-qris-file="'+safeId+'"><div class="tool-row"><button type="button" class="secondary" data-upload-qris="'+safeId+'">Unggah / Ganti QRIS</button></div>'
+        : '<p class="payment-wait">Catatan transaksi GoPay tidak ditemukan atau sudah tidak dapat diubah.</p>';
+      const confirmControl='<label style="display:block;color:#d9c8f2;font-size:10px;font-weight:800;margin-top:14px">REFERENSI TRANSAKSI GOPAY MERCHANT</label><input type="text" data-merchant-reference="'+safeId+'" maxlength="100" placeholder="Masukkan ID / referensi transaksi yang berhasil"><div class="tool-row"><button type="button" class="primary" data-confirm-payment="'+safeId+'">Konfirmasi Pembayaran</button></div>';
+      paymentPanel='<div class="payment-tools"><h3>PEMBAYARAN GOPAY MERCHANT</h3><p>Nominal wajib sama persis dengan transaksi. QRIS dibuat manual oleh admin di aplikasi GoPay Merchant, lalu diunggah ke pesanan ini.</p>'+qrPreview+uploadControl+confirmControl+'<p>Konfirmasi hanya dilakukan setelah lu melihat transaksi berhasil di aplikasi GoPay Merchant. Jangan mengandalkan screenshot dari pembeli.</p></div>';
+    }else{
+      paymentPanel='<div class="payment-tools"><h3>PEMBAYARAN GOPAY MERCHANT</h3><p>Status: '+escapeHTML(paymentLabel)+'. Periksa detail pembayaran sebelum mengambil tindakan lanjutan.</p></div>';
+    }
     return `
       <article class="order">
         <div class="order-head">
@@ -489,18 +520,26 @@ function renderOrders(){
           <div><small>Player ID</small>${escapeHTML(order.player_id)}</div>
           <div><small>Server ID</small>${server}</div>
           <div><small>Harga</small>${rupiah(order.price)}</div>
-          <div><small>Status Pembayaran</small>${escapeHTML(({not_configured:"Belum dikonfigurasi",pending:"Menunggu pembayaran",paid:"Sudah dibayar",failed:"Gagal",expired:"Kedaluwarsa",refunded:"Dikembalikan"})[order.payment_status]||"Tidak diketahui")}</div>
+          <div><small>Status Pembayaran</small>${escapeHTML(paymentLabel)}</div>
           <div><small>Tanggal</small>${escapeHTML(new Date(order.created_at).toLocaleString("id-ID"))}</div>
         </div>
+        ${paymentPanel}
         ${supplierDetails(order)}
         ${order.payment_status==="paid" && ["dispatch_blocked","submission_unknown","dispatching"].includes(order.supplier_status) ? '<div style="margin:12px 0"><button type="button" class="secondary" data-reconcile-order="'+escapeHTML(order.order_code)+'">Sinkronkan status supplier</button></div>' : ''}
-        ${liveManaged
-          ? '<div class="muted" style="margin-top:12px">Pesanan supplier LIVE: status pengiriman hanya berubah setelah callback resmi supplier terverifikasi.</div>'
-          : '<div class="status-row" aria-label="Kelola status pesanan"><select id="order-status-'+safeId+'" aria-label="Status pesanan '+escapeHTML(order.order_code)+'"><option value="pending" '+(order.status==="pending"?"selected":"")+' >Menunggu</option><option value="processing" '+(order.status==="processing"?"selected":"")+' >Diproses</option><option value="completed" '+(order.status==="completed"?"selected":"")+' >Selesai</option><option value="cancelled" '+(order.status==="cancelled"?"selected":"")+' >Dibatalkan</option></select><button type="button" class="secondary" data-update-status="'+safeId+'">Simpan status</button></div><div class="muted" style="margin-top:9px">Hanya status pesanan yang diubah. Status pembayaran tidak dapat diubah dari dashboard ini.</div>'}
+        <div class="status-row" aria-label="Kelola status pesanan">
+          <select id="order-status-${safeId}" aria-label="Status pesanan ${escapeHTML(order.order_code)}">
+            <option value="pending" ${order.status==="pending"?"selected":""}>Menunggu</option>
+            <option value="processing" ${order.status==="processing"?"selected":""}>Diproses</option>
+            <option value="completed" ${order.status==="completed"?"selected":""}>Selesai</option>
+            <option value="cancelled" ${order.status==="cancelled"?"selected":""}>Dibatalkan</option>
+          </select>
+          <button type="button" class="secondary" data-update-status="${safeId}">Simpan status</button>
+        </div>
+        <div class="muted" style="margin-top:9px">Status top-up dikelola manual. Setelah pembayaran dikonfirmasi, proses top-up melalui MeloCash dan ubah status pesanan di sini.</div>
       </article>`;
   }).join("");
 }
-const ORDERS_QUERY="/rest/v1/orders?select=id,order_code,game,package_name,player_id,server_id,price,status,payment_status,created_at,supplier_name,supplier_transaction_id,supplier_buyer_trx_id,supplier_sku_code,supplier_status,supplier_serial_number,supplier_is_sandbox,supplier_updated_at,supplier_response&order=created_at.desc";
+const ORDERS_QUERY="/rest/v1/orders?select=id,order_code,game,package_name,player_id,server_id,price,status,payment_status,created_at,supplier_name,supplier_transaction_id,supplier_buyer_trx_id,supplier_sku_code,supplier_status,supplier_serial_number,supplier_is_sandbox,supplier_updated_at,supplier_response,payment_transactions(provider,amount,status,checkout_url,merchant_reference,provider_transaction_id)&order=created_at.desc";
 function updateMeloBalanceAlert(balance){
   const alert=$("meloBalanceAlert");
   if(!alert)return;
@@ -620,6 +659,76 @@ $("ordersList").addEventListener("click",async event=>{
     showMessage("orderMessage","Sinkronisasi gagal: "+error.message,"error");
   }finally{
     button.disabled=false;button.textContent="Sinkronkan status supplier";
+  }
+});
+$("ordersList").addEventListener("click",async event=>{
+  const uploadButton=event.target.closest("[data-upload-qris]");
+  if(uploadButton){
+    const id=Number(uploadButton.dataset.uploadQris);
+    const order=allOrders.find(item=>Number(item.id)===id);
+    const fileInput=document.querySelector('[data-qris-file="'+id+'"]');
+    const file=fileInput?.files?.[0];
+    if(!order||!file){showMessage("orderMessage","Pilih gambar QRIS untuk pesanan ini terlebih dahulu.","error");return;}
+    const allowedTypes=["image/png","image/jpeg","image/webp"];
+    if(!allowedTypes.includes(file.type)||file.size>5*1024*1024){showMessage("orderMessage","File harus PNG/JPG/WEBP dan maksimal 5 MB.","error");return;}
+    if(!globalThis.crypto?.randomUUID){showMessage("orderMessage","Browser belum mendukung unggahan aman. Perbarui Chrome.","error");return;}
+    const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+    const objectPath="topup-qris/"+order.order_code+"/"+crypto.randomUUID()+"."+ext;
+    const encodedPath=objectPath.split("/").map(encodeURIComponent).join("/");
+    uploadButton.disabled=true;uploadButton.textContent="Mengunggah...";
+    showMessage("orderMessage","Mengunggah QRIS untuk "+order.order_code+"...");
+    try{
+      const uploadResponse=await fetch(SUPABASE_URL+"/storage/v1/object/myrel-jb-images/"+encodedPath,{
+        method:"POST",
+        headers:{
+          "apikey":SUPABASE_KEY,
+          "Authorization":"Bearer "+accessToken,
+          "Content-Type":file.type,
+          "x-upsert":"false",
+          "cache-control":"3600"
+        },
+        body:file
+      });
+      const uploadText=await uploadResponse.text();
+      let uploadData={};try{uploadData=uploadText?JSON.parse(uploadText):{}}catch{}
+      if(!uploadResponse.ok)throw new Error(uploadData.message||uploadData.error||"Upload QRIS ditolak oleh Storage.");
+      const publicUrl=SUPABASE_URL+"/storage/v1/object/public/myrel-jb-images/"+objectPath;
+      const result=await api("/functions/v1/myrel_admin_set_manual_qris",{
+        method:"POST",
+        body:JSON.stringify({order_code:order.order_code,qris_image_url:publicUrl})
+      });
+      if(!result?.success)throw new Error(result?.error||"QRIS berhasil diunggah tetapi belum terpasang pada pesanan.");
+      showMessage("orderMessage","QRIS "+order.order_code+" berhasil dipasang. Pembeli dapat memuat ulang halaman pembayaran.","success");
+      await loadOrders();
+    }catch(error){
+      showMessage("orderMessage","Gagal memasang QRIS: "+error.message,"error");
+      uploadButton.disabled=false;uploadButton.textContent="Unggah / Ganti QRIS";
+    }
+    return;
+  }
+
+  const confirmButton=event.target.closest("[data-confirm-payment]");
+  if(confirmButton){
+    const id=Number(confirmButton.dataset.confirmPayment);
+    const order=allOrders.find(item=>Number(item.id)===id);
+    const input=document.querySelector('[data-merchant-reference="'+id+'"]');
+    const reference=input?.value.trim()||"";
+    if(!order||reference.length<4){showMessage("orderMessage","Masukkan referensi transaksi GoPay Merchant yang valid.","error");return;}
+    if(!window.confirm("Pastikan lu sudah melihat transaksi berhasil di aplikasi GoPay Merchant dan nominalnya cocok dengan "+rupiah(order.price)+". Konfirmasi pembayaran sekarang?"))return;
+    confirmButton.disabled=true;confirmButton.textContent="Memverifikasi...";
+    showMessage("orderMessage","Menyimpan konfirmasi pembayaran "+order.order_code+"...");
+    try{
+      const result=await api("/functions/v1/myrel_admin_confirm_manual_qris",{
+        method:"POST",
+        body:JSON.stringify({order_code:order.order_code,merchant_transaction_reference:reference})
+      });
+      if(!result?.success)throw new Error(result?.error||"Pembayaran belum dapat dikonfirmasi.");
+      showMessage("orderMessage","Pembayaran "+order.order_code+" tercatat LUNAS. Top-up supplier belum dijalankan; silakan proses manual melalui MeloCash.","success");
+      await loadOrders();
+    }catch(error){
+      showMessage("orderMessage","Konfirmasi gagal: "+error.message,"error");
+      confirmButton.disabled=false;confirmButton.textContent="Konfirmasi Pembayaran";
+    }
   }
 });
 $("meloPreflightButton").addEventListener("click",runMeloPreflight);
