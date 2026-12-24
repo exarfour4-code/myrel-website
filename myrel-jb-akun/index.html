@@ -5,6 +5,7 @@
 <meta name="theme-color" content="#ffffff"><meta name="description" content="MYREL STORE — top up game. Pilih game dan nominal dari katalog supplier MYREL.">
 <link rel="icon" type="image/png" href="../myrel-store-favicon.png?v=2">
 <title>MYREL STORE — Top Up Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#eaf3ff;--muted:#b5c9df;--line:#294d78;--paper:#071b35;--blue:#77c4ff;--blue2:#145c9e;--green:#35d3c5;--white:#fff;--shadow:0 8px 24px #020d1d55}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background-color:#071b35;background-image:radial-gradient(ellipse at 12% 12%,#174b7c66 0,transparent 36%),radial-gradient(ellipse at 88% 38%,#123f7060 0,transparent 34%),repeating-linear-gradient(135deg,#ffffff06 0 1px,transparent 1px 34px),repeating-linear-gradient(45deg,#ffffff04 0 1px,transparent 1px 52px),linear-gradient(145deg,#06162d,#0b2b50 54%,#06172e);background-attachment:fixed;color:var(--ink);font-family:Inter,Arial,system-ui,sans-serif}button,input,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}.container{width:min(1160px,calc(100% - 36px));margin:auto}
@@ -13,6 +14,46 @@ main{padding-bottom:48px}.hero{margin-top:22px;position:relative;overflow:hidden
 #gameDetail{display:none;margin-top:22px}.detail-breadcrumb{font-size:12px;color:#7b8998;margin-bottom:16px}.detail-breadcrumb button{border:0;background:none;color:var(--blue);padding:0;cursor:pointer;font-weight:700}.detail-heading{display:flex;align-items:center;gap:15px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:9px}.detail-heading .game-art{width:76px;height:76px;flex-basis:76px}.detail-heading h1{font-size:22px;margin:0 0 5px}.detail-heading p{font-size:12px;color:var(--muted);margin:0}.detail-columns{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(270px,.8fr);gap:17px;margin-top:17px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:9px;padding:18px;box-shadow:var(--shadow)}.panel-title{display:flex;align-items:center;gap:10px;margin:0 0 15px;font-size:16px}.step-no{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#e9f3fb;color:#1769aa;font-size:12px}.field-label{display:block;font-size:12px;font-weight:700;margin:12px 0 7px}.field,.topup-fields input,.topup-fields select{width:100%;height:43px;border:1px solid #d8e0e8;border-radius:6px;padding:0 12px;background:#fff;color:#24364a;font-size:13px;outline:none}.field:focus,.topup-fields input:focus,.topup-fields select:focus{border-color:#65a0ce;box-shadow:0 0 0 3px #1769aa16}.helper{font-size:11px;color:#8290a0;line-height:1.55;margin:7px 0 0}.package-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.package{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:62px;padding:11px;border:1px solid #dce4ec;border-radius:7px;background:#fff;text-align:left;cursor:pointer}.package:hover{border-color:#8db6d7}.package.selected{border:2px solid #159b93;background:#f2fbfa;padding:10px}.package strong{font-size:12px;line-height:1.35}.package small{display:block;font-size:10px;color:#8491a0;margin-top:4px}.package b{font-size:12px;white-space:nowrap;color:#1d4569}.package-area{margin-top:16px}.package-area .helper{margin-bottom:11px}.topup-fields{display:grid;gap:11px;margin-top:13px}.topup-fields label{display:block;font-size:11px;font-weight:700;margin-bottom:6px}.topup-fields input,.topup-fields select{height:40px}.selected-summary{padding:13px;border-radius:7px;background:#f4f7fa;border:1px solid #e4eaf0;margin-top:15px}.selected-summary small{display:block;color:#7c8b9a;font-size:10px}.selected-summary strong{display:block;margin-top:5px;font-size:14px}.selected-summary b{display:block;color:#1769aa;font-size:15px;margin-top:6px}.checkout-btn{width:100%;margin-top:14px;padding:13px;border:0;border-radius:7px;background:#b9c5d0;color:#fff;font-size:12px;font-weight:800;cursor:not-allowed}.notice{margin-top:13px;padding:11px;border-radius:6px;background:#fff8e9;border:1px solid #f0dfbd;color:#795f30;font-size:10px;line-height:1.6}.empty-state{grid-column:1/-1;padding:25px;text-align:center;border:1px dashed #d3dce5;border-radius:7px;color:#788798;font-size:12px;line-height:1.7}.results-meta{display:flex;justify-content:space-between;gap:10px;color:#7a8897;font-size:11px;margin:13px 0}.footer{background:linear-gradient(110deg,#06152b,#0b2b50);border-top:1px solid #294f78;padding:28px 0;color:#a9c3dc}.footer-inner{display:flex;justify-content:space-between;gap:20px;font-size:11px}.footer strong{color:#f3f8ff}
 @media(max-width:850px){.nav-links{gap:14px;margin-left:5px}.game-row{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-columns{grid-template-columns:1fr}.hero-art{right:0;width:43%}}
 @media(max-width:620px){.container{width:calc(100% - 24px)}.site-header{height:60px}.brand{font-size:18px}.brand img{width:33px;height:33px}.menu-toggle{display:block;background:#123e69;color:#fff;border-color:#477eae}.nav-links{display:none;position:absolute;top:59px;left:0;right:0;padding:15px 18px;background:#092746;border-bottom:1px solid #315b83;margin:0;z-index:3}.nav-links.open{display:grid;gap:15px}.nav-right{display:none}.hero{margin-top:13px;min-height:185px;padding:23px}.hero-art{width:50%;opacity:.65}.hero h1{font-size:clamp(34px,9vw,48px)}.hero h1{font-size:27px}.hero p{font-size:11px;max-width:300px}.section{margin-top:25px}.section-head h2{font-size:17px}.game-row{gap:8px}.game-card{gap:8px;padding:8px}.game-art{width:53px;height:53px;flex-basis:53px}.game-copy strong{font-size:11px}.game-copy small{font-size:9px}.game-arrow{font-size:16px}.detail-heading{padding:12px}.detail-heading h1{font-size:18px}.detail-heading .game-art{width:60px;height:60px;flex-basis:60px}.panel{padding:13px}.package-grid{grid-template-columns:1fr}.footer-inner{flex-direction:column}.detail-columns{gap:11px}}
+
+/* Typography and banner refinement */
+body{font-family:"Plus Jakarta Sans",Arial,sans-serif;font-weight:500;letter-spacing:-.012em}
+.brand,.section-head h2,.panel-title,.detail-heading h1{font-family:"Sora","Plus Jakarta Sans",sans-serif}
+.brand{font-weight:800;letter-spacing:.035em}
+.brand small{font-family:"Barlow Condensed",sans-serif;font-size:11px;font-weight:700;letter-spacing:.25em}
+.nav-links a,.country,.login{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;letter-spacing:.005em}
+.hero{min-height:270px;padding:38px 44px;border-radius:13px;background:#071b35;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(3,17,37,.98) 0%,rgba(4,25,51,.91) 34%,rgba(5,28,56,.48) 66%,rgba(5,23,46,.12) 100%),linear-gradient(0deg,rgba(3,16,34,.38),transparent 60%)}
+.hero:after{z-index:1;right:2%;top:-170px;width:520px;height:520px;border-color:#b9dcff26;box-shadow:0 0 0 50px #ffffff08,0 0 0 100px #ffffff06}
+.hero-art{inset:0;width:100%;height:100%;z-index:-1;overflow:hidden}
+.hero-art img{width:100%;height:100%;object-fit:cover;object-position:center 38%;opacity:.92;mask-image:none;filter:saturate(1.08) contrast(1.04)}
+.hero-copy{z-index:2;max-width:560px}
+.hero-kicker{display:inline-flex;align-items:center;gap:9px;font-family:"Barlow Condensed",sans-serif;font-size:15px;letter-spacing:.19em;font-weight:700;color:#b9dcff}
+.hero-kicker:before{content:"";width:24px;height:2px;background:#62baff;box-shadow:0 0 12px #62baff}
+.hero h1{font-family:"Sora","Plus Jakarta Sans",sans-serif;font-size:clamp(40px,6vw,68px);font-weight:800;letter-spacing:-.055em;line-height:.98;margin:13px 0 12px;text-shadow:0 5px 26px #00152d}
+.hero p{font-family:"Plus Jakarta Sans",sans-serif;font-size:12px;font-weight:700;letter-spacing:.055em;line-height:1.8;color:#e2efff;max-width:440px}
+.section-head h2{font-size:19px;font-weight:700;letter-spacing:-.035em}
+.game-card{color:#18314c;background:#fff;border-color:#d7e4f0}
+.game-copy strong{color:#152e49;font-family:"Plus Jakarta Sans",sans-serif;font-size:13px;font-weight:800;letter-spacing:-.02em}
+.game-copy small{color:#6f8296;font-weight:600}
+.game-arrow{color:#47749b}
+.detail-heading{color:#18314c}
+.detail-heading h1{color:#152e49;font-weight:700;letter-spacing:-.04em}
+.detail-heading p{color:#6d8298}
+.panel{color:#18314c}
+.panel-title{font-family:"Sora",sans-serif;font-size:15px;font-weight:700;color:#173653;letter-spacing:-.025em}
+.field-label,.topup-fields label{color:#26445f;font-weight:800}
+.package strong{color:#18314c;font-weight:800}
+.package b{color:#145c9e;font-weight:800}
+@media(max-width:620px){
+ .hero{min-height:205px;padding:23px 20px}
+ .hero:before{background:linear-gradient(90deg,rgba(3,17,37,.97),rgba(4,25,51,.78) 58%,rgba(5,23,46,.3)),linear-gradient(0deg,rgba(3,16,34,.35),transparent)}
+ .hero-art img{object-position:57% center}
+ .hero h1{font-size:clamp(32px,9vw,44px);letter-spacing:-.06em}
+ .hero-kicker{font-size:12px}
+ .hero p{font-size:10px;max-width:270px}
+ .section-head h2{font-size:17px}
+}
+
 </style>
 </head>
 <body>
@@ -23,7 +64,7 @@ main{padding-bottom:48px}.hero{margin-top:22px;position:relative;overflow:hidden
 <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
 </div></header>
 <main class="container" id="homePage">
-<section class="hero"><div class="hero-copy"><span class="hero-kicker">SELAMAT DATANG DI MYREL STORE</span><h1>MYREL STORE</h1><p>TOP UP GAME FAVORITMU · PILIH GAME, TENTUKAN NOMINAL, DAN LANJUTKAN DENGAN MUDAH.</p></div><div class="hero-art"><img src="https://images.hdqwalls.com/download/mobile-legends-bangbang-x-transformers-hw-3840x2160.jpg?dl=1" alt="" fetchpriority="high"></div></section>
+<section class="hero"><div class="hero-copy"><span class="hero-kicker">SELAMAT DATANG DI MYREL STORE</span><h1>MYREL STORE</h1><p>TOP UP GAME FAVORITMU · PILIH GAME, TENTUKAN NOMINAL, DAN LANJUTKAN DENGAN MUDAH.</p></div><div class="hero-art"><img src="https://www.diez.hn/binrepository/1200x675/0c0/0d0/none/3014757/MQKP/diseno-sin-titulo-28_6555619_20240123175753.png" alt="" fetchpriority="high"></div></section>
 <section class="section" id="featured"><div class="section-head"><h2>Unggulan</h2><a href="#allGames">Lihat semua game ›</a></div><div class="game-row" id="featuredGrid"></div></section>
 <section class="section" id="allGames"><div class="section-head"><h2>Top Up Langsung</h2><a href="#allGames">Pilih game ›</a></div><div class="game-row" id="allGameGrid"></div></section>
 <div class="catalog-note" id="help">Harga dan pilihan nominal mengikuti katalog supplier yang tersedia. Pembayaran otomatis MYREL belum aktif. Jangan melakukan transfer sebelum instruksi pembayaran resmi tersedia.</div>
