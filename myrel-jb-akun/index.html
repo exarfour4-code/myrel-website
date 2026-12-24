@@ -1802,10 +1802,10 @@ async function loadGameBrands(){
  return brandCatalogPromise;
 }
 const gameKeys={"Free Fire":"free-fire","Mobile Legends":"mobile-legends","PUBG Mobile":"pubg-mobile","Genshin Impact":"genshin-impact","Honor of Kings":"honor-of-kings","Roblox":"roblox","Valorant":"valorant","Call of Duty Mobile":"call-of-duty-mobile"};
-async function loadGame(game){
+async function loadGame(game,updateHistory=true){
  selectedGame=game;search.value="";
  document.body.classList.add("catalog-page");
- const nextUrl=new URL(window.location.href);nextUrl.searchParams.set("game",game);history.pushState({myrelGame:game},"",nextUrl);
+ if(updateHistory){const nextUrl=new URL(window.location.href);nextUrl.searchParams.set("game",game);history.pushState({myrelGame:game},"",nextUrl);}
  document.querySelectorAll(".game-picker-grid .category").forEach(el=>el.classList.toggle("active",el.dataset.game===game));
  document.getElementById("catalogTitle").textContent="Pilih nominal "+game;
  document.getElementById("catalogDescription").textContent="Pilih nominal dan harga untuk "+game+". Ketuk produk untuk melihat form data tujuan.";
@@ -1845,9 +1845,9 @@ async function openProduct(index){
 }
 grid.addEventListener("click",e=>{const b=e.target.closest("[data-product]");if(b)openProduct(Number(b.dataset.product))});
 document.getElementById("categoryGrid").addEventListener("click",e=>{const b=e.target.closest("[data-game]");if(b)loadGame(b.dataset.game)});
-function showGameHome(){
+function showGameHome(updateHistory=true){
  selectedGame="";products=[];search.value="";document.body.classList.remove("catalog-page");
- const nextUrl=new URL(window.location.href);nextUrl.searchParams.delete("game");history.pushState({myrelHome:true},"",nextUrl);
+ if(updateHistory){const nextUrl=new URL(window.location.href);nextUrl.searchParams.delete("game");history.pushState({myrelHome:true},"",nextUrl);}
  document.getElementById("catalogTitle").textContent="Pilih game untuk top up";
  document.getElementById("catalogDescription").textContent="Pilih game, lalu tentukan nominal top up yang tersedia dari katalog supplier MYREL.";
  document.getElementById("count").textContent="Pilih game terlebih dahulu";
@@ -1855,7 +1855,7 @@ function showGameHome(){
  window.scrollTo({top:0,behavior:"smooth"});
 }
 document.getElementById("backGames").addEventListener("click",showGameHome);
-window.addEventListener("popstate",()=>{const game=new URLSearchParams(location.search).get("game");if(game&&games.includes(game)){if(game!==selectedGame)loadGame(game);else document.body.classList.add("catalog-page")}else showGameHome()});
+window.addEventListener("popstate",()=>{const game=new URLSearchParams(location.search).get("game");if(game&&games.includes(game)){if(game!==selectedGame)loadGame(game,false);else document.body.classList.add("catalog-page")}else showGameHome(false)});
 search.addEventListener("input",()=>{clearTimeout(searchTimer);searchTimer=setTimeout(renderProducts,180)});
 document.getElementById("menuToggle").addEventListener("click",function(){const nav=document.getElementById("navLinks");const open=nav.classList.toggle("open");this.setAttribute("aria-expanded",String(open))});
 document.getElementById("navLinks").addEventListener("click",function(e){if(e.target.closest("a")){this.classList.remove("open");document.getElementById("menuToggle").setAttribute("aria-expanded","false")}});
