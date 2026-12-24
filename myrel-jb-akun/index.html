@@ -1558,6 +1558,61 @@ body.catalog-page .site-header .nav-cta{display:none!important}
 body.catalog-page #katalog .section-head{margin-bottom:16px}
 body.catalog-page #katalog .catalog-panel{max-width:100%;margin:0 auto}
 body.catalog-page #katalog .notice{margin-top:14px}
+
+/* MYREL GAME CARDS — full artwork treatment inspired by top-up storefronts */
+.game-picker-grid{
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:16px!important;
+ max-width:1120px!important;
+}
+.game-picker-grid .category{
+ position:relative!important;isolation:isolate!important;
+ display:block!important;min-height:210px!important;height:210px!important;
+ overflow:hidden!important;padding:0!important;
+ border:1px solid #ffffff55!important;border-radius:17px!important;
+ background:#10182a!important;box-shadow:0 10px 24px #06152c25!important;
+}
+.game-picker-grid .category:before{
+ content:""!important;position:absolute!important;z-index:0!important;inset:0!important;
+ background:linear-gradient(180deg,#06152c05 20%,#06152cbb 100%)!important;
+}
+.game-picker-grid .category:after{display:none!important}
+.game-picker-grid .category-art{
+ position:absolute!important;inset:0!important;z-index:-1!important;
+ display:block!important;width:100%!important;height:100%!important;
+ right:auto!important;top:0!important;left:0!important;transform:none!important;
+ border:0!important;border-radius:0!important;padding:0!important;
+ background:#10182a!important;box-shadow:none!important;backdrop-filter:none!important;
+}
+.game-picker-grid .category-art img{
+ display:block!important;width:100%!important;height:100%!important;
+ object-fit:cover!important;object-position:center 35%!important;padding:0!important;
+ filter:saturate(1.08) contrast(1.03)!important;transition:transform .45s ease,filter .3s ease!important;
+}
+.game-picker-grid .category:hover .category-art img{transform:scale(1.07)!important;filter:saturate(1.18) contrast(1.06)!important}
+.game-picker-grid .category-name{
+ position:absolute!important;z-index:2!important;left:15px!important;right:12px!important;
+ top:auto!important;bottom:35px!important;transform:none!important;
+ max-width:none!important;width:auto!important;font-size:15px!important;
+ font-weight:1000!important;line-height:1.15!important;letter-spacing:.02em!important;
+ color:#fff!important;text-shadow:0 2px 9px #000!important;
+}
+.game-picker-grid .category-sub{
+ position:absolute!important;z-index:2!important;left:15px!important;right:12px!important;
+ bottom:14px!important;font-size:8px!important;line-height:1.2!important;
+ letter-spacing:.13em!important;color:#e3eaf7!important;text-shadow:0 1px 6px #000!important;
+}
+.game-picker-grid .category-arrow{z-index:3!important;right:14px!important;bottom:13px!important}
+.game-picker-grid .category.active{border:2px solid #9a83ff!important;box-shadow:0 0 0 3px #9a83ff35,0 14px 30px #1b145a35!important}
+@media(max-width:900px){.game-picker-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:620px){
+ .game-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
+ .game-picker-grid .category{height:180px!important;min-height:180px!important;border-radius:14px!important}
+ .game-picker-grid .category-name{left:11px!important;bottom:31px!important;font-size:13px!important}
+ .game-picker-grid .category-sub{left:11px!important;bottom:11px!important;font-size:7px!important}
+}
+@media(max-width:360px){.game-picker-grid .category{height:160px!important;min-height:160px!important}}
 </style>
 </head>
 <body>
@@ -1637,14 +1692,14 @@ body.catalog-page #katalog .notice{margin-top:14px}
  <section class="container section" id="kategori">
   <div class="section-head"><div><span class="section-kicker">PILIH GAME FAVORITMU</span><h2>Top up game favorit</h2><p>Semua kategori di bawah khusus game. Pilih salah satu untuk melihat nominal yang tersedia.</p></div></div>
   <div class="category-grid game-picker-grid" id="categoryGrid">
-   <button class="category" type="button" data-game="Free Fire"><span class="category-art"><img src="https://freefiremobile-a.akamaihd.net/common/web_event/official2.ff.garena.all/img/20228/ebcec94a33d37c7b957e8a795240f732.jpg" alt="Free Fire official game artwork" loading="lazy"></span><span class="category-name">FREE FIRE</span><span class="category-sub">GARENA · BATTLE ROYALE</span></button>
-   <button class="category" type="button" data-game="Mobile Legends"><span class="category-art"><img src="https://upload.wikimedia.org/wikipedia/commons/1/12/Mobile_Legends_Logo.webp" alt="Mobile Legends Bang Bang" loading="lazy" onerror="this.style.display='none'"></span><span class="category-name">MOBILE LEGENDS</span><span class="category-sub">MOONTON · 5V5 MOBA</span></button>
-   <button class="category" type="button" data-game="PUBG Mobile"><span class="category-art"><img src="https://upload.wikimedia.org/wikipedia/commons/4/43/PUBG_Mobile_simple_logo_black.png" alt="PUBG Mobile official logo" loading="lazy" onerror="this.style.display='none'"></span><span class="category-name">PUBG MOBILE</span><span class="category-sub">LEVEL INFINITE</span></button>
-   <button class="category" type="button" data-game="Genshin Impact"><span class="category-art"><img src="../GEnshin-logo.png" alt="Genshin Impact game logo" loading="lazy"></span><span class="category-name">GENSHIN IMPACT</span><span class="category-sub">HOYOVERSE · RPG</span></button>
-   <button class="category" type="button" data-game="Honor of Kings"><span class="category-art"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c5/Honor_of_Kings_Wordmark_Logo.png" alt="Honor of Kings official logo" loading="lazy" onerror="this.style.display='none'"></span><span class="category-name">HONOR OF KINGS</span><span class="category-sub">TENCENT · MOBA</span></button>
-   <button class="category" type="button" data-game="Roblox"><span class="category-art"><img src="https://upload.wikimedia.org/wikipedia/commons/3/38/Roblox_2022_Logo.png" alt="Roblox logo" loading="lazy"></span><span class="category-name">ROBLOX</span><span class="category-sub">ROBLOX CREDITS</span></button>
-   <button class="category" type="button" data-game="Valorant"><span class="category-art"><img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Valorant_logo.svg" alt="Valorant logo" loading="lazy" onerror="this.style.display='none'"></span><span class="category-name">VALORANT</span><span class="category-sub">RIOT GAMES</span></button>
-   <button class="category" type="button" data-game="Call of Duty Mobile"><span class="category-art"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Call_of_Duty_Mobile_Logo.png" alt="Call of Duty Mobile official artwork" loading="lazy" onerror="this.style.display='none'"></span><span class="category-name">CALL OF DUTY</span><span class="category-sub">CALL OF DUTY MOBILE</span></button>
+   <button class="category" type="button" data-game="Free Fire"><span class="category-art"><img src="https://pro-wave.net/files/Free%20Fire.webp" alt="Free Fire official game artwork" loading="lazy"></span><span class="category-name">FREE FIRE</span><span class="category-sub">GARENA · BATTLE ROYALE</span></button>
+   <button class="category" type="button" data-game="Mobile Legends"><span class="category-art"><img src="https://www.diez.hn/binrepository/1200x675/0c0/0d0/none/3014757/MQKP/diseno-sin-titulo-28_6555619_20240123175753.png" alt="Mobile Legends Bang Bang" loading="lazy" onerror="this.style.display='none'"></span><span class="category-name">MOBILE LEGENDS</span><span class="category-sub">MOONTON · 5V5 MOBA</span></button>
+   <button class="category" type="button" data-game="PUBG Mobile"><span class="category-art"><img src="https://cdn.neowin.com/news/images/uploaded/2020/08/1598292310_pubgmoile.jpg" alt="PUBG Mobile official logo" loading="lazy" onerror="this.style.display='none'"></span><span class="category-name">PUBG MOBILE</span><span class="category-sub">LEVEL INFINITE</span></button>
+   <button class="category" type="button" data-game="Genshin Impact"><span class="category-art"><img src="https://www.videogameschronicle.com/files/2021/03/Genshin-Impact-PS5-Key-Art-1920x1080.jpg" alt="Genshin Impact game logo" loading="lazy"></span><span class="category-name">GENSHIN IMPACT</span><span class="category-sub">HOYOVERSE · RPG</span></button>
+   <button class="category" type="button" data-game="Honor of Kings"><span class="category-art"><img src="https://pinoygamer.ph/attachments/honor-of-kings-1-jpg.21236/" alt="Honor of Kings official logo" loading="lazy" onerror="this.style.display='none'"></span><span class="category-name">HONOR OF KINGS</span><span class="category-sub">TENCENT · MOBA</span></button>
+   <button class="category" type="button" data-game="Roblox"><span class="category-art"><img src="https://prod.assets.earlygamecdn.com/images/RobloxActiveCodes_2023-04-03-130932_hzxi.jpg?transform=Article+Webp" alt="Roblox logo" loading="lazy"></span><span class="category-name">ROBLOX</span><span class="category-sub">ROBLOX CREDITS</span></button>
+   <button class="category" type="button" data-game="Valorant"><span class="category-art"><img src="https://www.washingtonpost.com/resizer/L-FezVuIJTTa89o_Wqt5HbWWnUs%3D/arc-anglerfish-washpost-prod-washpost/public/5RSLEPTG25GRZKEN6ITNF6R4MM.jpg" alt="Valorant logo" loading="lazy" onerror="this.style.display='none'"></span><span class="category-name">VALORANT</span><span class="category-sub">RIOT GAMES</span></button>
+   <button class="category" type="button" data-game="Call of Duty Mobile"><span class="category-art"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2019/10/Call-of-Duty-Mobile-becomes-1-iOS-app.jpg?quality=82&strip=all&w=1500" alt="Call of Duty Mobile official artwork" loading="lazy" onerror="this.style.display='none'"></span><span class="category-name">CALL OF DUTY</span><span class="category-sub">CALL OF DUTY MOBILE</span></button>
   </div>
  </section>
 
