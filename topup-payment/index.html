@@ -19,7 +19,7 @@
 <body>
 <header><div class="nav"><a class="brand" href="/"><img src="../myrel-topup/assets/myrel-mark.svg" alt=""><div>MYREL <span>STORE</span><small>GAME TOP UP</small></div></a><a href="/myrel-topup/">Kembali ke toko</a></div></header>
 <main class="wrap">
-  <div class="heading"><div class="eyebrow">MYREL CHECKOUT</div><h1>Pembayaran pesanan</h1><p>Pantau tagihan QRIS GoPay Merchant dan status pesanan MYREL di halaman ini.</p></div>
+  <div class="heading"><div class="eyebrow">MYREL CHECKOUT</div><h1>Pembayaran pesanan</h1><p>Pantau status pembayaran dan pesanan MYREL di halaman ini.</p></div>
   <section class="card" id="orderCard">
     <div class="order-top"><span class="order-code" id="orderCode">Memuat kode pesanan...</span><span class="status" id="orderStatus">Memuat</span></div>
     <div class="details">
@@ -30,8 +30,8 @@
     <div class="action"><button class="copy" id="copyCode" type="button">SALIN KODE PESANAN</button></div>
   </section>
   <section class="card" id="paymentCard">
-    <h2 class="pay-title">Bayar melalui GoPay Merchant</h2>
-    <p class="pay-sub">Pembayaran sementara diverifikasi secara manual oleh admin MYREL.</p>
+    <h2 class="pay-title">Pembayaran melalui Emy Cash</h2>
+    <p class="pay-sub">Gunakan invoice resmi Emy Cash. Status pembayaran diperbarui setelah notifikasi terverifikasi.</p>
     <div class="qr-wrap" id="qrWrap"><div class="qr-empty"><b>Memeriksa QRIS...</b>Halaman sedang mengambil instruksi pembayaran pesanan.</div></div>
     <div id="paymentMessage"></div>
     <ol class="steps">
@@ -44,7 +44,7 @@
     <div class="action"><button class="primary" id="refreshButton" type="button">PERBARUI STATUS</button><button class="secondary" id="backButton" type="button">KEMBALI KE TOKO</button></div>
   </section>
   <div id="pageError" class="error hidden"></div>
-  <div class="foot">MYREL STORE · Pembayaran manual GoPay Merchant · Simpan kode pesanan untuk pelacakan.</div>
+  <div class="foot">MYREL STORE · Pembayaran Emy Cash · Simpan kode pesanan untuk pelacakan.</div>
 </main>
 <script>
 "use strict";
@@ -90,7 +90,7 @@ async function refresh(){
       $("qrWrap").innerHTML="<div class='qr-empty'><b>QRIS tidak tersedia</b>Pesanan ini tidak dalam status menunggu pembayaran.</div>";
       $("paymentWarning").classList.add("hidden");
     }else if(paymentStatus==="pending"){
-      const qr=data.payment_qr_url;
+      const payUrl=data.payment_url;\n      if(payUrl&&payUrl.startsWith("https://gateway.emypedia.my.id/")){\n        const link=document.createElement("a");link.href=payUrl;link.target="_blank";link.rel="noopener noreferrer";link.className="primary";link.textContent="LANJUTKAN PEMBAYARAN DI EMY CASH";$("qrWrap").appendChild(link);\n        const note=document.createElement("div");note.className="success";note.textContent="Invoice Emy Cash tersedia. Pastikan kode pesanan dan nominal cocok sebelum membayar.";$("paymentMessage").appendChild(note);\n        $("paymentWarning").textContent="Bayar hanya melalui halaman invoice Emy Cash resmi. Jangan membayar melalui QR atau rekening lain.";\n      }else{\n      const qr=data.payment_qr_url;
       const validAmount=Number(data.payment_amount)===Number(data.price);
       if(qr&&validAmount&&qr.startsWith(SUPABASE_URL+"/storage/v1/object/public/myrel-jb-images/topup-qris/")){
         const image=document.createElement("img");image.src=qr;image.alt="QRIS GoPay Merchant untuk pesanan "+code;
