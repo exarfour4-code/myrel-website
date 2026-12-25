@@ -75,24 +75,88 @@ footer{background:#030a16;border-top:1px solid #1e3a60}.footer-brand{color:#fff}
 .track-result{background:#07152b;border-color:#29466d;color:#c5d9f2}.track-result strong{color:#fff}
 @media(max-width:640px){.brand img{width:205px;height:50px}.hero{background:linear-gradient(140deg,#06152e,#0c2d59 65%,#10518e)}.hero-art{width:100%;opacity:.55;mask-image:linear-gradient(90deg,transparent 0%,#000 12%)}.hero-content{position:relative;z-index:1}.navactions .navbtn{padding:8px 9px}.navactions .navbtn:first-child{display:none}}
 
+
+/* Reference-inspired MYREL top-up shop layout */
+:root{--navy:#061b46;--blue:#0878ed;--cyan:#25baff;--orange:#0878ed}
+body{background:#07152f;color:#eaf3ff}
+.topline{height:3px;background:linear-gradient(90deg,#1647bb,#1b9dff,#45d7ff)}
+header{height:auto;min-height:70px;background:linear-gradient(100deg,#07163a,#0b2b68 60%,#09204d);border-bottom:1px solid #1b4c91}
+.nav{min-height:70px;gap:18px;padding:8px 0}
+.brand img{width:158px;height:48px;object-fit:contain;object-position:left center}
+.header-search{display:flex;align-items:center;gap:8px;flex:1;max-width:340px;height:38px;padding:0 9px 0 12px;border:1px solid #315b9b;border-radius:22px;background:#071b42;color:#7fbaff}
+.header-search span{font-size:20px}.header-search input{width:100%;min-width:0;background:transparent;border:0;outline:0;color:white;font-size:11px}.header-search input::placeholder{color:#8ea9d3}.header-search button{border:0;background:transparent;color:#a9d5ff;font-size:21px}
+.navlinks{gap:20px}.navlinks a{color:#d4e5ff;font-size:11px}
+.navbtn{background:#102d61;border-color:#315a99;color:#dcecff;border-radius:7px;padding:9px 12px}
+.navbtn.hot{background:linear-gradient(110deg,#0879f4,#14b9f2);border-color:#239cff}
+main{padding-top:15px}
+.hero{min-height:185px;border-radius:12px;border:1px solid #2862a8;background:linear-gradient(100deg,#061a45,#064b9e 60%,#087dd0);box-shadow:0 10px 28px #0006}
+.hero:before{background:linear-gradient(90deg,#04163b 0%,#05265bd9 42%,#06275a66 100%),radial-gradient(circle at 85% 40%,#27baff99,transparent 32%)}
+.hero-art{width:72%;opacity:.95;mask-image:linear-gradient(90deg,transparent 0%,#000 22%)}
+.hero-content{padding:22px 30px;max-width:560px}
+.eyebrow{font-size:8px;color:#8dd7ff}.hero h1{font-size:clamp(24px,4vw,39px);margin:8px 0 5px}.hero h1 span{color:#65c8ff}
+.hero p{font-size:10px;line-height:1.55;max-width:350px}.hero-cta{margin-top:12px;gap:8px}.btn-primary,.btn-glass{padding:9px 12px;font-size:9px;border-radius:7px}.hero-dots{margin-top:9px}
+.popular-strip{margin:13px 0 12px;padding:12px 14px;border:1px solid #1c4a8a;border-radius:10px;background:linear-gradient(100deg,#0a2453,#0b2e68);box-shadow:0 8px 22px #0004}
+.popular-title{font-size:10px;font-weight:900;letter-spacing:.12em;color:#fff}.popular-title small{display:block;font-size:8px;font-weight:500;letter-spacing:0;color:#9cbce8;margin-top:3px}
+.popular-chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.popular-chip{display:flex;align-items:center;gap:7px;min-width:0;padding:7px 8px;border:1px solid #2865aa;border-radius:7px;background:linear-gradient(110deg,#0c55a8,#087bcb);color:#fff;font-size:9px;font-weight:800;text-align:left}
+.chip-icon{display:grid;place-items:center;flex:0 0 23px;height:23px;border-radius:5px;background:#d9efff;color:#0750a0;font-size:9px;font-weight:1000}
+.category-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0 18px;padding:4px;background:#0b2048;border:1px solid #1e4a86;border-radius:8px}
+.category-tab{border:0;border-radius:6px;background:transparent;color:#a9c5e9;padding:9px;font-size:10px;font-weight:900}
+.category-tab.active{background:linear-gradient(100deg,#087af2,#159eea);color:white;box-shadow:0 4px 13px #087af255}
+.wide-promo{position:relative;overflow:hidden;min-height:108px;margin:13px 0 16px;padding:15px 20px;border:1px solid #2863a9;border-radius:10px;background:linear-gradient(110deg,#073c83,#0878c8 58%,#0b3e89);isolation:isolate}
+.wide-promo:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 80% 40%,#43c9ff77,transparent 26%),linear-gradient(90deg,#041b48aa,transparent)}
+.wide-promo-copy span{font-size:8px;font-weight:900;letter-spacing:.18em;color:#9bdcff}.wide-promo-copy b{display:block;margin-top:5px;font:900 20px/1.05 Sora,sans-serif;color:white}.wide-promo-copy em{font-style:normal;color:#6fd4ff}.wide-promo-copy small{display:block;margin-top:5px;color:#c2e3ff;font-size:9px}.wide-promo-glow{position:absolute;right:20px;top:12px;font:1000 44px Sora,sans-serif;letter-spacing:-.08em;color:#d7f2ff20;text-shadow:0 0 25px #6bd6ff55}
+.section{margin-top:18px}.section-head{margin-bottom:10px}.section-kicker{color:#69c5ff;font-size:8px}.section h2{color:#f2f7ff;font-size:20px;margin:3px 0}.section-head p{color:#9bb6da;font-size:9px}
+.game-tools{margin:10px 0 11px}.game-tools input,.game-tools select{background:#0a214a;border-color:#244f8e;color:#e5f2ff;padding:9px 11px;border-radius:7px}
+.game-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.game-card{min-height:0;background:#0b2450;border:1px solid #24518f;border-radius:9px;box-shadow:0 5px 16px #0005}
+.game-card:hover{border-color:#38baff;box-shadow:0 10px 22px #008dff35}
+.game-card .cover{height:135px;background:linear-gradient(135deg,#0a3b7c,#0c79c7)}
+.game-card .cover img{object-fit:cover}
+.game-card .game-name{padding:8px 9px;color:#f1f7ff;font-size:10px;background:#0b2450}
+.game-card .badge{background:#071a3bd9;border-color:#4d91d0;color:#bce5ff}
+.catalog-panel{background:#091e43;border-color:#214b85;padding:14px}
+.catalog-toolbar .meta{color:#9db9df}.catalog-toolbar select{background:#0a214a;border-color:#28518a;color:#e8f4ff}
+.products{gap:8px}.product{background:#0c2450;border-color:#234d85;color:#eaf4ff}.product b{color:#f1f7ff}.product small{color:#a7c1e3}.product .price{color:#60caff}.product .tag{background:#0d3c78;color:#a9ddff}.product .choose{border-color:#214b85;color:#9db9df}
+footer{background:#04102a;border-top:1px solid #1b427a}
+.trust{display:none}
+@media(max-width:900px){.game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.navlinks{display:none}}
+@media(max-width:640px){
+.shell{width:calc(100% - 22px)}.nav{min-height:60px;gap:8px}.brand img{width:122px;height:40px}.header-search{height:34px;max-width:none}.header-search span{display:none}.header-search input{font-size:9px}.navactions{display:none}
+.hero{min-height:155px}.hero-content{padding:16px}.hero h1{font-size:25px}.hero p{max-width:240px;font-size:9px}.hero-art{width:100%;opacity:.72;mask-image:linear-gradient(90deg,transparent 0%,#000 12%)}
+.popular-strip{padding:10px}.popular-chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.popular-chip{font-size:8px;padding:6px}
+.wide-promo{min-height:94px;padding:13px 15px}.wide-promo-copy b{font-size:17px}.wide-promo-glow{font-size:34px;right:12px}
+.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.game-card .cover{height:125px}.game-card .game-name{font-size:9px}
+.category-tabs{margin:10px 0 14px}
+}
+
 </style>
 </head>
 <body>
 <div class="topline"></div>
 <header><div class="shell nav">
-<a class="brand" href="#"><img src="/assets/myrel-header-banner-original.webp" alt="MYREL STORE"><span><strong>MYREL STORE</strong><small>TOP UP GAME & DIGITAL GOODS</small></span></a>
-<nav class="navlinks"><a href="#games">Game populer</a><a href="#catalog">Katalog</a><a href="#how">Cara order</a><a href="#footer">Bantuan</a></nav>
-<div class="navactions"><a class="navbtn" href="/myrel-topup/account/">AKUN</a><button class="navbtn" id="trackNav">LACAK PESANAN</button><button class="navbtn hot" id="exploreNav">TOP UP SEKARANG ↗</button></div>
+<a class="brand" href="/"><img src="/assets/myrel-header-banner-original.webp" alt="MYREL STORE"></a>
+<div class="header-search" role="search"><span>⌕</span><input id="headerSearch" placeholder="Cari game favorit..." autocomplete="off"><button id="headerSearchGo" aria-label="Cari">⌕</button></div>
+<nav class="navlinks"><a href="#games">♧ Top Up</a><a href="#trackNav" id="trackNavLink">▣ Cek Transaksi</a><a href="/myrel-topup/account/">♙ Akun</a></nav>
+<div class="navactions"><button class="navbtn" id="trackNav">CEK TRANSAKSI</button><a class="navbtn hot" href="#games">TOP UP</a></div>
 </div></header>
 <main class="shell">
 <section class="hero" aria-label="Promosi MYREL STORE">
 <img class="hero-art" id="heroArt" alt="Artwork game dari katalog supplier" style="display:none">
 <div class="hero-content"><div class="eyebrow" id="heroEyebrow">MYREL STORE · DIGITAL COMMERCE</div><h1 id="heroTitle">TOP UP GAME<br><span>LEBIH MUDAH.</span></h1><p id="heroText">Pilih game favorit, masukkan Player ID, lalu temukan nominal top up dengan harga yang jelas.</p><div class="hero-cta"><button class="btn-primary" id="heroExplore">JELAJAHI GAME ↗</button><button class="btn-glass" id="heroTrack">LACAK PESANAN</button></div><div class="hero-dots" id="heroDots"><button class="active" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button></div></div>
 </section>
-<section class="trust"><article><span class="ico">◈</span><span><b>Katalog terhubung supplier</b><small>Produk dan harga diambil dari katalog aktif</small></span></article><article><span class="ico">✓</span><span><b>Harga transparan</b><small>Periksa nominal sebelum membuat pesanan</small></span></article><article><span class="ico">⌕</span><span><b>Pelacakan pesanan</b><small>Pantau status menggunakan kode order</small></span></article></section>
-<section class="section" id="featured"><div class="section-head"><div><div class="section-kicker">DISCOVER MORE</div><h2>Pilih game favoritmu</h2><p>Top up game favoritmu dengan pilihan nominal yang tersedia.</p></div></div><div class="promo-row"><article class="promo orange"><span class="mini">MYREL GAME STORE</span><b>TOP UP GAME FAVORIT</b><p>Pilih game untuk melihat nominal yang tersedia dari katalog supplier.</p><a class="promo-link" href="#games">LIHAT GAME ↗</a></article><article class="promo"><span class="mini">ORDER INFORMATION</span><b>Pesan dengan lebih jelas.</b><p>Pastikan ID pemain dan server sudah benar sebelum order.</p><button class="promo-link" id="promoTrack" style="border:0;background:none;padding:0">CEK PESANAN ↗</button></article></div></section>
-<section class="section" id="games"><div class="section-head"><div><div class="section-kicker">GAME DIRECTORY</div><h2>Game populer</h2><p>Pilih game untuk melihat nominal top up.</p></div><button class="text-link" id="allGames">LIHAT KATALOG ↗</button></div><div class="game-tools"><div class="searchbox"><span>⌕</span><input id="gameSearch" placeholder="Cari nama game..." autocomplete="off"></div><select id="gameSort"><option value="popular">Pilihan populer</option><option value="az">Nama A–Z</option></select></div><div class="game-grid" id="gameGrid"><div class="empty">Menghubungkan katalog game...</div></div><button class="load-more" id="moreGames" hidden>LIHAT SEMUA GAME</button></section>
-<section class="section" id="catalog"><div class="section-head"><div><div class="section-kicker">LIVE PRODUCT CATALOG</div><h2 id="catalogTitle">Pilih nominal top up</h2><p id="catalogDesc">Pilih game di atas untuk memuat produk yang sesuai.</p></div><button class="text-link" id="resetCatalog">RESET ↺</button></div><div class="catalog-panel"><div class="catalog-toolbar"><span class="meta" id="catalogMeta">Menunggu pilihan game</span><select id="sort"><option value="asc">Harga terendah</option><option value="desc">Harga tertinggi</option><option value="name">Nama A–Z</option></select></div><div class="products" id="products"><div class="empty">Pilih salah satu game untuk melihat nominal dan harga.</div></div><button class="load-more" id="more" hidden>MUAT PRODUK LAINNYA</button></div></section>
+<section class="popular-strip" aria-label="Game populer">
+<div class="popular-title">🔥 POPULER SEKARANG <small>Game yang paling sering dicari</small></div>
+<div class="popular-chips">
+<button class="popular-chip" data-popular="Free Fire"> <span class="chip-icon">FF</span> Free Fire</button>
+<button class="popular-chip" data-popular="Mobile Legends"> <span class="chip-icon">ML</span> Mobile Legend</button>
+<button class="popular-chip" data-popular="PUBG"> <span class="chip-icon">P</span> PUBG Mobile</button>
+<button class="popular-chip" data-popular="Genshin"> <span class="chip-icon">G</span> Genshin Impact</button>
+</div></section>
+<section class="category-tabs" aria-label="Kategori produk"><button class="category-tab active" id="topupTab">Top Up</button><button class="category-tab" id="pulsaTab">Pulsa</button></section>
+<section class="wide-promo" aria-label="Promo MYREL STORE"><div class="wide-promo-copy"><span>MYREL STORE • GAME TOP UP</span><b>TOP UP FAVORITMU<br><em>LEBIH CEPAT.</em></b><small>Pilih game dan nominal dengan mudah.</small></div><div class="wide-promo-glow">MYREL</div></section>
+<section class="section" id="games"><div class="section-head"><div><div class="section-kicker">PILIH GAME FAVORIT</div><h2>Semua Game</h2><p>Pilih game, lalu lanjutkan ke pilihan nominal top up.</p></div><button class="text-link" id="allGames">LIHAT KATALOG ↗</button></div><div class="game-tools"><div class="searchbox"><span>⌕</span><input id="gameSearch" placeholder="Cari nama game..." autocomplete="off"></div><select id="gameSort"><option value="popular">Pilihan populer</option><option value="az">Nama A–Z</option></select></div><div class="game-grid" id="gameGrid"><div class="empty">Menghubungkan katalog game...</div></div><button class="load-more" id="moreGames" hidden>LIHAT SEMUA GAME</button></section>
+<section class="section" id="catalog"><div class="section-head"><div><div class="section-kicker">PRODUK TOP UP</div><h2 id="catalogTitle">Pilih nominal top up</h2><p id="catalogDesc">Pilih game di atas untuk memuat produk yang sesuai.</p></div><button class="text-link" id="resetCatalog">RESET ↺</button></div><div class="catalog-panel"><div class="catalog-toolbar"><span class="meta" id="catalogMeta">Menunggu pilihan game</span><select id="sort"><option value="asc">Harga terendah</option><option value="desc">Harga tertinggi</option><option value="name">Nama A–Z</option></select></div><div class="products" id="products"><div class="empty">Pilih salah satu game untuk melihat nominal dan harga.</div></div><button class="load-more" id="more" hidden>MUAT PRODUK LAINNYA</button></div></section>
 <section class="section" id="how"><div class="section-head"><div><div class="section-kicker">HOW IT WORKS</div><h2>Cara pemesanan</h2><p>Pastikan semua informasi tujuan sudah benar sebelum pembayaran.</p></div></div><div class="steps"><article class="step"><span class="num">01</span><b>Pilih game & nominal</b><p>Temukan game, pilih paket yang tersedia, lalu periksa harga terbaru.</p></article><article class="step"><span class="num">02</span><b>Isi data pemain</b><p>Masukkan User ID, Zone ID, server, atau data lain sesuai form produk.</p></article><article class="step"><span class="num">03</span><b>Bayar & lacak</b><p>Ikuti invoice resmi saat checkout sudah aktif. Gunakan kode pesanan untuk melacak status.</p></article></div></section>
 </main>
 <footer id="footer"><div class="shell"><div class="footer-grid"><div><div class="footer-brand"><img src="/assets/myrel-header-banner-original.webp" alt="MYREL STORE"></div><p>Marketplace game dan produk digital dengan katalog supplier, informasi harga yang jelas, dan pelacakan pesanan.</p></div><div><h4>JELAJAHI</h4><a href="#games">Game populer</a><a href="#catalog">Katalog produk</a><a href="#how">Cara pemesanan</a></div><div><h4>LAYANAN</h4><a href="#" id="footerTrack">Lacak pesanan</a><a href="https://myrelstore.my.id/">MYREL STORE</a><a href="mailto:support@myrelstore.my.id">Hubungi dukungan</a></div></div><div class="copyright">© 2026 MYREL STORE. Semua hak dilindungi.</div></div></footer>
@@ -107,8 +171,21 @@ const API="https://rwstrfuugsmsczkpuoey.supabase.co/functions/v1/";
 const $=id=>document.getElementById(id);
 const rp=n=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(n)||0);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const GAME_ART={ml:"https://pbs.twimg.com/media/G8b8-M6aYAEwWlD.jpg",ff:"https://dl.dir.freefiremobile.com/common/web_event/official2.ff.garena.all/202612/1ef21b8695c71537739af3a06079bfc5.jpeg"};
-function gameArt(name){const n=String(name||"").toLowerCase();if(n.includes("mobile legends"))return GAME_ART.ml;if(n.includes("free fire"))return GAME_ART.ff;return "";}
+const GAME_ART={
+"mobile legends":"https://cdn.asatunews.co.id/media/images/2026/04/7gTCYEkTHx.jpeg?fit=1&height=&location=1&quality=90&width=",
+"free fire":"https://images.gizbot.com/img/2026/02/garena-free-fire-redeem-codes-feb-16-1770697672.jpg",
+"pubg":"https://www.notebookcheck.com/fileadmin/Notebooks/News/_nc5/PUBG-Mobile-4.4-Heros-Crown-launches-May-12.jpg",
+"genshin":"https://static.animecorner.me/2021/07/genshin-impact-packshot-01-en-18jun21.jpg",
+"honor of kings":"https://play-lh.googleusercontent.com/3QbVZKqXzJvW5m8s3Zx7qYkWn6e0V6QfP2rZ2w8J7xY",
+"valorant":"https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=900&q=85",
+"call of duty":"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900&q=85",
+"roblox":"https://images.unsplash.com/photo-1614294149010-950b698f72c0?w=900&q=85"
+};
+function gameArt(name){
+ const n=String(name||"").toLowerCase();
+ for(const key of Object.keys(GAME_ART))if(n.includes(key))return GAME_ART[key];
+ return "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900&q=85";
+}
 let brands=[],selectedBrand=null,products=[],offset=0,total=0,hasMore=false,busy=false,searchTimer=null,gameQuery="",chosen=null,formFields=[],showAllGames=false,checkoutRequestId=null,checkoutBusy=false;
 async function request(fn,body,method="POST"){const opts={method,headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY}};const {data:{session}}=await supabaseClient.auth.getSession();if(session?.access_token)opts.headers.Authorization="Bearer "+session.access_token;if(method!=="GET")opts.body=JSON.stringify(body||{});const res=await fetch(API+fn,opts);let data={};try{data=await res.json()}catch{}return{ok:res.ok,status:res.status,data}}
 function openModal(id){$(id).classList.add("open")}function closeModal(id){$(id).classList.remove("open")}
@@ -122,7 +199,7 @@ $("allGames").onclick=()=>{showAllGames=true;renderGames();selectedBrand=null;$(
 $("resetCatalog").onclick=()=>{$("gameSearch").value="";gameQuery="";selectedBrand=null;renderGames();$("catalogTitle").textContent="Pilih nominal top up";$("catalogDesc").textContent="Pilih game di atas untuk memuat produk yang sesuai.";$("products").innerHTML='<div class="empty">Pilih salah satu game untuk melihat nominal dan harga.</div>';$("catalogMeta").textContent="Menunggu pilihan game"};
 function popularScore(name){const n=name.toLowerCase();const keys=["mobile legends","mobile legend","free fire","honor of kings","pubg mobile","genshin impact","roblox","valorant","call of duty","cod mobile"];const i=keys.findIndex(k=>n.includes(k));return i<0?99:i}
 function renderGames(){let list=brands.filter(b=>b.name.toLowerCase().includes(gameQuery));if($("gameSort").value==="az")list.sort((a,b)=>a.name.localeCompare(b.name));else list.sort((a,b)=>popularScore(a.name)-popularScore(b.name)||a.name.localeCompare(b.name));const visible=showAllGames?list:list.slice(0,12);$("moreGames").hidden=list.length<=12||showAllGames;$("moreGames").textContent=showAllGames?"MENAMPILKAN SEMUA GAME":"LIHAT SEMUA "+list.length+" GAME";$("gameGrid").innerHTML="";if(!visible.length){$("gameGrid").innerHTML='<div class="empty">Game tidak ditemukan di katalog supplier.</div>';return}visible.forEach((g,i)=>{const card=document.createElement("button");card.className="game-card";const art=gameArt(g.name);const img=art?'<img src="'+esc(art)+'" alt="'+esc(g.name)+'" loading="lazy" decoding="async" onerror="this.closest(\'.cover\').classList.add(\'image-failed\');this.remove()">':"";card.innerHTML='<span class="badge">'+(i<4?"POPULAR":"GAME")+'</span><div class="cover">'+img+'</div><span class="game-name">'+esc(g.name)+' <span class="arrow">↗</span></span>';card.addEventListener("click",()=>selectGame(g));$("gameGrid").appendChild(card)})}
-function canonicalGameKey(name){const n=String(name||"").toLowerCase().trim().replace(/\s*\([^)]*\)\s*/g,"").replace(/\s*[–—-]\s*(brazil|bd|cis|eu|europe|global|indonesia|indo|india|pakistan|mena|turkey|russia|latam|north america|south america)\s*$/i,"").replace(/\s+/g," ");if(n==="free fire")return "ff";if(n==="mobile legends"||n==="mobile legends: bang bang"||n==="mobile legends bang bang")return "ml";return ""}\nasync function loadBrands(){try{const r=await request("melo_public_game_brands",null,"GET");if(!r.ok||!r.data.success)throw Error(r.data.error||"Katalog game belum tersedia");const source=(r.data.brands||[]).filter(b=>b.brand_id!=null&&b.name);const chosen={};for(const b of source){const key=canonicalGameKey(b.name);if(!key)continue;const exact=(key==="ff"&&String(b.name).trim().toLowerCase()==="free fire")||(key==="ml"&&["mobile legends","mobile legends: bang bang","mobile legends bang bang"].includes(String(b.name).trim().toLowerCase()));if(!chosen[key]||exact)chosen[key]=b}brands=["ml","ff"].map(k=>chosen[k]).filter(Boolean);renderGames();if(!brands.length)throw Error("Katalog supplier belum menyediakan brand utama Free Fire atau Mobile Legends versi standar.")}catch(e){$("gameGrid").innerHTML='<div class="empty">Game utama belum dapat dimuat dengan aman. '+esc(e.message)+'<br><button class="load-more" id="retryBrands">COBA LAGI</button></div>';const retry=$("retryBrands");if(retry)retry.onclick=loadBrands}}
+function canonicalGameKey(name){const n=String(name||"").toLowerCase().trim().replace(/\s*\([^)]*\)\s*/g,"").replace(/\s*[–—-]\s*(brazil|bd|cis|eu|europe|global|indonesia|indo|india|pakistan|mena|turkey|russia|latam|north america|south america)\s*$/i,"").replace(/\s+/g," ");if(n==="free fire")return "ff";if(n==="mobile legends"||n==="mobile legends: bang bang"||n==="mobile legends bang bang")return "ml";return ""}\nasync function loadBrands(){try{const r=await request("melo_public_game_brands",null,"GET");if(!r.ok||!r.data.success)throw Error(r.data.error||"Katalog game belum tersedia");const source=(r.data.brands||[]).filter(b=>b.brand_id!=null&&b.name);const chosen={};for(const b of source){const key=canonicalGameKey(b.name);if(!key)continue;const exact=(key==="ff"&&String(b.name).trim().toLowerCase()==="free fire")||(key==="ml"&&["mobile legends","mobile legends: bang bang","mobile legends bang bang"].includes(String(b.name).trim().toLowerCase()));if(!chosen[key]||exact)chosen[key]=b}brands=source.filter(b=>b.brand_id!=null&&b.name).filter((b,i,a)=>a.findIndex(x=>String(x.name).trim().toLowerCase()===String(b.name).trim().toLowerCase())===i);renderGames();if(!brands.length)throw Error("Katalog supplier belum menyediakan brand utama Free Fire atau Mobile Legends versi standar.")}catch(e){$("gameGrid").innerHTML='<div class="empty">Game utama belum dapat dimuat dengan aman. '+esc(e.message)+'<br><button class="load-more" id="retryBrands">COBA LAGI</button></div>';const retry=$("retryBrands");if(retry)retry.onclick=loadBrands}}
 $("gameSearch").addEventListener("input",e=>{gameQuery=e.target.value.trim().toLowerCase();showAllGames=false;renderGames()});$("gameSort").onchange=renderGames;$("moreGames").onclick=()=>{showAllGames=true;renderGames()};
 function selectGame(g){location.href="/myrel-topup/game.html?brand_id="+encodeURIComponent(String(g.brand_id))}
 async function loadProducts(reset){if(!selectedBrand||busy)return;busy=true;if(reset){offset=0;products=[];$("products").innerHTML='<div class="empty">Memuat nominal...</div>'}try{const r=await request("melo_catalog",{category:"Game",brand_id:String(selectedBrand.brand_id),limit:500,offset});if(!r.ok||!r.data.success)throw Error(r.data.error||"Produk belum tersedia");const data=r.data,items=data.products||[];total=Number(data.total||0);hasMore=!!data.has_more;products=products.concat(items);renderProducts();offset+=items.length;$("catalogMeta").textContent=total.toLocaleString("id-ID")+" nominal/produk tersedia · "+selectedBrand.name;$("more").hidden=!hasMore||!items.length}catch(e){$("products").innerHTML='<div class="empty">'+esc(e.message)+'<br><button class="load-more" id="retryProducts">COBA LAGI</button></div>';const retry=$("retryProducts");if(retry)retry.onclick=()=>loadProducts(true);$("catalogMeta").textContent="Katalog belum tersambung"}finally{busy=false}}
@@ -218,6 +295,14 @@ $("trackCode").onkeydown=e=>{if(e.key==="Enter")$("trackGo").click()};
 let slide=0;const slideCopy=[{eyebrow:"MYREL STORE · GAME MARKETPLACE",title:"TOP UP GAME<br><span>LEBIH MUDAH.</span>",text:"Pilih game favoritmu, masukkan Player ID, lalu temukan nominal top up dengan harga yang jelas.",gameName:"mobile legends",alt:"Artwork game dari katalog supplier"},{eyebrow:"EXPLORE YOUR NEXT GAME",title:"WINTERLANDS<br><span>BEFORE DAWN.</span>",text:"Event musim dingin Free Fire hadir. Pilih diamond dan siapkan petualanganmu di Winterlands.",gameName:"free fire",alt:"Artwork game dari katalog supplier"},{eyebrow:"CLEAR · SIMPLE · MYREL",title:"FRIEND FEST<br><span>IS LIVE.</span>",text:"Nikmati event kolaborasi Mobile Legends dan pilih diamond sesuai kebutuhanmu.",gameName:"mobile legends",alt:"Artwork game dari katalog supplier"}];
 function setSlide(i){slide=i;const s=slideCopy[i];$("heroEyebrow").textContent=s.eyebrow;$("heroTitle").innerHTML=s.title;$("heroText").textContent=s.text;const g=brands.find(b=>b.name.toLowerCase().includes(s.gameName));const art=gameArt(g?.name||s.gameName);if(art){$("heroArt").src=art;$("heroArt").alt=s.alt;$("heroArt").style.display="block"}else{$("heroArt").removeAttribute("src");$("heroArt").style.display="none"}[...$("heroDots").children].forEach((d,n)=>d.classList.toggle("active",n===i))}
 [...$("heroDots").children].forEach((d,i)=>d.onclick=()=>setSlide(i));setInterval(()=>setSlide((slide+1)%slideCopy.length),6500);
+document.querySelectorAll("[data-popular]").forEach(btn=>btn.addEventListener("click",()=>{
+ const term=btn.dataset.popular.toLowerCase();const found=brands.find(g=>g.name.toLowerCase().includes(term));
+ if(found){selectGame(found)}else{$("gameSearch").value=btn.dataset.popular;gameQuery=term;renderGames();document.querySelector("#games").scrollIntoView({behavior:"smooth"})}
+}));
+$("headerSearchGo").onclick=()=>{$("gameSearch").value=$("headerSearch").value;gameQuery=$("headerSearch").value.trim().toLowerCase();renderGames();document.querySelector("#games").scrollIntoView({behavior:"smooth"})};
+$("headerSearch").addEventListener("keydown",e=>{if(e.key==="Enter")$("headerSearchGo").click()});
+$("pulsaTab").onclick=()=>{alert("Kategori Pulsa segera hadir di MYREL STORE. Saat ini katalog top up game yang tersedia.");$("topupTab").classList.add("active");$("pulsaTab").classList.remove("active")};
+$("topupTab").onclick=()=>{$("topupTab").classList.add("active");$("pulsaTab").classList.remove("active");document.querySelector("#games").scrollIntoView({behavior:"smooth"})};
 loadBrands().then(()=>setSlide(slide));
 </script>
 </body>
