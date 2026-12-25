@@ -1,118 +1,76 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f0522b">
-<meta name="description" content="Halaman pembayaran dan pelacakan pesanan MYREL STORE.">
-<meta name="robots" content="noindex,nofollow">
-<title>Pembayaran Pesanan — MYREL STORE</title>
-<link rel="icon" type="image/png" href="../myrel-topup/assets/myrel-mark.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061226"><meta name="robots" content="noindex,nofollow">
+<title>Pembayaran & Pelacakan — MYREL STORE</title>
+<link rel="icon" href="../myrel-topup/assets/myrel-mark.svg">
 <style>
-:root{color-scheme:light;--orange:#f0522b;--orange-dark:#d94322;--navy:#10243b;--ink:#243244;--muted:#718096;--line:#e8edf2;--bg:#f5f7f9;--green:#16845c;--yellow:#9a6814;font-family:"Plus Jakarta Sans",Arial,sans-serif}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:inherit;line-height:1.55}button{font:inherit;cursor:pointer}header{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center}.nav{width:min(1050px,calc(100% - 32px));margin:auto;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font:800 17px Sora,sans-serif;letter-spacing:.045em;color:var(--navy)}.brand img{width:36px;height:36px;object-fit:contain}.brand span{color:var(--orange)}.brand small{display:block;font:700 8px "Plus Jakarta Sans",sans-serif;letter-spacing:.2em;color:#8b98a7;margin-top:3px}.nav a{font-size:12px;text-decoration:none;color:var(--muted);font-weight:700}.wrap{width:min(720px,calc(100% - 28px));margin:26px auto 64px}.eyebrow{font-size:10px;letter-spacing:.17em;color:var(--orange);font-weight:850}.heading{margin:0 0 18px}.heading h1{font:800 clamp(23px,5vw,31px)/1.2 Sora,sans-serif;letter-spacing:-.045em;margin:7px 0;color:var(--navy)}.heading p{font-size:12px;color:var(--muted);margin:0}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 8px 24px #192b3e08;margin:14px 0}.order-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.order-code{font-size:12px;font-weight:850;color:var(--navy);letter-spacing:.04em;overflow-wrap:anywhere}.status{font-size:10px;font-weight:850;padding:7px 10px;border-radius:99px;background:#fff4e7;color:var(--yellow)}.status.paid{background:#e9f8f1;color:var(--green)}.status.failed{background:#fff0f0;color:#b13c3c}.copy{border:1px solid var(--line);background:#fff;border-radius:7px;padding:8px 10px;color:#536174;font-size:10px;font-weight:800}.details{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.detail{padding:11px;border-radius:9px;background:#f7f8fa;min-width:0}.detail small{display:block;font-size:9px;color:#8a96a4;font-weight:800;text-transform:uppercase;letter-spacing:.08em}.detail strong{display:block;margin-top:4px;font-size:12px;color:#20344b;overflow-wrap:anywhere}.total{grid-column:1/-1;background:#fff3ef;border:1px solid #ffe0d6}.total strong{font:800 21px Sora,sans-serif;color:var(--orange)}.pay-title{font:800 16px Sora,sans-serif;margin:0 0 6px;color:var(--navy)}.pay-sub{font-size:11px;color:var(--muted);margin:0 0 14px}.qr-wrap{display:grid;place-items:center;padding:16px;background:#f7f8fa;border:1px dashed #dce2e8;border-radius:12px;min-height:180px}.qr-wrap img{display:block;width:min(100%,310px);max-height:390px;object-fit:contain;border-radius:8px;background:#fff}.qr-empty{text-align:center;color:var(--muted);font-size:12px;max-width:360px}.qr-empty b{display:block;color:var(--navy);font-size:14px;margin-bottom:6px}.warning{margin-top:14px;background:#fff8ed;border:1px solid #f1e0c4;color:#76572a;border-radius:9px;padding:12px;font-size:11px;line-height:1.65}.success{margin-top:14px;background:#edf9f3;border:1px solid #ccebd9;color:#176a4c;border-radius:9px;padding:13px;font-size:12px;line-height:1.6}.steps{display:grid;gap:11px;margin:16px 0 0;padding:0;list-style:none}.steps li{display:grid;grid-template-columns:25px 1fr;gap:10px;align-items:start;font-size:11px;color:#5f6f80}.step{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#fff0eb;color:var(--orange);font-size:10px;font-weight:900}.action{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.primary,.secondary{border:0;border-radius:8px;padding:12px 15px;font-size:11px;font-weight:850}.primary{background:var(--orange);color:#fff}.secondary{background:#f2f4f6;color:#445266}.error{padding:13px;border:1px solid #f1c9c9;background:#fff3f3;color:#a43d3d;border-radius:9px;font-size:12px}.foot{text-align:center;color:#97a2ae;font-size:10px;margin-top:22px}.hidden{display:none!important}@media(max-width:520px){.wrap{margin-top:19px}.card{padding:15px}.details{gap:7px}.detail{padding:10px}.brand{font-size:15px}}
+:root{color-scheme:dark;font-family:Arial,sans-serif;background:#061226;color:#eaf4ff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#174477,transparent 55%),#061226;min-height:100vh}.nav{height:68px;border-bottom:1px solid #24466b;background:#06152bf2;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 850px)/2))}.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;letter-spacing:.08em}.brand img{width:38px;height:38px;object-fit:contain}.brand span{color:#63d4ff}.nav>a:last-child{font-size:12px;color:#b7cce4;text-decoration:none}.wrap{width:min(720px,calc(100% - 28px));margin:30px auto 60px}.eyebrow{font-size:10px;letter-spacing:.18em;color:#70d9ff;font-weight:900}.heading h1{font-size:clamp(25px,5vw,36px);margin:8px 0}.heading p{color:#a8bfd9;font-size:13px}.card{background:linear-gradient(145deg,#0d2341,#091a31);border:1px solid #254b73;border-radius:15px;padding:20px;margin:16px 0;box-shadow:0 16px 40px #0004}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.code{font-size:13px;font-weight:900;overflow-wrap:anywhere}.status{font-size:11px;padding:7px 11px;border-radius:30px;background:#3a2d16;color:#ffd48b;font-weight:800}.status.paid{background:#123b30;color:#8df0c7}.status.failed{background:#482626;color:#ffb1b1}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.item{padding:12px;background:#07172b;border:1px solid #1d3b5d;border-radius:9px;min-width:0}.item small{display:block;color:#8ea9c8;font-size:9px;text-transform:uppercase;letter-spacing:.1em}.item strong{display:block;margin-top:5px;font-size:13px;overflow-wrap:anywhere}.total{grid-column:1/-1}.total strong{font-size:23px;color:#7ddcff}.panel{padding:18px;border:1px solid #28577d;background:#071b32;border-radius:12px;text-align:center}.panel h2{font-size:17px;margin:0 0 7px}.panel p{font-size:12px;line-height:1.6;color:#a9c0da}.btn{display:inline-block;border:0;border-radius:9px;padding:13px 17px;background:linear-gradient(110deg,#2785ff,#16bde8);color:#fff;text-decoration:none;font-weight:900;font-size:12px;cursor:pointer}.btn:disabled{opacity:.55}.secondary{background:#153251;border:1px solid #31577d}.note{margin-top:13px;padding:12px;border-radius:9px;background:#102b45;color:#c3e7ff;font-size:11px;line-height:1.6}.error{color:#ffb1b1;background:#3b2028;border:1px solid #743a49;padding:12px;border-radius:9px;font-size:12px}.hidden{display:none!important}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.foot{text-align:center;color:#718ba8;font-size:10px;margin:24px 0}.muted{color:#9cb5d1;font-size:11px}@media(max-width:500px){.card{padding:15px}.nav{height:60px}.grid{gap:7px}.item{padding:10px}}
 </style>
 </head>
 <body>
-<header><div class="nav"><a class="brand" href="/"><img src="../myrel-topup/assets/myrel-mark.svg" alt=""><div>MYREL <span>STORE</span><small>GAME TOP UP</small></div></a><a href="/myrel-topup/">Kembali ke toko</a></div></header>
+<header class="nav"><a class="brand" href="/"><img src="../myrel-topup/assets/myrel-mark.svg" alt="">MYREL <span>STORE</span></a><a href="/myrel-topup/">Kembali ke toko</a></header>
 <main class="wrap">
-  <div class="heading"><div class="eyebrow">MYREL CHECKOUT</div><h1>Pembayaran pesanan</h1><p>Pantau status pembayaran dan pesanan MYREL di halaman ini.</p></div>
-  <section class="card" id="orderCard">
-    <div class="order-top"><span class="order-code" id="orderCode">Memuat kode pesanan...</span><span class="status" id="orderStatus">Memuat</span></div>
-    <div class="details">
-      <div class="detail"><small>Game</small><strong id="gameName">—</strong></div>
-      <div class="detail"><small>Produk</small><strong id="packageName">—</strong></div>
-      <div class="detail total"><small>Total pembayaran</small><strong id="totalAmount">—</strong></div>
-    </div>
-    <div class="action"><button class="copy" id="copyCode" type="button">SALIN KODE PESANAN</button></div>
-  </section>
-  <section class="card" id="paymentCard">
-    <h2 class="pay-title">Pembayaran melalui Emy Cash</h2>
-    <p class="pay-sub">Gunakan invoice resmi Emy Cash. Status pembayaran diperbarui setelah notifikasi terverifikasi.</p>
-    <div class="qr-wrap" id="qrWrap"><div class="qr-empty"><b>Memeriksa QRIS...</b>Halaman sedang mengambil instruksi pembayaran pesanan.</div></div>
-    <div id="paymentMessage"></div>
-    <ol class="steps">
-      <li><span class="step">1</span><span>Tunggu sampai QRIS dinamis GoPay Merchant tampil di kotak ini. Jangan membayar ke QR dari sumber lain.</span></li>
-      <li><span class="step">2</span><span>Bayar dengan nominal yang sama persis seperti total pesanan. Sebelum lanjut, cocokkan nominal di aplikasi pembayaran.</span></li>
-      <li><span class="step">3</span><span>Simpan bukti pembayaran. Admin akan memeriksa transaksi di GoPay Merchant dan memperbarui status pesanan.</span></li>
-      <li><span class="step">4</span><span>Setelah pembayaran terverifikasi, admin memproses top-up secara manual melalui MeloCash. Status pesanan dapat dipantau dari halaman ini.</span></li>
-    </ol>
-    <div class="warning" id="paymentWarning">Jangan tutup halaman sebelum menyimpan kode pesanan. QRIS belum dapat digunakan sebelum gambar QR yang sesuai pesanan muncul di atas.</div>
-    <div class="action"><button class="primary" id="refreshButton" type="button">PERBARUI STATUS</button><button class="secondary" id="backButton" type="button">KEMBALI KE TOKO</button></div>
-  </section>
-  <div id="pageError" class="error hidden"></div>
-  <div class="foot">MYREL STORE · Pembayaran Emy Cash · Simpan kode pesanan untuk pelacakan.</div>
+<div class="heading"><div class="eyebrow">MYREL CHECKOUT</div><h1>Pembayaran pesanan</h1><p>Periksa invoice Emy Cash dan pantau status pesanan di sini.</p></div>
+<section class="card">
+<div class="top"><span class="code" id="orderCode">Memuat kode pesanan…</span><span class="status" id="status">Memuat…</span></div>
+<div class="grid"><div class="item"><small>Game</small><strong id="game">—</strong></div><div class="item"><small>Produk</small><strong id="product">—</strong></div><div class="item total"><small>Total</small><strong id="amount">—</strong></div></div>
+<div class="actions"><button class="btn secondary" id="copy" type="button">SALIN KODE PESANAN</button></div>
+</section>
+<section class="card">
+<div class="panel"><h2 id="payTitle">Memeriksa invoice…</h2><p id="payText">Tunggu sebentar. MYREL sedang mengambil status pembayaran.</p><a class="btn hidden" id="payLink" target="_blank" rel="noopener noreferrer">LANJUTKAN PEMBAYARAN DI EMY CASH</a></div>
+<div class="note" id="notice">Bayar hanya melalui halaman invoice resmi Emy Cash yang ditampilkan MYREL. Jangan transfer ke rekening atau QR lain.</div>
+<div id="error" class="error hidden" style="margin-top:12px"></div>
+<div class="actions"><button class="btn secondary" id="refresh" type="button">PERBARUI STATUS</button><a class="btn secondary" href="/myrel-topup/">KEMBALI KE TOKO</a></div>
+</section>
+<div class="foot">MYREL STORE · Simpan kode pesanan untuk pelacakan.</div>
 </main>
 <script>
 "use strict";
 const SUPABASE_URL="https://rwstrfuugsmsczkpuoey.supabase.co";
 const SUPABASE_KEY="sb_publishable_afcByuN5moVm0LarYIYjpA_kShaGVw0";
-const API=SUPABASE_URL+"/functions/v1/";
-const $=id=>document.getElementById(id);
 const code=(new URLSearchParams(location.search).get("order")||"").trim().toUpperCase();
-const rupiah=value=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(value)||0);
-function showError(message){$("pageError").textContent=message;$("pageError").classList.remove("hidden");}
-function paymentStatusName(value){return ({pending:"Menunggu pembayaran",paid:"Pembayaran diterima",failed:"Pembayaran gagal",expired:"Kedaluwarsa",refunded:"Dana dikembalikan",not_configured:"Belum dikonfigurasi"})[value]||"Status tidak diketahui";}
-function orderStatusName(value){return ({pending:"Menunggu pembayaran",processing:"Sedang diproses",completed:"Berhasil",cancelled:"Dibatalkan"})[value]||value||"Diproses";}
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(n)||0);
+const paymentNames={pending:"Menunggu pembayaran",paid:"Pembayaran diterima",failed:"Pembayaran gagal",expired:"Invoice kedaluwarsa",refunded:"Dana dikembalikan",not_configured:"Belum tersedia"};
+let busy=false;
 async function refresh(){
-  $("refreshButton").disabled=true;$("refreshButton").textContent="MEMERIKSA...";
-  $("pageError").classList.add("hidden");
-  try{
-    const response=await fetch(API+"melo_public_track",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY},body:JSON.stringify({order_code:code})});
-    const data=await response.json().catch(()=>({}));
-    if(!response.ok)throw new Error(data.error||"Pesanan belum dapat ditemukan.");
-    $("orderCode").textContent=data.order_code||code;
-    $("gameName").textContent=data.game||"Produk game";
-    $("packageName").textContent=data.package_name||"—";
-    $("totalAmount").textContent=rupiah(data.price);
-    const paymentStatus=data.payment_status||"not_configured";
-    const paid=paymentStatus==="paid";
-    const failed=["failed","expired","refunded"].includes(paymentStatus);
-    const label=paymentStatusName(paymentStatus);
-    $("orderStatus").textContent=label;
-    $("orderStatus").className="status"+(paid?" paid":failed?" failed":"");
-    $("qrWrap").replaceChildren();
-    $("paymentMessage").replaceChildren();
-    $("paymentWarning").classList.remove("hidden");
-    if(paid){
-      const success=document.createElement("div");success.className="success";
-      success.textContent=data.status==="completed"?"Pembayaran sudah diterima dan top-up dinyatakan berhasil. Terima kasih sudah bertransaksi di MYREL.":"Pembayaran sudah diverifikasi admin. Pesanan sedang diproses atau menunggu pembaruan dari supplier.";
-      $("paymentMessage").appendChild(success);
-      const info=document.createElement("div");info.className="qr-empty";info.innerHTML="<b>Pembayaran sudah tercatat</b>QRIS tidak lagi ditampilkan untuk pesanan ini.";
-      $("qrWrap").appendChild(info);
-      $("paymentWarning").textContent="Pembayaran ini telah dikonfirmasi. Jangan melakukan pembayaran ulang.";
-    }else if(failed){
-      const error=document.createElement("div");error.className="error";error.textContent="Status pembayaran: "+label+". Jangan melakukan pembayaran ulang. Hubungi MYREL melalui kanal konsultasi resmi bila memerlukan pemeriksaan.";
-      $("paymentMessage").appendChild(error);
-      $("qrWrap").innerHTML="<div class='qr-empty'><b>QRIS tidak tersedia</b>Pesanan ini tidak dalam status menunggu pembayaran.</div>";
-      $("paymentWarning").classList.add("hidden");
-    }else if(paymentStatus==="pending"){
-      const payUrl=data.payment_url;\n      if(payUrl&&payUrl.startsWith("https://gateway.emypedia.my.id/")){\n        const link=document.createElement("a");link.href=payUrl;link.target="_blank";link.rel="noopener noreferrer";link.className="primary";link.textContent="LANJUTKAN PEMBAYARAN DI EMY CASH";$("qrWrap").appendChild(link);\n        const note=document.createElement("div");note.className="success";note.textContent="Invoice Emy Cash tersedia. Pastikan kode pesanan dan nominal cocok sebelum membayar.";$("paymentMessage").appendChild(note);\n        $("paymentWarning").textContent="Bayar hanya melalui halaman invoice Emy Cash resmi. Jangan membayar melalui QR atau rekening lain.";\n      }else{\n      const qr=data.payment_qr_url;
-      const validAmount=Number(data.payment_amount)===Number(data.price);
-      if(qr&&validAmount&&qr.startsWith(SUPABASE_URL+"/storage/v1/object/public/myrel-jb-images/topup-qris/")){
-        const image=document.createElement("img");image.src=qr;image.alt="QRIS GoPay Merchant untuk pesanan "+code;
-        image.onerror=()=>{$("qrWrap").innerHTML="<div class='qr-empty'><b>QRIS belum dapat dimuat</b>Muat ulang halaman atau hubungi admin.</div>";};
-        $("qrWrap").appendChild(image);
-        const note=document.createElement("div");note.className="success";note.textContent="QRIS sudah dipasang untuk pesanan ini. Pastikan nominal pembayaran di aplikasi sama persis dengan "+rupiah(data.payment_amount)+".";
-        $("paymentMessage").appendChild(note);
-        $("paymentWarning").textContent="Bayar hanya setelah QRIS tampil dan nominalnya cocok. Admin akan memeriksa pembayaran secara manual.";
-      }else{
-        $("qrWrap").innerHTML="<div class='qr-empty'><b>QRIS sedang disiapkan</b>Admin MYREL belum memasang QRIS untuk pesanan ini. Jangan transfer dulu. Tekan “Perbarui status” beberapa saat lagi.</div>";
-        $("paymentWarning").textContent="Pembayaran belum dapat dilakukan sebelum QRIS GoPay Merchant asli untuk pesanan ini tampil di halaman.";
-      }
-    }else{
-      $("qrWrap").innerHTML="<div class='qr-empty'><b>Instruksi pembayaran belum tersedia</b>Status pembayaran pesanan ini belum dikonfigurasi. Jangan melakukan transfer.</div>";
-    }
-  }catch(error){showError(error.message);$("qrWrap").innerHTML="<div class='qr-empty'><b>Belum dapat memuat pesanan</b>Periksa kode pesanan lalu coba lagi.</div>";}
-  finally{$("refreshButton").disabled=false;$("refreshButton").textContent="PERBARUI STATUS";}
+ if(busy)return;busy=true;$("refresh").disabled=true;$("refresh").textContent="MEMERIKSA…";$("error").classList.add("hidden");
+ try{
+  const res=await fetch(SUPABASE_URL+"/functions/v1/melo_public_track",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY},body:JSON.stringify({order_code:code})});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok)throw new Error(data.error||"Pesanan tidak dapat ditemukan.");
+  $("orderCode").textContent=data.order_code||code;$("game").textContent=data.game||"—";$("product").textContent=data.package_name||"—";$("amount").textContent=money(data.price);
+  const ps=data.payment_status||"not_configured";const paid=ps==="paid";const failed=["failed","expired","refunded"].includes(ps);
+  $("status").textContent=paymentNames[ps]||ps;$("status").className="status"+(paid?" paid":failed?" failed":"");
+  $("payLink").classList.add("hidden");
+  if(paid){
+   $("payTitle").textContent="Pembayaran sudah diterima";
+   $("payText").textContent=data.status==="completed"?"Top-up berhasil diselesaikan.":"Pembayaran terverifikasi. Pesanan sedang diproses atau menunggu pembaruan supplier.";
+   $("notice").textContent="Jangan melakukan pembayaran ulang. Status pesanan akan diperbarui otomatis saat diperiksa kembali.";
+  }else if(failed){
+   $("payTitle").textContent="Invoice tidak aktif";
+   $("payText").textContent="Status invoice: "+(paymentNames[ps]||ps)+". Jangan melakukan pembayaran.";
+   $("notice").textContent="Jika merasa sudah membayar, hubungi admin MYREL melalui kanal konsultasi resmi dan sertakan kode pesanan.";
+  }else if(ps==="pending"&&typeof data.payment_url==="string"&&data.payment_url.startsWith("https://gateway.emypedia.my.id/")){
+   $("payTitle").textContent="Invoice Emy Cash siap";
+   $("payText").textContent="Lanjutkan pembayaran pada halaman resmi Emy Cash. Cocokkan kode pesanan dan nominal sebelum membayar.";
+   $("payLink").href=data.payment_url;$("payLink").classList.remove("hidden");
+   $("notice").textContent="MYREL tidak meminta transfer manual atau pembayaran melalui QRIS lain. Setelah membayar, kembali ke halaman ini untuk memantau status.";
+  }else if(ps==="pending"){
+   $("payTitle").textContent="Invoice sedang disiapkan";
+   $("payText").textContent="Tautan pembayaran belum tersedia. Jangan melakukan transfer. Coba perbarui status beberapa saat lagi.";
+  }else{
+   $("payTitle").textContent="Instruksi pembayaran belum tersedia";
+   $("payText").textContent="Status pembayaran belum dikonfigurasi untuk pesanan ini. Jangan melakukan transfer.";
+  }
+ }catch(e){$("error").textContent=e.message;$("error").classList.remove("hidden");$("payTitle").textContent="Belum dapat memuat pesanan";$("payText").textContent="Periksa koneksi lalu coba perbarui status.";}
+ finally{busy=false;$("refresh").disabled=false;$("refresh").textContent="PERBARUI STATUS";}
 }
-$("refreshButton").addEventListener("click",refresh);
-$("backButton").addEventListener("click",()=>location.href="/myrel-topup/");
-$("copyCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(code);$("copyCode").textContent="KODE TERSALIN";}catch{$("copyCode").textContent=code;}setTimeout(()=>$("copyCode").textContent="SALIN KODE PESANAN",1800);});
-if(!/^MYR-[A-Z0-9-]{8,40}$/.test(code)){showError("Kode pesanan tidak valid. Kembali ke toko dan buat pesanan baru.");$("qrWrap").innerHTML="<div class='qr-empty'><b>Kode pesanan tidak valid</b>URL pembayaran harus memiliki parameter order=MYR-...</div>";$("refreshButton").disabled=true;}else refresh();
+$("refresh").addEventListener("click",refresh);
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(code);$("copy").textContent="KODE TERSALIN";}catch{$("copy").textContent=code;}});
+if(!/^MYR-[A-Z0-9-]{8,40}$/.test(code)){$("payTitle").textContent="Kode pesanan tidak valid";$("payText").textContent="Buka halaman ini melalui proses checkout MYREL.";$("refresh").disabled=true;}else{refresh();setInterval(refresh,15000);}
 </script>
 </body>
 </html>
