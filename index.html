@@ -186,40 +186,84 @@ main{padding:22px 0 64px}.hero{min-height:316px;border-radius:19px;border:1px so
 }
 
 
-/* MYREL campaign-first storefront composition */
-.campaign-layout{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(220px,.85fr);gap:14px;margin:8px 0 22px}
-.campaign-layout .hero{min-height:360px;height:100%;margin:0;background-image:linear-gradient(90deg,#07152cf2 0%,#07152cce 43%,#07152c40 100%),url("https://dl.dir.freefiremobile.com/common/web_event/official2.ff.garena.all/20261/776d2b84f52ac9e99a856dab9beac1bf.jpeg");background-size:cover;background-position:center 42%}
-.campaign-side{display:grid;grid-template-rows:1fr 1fr;gap:14px;min-width:0}
-.campaign-tile{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;text-align:left;min-height:170px;padding:19px;border:1px solid #39669a;border-radius:17px;color:white;background:#0b2851;box-shadow:0 12px 28px #0007}
-.campaign-tile:before{content:"";position:absolute;z-index:-2;inset:0;background-size:cover;background-position:center;transition:transform .5s}
-.campaign-tile:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,#031329f2 0%,#0313298a 55%,#03132916 100%)}
-.campaign-tile:hover:before{transform:scale(1.07)}
-.campaign-ff:before{background-image:url("https://cdn-media.sforum.vn/storage/app/media/phuonganh/free-fire-world-series-sea-spring-2026-4.jpg")}
-.campaign-ml:before{background-image:url("https://en.moonton.com/upload/image/20251002/71d7c1d77724b764f78a06644b4b8ba3.png")}
-.campaign-tile span,.flash-card>span{font-size:8px;letter-spacing:.17em;font-weight:900;color:#a9d8ff}
-.campaign-tile b{font:900 20px Sora,sans-serif;color:white;margin-top:4px}
-.campaign-tile small{font-size:10px;color:#d5e7fa}
-.campaign-tile i{font-style:normal;font-size:9px;font-weight:900;color:#85c8ff;margin-top:10px}
-.flash-section{margin:20px 0 32px}
-.flash-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:13px}
-.flash-head h2{font:800 22px Sora,sans-serif;color:#f2f7ff;margin:4px 0}
-.flash-head p{font-size:10px;color:#9bb6da;margin:0}
-.flash-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.flash-card{position:relative;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0 0 14px;border:1px solid #284b78;border-radius:15px;background:linear-gradient(145deg,#102a4e,#08172d);color:white;box-shadow:0 10px 25px #0006;transition:.2s}
-.flash-card:hover{transform:translateY(-3px);border-color:#5baaff;box-shadow:0 16px 30px #0008}
-.flash-card img{display:block;width:100%;height:142px;object-fit:cover;object-position:center 28%;margin-bottom:12px}
-.flash-card>span,.flash-card>b,.flash-card>small{margin-left:14px;margin-right:14px}
-.flash-card>b{font:800 14px Sora,sans-serif;margin-top:5px;color:#f5f9ff}
-.flash-card>small{font-size:9px;color:#a9bfd9;margin-top:7px}
-.flash-card>small i{float:right;color:#7ec5ff;font-style:normal;font-size:14px}
-.game-category-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+/* MYREL storefront — Dunia Games-inspired editorial layout */
+.hero{position:relative;display:block;min-height:320px;margin:6px 0 24px;overflow:hidden;border-radius:16px;background:#081a32;box-shadow:0 10px 28px #10243b18;isolation:isolate}
+.hero:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#06182df2 0%,#06182dcd 37%,#06182d55 72%,#06182d20 100%)}
+.hero-art{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;opacity:1;mask-image:none}
+.hero-content{position:relative;z-index:1;max-width:620px;min-height:320px;padding:44px clamp(22px,5vw,58px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.hero .eyebrow{color:#b9e5ff;font-size:9px;letter-spacing:.16em}
+.hero h1{font-size:clamp(30px,4.6vw,52px);line-height:1.02;color:#fff;max-width:510px;margin:13px 0}
+.hero h1 span{color:#83d4ff}
+.hero p{color:#edf5ff;font-size:12px;max-width:420px;line-height:1.65}
+.hero-cta{margin-top:19px}
+.hero .btn-primary{background:#1687db;border-color:#1687db;box-shadow:0 8px 20px #0873bf55}
+.hero-dots{margin-top:20px}
+.hero-dots button{background:#ffffff70}
+.hero-dots button.active{background:#fff}
+.promo-hub{margin:0 0 32px;padding:22px;background:#fff;border:1px solid #e7ebef;border-radius:16px;box-shadow:0 7px 22px #10243b08}
+.promo-hub .section-head{margin-bottom:13px}
+.promo-hub .section-head h2,.section .section-head h2{color:#182b40}
+.promo-hub .section-head p{color:#778697}
+.promo-tabs,.promo-game-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 12px}
+.promo-tabs::-webkit-scrollbar,.promo-game-tabs::-webkit-scrollbar{display:none}
+.promo-tab,.promo-game-tab{flex:0 0 auto;border:1px solid #e5eaf0;background:#f6f8fa;color:#637386;border-radius:8px;padding:9px 14px;font-size:10px;font-weight:850}
+.promo-tab.active,.promo-game-tab.active{background:#e9f5ff;border-color:#83c9ff;color:#0871bd}
+.promo-game-tabs{padding-top:2px;border-bottom:1px solid #edf0f3;margin-bottom:14px}
+.promo-game-tab{background:#fff}
+.promo-cards{display:grid;grid-auto-columns:minmax(230px,1fr);grid-auto-flow:column;gap:12px;overflow-x:auto;padding:0 0 5px;scroll-snap-type:x mandatory}
+.promo-card{min-width:0;display:flex;flex-direction:column;padding:0;overflow:hidden;text-align:left;border:1px solid #e7ebef;border-radius:12px;background:#fff;color:#26394d;box-shadow:0 4px 14px #10243b08;transition:transform .18s,border-color .18s;scroll-snap-align:start}
+.promo-card:hover{transform:translateY(-3px);border-color:#8ecfff}
+.promo-card img{display:block;width:100%;height:138px;object-fit:cover;object-position:center 35%;background:#e8eef5}
+.promo-card-body{padding:13px 14px 15px}
+.promo-card-tag{display:inline-block;margin-bottom:7px;color:#087ac7;font-size:8px;font-weight:900;letter-spacing:.13em}
+.promo-card b{display:block;color:#1e3146;font:800 14px Sora,sans-serif;line-height:1.35}
+.promo-card p{font-size:10px;line-height:1.6;color:#748294;margin:6px 0 11px}
+.promo-card strong{display:flex;justify-content:space-between;align-items:center;color:#087ac7;font-size:9px;font-weight:900}
+.section#games{padding:22px;background:#fff;border:1px solid #e7ebef;border-radius:16px;box-shadow:0 7px 22px #10243b08}
+#games .section-head{margin-bottom:11px}
+#games .section-kicker{color:#1686d4}
+#games .section-head p{color:#798797}
+.game-category-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 0 13px;border-bottom:1px solid #edf0f3;scrollbar-width:none}
 .game-category-tabs::-webkit-scrollbar{display:none}
-.category-tab{white-space:nowrap;border:1px solid #294c76;background:#0b1e39;color:#b7cce6;border-radius:8px;padding:9px 14px;font-size:10px;font-weight:800}
-.category-tab.active,.category-tab:hover{background:#1767ba;border-color:#409bff;color:white}
-@media(max-width:720px){.campaign-layout{grid-template-columns:1fr}.campaign-layout .hero{min-height:350px}.campaign-side{grid-template-columns:1fr 1fr;grid-template-rows:1fr}.campaign-tile{min-height:150px;padding:13px}.campaign-tile b{font-size:15px}.flash-cards{grid-template-columns:repeat(3,minmax(210px,1fr));overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}.flash-card{scroll-snap-align:start}.flash-card img{height:112px}.flash-head h2{font-size:19px}}
-@media(max-width:430px){.campaign-side{gap:8px}.campaign-tile{min-height:132px;padding:10px}.campaign-tile b{font-size:13px}.campaign-tile small{font-size:9px}.campaign-tile i{font-size:8px}.flash-cards{grid-template-columns:repeat(3,220px)}}
-
-</style>
+.category-tab{white-space:nowrap;border:1px solid #e6ebf0;background:#f7f9fb;color:#5f6f80;border-radius:8px;padding:9px 13px;font-size:10px;font-weight:850}
+.category-tab.active,.category-tab:hover{background:#eaf6ff;border-color:#8ccfff;color:#0875bd}
+.game-tools{margin:13px 0 15px}
+.game-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px}
+.game-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:144px;padding:13px 8px 10px;border:1px solid #e8edf1;border-radius:12px;background:#fff;box-shadow:0 3px 12px #10243b06;transition:.18s}
+.game-card:hover{transform:translateY(-3px);border-color:#89cfff;box-shadow:0 9px 20px #087ac716}
+.game-card .cover{width:70px;height:70px;flex:none;position:relative;overflow:hidden;border-radius:16px;background:#edf3f8;box-shadow:0 4px 12px #10243b12}
+.game-card .cover img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .25s}
+.game-card:hover .cover img{transform:scale(1.06)}
+.game-card .cover:after{display:none}
+.game-card .cover.image-failed{background:linear-gradient(135deg,#eaf3fb,#cfe7f8)}
+.game-card .game-name{position:relative;display:block;width:100%;padding:9px 2px 0;color:#26394d;font-size:10px;font-weight:850;text-align:center;white-space:normal;line-height:1.35;overflow-wrap:anywhere}
+.game-card .arrow{display:none}
+.game-card .badge{position:absolute;top:7px;left:7px;z-index:2;background:#eaf6ff;color:#0875bd;border:1px solid #c7e8ff;padding:3px 5px;border-radius:5px;font-size:7px;font-weight:900;letter-spacing:.04em}
+#games .load-more{border:1px solid #b7dcf8;background:#f2f9ff;color:#0875bd}
+@media(max-width:760px){
+ .hero{min-height:290px;border-radius:13px}
+ .hero-content{min-height:290px;padding:28px 22px;max-width:82%}
+ .hero:before{background:linear-gradient(90deg,#06182df2 0%,#06182dce 48%,#06182d57 100%)}
+ .hero-art{object-position:59% center}
+ .promo-hub{padding:16px}
+ .promo-cards{grid-auto-columns:minmax(225px,78%)}
+ #games .section-head{align-items:flex-start}
+ .game-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+ .game-card{min-height:133px;padding:11px 6px 9px}
+ .game-card .cover{width:62px;height:62px;border-radius:14px}
+}
+@media(max-width:430px){
+ .hero{min-height:260px}
+ .hero-content{min-height:260px;max-width:90%;padding:24px 18px}
+ .hero h1{font-size:29px}
+ .hero p{font-size:10px;max-width:280px}
+ .hero-art{object-position:63% center}
+ .promo-hub,#games.section{padding:14px}
+ .promo-card img{height:116px}
+ .game-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .game-card .cover{width:64px;height:64px}
+ .game-card .game-name{font-size:9px}
+}</style>
 </head>
 <body>
 <div class="topline"></div>
@@ -230,26 +274,37 @@ main{padding:22px 0 64px}.hero{min-height:316px;border-radius:19px;border:1px so
 <div class="navactions"><button class="navbtn" id="trackNav">CEK TRANSAKSI</button><a class="navbtn hot" href="#games">TOP UP</a></div>
 </div></header>
 <main class="shell">
-<section class="campaign-layout" aria-label="Campaign dan promosi MYREL">
- <section class="hero" aria-label="Campaign MYREL STORE">
-  <img class="hero-art" id="heroArt" alt="Banner promosi Free Fire World Series 2026" style="display:none">
-  <div class="hero-content"><div class="eyebrow" id="heroEyebrow">MYREL STORE · GAME TOP UP</div><h1 id="heroTitle">TOP UP GAME<br><span>MAKIN PRAKTIS.</span></h1><p id="heroText">Pilih game favorit, cek data pemain, lalu lanjutkan transaksi dengan informasi harga yang jelas.</p><div class="hero-cta"><button class="btn-primary" id="heroExplore">PILIH GAME ↗</button><button class="btn-glass" id="heroTrack">LACAK PESANAN</button></div><div class="hero-dots" id="heroDots"><button class="active" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button></div></div>
- </section>
- <aside class="campaign-side">
-  <button class="campaign-tile campaign-ff" data-popular="Free Fire"><span>GAME PILIHAN</span><b>FREE FIRE</b><small>Top up Diamond</small><i>LIHAT PRODUK ↗</i></button>
-  <button class="campaign-tile campaign-ml" data-popular="Mobile Legends"><span>GAME PILIHAN</span><b>MOBILE LEGENDS</b><small>Top up Diamond</small><i>LIHAT PRODUK ↗</i></button>
- </aside>
+<section class="hero" aria-label="Banner promosi MYREL STORE">
+ <img class="hero-art" id="heroArt" alt="Banner event game pilihan" style="display:none">
+ <div class="hero-content"><div class="eyebrow" id="heroEyebrow">MYREL STORE · GAME TOP UP</div><h1 id="heroTitle">TOP UP GAME<br><span>MAKIN PRAKTIS.</span></h1><p id="heroText">Pilih game favorit, cek data pemain, lalu temukan nominal yang sesuai dengan kebutuhanmu.</p><div class="hero-cta"><button class="btn-primary" id="heroExplore">PILIH GAME ↗</button><button class="btn-glass" id="heroTrack">LACAK PESANAN</button></div><div class="hero-dots" id="heroDots"><button class="active" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button></div></div>
 </section>
-<section class="flash-section" aria-label="Kartu game pilihan MYREL">
- <div class="flash-head"><div><span class="section-kicker">MYREL PICKS</span><h2>Pilihan populer minggu ini</h2><p>Game favorit dengan akses cepat ke katalog top up.</p></div><button class="text-link" id="allGames">LIHAT SEMUA ↗</button></div>
- <div class="flash-cards">
-  <button class="flash-card" data-popular="Free Fire"><img src="https://pic.bittopup.com/apiUpload/548aca032af981f14a011d4d1570c762.png" alt="Kartu game Free Fire — artwork karakter" loading="lazy"><span>FREE FIRE</span><b>Diamond Free Fire</b><small>Pilih nominal yang kamu butuhkan <i>↗</i></small></button>
-  <button class="flash-card" data-popular="Mobile Legends"><img src="https://www.diez.hn/binrepository/1200x675/0c0/0d0/none/3014757/MQKP/diseno-sin-titulo-28_6555619_20240123175753.png" alt="Kartu game Mobile Legends — artwork hero" loading="lazy"><span>MOBILE LEGENDS</span><b>Diamond Mobile Legends</b><small>Pilih nominal yang kamu butuhkan <i>↗</i></small></button>
-  <button class="flash-card" data-popular="PUBG"><img src="https://www.notebookcheck.com/fileadmin/Notebooks/News/_nc5/PUBG-Mobile-4.4-Heros-Crown-launches-May-12.jpg" alt="Kartu game PUBG Mobile — artwork karakter" loading="lazy"><span>PUBG MOBILE</span><b>Unknown Cash</b><small>Lihat katalog produk <i>↗</i></small></button>
+<section class="promo-hub" id="promo" aria-label="Promo dan event game">
+ <div class="section-head"><div><div class="section-kicker">PROMO & EVENT</div><h2>Event dan pilihan game</h2><p>Temukan event game dan buka katalog top up pilihanmu.</p></div><button class="text-link" id="allGames">SEMUA GAME ↗</button></div>
+ <div class="promo-tabs" role="group" aria-label="Filter promo">
+  <button class="promo-tab" data-promo-filter="current">Berlangsung</button>
+  <button class="promo-tab active" data-promo-filter="all">Semua</button>
+ </div>
+ <div class="promo-game-tabs" aria-label="Pilih game populer">
+  <button class="promo-game-tab" data-popular="Free Fire">Free Fire</button>
+  <button class="promo-game-tab" data-popular="Mobile Legends">Mobile Legends</button>
+  <button class="promo-game-tab" data-popular="PUBG">PUBG Mobile</button>
+  <button class="promo-game-tab" data-popular="Roblox">Roblox</button>
+  <button class="promo-game-tab" data-popular="Google Play">Google Play</button>
+ </div>
+ <div class="promo-cards">
+  <button class="promo-card" data-popular="Free Fire" data-promo-state="current"><img src="https://img2.kuybeli.com/other/2026/04/16/b0ce05f6-115b-4e60-bf9d-6f2a96d60bc7.jpg" alt="Artwork Free Fire Winterlands" loading="lazy"><span class="promo-card-body"><span class="promo-card-tag">FREE FIRE · EVENT</span><b>Winterlands: Before Dawn</b><p>Siapkan diamond untuk item dan hadiah bertema musim dingin.</p><strong>Lihat nominal top up <span>↗</span></strong></span></button>
+  <button class="promo-card" data-popular="Mobile Legends" data-promo-state="all"><img src="https://en.moonton.com/upload/image/20251002/71d7c1d77724b764f78a06644b4b8ba3.png" alt="Artwork Mobile Legends Bang Bang" loading="lazy"><span class="promo-card-body"><span class="promo-card-tag">MOBILE LEGENDS</span><b>Diamond Mobile Legends</b><p>Pilih jumlah diamond dan cek harga yang tersedia.</p><strong>Lihat nominal top up <span>↗</span></strong></span></button>
+  <button class="promo-card" data-popular="PUBG" data-promo-state="all"><img src="https://cdn.neowin.com/news/images/uploaded/2020/08/1598292310_pubgmoile.jpg" alt="Artwork PUBG Mobile" loading="lazy"><span class="promo-card-body"><span class="promo-card-tag">PUBG MOBILE</span><b>Unknown Cash</b><p>Temukan pilihan UC sesuai kebutuhan akunmu.</p><strong>Lihat nominal top up <span>↗</span></strong></span></button>
+  <button class="promo-card" data-popular="Genshin" data-promo-state="all"><img src="https://i0.wp.com/gazetebilkent.com/wp-content/uploads/2020/10/genshin-impact-key-art-characters-uhdpaper.com-4K-3.2647-scaled.jpg?fit=2560%2C1440&ssl=1" alt="Artwork Genshin Impact" loading="lazy"><span class="promo-card-body"><span class="promo-card-tag">GENSHIN IMPACT</span><b>Genesis Crystal</b><p>Cek katalog produk Genshin Impact yang tersedia.</p><strong>Lihat katalog <span>↗</span></strong></span></button>
  </div>
 </section>
 <section class="section" id="games"><div class="section-head"><div><div class="section-kicker">TOP UP GAME</div><h2>Pilih game favoritmu</h2><p>Game populer dan katalog supplier yang tersedia di MYREL.</p></div></div>
- <div class="game-category-tabs"><button class="category-tab active" data-category="all">Semua Game</button><button class="category-tab" data-category="popular" data-popular="Free Fire">Populer</button><button class="category-tab" data-category="voucher" data-popular="Google Play">Voucher Game</button><button class="category-tab" data-category="trending">Trending</button></div>
+ <div class="game-category-tabs">
+  <button class="category-tab active" data-game-filter="all">Semua Game</button>
+  <button class="category-tab" data-game-filter="popular">Populer</button>
+  <button class="category-tab" data-game-filter="voucher">Voucher Game</button>
+  <button class="category-tab" data-game-filter="trending">Trending</button>
+ </div>
  <div class="game-tools"><div class="searchbox"><span>⌕</span><input id="gameSearch" placeholder="Cari nama game..." autocomplete="off"></div><select id="gameSort"><option value="popular">Pilihan populer</option><option value="az">Nama A–Z</option></select></div><div class="game-grid" id="gameGrid"><div class="empty">Menghubungkan katalog game...</div></div><button class="load-more" id="moreGames" hidden>LIHAT SEMUA GAME</button>
 </section>
 <section class="section" id="catalog"><div class="section-head"><div><div class="section-kicker">PRODUK TOP UP</div><h2 id="catalogTitle">Pilih nominal top up</h2><p id="catalogDesc">Pilih game di atas untuk memuat produk yang sesuai.</p></div><button class="text-link" id="resetCatalog">RESET ↺</button></div><div class="catalog-panel"><div class="catalog-toolbar"><span class="meta" id="catalogMeta">Menunggu pilihan game</span><select id="sort"><option value="asc">Harga terendah</option><option value="desc">Harga tertinggi</option><option value="name">Nama A–Z</option></select></div><div class="products" id="products"><div class="empty">Pilih salah satu game untuk melihat nominal dan harga.</div></div><button class="load-more" id="more" hidden>MUAT PRODUK LAINNYA</button></div></section>
@@ -268,21 +323,21 @@ const $=id=>document.getElementById(id);
 const rp=n=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(n)||0);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const GAME_ART={
-"mobile legends":"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200&q=90",
-"free fire":"https://akm-img-a-in.tosshub.com/sites/itgaming/resources/202408/image-2024-08-07-132038547070824011958.png?size=1200%3A675",
-"pubg":"https://cdn.neowin.com/news/images/uploaded/2020/08/1598292310_pubgmoile.jpg",
-"genshin":"https://www.videogameschronicle.com/files/2021/03/Genshin-Impact-PS5-Key-Art-1920x1080.jpg",
-"honor of kings":"https://pinoygamer.ph/attachments/honor-of-kings-1-jpg.21236/",
-"valorant":"https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=1200&q=90",
-"call of duty":"https://www.videogameschronicle.com/files/2019/10/call-of-duty-mobile-g-1920x1080.jpg",
-"roblox":"https://assetsio.gnwcdn.com/roblox-promocodes-janeiro-2022-1641246273816.jpg?auto=webp&enable=upscale&fit=crop&format=png&height=900&quality=100&width=1200"
+ "mobile legends":"https://img-cdn.2game.vn/pictures/2game/2018/11/01/379ad94e-2game-mobile-legends-bang-bang-vng-logo-1.png",
+ "free fire":"https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/dc/bf/97/dcbf97dc-5ddd-b7ff-7412-6a90acec45be/AppIcon-1724779650-1x_U007emarketing-0-7-0-85-220-0.png/512x512bb.jpg",
+ "pubg":"https://syimg.3dmgame.com/uploadimg/ico/2025/0515/1747294853476299.png",
+ "genshin":"https://i0.wp.com/gazetebilkent.com/wp-content/uploads/2020/10/genshin-impact-key-art-characters-uhdpaper.com-4K-3.2647-scaled.jpg?fit=2560%2C1440&ssl=1",
+ "honor of kings":"https://img.joytify.com/?f=webp&onerror=redirect&q=75&src=https%3A%2F%2Fwww.joytify.com%2Fstatic%2Fcategory%2FTop+Up+Honor+of+Kings.png&w=720",
+ "valorant":"https://www.lapakgaming.com/static/category/PDP-VALORANT.png",
+ "call of duty":"https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f9/e7/a7/f9e7a763-ba09-d075-f763-f5d1510d1d09/AppIcon-1x_U007emarketing-0-10-0-85-220-0.png/512x512bb.jpg",
+ "roblox":"https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b4/d9/fc/b4d9fc91-b318-ab14-4d2c-f6e067afb081/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/1024x1024wd.png"
 };
 function gameArt(name){
  const n=String(name||"").toLowerCase();
  for(const key of Object.keys(GAME_ART))if(n.includes(key))return GAME_ART[key];
  return "";
 }
-let brands=[],selectedBrand=null,products=[],offset=0,total=0,hasMore=false,busy=false,searchTimer=null,gameQuery="",chosen=null,formFields=[],showAllGames=false,checkoutRequestId=null,checkoutBusy=false;
+let brands=[],selectedBrand=null,products=[],offset=0,total=0,hasMore=false,busy=false,searchTimer=null,gameQuery="",gameFilter="all",chosen=null,formFields=[],showAllGames=false,checkoutRequestId=null,checkoutBusy=false;
 async function request(fn,body,method="POST"){const opts={method,headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY}};const {data:{session}}=await supabaseClient.auth.getSession();if(session?.access_token)opts.headers.Authorization="Bearer "+session.access_token;if(method!=="GET")opts.body=JSON.stringify(body||{});const res=await fetch(API+fn,opts);let data={};try{data=await res.json()}catch{}return{ok:res.ok,status:res.status,data}}
 function openModal(id){$(id).classList.add("open")}function closeModal(id){$(id).classList.remove("open")}
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeModal(b.dataset.close)));
@@ -294,7 +349,7 @@ function goGames(){document.querySelector("#games").scrollIntoView({behavior:"sm
 $("allGames").onclick=()=>{showAllGames=true;renderGames();selectedBrand=null;$("catalogTitle").textContent="Pilih nominal top up";$("catalogDesc").textContent="Pilih game di atas untuk memuat produk yang sesuai.";$("products").innerHTML='<div class="empty">Pilih salah satu game untuk melihat nominal dan harga.</div>';$("catalogMeta").textContent="Menunggu pilihan game";document.querySelector("#games").scrollIntoView({behavior:"smooth"})};
 $("resetCatalog").onclick=()=>{$("gameSearch").value="";gameQuery="";selectedBrand=null;renderGames();$("catalogTitle").textContent="Pilih nominal top up";$("catalogDesc").textContent="Pilih game di atas untuk memuat produk yang sesuai.";$("products").innerHTML='<div class="empty">Pilih salah satu game untuk melihat nominal dan harga.</div>';$("catalogMeta").textContent="Menunggu pilihan game"};
 function popularScore(name){const n=name.toLowerCase();const keys=["mobile legends","mobile legend","free fire","honor of kings","pubg mobile","genshin impact","roblox","valorant","call of duty","cod mobile"];const i=keys.findIndex(k=>n.includes(k));return i<0?99:i}
-function renderGames(){let list=brands.filter(b=>b.name.toLowerCase().includes(gameQuery));if($("gameSort").value==="az")list.sort((a,b)=>a.name.localeCompare(b.name));else list.sort((a,b)=>popularScore(a.name)-popularScore(b.name)||a.name.localeCompare(b.name));const visible=showAllGames?list:list.slice(0,12);$("moreGames").hidden=list.length<=12||showAllGames;$("moreGames").textContent=showAllGames?"MENAMPILKAN SEMUA GAME":"LIHAT SEMUA "+list.length+" GAME";$("gameGrid").innerHTML="";if(!visible.length){$("gameGrid").innerHTML='<div class="empty">Game tidak ditemukan di katalog supplier.</div>';return}visible.forEach((g,i)=>{const card=document.createElement("button");card.className="game-card";const art=gameArt(g.name);const img=art?'<img src="'+esc(art)+'" alt="'+esc(g.name)+'" loading="lazy" decoding="async" onerror="this.closest(\'.cover\').classList.add(\'image-failed\');this.remove()">':"";const coverMark=!art?'<span class="cover-mark">'+esc(String(g.name).trim().slice(0,2).toUpperCase())+'</span>':"";
+function renderGames(){let list=brands.filter(b=>b.name.toLowerCase().includes(gameQuery));if(gameFilter==="popular")list=list.filter(b=>popularScore(b.name)<=5);if(gameFilter==="trending")list=list.filter(b=>popularScore(b.name)<=7);if(gameFilter==="voucher")list=list.filter(b=>/google play|garena shell|voucher|gift card|steam|razer gold|megaxus/i.test(b.name));if($("gameSort").value==="az")list.sort((a,b)=>a.name.localeCompare(b.name));else list.sort((a,b)=>popularScore(a.name)-popularScore(b.name)||a.name.localeCompare(b.name));const visible=showAllGames?list:list.slice(0,12);$("moreGames").hidden=list.length<=12||showAllGames;$("moreGames").textContent=showAllGames?"MENAMPILKAN SEMUA GAME":"LIHAT SEMUA "+list.length+" GAME";$("gameGrid").innerHTML="";if(!visible.length){$("gameGrid").innerHTML='<div class="empty">Game tidak ditemukan di katalog supplier.</div>';return}visible.forEach((g,i)=>{const card=document.createElement("button");card.className="game-card";const art=gameArt(g.name);const img=art?'<img src="'+esc(art)+'" alt="'+esc(g.name)+'" loading="lazy" decoding="async" onerror="this.closest(\'.cover\').classList.add(\'image-failed\');this.remove()">':"";const coverMark=!art?'<span class="cover-mark">'+esc(String(g.name).trim().slice(0,2).toUpperCase())+'</span>':"";
 card.innerHTML='<span class="badge">'+(i<4?"POPULAR":"GAME")+'</span><div class="cover">'+img+coverMark+'</div><span class="game-name">'+esc(g.name)+' <span class="arrow">↗</span></span>';card.addEventListener("click",()=>selectGame(g));$("gameGrid").appendChild(card)})}
 function canonicalGameKey(name){const n=String(name||"").toLowerCase().trim().replace(/\s*\([^)]*\)\s*/g,"").replace(/\s*[–—-]\s*(brazil|bd|cis|eu|europe|global|indonesia|indo|india|pakistan|mena|turkey|russia|latam|north america|south america)\s*$/i,"").replace(/\s+/g," ");if(n==="free fire")return "ff";if(n==="mobile legends"||n==="mobile legends: bang bang"||n==="mobile legends bang bang")return "ml";return ""}\nasync function loadBrands(){try{const r=await request("melo_public_game_brands",null,"GET");if(!r.ok||!r.data.success)throw Error(r.data.error||"Katalog game belum tersedia");const source=(r.data.brands||[]).filter(b=>b.brand_id!=null&&b.name);const chosen={};for(const b of source){const key=canonicalGameKey(b.name);if(!key)continue;const exact=(key==="ff"&&String(b.name).trim().toLowerCase()==="free fire")||(key==="ml"&&["mobile legends","mobile legends: bang bang","mobile legends bang bang"].includes(String(b.name).trim().toLowerCase()));if(!chosen[key]||exact)chosen[key]=b}brands=source.filter(b=>b.brand_id!=null&&b.name).filter((b,i,a)=>a.findIndex(x=>String(x.name).trim().toLowerCase()===String(b.name).trim().toLowerCase())===i);renderGames();if(!brands.length)throw Error("Katalog supplier belum menyediakan brand utama Free Fire atau Mobile Legends versi standar.")}catch(e){$("gameGrid").innerHTML='<div class="empty">Game utama belum dapat dimuat dengan aman. '+esc(e.message)+'<br><button class="load-more" id="retryBrands">COBA LAGI</button></div>';const retry=$("retryBrands");if(retry)retry.onclick=loadBrands}}
 $("gameSearch").addEventListener("input",e=>{gameQuery=e.target.value.trim().toLowerCase();showAllGames=false;renderGames()});$("gameSort").onchange=renderGames;$("moreGames").onclick=()=>{showAllGames=true;renderGames()};
@@ -396,7 +451,7 @@ let slide=0;const slideCopy=[
 ];
 function setSlide(i){slide=i;const s=slideCopy[i];$("heroEyebrow").textContent=s.eyebrow;$("heroTitle").innerHTML=s.title;$("heroText").textContent=s.text;const g=brands.find(b=>b.name.toLowerCase().includes(s.gameName));const art=s.image||gameArt(g?.name||s.gameName);if(art){$("heroArt").src=art;$("heroArt").alt=s.alt;$("heroArt").style.display="block"}else{$("heroArt").removeAttribute("src");$("heroArt").style.display="none"}[...$("heroDots").children].forEach((d,n)=>d.classList.toggle("active",n===i))}
 [...$("heroDots").children].forEach((d,i)=>d.onclick=()=>setSlide(i));setInterval(()=>setSlide((slide+1)%slideCopy.length),6500);
-document.querySelectorAll("[data-popular]").forEach(btn=>btn.addEventListener("click",()=>{
+document.querySelectorAll("[data-promo-filter]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-promo-filter]").forEach(x=>x.classList.toggle("active",x===btn));const mode=btn.dataset.promoFilter;document.querySelectorAll(".promo-card").forEach(card=>card.hidden=mode==="current"&&card.dataset.promoState!=="current")}));\ndocument.querySelectorAll("[data-game-filter]").forEach(btn=>btn.addEventListener("click",()=>{gameFilter=btn.dataset.gameFilter;document.querySelectorAll("[data-game-filter]").forEach(x=>x.classList.toggle("active",x===btn));showAllGames=false;renderGames()}));\ndocument.querySelectorAll("[data-popular]").forEach(btn=>btn.addEventListener("click",()=>{
  const term=btn.dataset.popular.toLowerCase();const found=brands.find(g=>g.name.toLowerCase().includes(term));
  if(found){selectGame(found)}else{$("gameSearch").value=btn.dataset.popular;gameQuery=term;renderGames();document.querySelector("#games").scrollIntoView({behavior:"smooth"})}
 }));
