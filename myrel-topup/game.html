@@ -11,211 +11,52 @@
 
 <style>
 
-:root{--paper:#f3f2ec;--white:#fff;--ink:#111216;--muted:#74757a;--line:#deded6;--acid:#d7ff3f;--violet:#7658ff;--dark:#141519;font-family:"DM Sans",Arial,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 "DM Sans",Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
-.shell{width:min(1200px,calc(100% - 48px));margin:auto}
-.announcement{height:29px;padding:0 max(24px,calc((100% - 1200px)/2));display:flex;align-items:center;gap:9px;background:var(--acid);color:#161813;font-size:9px;font-weight:900;letter-spacing:.13em}.announcement-dot{width:6px;height:6px;border-radius:50%;background:#151713}.announcement-sep{opacity:.4}.announcement-right{margin-left:auto}
-.site-header{position:sticky;top:0;z-index:40;background:#f8f8f3ed;border-bottom:1px solid #dcdcd3;backdrop-filter:blur(16px)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand img{display:block;width:116px;height:48px;object-fit:contain;object-position:left;filter:brightness(0)}
-.navlinks{display:flex;gap:8px}.navlinks a{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid #deded6;border-radius:5px;font-size:9px;font-weight:900;letter-spacing:.08em}.navlinks a span{color:#758b25}.navlinks .hot{background:var(--ink);border-color:var(--ink);color:#fff}
-.main-shell{padding:22px 0 65px}.crumb{display:flex;align-items:center;gap:9px;margin-bottom:14px;color:#8a8a82;font-size:9px;font-weight:800;letter-spacing:.1em}.crumb a{color:#51534b}.crumb b{color:#17181c}
-.game-hero{position:relative;display:flex;align-items:center;min-height:255px;overflow:hidden;padding:33px 40px;border-radius:10px;background:#17181c;color:#fff;isolation:isolate}
-.game-hero:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 83% 50%,#7759ff 0%,transparent 37%),linear-gradient(112deg,#17181c 12%,#23242b 70%,#292a30)}
-.game-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#17181c 0%,#17181cde 45%,transparent 100%)}
-.game-hero-copy{position:relative;z-index:3;max-width:56%}.eyebrow{color:#819e1c;font-size:9px;font-weight:900;letter-spacing:.16em}.game-hero .eyebrow{color:var(--acid)}
-.game-hero h1{margin:12px 0 8px;font:800 clamp(32px,4vw,52px)/1 "Sora",sans-serif;letter-spacing:-.07em}.game-hero p{margin:0;color:#c2c3ca;font-size:11px}
-.hero-pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:19px}.hero-pills span{padding:6px 8px;border:1px solid #55565d;border-radius:3px;color:#d0d1d5;font-size:7px;font-weight:800;letter-spacing:.12em}
-.game-visual{position:absolute;right:95px;top:0;bottom:0;width:37%;display:grid;place-items:center;overflow:hidden}.game-visual img{position:absolute;width:100%;height:100%;object-fit:contain;opacity:.87;filter:drop-shadow(0 14px 20px #0006)}.game-visual b{position:absolute;right:0;bottom:25px;color:#ffffff20;text-align:right;font:900 33px/.9 "Sora";letter-spacing:-.08em}.game-visual b em{color:#d7ff3f;font-style:normal}.visual-orbit{position:absolute;width:300px;height:300px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 27px #ffffff08,0 0 0 55px #ffffff06}.visual-orbit.second{width:210px;height:210px}.game-index{position:absolute;right:24px;top:24px;color:#aeb0b8;font-size:8px;letter-spacing:.15em}.game-index b{color:var(--acid)}
-.notice{display:flex;align-items:center;gap:12px;margin:12px 0 16px;padding:13px 16px;border:1px solid #ddd9ba;border-radius:6px;background:#f7f5e7;color:#666149;font-size:10px}.notice b{flex:none;color:#41452e;font-size:8px;letter-spacing:.12em}
-.catalog-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:15px;align-items:start}.catalog-main,.purchase-guide{padding:22px;border:1px solid #deded6;border-radius:8px;background:#fafaf6}
-.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:17px}.section-head h2{margin:7px 0 4px;font:800 27px/1.05 "Sora";letter-spacing:-.07em}.section-head p,.count{margin:0;color:#77787b;font-size:10px}.count{white-space:nowrap;padding:7px 9px;border:1px solid #deded6;border-radius:4px;background:#f2f2eb;font-weight:800}
-.toolbar{display:flex;gap:8px;margin:12px 0}.toolbar input,.toolbar select{height:42px;padding:0 12px;border:1px solid #deded6;border-radius:5px;background:#fff;color:#17181c;font-size:10px;outline:0}.toolbar input{flex:1;min-width:0}.toolbar input:focus,.toolbar select:focus{border-color:#9bbd28;box-shadow:0 0 0 3px #d7ff3f44}
-.product-filters{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 15px}.product-filters button{padding:8px 12px;border:1px solid #deded6;border-radius:4px;background:#fff;color:#66676b;font-size:9px;font-weight:800}.product-filters button.active{border-color:#17181c;background:#17181c;color:#fff}
+:root{font-family:"DM Sans",Arial,sans-serif;color:#302642;background:#f5f4fa;--purple:#5426a9;--purple2:#7444c4;--ink:#302642;--muted:#898198;--line:#e7e1ef;--panel:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f4fa;color:#302642;font:14px/1.5 "DM Sans",Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+.shell{width:min(1120px,calc(100% - 40px));margin:auto}
+.announcement{height:30px;padding:0 max(20px,calc((100% - 1120px)/2));display:flex;align-items:center;gap:8px;background:#25133f;color:#e8ddf7;font-size:9px;font-weight:700;letter-spacing:.08em}.announcement-dot{width:6px;height:6px;border-radius:50%;background:#c59cff}.announcement-sep{opacity:.4}.announcement-right{margin-left:auto}
+.site-header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid #ebe6f1;box-shadow:0 2px 10px #24133d08}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand img{display:block;width:110px;height:44px;object-fit:contain;object-position:left;filter:none}
+.navlinks{display:flex;gap:8px}.navlinks a{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #e5deed;border-radius:7px;color:#665c79;font-size:10px;font-weight:800}.navlinks a span{color:#7444c4}.navlinks .hot{background:#5426a9;border-color:#5426a9;color:#fff}
+.main-shell{padding:19px 0 55px}.crumb{display:flex;align-items:center;gap:8px;margin-bottom:12px;color:#9a92a6;font-size:9px}.crumb a{color:#6e647f}.crumb b{color:#382b50}
+.game-hero{position:relative;display:flex;align-items:center;min-height:160px;overflow:hidden;padding:24px 28px;border-radius:10px;background:#291447;color:#fff;isolation:isolate;box-shadow:0 8px 22px #32145d16}
+.game-hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(100deg,#24113f 0%,#472079 65%,#7646a8 100%)}
+.game-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#24113fee 0%,#24113fc9 53%,transparent 100%)}
+.game-hero-copy{position:relative;z-index:3;max-width:62%}.eyebrow{color:#7652aa;font-size:9px;font-weight:800;letter-spacing:.08em}.game-hero .eyebrow{color:#d8c0fa}
+.game-hero h1{margin:8px 0 6px;font:800 clamp(28px,4vw,40px)/1.08 "Plus Jakarta Sans",sans-serif;letter-spacing:-.045em}.game-hero p{margin:0;color:#e1d6ef;font-size:10px;line-height:1.6}
+.hero-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.hero-pills span{padding:5px 8px;border:1px solid #ffffff48;border-radius:4px;color:#f0e7fa;font-size:7px;font-weight:700}
+.game-visual{position:absolute;right:35px;top:0;bottom:0;width:35%;display:grid;place-items:center;overflow:hidden}.game-visual img{position:absolute;width:100%;height:100%;object-fit:contain;opacity:.85;filter:drop-shadow(0 10px 20px #0005)}.game-visual b{display:none}.visual-orbit{position:absolute;width:220px;height:220px;border:1px solid #ffffff22;border-radius:50%;box-shadow:0 0 0 22px #ffffff08}.visual-orbit.second{width:150px;height:150px}.game-index{position:absolute;right:18px;top:14px;color:#d5c6e9;font-size:8px}.game-index b{color:#fff}
+.notice{display:flex;align-items:center;gap:10px;margin:12px 0 16px;padding:11px 13px;border:1px solid #e7def1;border-radius:7px;background:#f0eafa;color:#655579;font-size:10px}.notice b{color:#4d287f}.notice-icon{display:grid;place-items:center;width:21px;height:21px;flex:none;border-radius:50%;background:#e2d4f4;color:#5426a9;font-size:12px;font-weight:800}
+.catalog-layout{display:block}.catalog-main{padding:22px 23px 17px;border:1px solid #e7e1ef;border-radius:10px;background:#fff;box-shadow:0 6px 18px #27134508}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:15px}.section-head h2{margin:6px 0 4px;color:#302342;font:800 24px/1.15 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em}.section-head p{margin:0;color:#8d849b;font-size:10px}.count{white-space:nowrap;padding:7px 9px;border:1px solid #e7e1ef;border-radius:6px;background:#faf9fc;color:#6c617e;font-size:9px;font-weight:700}
+.toolbar{display:flex;gap:8px;margin:0 0 13px}.toolbar input,.toolbar select{height:39px;padding:0 11px;border:1px solid #e4deeb;border-radius:6px;background:#fff;color:#342848;font-size:10px;outline:0}.toolbar input{flex:1;min-width:0}.toolbar input::placeholder{color:#a49bad}.toolbar input:focus,.toolbar select:focus{border-color:#9c7acb;box-shadow:0 0 0 3px #6d3bad17}
+.product-filters{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 15px}.product-filters button{padding:8px 12px;border:1px solid #e5dfec;border-radius:6px;background:#fff;color:#6f657f;font-size:9px;font-weight:700}.product-filters button.active{border-color:#5426a9;background:#5426a9;color:#fff}
 .catalog-feature{display:none!important}
-.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.product{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:130px;padding:14px;border:1px solid #deded6;border-radius:6px;background:#fff;color:#17181c;text-align:left;transition:transform .18s,border-color .18s,box-shadow .18s}.product:hover{transform:translateY(-3px);border-color:#accb42;box-shadow:0 12px 24px #22220e10}
-.product-art{display:grid;place-items:center;width:29px;height:29px;margin-bottom:10px;border-radius:6px;background:#17181c;color:var(--acid)}.art-mark{font-size:13px}.product-info{display:flex;flex-direction:column;min-width:0;width:100%}.product-type{margin-bottom:5px;color:#85867f;font-size:8px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.product-info>b{padding-right:35px;font-size:11px;line-height:1.35}.product-price{margin-top:9px;color:#526d0d;font-size:14px;font-weight:900}.choose{position:absolute;right:10px;top:10px;padding:6px 8px;border:1px solid #dfe2d5;border-radius:4px;background:#f5f6ef;color:#33392a;font-size:8px;font-weight:900}
-.empty{grid-column:1/-1;padding:28px;text-align:center;border:1px dashed #c9c9bf;border-radius:6px;background:#f5f5ef;color:#777870;font-size:10px}.load{display:block;margin:15px auto 0;padding:10px 14px;border:1px solid #17181c;border-radius:4px;background:#17181c;color:var(--acid);font-size:8px;font-weight:900;letter-spacing:.1em}.load[hidden]{display:none!important}
-.purchase-guide{position:sticky;top:92px;background:#17181c;border-color:#17181c;color:#fff}.guide-top{display:flex;align-items:center;gap:10px;color:#9da0a7;font-size:7px;font-weight:900;letter-spacing:.15em}.guide-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:5px;background:var(--acid);color:#17181c;font:900 16px "Sora"}.purchase-guide h3{margin:17px 0;font:800 23px/1.02 "Sora";letter-spacing:-.07em}.purchase-guide h3 em{color:var(--acid);font-style:normal}
-.purchase-guide ol{display:grid;gap:0;padding:0;margin:0;list-style:none}.purchase-guide li{display:flex;gap:11px;padding:12px 0;border-top:1px solid #37383e;color:#b7b8be;font-size:9px}.purchase-guide li b{color:var(--acid);font:800 9px "Sora"}.purchase-guide li span{flex:1}.guide-note{margin-top:14px;padding:12px;border:1px solid #3e4046;border-radius:5px;background:#202127}.guide-note b{color:var(--acid);font-size:8px;letter-spacing:.12em}.guide-note p{margin:5px 0 0;color:#b4b6bd;font-size:9px;line-height:1.7}.guide-track{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #37383e;color:#fff;font-size:8px;font-weight:900;letter-spacing:.12em}.guide-track span{color:var(--acid);font-size:15px}
-footer{padding:17px 0;background:#e6e6de;color:#777870;font-size:8px;letter-spacing:.08em}.foot{display:flex;justify-content:space-between;align-items:center;gap:10px}.foot a{color:#333;font-weight:900}
-.overlay{display:none;position:fixed;inset:0;z-index:100;align-items:center;justify-content:center;padding:14px;background:#101116c9;backdrop-filter:blur(7px)}.overlay.open{display:flex}.modal{width:min(100%,510px);max-height:92vh;overflow:auto;padding:23px;border:1px solid #d8d8ce;border-radius:10px;background:#fafaf6;color:#17181b;box-shadow:0 30px 90px #0005}
-.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}.modal h2{margin:7px 0 2px;font:800 22px "Sora";letter-spacing:-.05em}.modal .eyebrow{color:#718f12}.sub{color:#77787b;font-size:10px}.close{width:32px;height:32px;border:1px solid #d6d6ce;border-radius:5px;background:#fff;color:#17181b;font-size:20px}.fields{display:grid;gap:11px;margin:16px 0}.field label{display:block;margin-bottom:5px;font-size:10px;font-weight:800}.field input,.field select{width:100%;padding:12px;border:1px solid #d6d6ce;border-radius:5px;background:#fff;color:#17181b}.field input:focus,.field select:focus{outline:2px solid var(--acid)}
-.summary{padding:12px;border:1px solid #e0e0d8;border-radius:6px;background:#f0f0e9}.sum{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:10px}.sum span{color:#77787b}.sum.total{margin-top:4px;padding-top:10px;border-top:1px solid #d7d7cd;font-size:12px}.alert{display:none;margin:12px 0;padding:11px;border-radius:5px;background:#edf2d8;color:#444b2e;font-size:10px}.alert.show{display:block}.checkout{width:100%;margin-top:13px;padding:13px;border:0;border-radius:5px;background:#17181c;color:var(--acid);font-size:9px;font-weight:900;letter-spacing:.1em}.checkout:disabled{opacity:.4;cursor:not-allowed}
-@media(max-width:900px){.catalog-layout{grid-template-columns:minmax(0,1fr) 235px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px){.shell{width:calc(100% - 26px)}.announcement{padding:0 13px;font-size:7px}.announcement-right{font-size:0}.nav{height:62px}.brand img{width:94px;height:38px}.navlinks a{padding:8px 9px;font-size:8px}.main-shell{padding:15px 0 43px}.crumb{font-size:8px}.game-hero{min-height:235px;padding:24px 19px}.game-hero-copy{max-width:90%}.game-hero h1{max-width:260px;font-size:36px}.game-hero p{max-width:250px;font-size:9px}.game-visual{right:0;width:65%;opacity:.65}.game-visual img{object-fit:contain}.game-visual b{font-size:22px;right:10px}.visual-orbit{width:210px;height:210px}.visual-orbit.second{width:145px;height:145px}.game-index{top:12px;right:13px;font-size:7px}.notice{align-items:flex-start;flex-direction:column;gap:5px;font-size:9px}.catalog-layout{grid-template-columns:1fr;gap:12px}.catalog-main{padding:15px 12px}.section-head h2{font-size:24px}.section-head p{font-size:9px}.count{font-size:8px;padding:6px}.toolbar input,.toolbar select{height:40px;font-size:9px}.toolbar select{max-width:115px}.product-filters button{padding:7px 9px;font-size:8px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.product{min-height:124px;padding:11px}.product-info>b{font-size:10px}.product-price{font-size:13px}.purchase-guide{position:static;padding:18px}.purchase-guide h3{font-size:22px}.foot{flex-wrap:wrap;font-size:7px}.foot span:nth-child(2){display:none}.modal{padding:17px}}
-@media(max-width:370px){.navlinks{gap:4px}.navlinks a{font-size:7px;padding:7px}.game-hero h1{font-size:31px}.products{grid-template-columns:1fr}}
-
-
-/* MYREL NIGHT SHIFT / supplier catalogue */
-:root{--paper:#070b17;--white:#101a2e;--ink:#f4f7ff;--muted:#9ba8c4;--line:#293956;--acid:#61e6ff;--violet:#9270ff;--dark:#0a1020;--dark2:#121d36}
-body{background:radial-gradient(ellipse at 14% -8%,#172b57 0,transparent 35%),#070b17;color:#f4f7ff}
-.site-header{background:#080e1ef0;border-color:#26344f}
-.brand img{filter:brightness(0) invert(1)}
-.navlinks a{color:#bfcee9}.navlinks a:hover{color:#61e6ff}
-.main-shell{padding-top:22px}
-.crumb{color:#8fa1c2}.crumb a{color:#c5d2ea}
-.game-hero{border:1px solid #304369;border-radius:15px;background:#101a34;box-shadow:0 24px 70px #0005}
-.game-hero:before{background:radial-gradient(ellipse at 80% 46%,#6448d8 0%,#25245d 28%,transparent 58%),linear-gradient(115deg,#0a1429,#111f41 62%,#252257)}
-.game-hero:after{background:linear-gradient(90deg,#0a1429 0%,#101b36dd 43%,transparent 100%)}
-.game-hero .eyebrow{color:#61e6ff}
-.game-hero h1{color:#f6f8ff}.game-hero p{color:#c0cce2}
-.hero-pills span{border-color:#52678e;background:#111e39;color:#cbd9f2}
-.game-visual img{filter:drop-shadow(0 18px 28px #0009)}
-.game-visual b em{color:#61e6ff}
-.game-index b{color:#61e6ff}
-.notice{background:#12273a;border-color:#26526b;color:#c1d6e8}
-.notice b{color:#61e6ff}
-.catalog-main{background:linear-gradient(145deg,#101b32,#0b1427);border-color:#2a3d60;border-radius:12px}
-.section-head h2{color:#f5f7ff}.section-head p,.count{color:#9ba9c4}
-.count{background:#13213b;border-color:#304365}
-.toolbar input,.toolbar select{background:#0a1428;border-color:#2b3d5f;color:#f4f7ff}
-.toolbar input::placeholder{color:#8091b2}
-.product-filters{gap:7px}
-.product-filters button{background:#101c34;border-color:#2a3c5d;color:#bac8e2}
-.product-filters button.active{background:#263f72;border-color:#61e6ff;color:#fff}
-.products{gap:10px}
-.product{min-height:170px;padding:15px;background:linear-gradient(145deg,#14223e,#0e192e);border-color:#293d61;color:#f2f6ff;border-radius:9px}
-.product:hover{border-color:#61e6ff;box-shadow:0 16px 34px #0005}
-.product-topline{display:flex;align-items:center;justify-content:space-between;gap:7px;width:100%;margin-bottom:13px}
-.product-type{margin:0;color:#61e6ff;font-size:8px;letter-spacing:.11em}
-.product-live{padding:4px 6px;border-radius:3px;background:#1d3455;color:#8deeff;font-size:7px;font-weight:900;letter-spacing:.08em}
-.product-name{font-size:13px!important;line-height:1.4}
-.product-server{margin-top:8px;color:#9bacca;font-size:8px;letter-spacing:.05em}
-.product-sku{margin-top:4px;color:#63799f;font-size:7px;letter-spacing:.1em}
-.product-price{margin-top:auto;padding-top:13px;color:#61e6ff;font-size:17px;font-weight:900}
-.choose{position:static;align-self:flex-end;margin-top:6px;border:0;background:transparent;color:#a8bbdf;padding:0;font-size:8px}
-.empty{background:#0e1a31;border-color:#30476d;color:#aebddb}
-.load{background:#243e72;border-color:#46679e;color:#61e6ff}
-.purchase-guide{background:linear-gradient(165deg,#111d38,#080f20);border-color:#2b3e61;border-radius:12px}
-.guide-top{color:#a8b7d2}.guide-icon{background:#61e6ff;color:#07101b}
-.purchase-guide h3{color:#f5f7ff}.purchase-guide h3 em{color:#61e6ff}
-.purchase-guide li{border-color:#2a3b5a;color:#bdc9de}.purchase-guide li b{color:#61e6ff}
-.guide-note{background:#101d36;border-color:#33496e}.guide-note b{color:#61e6ff}.guide-note p{color:#aebbd3}
-.guide-track{border-color:#2b3b59;color:#f5f7ff}.guide-track span{color:#61e6ff}
-footer{background:#050914;border-top:1px solid #22324e;color:#8192b1}
-footer a{color:#61e6ff!important}
-.overlay{background:#020612dc}
-.modal{background:#101a2e;border-color:#334a70;color:#f4f7ff}
-.modal-head{border-color:#2b3b59}.modal-sub,.sub{color:#9baac5}
-.close{background:#172743;border-color:#34496d;color:#fff}
-.field input,.field select{background:#0a1428;border-color:#2b3d5f;color:#f4f7ff}
-.summary{background:#0b1528;border-color:#2b3d5f}.sum span{color:#9baac5}.sum.total{border-color:#314361}
-.checkout{background:#61e6ff;color:#06101b}
-.alert{background:#283a35;color:#c8f4de}
-@media(max-width:650px){
- .main-shell{padding-top:14px}
- .game-hero{border-radius:11px}
- .catalog-main{padding:16px 12px}
- .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .product{min-height:162px;padding:11px}
- .product-name{font-size:11px!important}
- .product-price{font-size:14px}
- .product-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
- .product-filters button{white-space:nowrap;flex:none}
- .purchase-guide{border-radius:10px}
-}
-
-
-/* MYREL CLEAN COMMERCE SYSTEM — aligned storefront and checkout */
-:root{--paper:#f5f7fb;--white:#fff;--ink:#162033;--muted:#68758b;--line:#e3e8f1;--acid:#6557e8;--violet:#6557e8;--dark:#101a2d;--dark2:#192640}
-body{background:#f5f7fb;color:#162033}
-.site-header{background:#ffffffef;border-color:#e6eaf2}
-.brand img{filter:none}
-.navlinks a{color:#52617a}.navlinks a:hover{color:#6557e8}
-.main-shell{padding-top:20px;padding-bottom:60px}
-.crumb{display:flex;align-items:center;gap:8px;margin-bottom:13px;color:#8590a4;font-size:10px}
-.crumb a{color:#5e6a80}.crumb b{color:#293750}
-.game-hero{min-height:205px;padding:34px 38px;border:0;border-radius:14px;background:#101b31;box-shadow:0 16px 38px #17284612}
-.game-hero:before{background:radial-gradient(ellipse at 82% 38%,#5f5ad9 0%,#2b386b 23%,transparent 55%),linear-gradient(110deg,#101a2d,#1e2c4b 70%,#2a315f)}
-.game-hero:after{background:linear-gradient(90deg,#101a2d 0%,#101a2de8 42%,#101a2d20 100%)}
-.game-hero-copy{max-width:60%}
-.game-hero .eyebrow{color:#aeb3ff;font-size:9px;letter-spacing:.12em}
-.game-hero h1{margin:10px 0 8px;color:#fff;font-size:clamp(28px,4vw,43px);letter-spacing:-.055em}
-.game-hero p{max-width:460px;color:#c5cfe2;font-size:11px;line-height:1.7}
-.hero-pills{margin-top:13px}
-.hero-pills span{padding:5px 8px;border:1px solid #506080;border-radius:999px;background:#192844;color:#d5def0;font-size:7px}
-.game-visual{right:45px;width:35%;opacity:.95}
-.game-visual img{object-fit:contain;filter:drop-shadow(0 12px 26px #0005)}
-.game-visual b{display:none}
-.visual-orbit{border-color:#ffffff14}
-.game-index{right:20px;top:17px;color:#98a6c0;font-size:7px}.game-index b{color:#aeb3ff}
-.notice{display:flex;align-items:center;flex-direction:row;gap:11px;margin:14px 0 18px;padding:12px 15px;border:1px solid #dbe5fb;border-radius:8px;background:#eef4ff;color:#51627f;font-size:10px}
-.notice b{display:inline;color:#263b63;font-size:10px;letter-spacing:0}
-.notice-icon{display:grid;place-items:center;width:21px;height:21px;flex:none;border-radius:50%;background:#dbe7ff;color:#3a5b95;font-size:12px;font-weight:800}
-.catalog-layout{display:block}
-.catalog-main{padding:25px 25px 18px;border:1px solid #e3e8f1;border-radius:13px;background:#fff;box-shadow:0 12px 32px #17284608}
-.section-head{align-items:center;margin-bottom:18px}
-.section-head h2{margin:6px 0 4px;color:#18243a;font:700 clamp(23px,3vw,30px)/1.15 "Plus Jakarta Sans","DM Sans",sans-serif;letter-spacing:-.045em}
-.section-head p{color:#7a879c;font-size:10px}
-.section-head .eyebrow{color:#665be0;font-size:8px;letter-spacing:.13em}
-.count{padding:8px 11px;border:1px solid #e1e6f0;border-radius:7px;background:#f7f8fc;color:#57647a;font-size:9px;font-weight:700}
-.toolbar{display:flex;gap:8px;margin:0 0 13px}
-.toolbar input,.toolbar select{height:40px;padding:0 12px;border:1px solid #e1e6f0;border-radius:7px;background:#fff;color:#26344d;font-size:10px}
-.toolbar input{flex:1;min-width:0}
-.toolbar input::placeholder{color:#9aa5b7}
-.toolbar input:focus,.toolbar select:focus{outline:3px solid #6557e81c;border-color:#a79ff2}
-.product-filters{gap:7px;margin:0 0 16px}
-.product-filters button{padding:8px 13px;border:1px solid #e2e7f0;border-radius:999px;background:#fff;color:#657189;font-size:9px;font-weight:700}
-.product-filters button.active{border-color:#6557e8;background:#6557e8;color:#fff}
-.products{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
-.product{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-width:0;min-height:166px;padding:14px 15px;border:1px solid #e4e9f2;border-radius:10px;background:#fff;color:#18243a;text-align:left;box-shadow:0 4px 10px #1c2d4b06;transition:border-color .16s,box-shadow .16s,transform .16s}
-.product:hover{transform:translateY(-2px);border-color:#aaa4f4;background:#fff;box-shadow:0 12px 22px #202c500e}
-.package-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
-.package-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#efedff;color:#6659df;font-size:17px}
-.package-badge{padding:4px 7px;border-radius:4px;background:#fff4df;color:#9c6413;font-size:7px;font-weight:800;letter-spacing:.07em}
-.package-name{display:block;color:#1e2a40;font:700 15px/1.2 "Plus Jakarta Sans","DM Sans",sans-serif;letter-spacing:-.025em}
-.package-sub{display:block;min-height:17px;margin-top:5px;color:#8994a7;font-size:8px;line-height:1.45}
-.package-price{display:block;margin-top:13px;color:#2d3d62;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
-.package-select{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:9px;border-top:1px solid #edf0f5;color:#756ce0;font-size:8px;font-weight:800;letter-spacing:.05em}
-.package-select span{font-size:14px}
-.load{display:block;margin:16px auto 0;padding:10px 14px;border:1px solid #d9dff0;border-radius:7px;background:#f6f7fc;color:#5b59cf;font-size:8px;font-weight:800}
-.catalog-footnote{display:flex;justify-content:space-between;gap:10px;margin-top:17px;padding-top:12px;border-top:1px solid #edf0f5;color:#9aa4b4;font-size:7px;letter-spacing:.05em}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.product{position:relative;display:flex;flex-direction:column;align-items:stretch;min-width:0;min-height:158px;padding:13px;border:1px solid #e7e1ed;border-radius:8px;background:#fff;color:#302642;text-align:left;box-shadow:0 3px 10px #2e175007;transition:transform .15s,border-color .15s,box-shadow .15s}
+.product:hover{transform:translateY(-2px);border-color:#bca2dc;box-shadow:0 10px 20px #30145d12}
+.package-head{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:11px}.package-icon{display:grid;place-items:center;width:39px;height:35px;border-radius:7px;background:#f0eafa;color:#6032a7;font-size:17px}.package-icon img{width:35px;height:32px;object-fit:contain}
+.package-badge{padding:4px 6px;border-radius:4px;background:#f7edf9;color:#8a438d;font-size:7px;font-weight:800;letter-spacing:.04em}
+.package-name{display:block;color:#302342;font:800 14px/1.25 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em}.package-sub{display:block;min-height:16px;margin-top:5px;color:#8f879d;font-size:8px;line-height:1.4}
+.package-price{display:block;margin-top:auto;padding-top:10px;color:#53269d;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+.package-select{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid #f0ecf4;color:#6a3db0;font-size:8px;font-weight:800}.package-select span{font-size:13px}
+.load{display:block;margin:14px auto 0;padding:9px 13px;border:1px solid #e0d5ee;border-radius:6px;background:#faf8fd;color:#5a2ba6;font-size:8px;font-weight:800}.load[hidden]{display:none!important}
+.catalog-footnote{display:flex;justify-content:space-between;gap:10px;margin-top:15px;padding-top:11px;border-top:1px solid #eee9f3;color:#9b93a7;font-size:7px;letter-spacing:.04em}
 .purchase-guide{display:none}
-footer{padding:16px 0;background:#fff;border-top:1px solid #e7ebf2;color:#8792a4;font-size:8px}
-.foot a{color:#5f58d5}
-.overlay{padding:16px;background:#17223966;backdrop-filter:blur(5px)}
-.modal{width:min(100%,470px);max-height:92vh;padding:22px;border:1px solid #e3e8f1;border-radius:13px;background:#fff;color:#18243a;box-shadow:0 28px 85px #09152a38}
-.modal-head{padding-bottom:14px;border-color:#edf0f5}
-.modal h2{color:#17233a;font:700 21px "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em}
-.modal .eyebrow{color:#675de0}.sub{color:#8290a5;font-size:9px}
-.close{width:31px;height:31px;border:1px solid #e4e8f0;border-radius:8px;background:#f7f8fb;color:#4c5870}
-.fields{gap:12px;margin:16px 0}
-.field label{color:#3b4962;font-size:10px}
-.field input,.field select{width:100%;padding:12px;border:1px solid #e0e6ef;border-radius:7px;background:#fff;color:#18243a;font-size:11px}
-.field input:focus,.field select:focus{outline:3px solid #6557e81c;border-color:#a59ef0}
-.summary{padding:13px;border:1px solid #e7ebf2;border-radius:8px;background:#f7f8fc}
-.sum{font-size:10px}.sum span{color:#8290a5}
-.sum.total{border-color:#e1e5ef;color:#17233a;font-size:12px}
-.alert{border:1px solid #f5e3b9;background:#fff8e8;color:#815b1d;font-size:9px}
-.checkout{width:100%;padding:14px;border:0;border-radius:8px;background:#6459df;color:#fff;font-size:9px;font-weight:800;letter-spacing:.05em}
-.checkout:disabled{background:#d7d9e4;color:#8d94a5;opacity:1}
-.empty{border:1px dashed #dfe5ef;border-radius:8px;background:#f8f9fc;color:#8591a5}
+footer{padding:17px 0;background:#25153f;color:#cfc4dc;font-size:8px;letter-spacing:.06em}.foot{display:flex;justify-content:space-between;align-items:center;gap:10px}.foot a{color:#e0c8ff;font-weight:800}
+.overlay{display:none;position:fixed;inset:0;z-index:100;align-items:center;justify-content:center;padding:14px;background:#1b0d2ccc;backdrop-filter:blur(5px)}.overlay.open{display:flex}
+.modal{width:min(100%,480px);max-height:92vh;overflow:auto;padding:21px;border:1px solid #e8e1ef;border-radius:11px;background:#fff;color:#302642;box-shadow:0 25px 80px #14082155}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:13px;border-bottom:1px solid #eee9f3}.modal h2{margin:6px 0 2px;color:#302342;font:800 21px "Plus Jakarta Sans"}.modal .eyebrow{color:#7444b7}.sub{color:#8d849b;font-size:10px}.close{width:31px;height:31px;border:1px solid #e8e1ef;border-radius:7px;background:#faf9fc;color:#514662;font-size:20px}
+.fields{display:grid;gap:11px;margin:15px 0}.field label{display:block;margin-bottom:5px;color:#403550;font-size:10px;font-weight:800}.field input,.field select{width:100%;padding:11px;border:1px solid #e4deeb;border-radius:6px;background:#fff;color:#302642;font-size:11px}.field input:focus,.field select:focus{outline:2px solid #e4d5f5;border-color:#9a76c9}
+.summary{padding:12px;border:1px solid #eae4f0;border-radius:7px;background:#faf9fc}.sum{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:10px}.sum span{color:#8c8399}.sum.total{margin-top:4px;padding-top:9px;border-top:1px solid #e8e2ef;color:#302342;font-size:12px}
+.alert{display:none;margin:12px 0;padding:10px;border:1px solid #e8def3;border-radius:6px;background:#f5effb;color:#67488a;font-size:9px}.alert.show{display:block}
+.checkout{width:100%;margin-top:12px;padding:13px;border:0;border-radius:7px;background:#5426a9;color:#fff;font-size:9px;font-weight:800;letter-spacing:.04em}.checkout:disabled{background:#d8d0e4;color:#fff;opacity:1}
+.empty{grid-column:1/-1;padding:25px;text-align:center;border:1px dashed #ded4e9;border-radius:7px;background:#fbf9fd;color:#8d849c;font-size:10px}
 @media(max-width:900px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:650px){
- .shell,.main-shell{width:calc(100% - 24px)}
- .main-shell{padding-top:12px;padding-bottom:40px}
- .game-hero{min-height:180px;padding:23px 18px;border-radius:11px}
- .game-hero-copy{max-width:72%}
- .game-hero h1{font-size:30px;max-width:230px}
- .game-hero p{font-size:9px;max-width:230px}
- .game-visual{right:-5px;width:42%;opacity:.76}
- .game-index{right:12px;top:11px}
- .notice{align-items:flex-start;margin:10px 0 13px;padding:10px 11px;font-size:9px}
- .catalog-main{padding:17px 12px 13px;border-radius:10px}
- .section-head h2{font-size:23px}.section-head p{font-size:9px}
- .count{padding:7px 8px;font-size:8px;white-space:nowrap}
- .toolbar{gap:6px}.toolbar input,.toolbar select{height:38px;font-size:9px}
- .toolbar select{max-width:112px}
- .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .product{min-height:154px;padding:12px 11px;border-radius:9px}
- .package-name{font-size:13px}.package-price{font-size:14px}.package-sub{font-size:7px}
- .catalog-footnote{flex-direction:column;gap:4px;font-size:6px}
- .modal{padding:17px}
-}
-@media(max-width:360px){.products{gap:6px}.product{padding:10px 9px}.package-name{font-size:12px}}
+@media(max-width:650px){.shell{width:calc(100% - 22px)}.announcement{height:26px;padding:0 11px;font-size:7px}.site-header .nav{height:58px}.brand img{width:94px;height:38px}.navlinks{gap:5px}.navlinks a{padding:8px 9px;font-size:8px}.main-shell{padding:13px 0 40px}.game-hero{min-height:142px;padding:20px 17px;border-radius:8px}.game-hero-copy{max-width:73%}.game-hero h1{font-size:29px}.game-hero p{font-size:9px}.game-visual{right:0;width:40%;opacity:.72}.game-index{right:10px;top:9px;font-size:7px}.visual-orbit{width:160px;height:160px}.visual-orbit.second{width:110px;height:110px}.notice{margin:9px 0 12px;padding:9px 10px;font-size:9px}.catalog-main{padding:16px 11px 12px;border-radius:8px}.section-head h2{font-size:21px}.section-head p{font-size:9px}.count{padding:6px 7px;font-size:8px}.toolbar{gap:6px}.toolbar input,.toolbar select{height:37px;font-size:9px}.toolbar select{max-width:112px}.product-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px}.product-filters button{flex:none;white-space:nowrap;padding:7px 10px;font-size:8px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.product{min-height:145px;padding:10px;border-radius:7px}.package-icon{width:32px;height:30px}.package-icon img{width:29px;height:27px}.package-name{font-size:12px}.package-price{font-size:13px}.package-sub{font-size:7px}.catalog-footnote{flex-direction:column;gap:4px;font-size:6px}.foot{flex-wrap:wrap;font-size:7px}.foot span:nth-child(2){display:none}.modal{padding:16px}}
+@media(max-width:360px){.game-hero h1{font-size:25px}.products{gap:6px}.product{padding:9px}.package-name{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
 
-.codashop-preset #sort{display:none}.codashop-preset .toolbar{max-width:440px}.codashop-preset .catalog-footnote{margin-top:19px}
 </style>
 </head>
 
@@ -224,12 +65,12 @@ footer{padding:16px 0;background:#fff;border-top:1px solid #e7ebf2;color:#8792a4
 <header class="site-header"><div class="shell nav"><a class="brand" href="/" aria-label="MYREL STORE"><img src="/myrel-topup/assets/myrel-mark.svg" alt="MYREL STORE"></a><div class="navlinks"><a href="/#games">SEMUA GAME <span>↗</span></a><a class="hot" href="/">BERANDA</a></div></div></header>
 <main class="shell main-shell">
   <div class="crumb"><a href="/">MYREL</a><span>/</span><a href="/#games">GAME INDEX</a><span>/</span><b id="crumbName">PRODUK</b></div>
-  <section class="game-hero"><div class="game-hero-copy"><div class="eyebrow">MYREL GAME CATALOGUE / TOP UP</div><h1 id="gameName">Memuat game...</h1><p id="gameDesc">Pilih jumlah diamond sesuai daftar nominal game. Harga MYREL mengikuti SKU supplier yang aktif.</p><div class="hero-pills"><span>SUPPLIER-LINKED</span><span>CEK ID SEBELUM BAYAR</span></div></div><div class="game-visual"><span class="visual-orbit"></span><span class="visual-orbit second"></span><img id="gameImage" alt="" hidden><b>MYREL<br><em>SELECT</em></b></div><span class="game-index">GAME / <b>01</b></span></section>
+  <section class="game-hero"><div class="game-hero-copy"><div class="eyebrow">TOP UP GAME / MYREL STORE</div><h1 id="gameName">Memuat game...</h1><p id="gameDesc">Pilih jumlah diamond sesuai daftar nominal game. Harga MYREL mengikuti SKU supplier yang aktif.</p><div class="hero-pills"><span>SUPPLIER-LINKED</span><span>CEK ID SEBELUM BAYAR</span></div></div><div class="game-visual"><span class="visual-orbit"></span><span class="visual-orbit second"></span><img id="gameImage" alt="" hidden><b>MYREL<br><em>SELECT</em></b></div><span class="game-index">GAME / <b>01</b></span></section>
   <div class="notice"><span class="notice-icon">i</span><span><b>Pastikan data akun benar.</b> Player ID dan Zone ID harus sesuai sebelum pesanan dibuat.</span></div>
   <div class="catalog-layout">
   <section class="catalog-main">
     <div class="section-head">
-      <div><div class="eyebrow">01 / PILIH NOMINAL</div><h2>Pilih jumlah top up</h2><p id="catalogDescription">Pilih paket yang sesuai dengan kebutuhan akunmu.</p></div>
+      <div><div class="eyebrow">1. PILIH NOMINAL TOP UP</div><h2>Pilih Nominal Top Up</h2><p id="catalogDescription">Pilih produk yang ingin kamu beli.</p></div>
       <span class="count" id="count">Memuat...</span>
     </div>
     <div class="toolbar"><input id="search" placeholder="Cari nominal..." autocomplete="off"><select id="sort" aria-label="Urutkan produk"><option value="asc">Harga terendah</option><option value="desc">Harga tertinggi</option><option value="name">Nama A–Z</option></select></div>
@@ -374,7 +215,7 @@ function renderProducts(){
   const icon=diamond||weekly?"◆":"↗";
   const sub=weekly?"Keanggotaan mingguan":diamond?(group.bonus||"Paket diamond"):(p.type_name||p.category_name||"Produk aktif");
   const badge=String(brandId)==="5249"&&[12,355].includes(group.qty)?"BEST SELLER":"";
-  b.innerHTML='<span class="package-head"><span class="package-icon">'+icon+'</span>'+(badge?'<span class="package-badge">'+badge+'</span>':'')+'</span><span class="package-name">'+esc(group.name)+'</span><span class="package-sub">'+esc(sub)+'</span><span class="package-price">'+rp(group.price)+'</span><span class="package-select">PILIH NOMINAL <span>↗</span></span>';
+  b.innerHTML='<span class="package-head"><span class="package-icon">'+(diamond||weekly?'<img src="https://cdn1.codashop.com/images/6583_5e7a01a7-89b9-4b13-a512-a3e72f63f0d1_50ab62aa5929eef8f50d24746baadc4a_image/45961225bdca355e8ee46ce7296ce0c0.png" alt="Diamond">':icon)+'</span>'+(badge?'<span class="package-badge">'+badge+'</span>':'')+'</span><span class="package-name">'+esc(group.name)+'</span><span class="package-sub">'+esc(sub)+'</span><span class="package-price">'+rp(group.price)+'</span><span class="package-select">PILIH NOMINAL <span>↗</span></span>';
   b.setAttribute("aria-label","Pilih "+group.name+" "+rp(group.price));
   b.onclick=()=>openProduct(p);$("products").appendChild(b);
  }
