@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 512" role="img" aria-labelledby="title desc">
+<title id="title">MYREL STORE</title>
+<desc id="desc">Banner teks MYREL STORE bergaya futuristik metalik dengan cahaya ungu dan biru pada latar hitam.</desc>
+<defs>
+ <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#ffffff"/>
+  <stop offset=".24" stop-color="#dfe6f3"/>
+  <stop offset=".48" stop-color="#8f9bb5"/>
+  <stop offset=".62" stop-color="#f7f8ff"/>
+  <stop offset="1" stop-color="#aeb8d4"/>
+ </linearGradient>
+ <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+  <stop stop-color="#b84cff"/>
+  <stop offset=".48" stop-color="#c6bdff"/>
+  <stop offset="1" stop-color="#28a8ff"/>
+ </linearGradient>
+ <linearGradient id="purpleBlue" x1="0" y1="0" x2="1" y2="0">
+  <stop stop-color="#8a28ff"/>
+  <stop offset=".5" stop-color="#4238a8"/>
+  <stop offset="1" stop-color="#087dff"/>
+ </linearGradient>
+ <radialGradient id="haze" cx="50%" cy="50%" r="55%">
+  <stop stop-color="#32308f" stop-opacity=".42"/>
+  <stop offset=".5" stop-color="#17113d" stop-opacity=".16"/>
+  <stop offset="1" stop-color="#03040a" stop-opacity="0"/>
+ </radialGradient>
+ <filter id="glow" x="-30%" y="-90%" width="160%" height="280%">
+  <feGaussianBlur stdDeviation="10" result="blur"/>
+  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+ </filter>
+ <filter id="textShadow" x="-20%" y="-30%" width="140%" height="180%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="blur"/>
+  <feOffset dy="9" result="offset"/>
+  <feComponentTransfer><feFuncA type="linear" slope=".85"/></feComponentTransfer>
+  <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+ </filter>
+ <pattern id="grid" width="54" height="54" patternUnits="userSpaceOnUse">
+  <path d="M54 0H0V54" fill="none" stroke="#9ca9ff" stroke-opacity=".045" stroke-width="1"/>
+ </pattern>
+</defs>
+<rect width="1536" height="512" fill="#03040a"/>
+<rect width="1536" height="512" fill="url(#haze)"/>
+<rect width="1536" height="512" fill="url(#grid)"/>
+<g fill="none" stroke-linecap="square">
+ <path d="M0 0H185L95 90H0M1536 0H1350l90 90h96" stroke="#6f32ce" stroke-opacity=".35" stroke-width="3"/>
+ <path d="M0 512h184l94-94M1536 512h-184l-94-94" stroke="#2469e9" stroke-opacity=".35" stroke-width="3"/>
+ <path d="M0 145H360l45-36h270" stroke="#9e39ff" stroke-opacity=".58" stroke-width="3" filter="url(#glow)"/>
+ <path d="M1536 145h-360l-45-36h-270" stroke="#1c9bff" stroke-opacity=".58" stroke-width="3" filter="url(#glow)"/>
+ <path d="M0 365h360l45 36h235M1536 365h-360l-45 36h-235" stroke="url(#edge)" stroke-opacity=".48" stroke-width="3"/>
+ <path d="M0 190H1536M0 330H1536" stroke="url(#edge)" stroke-opacity=".18" stroke-width="2"/>
+</g>
+<g opacity=".9">
+ <path d="M0 142h230l-34 24H0" fill="#6027a9" opacity=".2"/>
+ <path d="M1536 142h-230l34 24h196" fill="#1268c9" opacity=".2"/>
+ <path d="M280 106h290l-24 12H280zM1256 106H966l24 12h266z" fill="url(#purpleBlue)" opacity=".48"/>
+ <path d="M390 385h360l-28 14H390zM1146 385H786l28 14h332z" fill="url(#purpleBlue)" opacity=".4"/>
+</g>
+<g filter="url(#glow)">
+ <path d="M0 178H1536" stroke="url(#edge)" stroke-width="2" opacity=".5"/>
+ <path d="M0 336H1536" stroke="url(#edge)" stroke-width="2" opacity=".52"/>
+ <path d="M90 178h360M1086 336h360" stroke="#d7b6ff" stroke-width="2" opacity=".52"/>
+ <circle cx="340" cy="178" r="3" fill="#c56aff"/>
+ <circle cx="1196" cy="336" r="3" fill="#56bfff"/>
+</g>
+<text x="768" y="314" text-anchor="middle" font-family="Orbitron,Arial,sans-serif" font-size="145" font-weight="900" letter-spacing="7" fill="#03040a" opacity=".9" transform="translate(0 12)">MYREL STORE</text>
+<text x="768" y="304" text-anchor="middle" font-family="Orbitron,Arial,sans-serif" font-size="145" font-weight="900" letter-spacing="7" fill="url(#metal)" stroke="url(#edge)" stroke-width="2" paint-order="stroke fill" filter="url(#textShadow)">MYREL STORE</text>
+<path d="M180 350H620l28 15H180z" fill="url(#purpleBlue)" opacity=".75"/>
+<path d="M916 350h440l-28 15H916z" fill="url(#purpleBlue)" opacity=".75"/>
+<path d="M260 369H590M946 369h330" stroke="url(#edge)" stroke-width="2" opacity=".75" filter="url(#glow)"/>
+<g fill="#c9c8ff">
+ <path d="M180 150h90l-18 5h-72z" opacity=".65"/>
+ <path d="M1266 150h90l-18 5h-72z" opacity=".65"/>
+ <circle cx="95" cy="365" r="2" opacity=".6"/>
+ <circle cx="1441" cy="365" r="2" opacity=".6"/>
+</g>
+</svg>
