@@ -77,13 +77,13 @@ const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id),rp=n=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(n)||0),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const params=new URLSearchParams(location.search),brandId=params.get("brand_id");
 const GAME_ART={
- ml:"https://play-lh.googleusercontent.com/r3VU-78TGaJWewvEll8oNl0SF-ESsOiS--jQkdcSOSblzu9fY0j3xWA49pIjsGXOfheldafcPQHV_eegp_Z-MQ=w480-h960",
- ff:"https://play-lh.googleusercontent.com/pcsb/AEecphahcYvDOj9TY2n_Ow0PghMcPHDcOiya9n_yZAhusS4JmV60NpgnRx7omoGLwODEObmeX7WX2lsFvhIDBE-1bPysttMqviE=w480-h960",
- pubg:"https://www.notebookcheck.biz/fileadmin/Notebooks/News/_nc5/PUBG-Mobile-4.4-Heros-Crown-launches-May-12.jpg",
- genshin:"/myrel-topup/GEnshin-logo.png",
+ ml:"https://pbs.twimg.com/media/G8boRVza0AE-2Kg?format=jpg&name=large",
+ ff:"https://cdn.esports.id/media/article/347020250113042334.jpg",
+ pubg:"https://www.pubgmobile.com/images/event/checkinmirrorworld/1920-600.jpg",
+ genshin:"https://imgix.bustle.com/uploads/image/2021/4/6/0ca59474-23d9-4bac-83f3-bb0532ff7467-genshin-impact-ps5-keyart-cht.jpg",
  honor:"https://img.joytify.com/?f=webp&onerror=redirect&q=75&src=https%3A%2F%2Fwww.joytify.com%2Fstatic%2Fcategory%2FTop+Up+Honor+of+Kings.png&w=720",
- roblox:"https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b4/d9/fc/b4d9fc91-b318-ab14-4d2c-f6e067afb081/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/1024x1024wd.png",
- valorant:"https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=900&q=85",
+ roblox:"https://prod.assets.earlygamecdn.com/images/RobloxActiveCodes_2023-04-03-130932_hzxi.jpg?transform=Article+Webp",
+ valorant:"https://arc-anglerfish-washpost-prod-washpost.s3.amazonaws.com/public/IN2U44D37FCNVGP4A35WYAOCLI.jpg",
  cod:"https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/ce/8e/d7/ce8ed736-c2bd-2038-ddc4-313fb2ff7c02/AppIcon-1x_U007emarketing-0-9-0-85-220.png/1200x630wa.png",
  "mobile legends":"https://pbs.twimg.com/media/G8boRVza0AE-2Kg?format=jpg&name=large",
  "free fire":"https://cdn.esports.id/media/article/347020250113042334.jpg",
