@@ -600,6 +600,28 @@ footer{background:linear-gradient(110deg,#101b3e,#3a2456 52%,#12505b);border-top
   .game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
+
+/* Artwork resilience: never leave an empty promo image slot */
+.promo-art-fallback{
+ display:flex;position:relative;isolation:isolate;overflow:hidden;
+ width:100%;height:158px;min-height:158px;flex-direction:column;
+ justify-content:flex-end;gap:7px;padding:17px 18px;
+ color:#fff;background:
+ radial-gradient(ellipse at 78% 20%,#ff9b8caa,transparent 32%),
+ radial-gradient(ellipse at 20% 80%,#35d9e0aa,transparent 35%),
+ linear-gradient(120deg,#25205f,#315d9a 52%,#8d3f79);
+}
+.promo-art-fallback:before,.promo-art-fallback:after{
+ content:"";position:absolute;z-index:-1;border:1px solid #ffffff45;
+ transform:rotate(-18deg);border-radius:22px;
+}
+.promo-art-fallback:before{width:170px;height:170px;right:-28px;top:-78px}
+.promo-art-fallback:after{width:105px;height:105px;right:46px;top:-45px}
+.promo-art-fallback span{font-size:8px;font-weight:950;letter-spacing:.2em;color:#b8f6ff}
+.promo-art-fallback strong{max-width:80%;font:900 21px/1.12 Sora,sans-serif;text-shadow:0 3px 12px #10112c99}
+.promo-art-fallback small{font-size:8px;font-weight:850;letter-spacing:.16em;color:#f4d8ff}
+@media(max-width:760px){.promo-art-fallback{height:135px;min-height:135px;padding:13px}.promo-art-fallback strong{font-size:18px}}
+
 </style>
 </head>
 <body>
@@ -788,7 +810,12 @@ let slide=0;const slideCopy=[
 {eyebrow:"PUBG MOBILE · TOP UP UC",title:"DROP IN.<br><span>GEAR UP.</span>",text:"Siapkan Unknown Cash dan pilih nominal top up yang sesuai di katalog MYREL.",gameName:"pubg",image:"https://cdn.aptoide.com/imgs/a/9/a/a9a7147e6d537dfbf596667fbb505a41_screen.jpg",backup:"https://pbs.twimg.com/media/G-PN7qPasAQ6EfD.jpg",alt:"PUBG Mobile 2026 event promotional artwork"}
 ];
 function setSlide(i){slide=(i+slideCopy.length)%slideCopy.length;const s=slideCopy[slide];$("heroEyebrow").textContent=s.eyebrow;$("heroTitle").innerHTML=s.title;$("heroText").textContent=s.text;$("heroArt").dataset.backup=s.backup||"";$("heroArt").dataset.fallback="0";$("heroArt").alt=s.alt;$("heroArt").style.display="block";$("heroArt").src=s.image;[...$("heroDots").children].forEach((d,n)=>d.classList.toggle("active",n===slide))}
-$("heroArt").onerror=()=>{const backup=$("heroArt").dataset.backup;if(backup&&$("heroArt").dataset.fallback!=="1"){$("heroArt").dataset.fallback="1";$("heroArt").src=backup}else{$("heroArt").style.display="none";$("heroBanner").classList.add("hero-art-failed")}};setSlide(0);document.querySelectorAll(".promo-card img").forEach(img=>img.addEventListener("error",()=>{img.style.display="none";img.closest(".promo-card").classList.add("image-failed")}));[...$("heroDots").children].forEach((d,i)=>d.onclick=()=>setSlide(i));setInterval(()=>setSlide((slide+1)%slideCopy.length),6500);
+$("heroArt").onerror=()=>{const backup=$("heroArt").dataset.backup;if(backup&&$("heroArt").dataset.fallback!=="1"){$("heroArt").dataset.fallback="1";$("heroArt").src=backup}else{$("heroArt").style.display="none";$("heroBanner").classList.add("hero-art-failed")}};setSlide(0);document.querySelectorAll(".promo-card img").forEach(img=>img.addEventListener("error",()=>{
+ const card=img.closest(".promo-card");if(!card)return;
+ const fallback=document.createElement("div");fallback.className="promo-art-fallback";
+ const alt=img.alt||"Game event";fallback.innerHTML='<span>MYREL GAME EVENT</span><strong>'+esc(alt.replace(/^Artwork\\s*/i,""))+'</strong><small>TOP UP · EVENT · PROMO</small>';
+ img.replaceWith(fallback);card.classList.add("image-failed");
+}));[...$("heroDots").children].forEach((d,i)=>d.onclick=()=>setSlide(i));setInterval(()=>setSlide((slide+1)%slideCopy.length),6500);
 document.querySelectorAll("[data-promo-filter]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-promo-filter]").forEach(x=>x.classList.toggle("active",x===btn));const mode=btn.dataset.promoFilter;document.querySelectorAll(".promo-card").forEach(card=>card.hidden=mode==="current"&&card.dataset.promoState!=="current")}));
 document.querySelectorAll("[data-game-filter]").forEach(btn=>btn.addEventListener("click",()=>{gameFilter=btn.dataset.gameFilter;document.querySelectorAll("[data-game-filter]").forEach(x=>x.classList.toggle("active",x===btn));showAllGames=false;renderGames()}));
 document.querySelectorAll("[data-popular]").forEach(btn=>btn.addEventListener("click",()=>{
