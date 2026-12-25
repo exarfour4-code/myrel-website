@@ -845,6 +845,65 @@ footer{background:linear-gradient(120deg,#080914,#10152a 60%,#21132d);border-top
 @media(max-width:900px){.promo-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.promo-card,.promo-card-body{min-height:240px}.game-card .cover{height:122px}}
 @media(max-width:520px){.promo-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.promo-card,.promo-card-body{min-height:205px}.promo-card-body{padding:12px}.promo-card-body b{font-size:14px}.promo-card-body p{font-size:9px}.promo-card-tag{font-size:7px}.empty:not(.catalog-empty){padding:92px 14px 16px;text-align:center;min-height:150px}.empty:not(.catalog-empty):before{left:50%;top:12px;width:90px;height:66px;transform:translateX(-50%)}.step-art{height:135px}}
 
+
+/* MYREL · TOP HERO ART-DIRECTION — full-bleed game event banner */
+.hero{
+ position:relative;isolation:isolate;overflow:hidden;min-height:402px;
+ border:1px solid #397ab1;border-radius:23px;
+ background:
+  radial-gradient(ellipse at 84% 52%,#20c7ff35 0,transparent 29%),
+  radial-gradient(ellipse at 65% 100%,#285cff35 0,transparent 42%),
+  linear-gradient(118deg,#061327 0%,#082d55 50%,#075b83 100%);
+ box-shadow:0 24px 62px #0009, inset 0 1px #ffffff19;
+}
+.hero-art{
+ position:absolute;z-index:-3;right:-1%;top:0;width:79%;height:100%;
+ object-fit:cover;object-position:center 28%;opacity:.9;
+ mask-image:linear-gradient(90deg,transparent 0%,#000 24%);
+ filter:saturate(1.2) contrast(1.04);
+}
+.hero:before{
+ content:"";position:absolute;inset:0;z-index:-2;
+ background:
+  linear-gradient(90deg,#041226 0%,#061a33f5 28%,#071d39c9 48%,#071d3960 74%,#04122626 100%),
+  linear-gradient(0deg,#06132988,transparent 45%);
+}
+.hero:after{
+ content:"";position:absolute;z-index:-1;right:-7%;top:-61%;width:58%;height:205%;
+ border:1px solid #9fe9ff35;border-radius:50%;transform:rotate(-24deg);
+ box-shadow:0 0 0 22px #59caff0b,0 0 0 52px #59caff08,0 0 75px #30bbff18;
+ pointer-events:none;
+}
+.hero-content{position:relative;z-index:2;max-width:690px;padding:clamp(30px,5vw,59px)}
+.hero .eyebrow{
+ display:inline-flex;align-items:center;gap:8px;padding:7px 11px;
+ border:1px solid #8bdcff6b;border-radius:6px;background:#071d39bd;
+ color:#b8edff;font-size:9px;letter-spacing:.17em;
+ box-shadow:0 6px 18px #0003;backdrop-filter:blur(9px);
+}
+.hero .eyebrow:before{width:7px;height:7px;border-radius:50%;background:#4ee6ff;box-shadow:0 0 12px #4ee6ff}
+.hero h1{max-width:610px;font-size:clamp(36px,5.2vw,60px);line-height:1.02;letter-spacing:-.06em;text-shadow:0 5px 28px #0009}
+.hero h1 span{color:#73dcff;text-shadow:0 0 25px #2cbfff55}
+.hero p{max-width:450px;color:#e0efff;font-size:12px;line-height:1.8;text-shadow:0 2px 12px #0008}
+.hero-cta{margin-top:23px}
+.hero-dots{position:relative;z-index:3}
+.hero-dots button{width:24px;height:4px;background:#d5f2ff66}
+.hero-dots button.active{width:40px;background:#68e0ff;box-shadow:0 0 10px #50cfff99}
+.hero-art-failed{background:
+ radial-gradient(ellipse at 80% 45%,#168ccf72,transparent 32%),
+ radial-gradient(ellipse at 65% 100%,#5d48ff55,transparent 40%),
+ linear-gradient(115deg,#061327,#092f59 58%,#075c83)}
+.hero-art-failed .hero-art{display:none!important}
+@media(max-width:760px){
+ .hero{min-height:340px;border-radius:17px}
+ .hero-art{width:100%;opacity:.72;object-position:center 28%;mask-image:linear-gradient(90deg,#0000 0%,#0009 14%,#000 46%)}
+ .hero:before{background:linear-gradient(90deg,#041226ed 0%,#061a33da 46%,#071d3980 100%),linear-gradient(0deg,#061329a8,transparent 52%)}
+ .hero:after{right:-28%;top:-35%;width:82%;height:165%}
+ .hero-content{padding:24px 19px}
+ .hero h1{font-size:clamp(31px,8vw,43px);max-width:365px}
+ .hero p{font-size:10px;max-width:300px}
+}
+
 </style>
 </head>
 <body>
