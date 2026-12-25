@@ -373,7 +373,7 @@ function gameArt(name){
  for(const key of Object.keys(GAME_ART))if(n.includes(key))return GAME_ART[key];
  return "";
 }
-let brands=let brands=[],selectedBrand=null,products=[],offset=0,total=0,hasMore=false,busy=false,searchTimer=null,gameQuery="",gameFilter="all",chosen=null,formFields=[],showAllGames=false,checkoutRequestId=null,checkoutBusy=false;
+let brands=[],selectedBrand=null,products=[],offset=0,total=0,hasMore=false,busy=false,searchTimer=null,gameQuery="",gameFilter="all",chosen=null,formFields=[],showAllGames=false,checkoutRequestId=null,checkoutBusy=false;
 async function request(fn,body,method="POST"){const opts={method,headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY}};const {data:{session}}=await supabaseClient.auth.getSession();if(session?.access_token)opts.headers.Authorization="Bearer "+session.access_token;if(method!=="GET")opts.body=JSON.stringify(body||{});const res=await fetch(API+fn,opts);let data={};try{data=await res.json()}catch{}return{ok:res.ok,status:res.status,data}}
 function openModal(id){$(id).classList.add("open")}function closeModal(id){$(id).classList.remove("open")}
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeModal(b.dataset.close)));
@@ -437,7 +437,7 @@ async function loadBrands(){
   const retry=$("retryBrands");if(retry)retry.onclick=loadBrands;
  }
 }
-$("gameSearch").addEventListener("input"$("gameSearch").addEventListener("input",e=>{gameQuery=e.target.value.trim().toLowerCase();showAllGames=false;renderGames()});$("gameSort").onchange=renderGames;$("moreGames").onclick=()=>{showAllGames=true;renderGames()};
+$("gameSearch").addEventListener("input",e=>{gameQuery=e.target.value.trim().toLowerCase();showAllGames=false;renderGames()});$("gameSort").onchange=renderGames;$("moreGames").onclick=()=>{showAllGames=true;renderGames()};
 function selectGame(g){location.href="/myrel-topup/game.html?brand_id="+encodeURIComponent(String(g.brand_id))}
 async function loadProducts(reset){if(!selectedBrand||busy)return;busy=true;if(reset){offset=0;products=[];$("products").innerHTML='<div class="empty">Memuat nominal...</div>'}try{const r=await request("melo_catalog",{category:"Game",brand_id:String(selectedBrand.brand_id),limit:500,offset});if(!r.ok||!r.data.success)throw Error(r.data.error||"Produk belum tersedia");const data=r.data,items=data.products||[];total=Number(data.total||0);hasMore=!!data.has_more;products=products.concat(items);renderProducts();offset+=items.length;$("catalogMeta").textContent=total.toLocaleString("id-ID")+" nominal/produk tersedia · "+selectedBrand.name;$("more").hidden=!hasMore||!items.length}catch(e){$("products").innerHTML='<div class="empty">'+esc(e.message)+'<br><button class="load-more" id="retryProducts">COBA LAGI</button></div>';const retry=$("retryProducts");if(retry)retry.onclick=()=>loadProducts(true);$("catalogMeta").textContent="Katalog belum tersambung"}finally{busy=false}}
 function renderProducts(){
