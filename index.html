@@ -13,146 +13,249 @@
 
 
 <style>
-:root{--blue:#1768d2;--blue2:#0c4fa8;--ink:#1b2638;--muted:#718096;--line:#e4e9f0;--bg:#f5f7fa;font-family:Arial,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.shell,.main-shell{width:min(1120px,calc(100% - 36px));margin:auto}header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}.nav{height:68px;display:flex;align-items:center;gap:22px}.brand img{width:118px;height:44px;object-fit:contain;object-position:left}.header-search{display:flex;align-items:center;gap:9px;flex:1;max-width:580px;padding:5px 6px 5px 13px;border:1px solid #dce3ec;border-radius:6px;background:#f7f9fc}.header-search span{font-size:20px;color:#7d8999}.header-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:12px}.header-search button,.navbtn,.btn-primary{padding:10px 15px;border:0;border-radius:5px;background:var(--blue);color:#fff;font-size:10px;font-weight:900}.navlinks{display:flex;gap:18px;margin-left:auto}.navlinks a{font-size:11px;font-weight:700}.navlinks a:hover{color:var(--blue)}.main-shell{padding:20px 0 50px}.welcome-strip{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:190px;overflow:hidden;padding:27px 32px;border-radius:9px;background:linear-gradient(110deg,#0e58b4,#287edb);color:#fff}.welcome-copy{position:relative;z-index:2;max-width:600px}.eyebrow,.section-kicker{font-size:9px;font-weight:900;letter-spacing:.12em;color:#9dc9ff}.welcome-strip h1{margin:7px 0;font-size:clamp(26px,4vw,38px);line-height:1.13;letter-spacing:-.04em}.welcome-strip h1 em{font-style:normal;color:#cfe5ff}.welcome-strip p{max-width:440px;margin:0 0 15px;color:#e2efff;font-size:11px}.hero-cta{display:flex;gap:8px}.btn-primary{background:#fff;color:#155cb5}.btn-secondary{padding:10px 14px;border:1px solid #ffffff70;border-radius:5px;background:transparent;color:#fff;font-size:10px;font-weight:900}.welcome-side{display:flex;flex-direction:column;gap:6px;margin-right:40px;padding:20px 24px;border:1px solid #ffffff40;border-radius:8px;background:#ffffff12}.welcome-side b{font-size:13px;letter-spacing:.12em}.welcome-side span,.welcome-side small{font-size:10px;color:#d9eaff}.hero-art{display:none}.quick-panel,.section{margin-top:15px;padding:19px;border:1px solid var(--line);border-radius:8px;background:#fff}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.section-head h2{margin:3px 0;font-size:20px;letter-spacing:-.03em}.section-head p{margin:0;color:var(--muted);font-size:10px}.section-kicker{color:var(--blue)}.text-link{padding:8px 11px;border:1px solid #d6e5f7;border-radius:5px;background:#f5f9ff;color:var(--blue);font-size:9px;font-weight:900}.quick-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.quick-links button{display:flex;justify-content:space-between;align-items:center;padding:12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:#26364b;font-size:10px;font-weight:800}.quick-links button:hover{border-color:#8bb8ed;background:#f6faff}.quick-links span{color:var(--blue);font-size:18px}.promo-tabs,.promo-game-tabs{display:none}.promo-cards{display:none!important}.catalog-note,.meta{color:var(--muted);font-size:10px}.game-tools{display:flex;gap:8px;margin:12px 0}.searchbox{position:relative;flex:1}.searchbox span{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:18px;color:#718096}.searchbox input,.game-tools select,.catalog-toolbar select{width:100%;padding:11px 12px;border:1px solid #dce3ec;border-radius:5px;background:#fff;font-size:11px;outline:0}.searchbox input{padding-left:35px}.game-tools select,.catalog-toolbar select{width:auto}.game-category-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:13px}.category-tab{padding:7px 12px;border:1px solid var(--line);border-radius:20px;background:#fff;color:#657286;font-size:9px;font-weight:800}.category-tab.active{border-color:#9bc3f1;background:#eef6ff;color:var(--blue)}.game-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.game-card{overflow:hidden;min-width:0;padding:0;text-align:left;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}.game-card:hover{border-color:#80b4ee;box-shadow:0 4px 14px #155cb51a}.game-card .cover{height:118px;overflow:hidden;background:#edf2f8}.game-card .cover img{width:100%;height:100%;object-fit:cover}.cover-mark{display:grid;place-items:center;height:100%;background:#edf4fc;color:var(--blue);font-size:25px;font-weight:900}.game-name{display:flex;justify-content:space-between;gap:4px;padding:9px;font-size:10px;font-weight:800}.game-name .arrow{color:var(--blue)}.game-card .badge{display:none}.load-more,.load{display:block;margin:14px auto 0;padding:9px 15px;border:1px solid #c9def7;border-radius:5px;background:#f5f9ff;color:var(--blue);font-size:9px;font-weight:900}.catalog-toolbar{display:flex;justify-content:space-between;align-items:center;margin:10px 0}.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.product{padding:12px;text-align:left;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}.product:hover{border-color:#82b4e9}.product b{font-size:10px}.product small{display:block;color:var(--muted);font-size:9px}.product .price{margin-top:7px;color:var(--blue);font-size:13px;font-weight:900}.product .tag{font-size:8px;color:var(--blue)}.product .choose{margin-top:7px;padding-top:7px;border-top:1px solid var(--line);color:var(--blue);font-size:9px;font-weight:900}.empty{grid-column:1/-1;padding:25px;text-align:center;border:1px dashed #d8e1ec;border-radius:6px;background:#fafcff;color:var(--muted);font-size:11px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.step{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:6px}.step-number{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;background:#eaf3ff;color:var(--blue);font-size:13px}.step strong{font-size:10px}.step p{margin:3px 0 0;color:var(--muted);font-size:9px}footer{padding:24px 0 12px;background:#fff;border-top:1px solid var(--line)}.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px}.footer-grid img{width:110px;height:38px;object-fit:contain;object-position:left}.footer-grid p,.footer-grid a{display:block;color:var(--muted);font-size:10px}.footer-grid b{font-size:10px}.footer-grid a{margin-top:6px}.copyright{margin-top:15px;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);font-size:9px}.overlay{display:none;position:fixed;inset:0;z-index:60;align-items:center;justify-content:center;padding:14px;background:#101c30bb}.overlay.open{display:flex}.modal{width:min(100%,500px);max-height:92vh;overflow:auto;padding:20px;border-radius:8px;background:#fff}.modal-head{display:flex;justify-content:space-between;gap:10px}.modal h2{margin:4px 0;font-size:19px}.modal-sub{color:var(--muted);font-size:10px}.close{width:30px;height:30px;border:1px solid var(--line);border-radius:5px;background:#fff;font-size:18px}.fields{display:grid;gap:10px;margin:14px 0}.field label{display:block;margin-bottom:5px;font-size:10px;font-weight:800}.field input,.field select,.track-input{width:100%;padding:11px;border:1px solid #dce3ec;border-radius:5px}.summary{padding:11px;border:1px solid var(--line);border-radius:6px;background:#f7f9fc}.sum{display:flex;justify-content:space-between;padding:5px 0;font-size:10px}.sum span{color:var(--muted)}.sum.total{border-top:1px solid var(--line);font-weight:900}.alert,.track-result{margin:10px 0;padding:10px;border-radius:5px;background:#eff6ff;color:#315b8e;font-size:10px}.checkout-btn{width:100%;padding:12px;border:0;border-radius:5px;background:var(--blue);color:#fff;font-size:10px;font-weight:900}.checkout-btn:disabled{opacity:.45}.track-row{display:flex;gap:8px;margin-top:14px}.track-row button{border:0;border-radius:5px;background:var(--blue);color:#fff;font-size:10px;font-weight:900;padding:0 14px}
-@media(max-width:850px){.game-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.products{grid-template-columns:repeat(3,minmax(0,1fr))}.welcome-side{margin-right:0}}
-@media(max-width:620px){.shell,.main-shell{width:calc(100% - 20px)}.nav{height:58px;gap:8px}.brand img{width:88px}.navlinks{display:none}.header-search{gap:5px;padding-left:8px}.header-search button{padding:9px}.welcome-strip{min-height:155px;padding:18px}.welcome-strip h1{font-size:25px}.welcome-side{display:none}.quick-panel,.section{padding:12px}.quick-links{grid-template-columns:repeat(2,1fr)}.quick-links button:last-child{display:none}.game-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.game-card .cover{height:95px}.game-name{padding:7px;font-size:9px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}.catalog-note{display:none}}
-@media(max-width:370px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.products{grid-template-columns:1fr}}
 
-/* MYREL visual direction: dark-blue game marketplace */
-:root{--blue:#48a4ff;--blue2:#1976d2;--ink:#eaf2ff;--muted:#91a8c5;--line:#203b60;--bg:#071426}
-body{background:#071426;color:#eaf2ff;font-family:"DM Sans",Arial,sans-serif}
-header,footer{background:#091a30;border-color:#1d385b}
-.brand img{filter:drop-shadow(0 0 10px #2d8eff35)}
-.header-search{background:#102744;border-color:#29496e}
-.header-search input{color:#eaf2ff}
-.header-search input::placeholder,.searchbox input::placeholder{color:#819bb9}
-.navlinks a{color:#c5d8f2}
-.navlinks a:hover{color:#70baff}
-.main-shell{padding-top:17px}
-.welcome-strip{min-height:218px;border:1px solid #24518a;border-radius:12px;background:radial-gradient(ellipse at 85% 15%,#2478c966,transparent 38%),linear-gradient(112deg,#071b35 0%,#0d3260 58%,#12549a 100%);box-shadow:0 16px 40px #020a1680}
-.welcome-strip h1{font-family:"Sora","DM Sans",sans-serif;font-size:clamp(27px,4vw,42px);letter-spacing:-.045em}
-.welcome-strip h1 em{color:#70bcff}
-.welcome-strip p{color:#c5d9f2}
-.eyebrow,.section-kicker{color:#71baff}
-.welcome-side{border-color:#72baff55;background:#061a32a8;backdrop-filter:blur(8px)}
-.welcome-side b{color:#d8ebff}
-.welcome-side span,.welcome-side small{color:#9ebfe5}
-.hero-art{display:block!important;position:absolute;right:0;top:0;width:43%;height:100%;object-fit:cover;object-position:center;opacity:.72;mask-image:linear-gradient(90deg,transparent 0%,#000 40%);pointer-events:none}
-.welcome-copy{max-width:64%}
-.btn-primary{background:#f2f8ff;color:#0b4f91}
-.btn-secondary{border-color:#7dbbff88;color:#e9f4ff}
-.quick-panel,.section{background:#0b1d34;border-color:#1d385b;border-radius:10px;box-shadow:0 8px 24px #02091455}
-.section-head h2{color:#edf5ff}
-.section-head p,.catalog-note,.meta{color:#91a8c5}
-.text-link{background:#102c4b;border-color:#28517e;color:#76bdff}
-.quick-links button{background:#102640;border-color:#25476d;color:#e3efff}
-.quick-links button:hover{background:#15365d;border-color:#4b9ef0}
-.quick-links span{color:#6db8ff}
-.searchbox input,.game-tools select,.catalog-toolbar select{background:#102640;border-color:#29496e;color:#eaf2ff}
-.category-tab{background:#102640;border-color:#29496e;color:#a9bfd9}
-.category-tab.active{background:#123e6b;border-color:#4c9bea;color:#8dcaff}
-.game-card{background:#10243d;border-color:#254464;color:#eaf2ff;border-radius:9px}
-.game-card:hover{background:#142d4b;border-color:#58a8f5;box-shadow:0 8px 22px #02091488}
-.game-card .cover{background:#0a1b30}
-.game-name{color:#e9f3ff}
-.product{background:#102640;border-color:#25476d;color:#eaf2ff}
-.product:hover{background:#153253;border-color:#4b9ef0}
-.product small,.product .tag{color:#9bb4d1}
-.product .price{color:#79bdff}
-.product .choose{border-color:#2c5c8e;color:#7fc2ff}
-.step{background:#102640;border-color:#25476d}
-.step-number{background:#153c64;color:#83c4ff}
-.step strong{color:#e8f2ff}
-.step p{color:#9ab1cc}
-.footer-grid p,.footer-grid a,.copyright{color:#8ea6c3}
-.copyright{border-color:#1d385b}
-.overlay{background:#020916d9}
-.modal{background:#0c2038;border:1px solid #2b4d73;color:#eaf2ff}
-.modal-sub,.sum span{color:#9bb2cd}
-.close{background:#102640;border-color:#315477;color:#eaf2ff}
-.field input,.field select,.track-input{background:#102640;border-color:#315477;color:#eaf2ff}
-.summary{background:#102640;border-color:#29496e}
-.alert,.track-result{background:#12385e;color:#c6e2ff}
-.empty{background:#0d223b;border-color:#315477;color:#a3bad5}
-.load-more,.load{background:#12385e;border-color:#356b9f;color:#9bd0ff}
-@media(max-width:620px){.welcome-strip{min-height:178px}.welcome-copy{max-width:100%}.hero-art{width:60%;opacity:.28;mask-image:linear-gradient(90deg,transparent 0%,#000 65%)}.welcome-strip h1{font-size:25px}.quick-links button{padding:11px 9px}}
-
-
-/* Layout rebuild — editorial game storefront, not a recolor */
-:root{--blue:#39a2ff;--blue2:#1478d4;--ink:#edf5ff;--muted:#8da6c5;--line:#1d3b60;--bg:#061326}
-body{background:#061326;color:#edf5ff;font-family:"Plus Jakarta Sans",sans-serif}
-.site-header{background:#071a31;border-bottom:1px solid #1c3d64}
-.site-header .nav{height:72px;gap:26px}
-.brand img{width:128px;height:48px}
-.header-search{max-width:none;border:1px solid #244a75;border-radius:9px;background:#0d2745;padding:7px 8px 7px 15px}
-.header-search span{color:#72baff}.header-search input{color:#eff7ff;font-size:12px}.header-search button{border-radius:7px;background:#2489e8;padding:11px 18px}
-.navlinks{gap:22px}.navlinks a{color:#afc6e2;font-size:11px}.navlinks a:hover{color:#6dbaff}
-.navbtn{border-radius:7px;background:#153c65;border:1px solid #2b659b}
-.main-shell{width:min(1160px,calc(100% - 40px));padding:24px 0 56px}
-.welcome-strip{min-height:300px;padding:36px 40px;border-radius:16px;border:1px solid #285a91;background:linear-gradient(110deg,#061a33 0%,#0b3260 52%,#0b4e8c 100%);box-shadow:0 20px 55px #020b19;isolation:isolate}
-.welcome-strip:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 82% 48%,#39a2ff42,transparent 34%),linear-gradient(90deg,transparent 45%,#0a3970aa 100%)}
-.welcome-copy{max-width:58%}
-.welcome-strip h1{font-family:"Sora",sans-serif;font-size:clamp(34px,5vw,56px);line-height:1.04;letter-spacing:-.055em;margin:12px 0}
-.welcome-strip h1 em{color:#65b8ff}
-.welcome-strip p{font-size:12px;color:#c3d9f4;max-width:390px;line-height:1.8;margin:0 0 20px}
-.hero-cta{gap:10px}.btn-primary,.btn-secondary{padding:13px 17px;border-radius:7px;font-size:10px;letter-spacing:.04em}
-.btn-primary{background:#f3f8ff;color:#0b4d89}.btn-secondary{border-color:#6bb7ff88;background:#09294b88}
-.hero-art{display:block!important;position:absolute;right:0;top:0;width:53%;height:100%;object-fit:cover;object-position:center;opacity:.86;z-index:-1;mask-image:linear-gradient(90deg,transparent 0%,#000 25%,#000 100%)}
-.welcome-side{position:absolute;right:26px;bottom:22px;margin:0;padding:10px 14px;border:1px solid #8bcaff4d;border-radius:8px;background:#04172bbd;backdrop-filter:blur(12px)}
-.welcome-side b{font:800 10px "Sora";letter-spacing:.15em;color:#eaf6ff}.welcome-side span,.welcome-side small{font-size:8px;color:#a7c9eb}
-.hero-dots{display:flex;gap:6px;margin-top:19px}.hero-dots button{width:17px;height:4px;padding:0;border:0;border-radius:5px;background:#5b82a9}.hero-dots button.active{width:32px;background:#74c2ff}
-.quick-panel,.section{margin-top:22px;padding:22px;border:1px solid #1b3a5e;border-radius:13px;background:#091d35;box-shadow:0 12px 32px #020b1855}
-.section-head{margin-bottom:17px}.section-head h2{font:700 21px "Sora";color:#f0f7ff}.section-head p,.catalog-note,.meta{color:#91abc9;font-size:10px}
-.section-kicker,.eyebrow{color:#68baff;letter-spacing:.16em}
-.text-link{border:1px solid #2b5b8a;border-radius:7px;background:#0e2b4c;color:#8bcaff;padding:10px 13px}
-.quick-links{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.quick-links button{min-height:54px;padding:12px 14px;border:1px solid #21466e;border-radius:8px;background:#0d2846;color:#e1efff;font-size:10px}
-.quick-links button:hover{background:#12385f;border-color:#4b9be0}.quick-links span{color:#65baff}
-.game-tools{margin:17px 0 13px;gap:10px}.searchbox input,.game-tools select{background:#0c2744;border:1px solid #244a73;color:#eaf5ff;border-radius:8px;padding:13px}.searchbox input::placeholder{color:#809bb9}
-.category-tab{border-radius:7px;padding:9px 14px;background:#0d2744;border-color:#24476d;color:#a9c1dd}.category-tab.active{background:#124b7e;border-color:#3c9ce9;color:#a9d9ff}
-.game-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.game-card{border:1px solid #214568;border-radius:11px;background:#0d2541;transition:transform .18s,border-color .18s,box-shadow .18s}
-.game-card:hover{transform:translateY(-3px);border-color:#4b9fe9;box-shadow:0 12px 24px #020b1977}
-.game-card .cover{height:158px;background:#0a1c32}
-.game-card .cover img{object-fit:cover;transition:transform .3s}.game-card:hover .cover img{transform:scale(1.045)}
-.game-name{padding:12px 13px;font-size:11px;color:#eaf4ff}.game-name .arrow{color:#6dbbff}
-.game-card .badge{display:none}
-.load-more{border-radius:7px;background:#10385e;border-color:#2e679b;color:#9bd2ff;padding:11px 18px}
-.steps{gap:12px}.step{padding:16px;border-radius:9px;border-color:#214568;background:#0d2744}.step-number{width:37px;height:37px;background:#123f68;color:#80c8ff;font:800 11px "Sora"}
-.step strong{color:#eaf4ff;font-size:11px}.step p{color:#91a9c5}
-#catalog{display:none}
-footer{background:#07182d;border-color:#1c3a5d}.footer-grid p,.footer-grid a,.copyright{color:#8ea8c5}.copyright{border-color:#1d3b60}
-.overlay{background:#020916e8}.modal{background:#0b2039;border:1px solid #2b527c;color:#eaf5ff;border-radius:12px}.modal-sub,.sum span{color:#9db5d0}.close{background:#102a48;border-color:#31587f;color:#eaf5ff}.field input,.field select,.track-input{background:#0d2744;border-color:#31577e;color:#eff7ff}.summary{background:#102a48;border-color:#2b4e72}.alert,.track-result{background:#12385e;color:#cce5ff}
-@media(max-width:850px){.game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.welcome-strip{min-height:255px}.welcome-side{right:16px;bottom:14px}}
-@media(max-width:620px){.site-header .nav{height:auto;min-height:60px;flex-wrap:wrap;padding:8px 0 10px;gap:8px}.brand img{width:100px;height:38px}.header-search{order:3;flex-basis:100%;max-width:none}.navlinks{display:flex;margin-left:auto;gap:12px}.navlinks a{font-size:9px}.navactions{display:none}.main-shell{width:calc(100% - 20px);padding-top:13px}.welcome-strip{min-height:235px;padding:22px 18px;border-radius:12px}.welcome-copy{max-width:100%}.welcome-strip h1{font-size:30px;max-width:300px}.welcome-strip p{font-size:10px;max-width:270px}.hero-art{width:70%;opacity:.34;mask-image:linear-gradient(90deg,transparent 0%,#000 65%)}.welcome-side{display:none}.hero-cta{gap:7px}.btn-primary,.btn-secondary{padding:11px 10px;font-size:9px}.quick-panel,.section{padding:14px;margin-top:13px;border-radius:10px}.section-head h2{font-size:18px}.quick-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.quick-links button{min-height:47px;padding:10px;font-size:9px}.quick-links button:last-child{display:flex}.game-tools{gap:7px}.game-tools select{max-width:100px;padding:11px 6px;font-size:9px}.game-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.game-card{border-radius:8px}.game-card .cover{height:clamp(88px,27vw,118px)}.game-name{padding:8px 7px;font-size:9px}.category-tab{padding:8px 10px;font-size:9px}.steps{grid-template-columns:1fr}.step{padding:12px}}
-@media(max-width:370px){.navlinks a{font-size:8px}.welcome-strip h1{font-size:26px}.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.game-card .cover{height:130px}}
+:root{--paper:#f3f2ec;--white:#fff;--ink:#111216;--muted:#74757a;--line:#deded6;--acid:#d7ff3f;--violet:#7658ff;--dark:#141519;--dark2:#1c1e23;--blue:#3978ff;font-family:"DM Sans",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 "DM Sans",Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+.shell,.main-shell{width:min(1200px,calc(100% - 48px));margin:auto}
+.announcement{height:29px;padding:0 max(24px,calc((100% - 1200px)/2));display:flex;align-items:center;gap:9px;background:var(--acid);color:#161813;font-size:9px;font-weight:900;letter-spacing:.13em}
+.announcement-dot{width:6px;height:6px;border-radius:50%;background:#151713}
+.announcement-sep{opacity:.4}.announcement-right{margin-left:auto}
+.site-header{position:sticky;top:0;z-index:40;background:#f8f8f3ed;border-bottom:1px solid #dcdcd3;backdrop-filter:blur(16px)}
+.site-header .nav{height:76px;display:flex;align-items:center;gap:24px}
+.brand img{display:block;width:116px;height:48px;object-fit:contain;object-position:left;filter:brightness(0)}
+.header-search{display:flex;align-items:center;gap:9px;flex:1;max-width:470px;padding:5px 6px 5px 14px;background:#fff;border:1px solid #deded6;border-radius:7px}
+.header-search span,.searchbox span{font-size:20px;color:#7b7c80}
+.header-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#17181b;font-size:11px}
+.header-search button{display:flex;align-items:center;gap:11px;border:0;border-radius:5px;padding:10px 13px;background:var(--ink);color:#fff;font-size:9px;font-weight:900;letter-spacing:.1em}
+.header-search button span{color:var(--acid)}
+.navlinks{display:flex;align-items:center;gap:21px;margin-left:auto}
+.navlinks a{font-size:9px;font-weight:900;letter-spacing:.07em;color:#47484c}
+.navlinks a:hover{color:#7658ff}
+.navbtn{display:flex;align-items:center;gap:8px;border:0;border-radius:5px;padding:12px 15px;background:var(--ink);color:#fff;font-size:9px;font-weight:900;letter-spacing:.08em}
+.nav-track-icon{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--acid);color:#141519}
+.main-shell{padding:25px 0 70px}
+.welcome-strip{position:relative;display:flex;align-items:center;min-height:365px;overflow:hidden;padding:50px 54px;border-radius:13px;background:#17181c;color:#fff;isolation:isolate}
+.welcome-strip:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 83% 45%,#6650e9 0%,transparent 38%),linear-gradient(120deg,#141519 5%,#202127 58%,#24252b 100%)}
+.welcome-strip:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#15161a 0%,#15161ae8 38%,#15161a20 100%)}
+.welcome-copy{position:relative;z-index:3;width:58%;max-width:630px}
+.eyebrow,.section-kicker{display:inline-block;font-size:9px;font-weight:900;letter-spacing:.19em;text-transform:uppercase;color:#a0a1a5}
+.welcome-strip .eyebrow{color:var(--acid)}
+.welcome-strip h1{margin:18px 0 15px;font:800 clamp(38px,5.8vw,70px)/.99 "Sora","DM Sans",sans-serif;letter-spacing:-.075em;text-transform:uppercase}
+.welcome-strip h1 em{font-style:normal;color:var(--acid)}
+.welcome-strip h1 span{color:var(--acid)}
+.welcome-strip p{max-width:405px;margin:0;color:#c0c1c7;font-size:12px;line-height:1.9}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn-primary,.btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:43px;padding:0 17px;border-radius:5px;font-size:9px;font-weight:900;letter-spacing:.09em}
+.btn-primary{border:0;background:var(--acid);color:#171914}
+.btn-primary span{font-size:14px}
+.btn-secondary{border:1px solid #55565d;background:#23242a;color:#f5f5f2}
+.hero-dots{display:flex;gap:6px;margin-top:27px}
+.hero-dots button{width:17px;height:4px;padding:0;border:0;border-radius:9px;background:#686970}
+.hero-dots button.active{width:33px;background:var(--acid)}
+.hero-art{display:block!important;position:absolute;z-index:-1;right:0;top:0;width:62%;height:100%;object-fit:cover;object-position:center;opacity:.8;mix-blend-mode:screen;mask-image:linear-gradient(90deg,transparent 0%,#000 29%,#000 100%);pointer-events:none}
+.hero-orbit{position:absolute;z-index:-1;border:1px solid #ffffff16;border-radius:50%;pointer-events:none}
+.orbit-one{width:520px;height:520px;right:10%;top:-90px}
+.orbit-two{width:390px;height:390px;right:15%;top:-24px}
+.hero-index{position:absolute;right:31px;bottom:25px;display:grid;gap:5px;text-align:right;color:#fff}
+.hero-index span,.hero-index small{font-size:8px;letter-spacing:.16em;color:#b0b1b9}
+.hero-index b{font:700 17px/1.1 "Sora";letter-spacing:-.04em}
+.hero-stamp{display:none}
+.trust-strip{display:grid;grid-template-columns:repeat(3,1fr);margin:13px 0 35px;border:1px solid var(--line);border-radius:8px;background:#fafaf6}
+.trust-strip>div{display:flex;align-items:center;gap:13px;padding:17px 20px}
+.trust-strip>div+div{border-left:1px solid var(--line)}
+.trust-icon{display:grid;place-items:center;width:33px;height:33px;flex:none;border-radius:50%;background:#e8efcf;color:#455617;font:800 10px "Sora"}
+.trust-strip b,.trust-strip small{display:block}.trust-strip b{font-size:10px}.trust-strip small{margin-top:2px;color:var(--muted);font-size:9px}
+.quick-panel,.section{margin-top:33px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:20px}
+.section-kicker{color:#77787b}
+.section-head h2{margin:8px 0 5px;font:800 clamp(22px,3vw,31px)/1.1 "Sora",sans-serif;letter-spacing:-.06em}
+.section-head p{margin:0;color:var(--muted);font-size:11px}
+.section-index{display:flex;align-items:center;gap:12px;color:#77787b;font-size:8px;font-weight:900;letter-spacing:.15em}
+.section-index b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acid);color:#171914;font-size:14px}
+.quick-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.quick-links button{display:flex;align-items:center;gap:10px;min-width:0;padding:13px 12px;border:1px solid #deded6;border-radius:7px;background:#fafaf6;color:#17181c;text-align:left;transition:transform .18s,border-color .18s,background .18s}
+.quick-links button:hover{transform:translateY(-3px);border-color:#b7d23d;background:#fff}
+.quick-number{display:grid;place-items:center;width:27px;height:27px;flex:none;border-radius:5px;background:#eceee4;color:#747b5a;font:800 8px "Sora"}
+.quick-links b{flex:1;min-width:0;font-size:9px;font-weight:800}
+.quick-arrow{color:#77787b;font-size:15px}
+.game-section{padding:29px;border:1px solid #deded6;border-radius:9px;background:#fafaf6}
+.catalog-heading{align-items:center;margin-bottom:21px}
+.catalog-heading h2{font-size:clamp(28px,4vw,43px);letter-spacing:-.075em}
+.heading-period{color:#8ab600}
+.catalog-side-note{display:flex;align-items:center;gap:11px;padding:10px 14px;border-left:1px solid var(--line);color:#818285}
+.catalog-side-note b{font:800 16px "Sora";color:#17181c}
+.catalog-side-note span{font-size:7px;line-height:1.3;letter-spacing:.12em}
+.catalog-controls{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:17px}
+.game-tools{display:flex;align-items:center;gap:8px;flex:1;max-width:465px;margin:0}
+.searchbox{position:relative;display:flex;align-items:center;flex:1}
+.searchbox span{position:absolute;left:12px;top:50%;transform:translateY(-50%)}
+.searchbox input,.game-tools select{height:41px;border:1px solid #deded6;border-radius:5px;background:#fff;color:#17181c;font-size:10px;outline:0}
+.searchbox input{width:100%;padding:0 12px 0 37px}
+.searchbox input:focus,.header-search:focus-within{border-color:#8aa92a;box-shadow:0 0 0 3px #d7ff3f55}
+.game-tools select{width:132px;padding:0 10px}
+.game-category-tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.category-tab{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #deded6;border-radius:4px;background:transparent;color:#64656a;font-size:9px;font-weight:800}
+.category-tab.active{border-color:var(--ink);background:var(--ink);color:#fff}
+.category-tab i{font-style:normal;color:var(--acid)}
+.game-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.game-card{position:relative;display:block;overflow:hidden;min-width:0;padding:0;border:1px solid #e0e0d8;border-radius:7px;background:#fff;color:var(--ink);text-align:left;transition:transform .2s,box-shadow .2s,border-color .2s}
+.game-card:hover{transform:translateY(-4px);border-color:#b4d63e;box-shadow:0 14px 24px #20221712}
+.game-card .cover{position:relative;height:166px;overflow:hidden;background:#e6e6df}
+.game-card .cover:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(0deg,#10111655,transparent)}
+.game-card .cover img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.game-card:hover .cover img{transform:scale(1.06)}
+.cover-mark{display:grid;place-items:center;width:100%;height:100%;background:linear-gradient(135deg,#e6e5dc,#c9c9bf);color:#30312d;font:800 34px "Sora"}
+.game-card .badge{position:absolute;z-index:2;top:10px;left:10px;padding:5px 7px;border-radius:3px;background:var(--acid);color:#171914;font-size:7px;font-weight:900;letter-spacing:.12em}
+.game-name{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 13px;font-size:10px;font-weight:800}
+.game-name .arrow{display:grid;place-items:center;width:24px;height:24px;flex:none;border-radius:50%;background:#f0f1e9;color:#343532;font-size:12px}
+.catalog-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:15px;color:#898a8b;font-size:8px;font-weight:800;letter-spacing:.12em}
+.load-more{display:block;padding:10px 14px;border:1px solid #27282b;border-radius:4px;background:#17181c;color:#fff;font-size:8px;font-weight:900;letter-spacing:.1em}
+.load-more[hidden]{display:none!important}
+.how-section{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;margin-top:35px;padding:34px;border-radius:9px;background:#17181c;color:#fff}
+.how-title h2{margin:12px 0 12px;font:800 clamp(31px,4vw,45px)/.98 "Sora";letter-spacing:-.07em}
+.how-title h2 em{color:var(--acid);font-style:normal}
+.how-title p{max-width:260px;color:#aaaeb5;font-size:10px;line-height:1.8}
+.how-title .section-kicker{color:var(--acid)}
+.steps{display:grid;gap:7px}
+.step{display:flex;align-items:center;gap:15px;padding:13px 14px;border:1px solid #34353a;border-radius:5px;background:#202126}
+.step-number{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;background:var(--acid);color:#171914;font:800 10px "Sora"}
+.step strong{font-size:10px}.step p{margin:3px 0 0;color:#a7a9b0;font-size:9px}
+.step-arrow{margin-left:auto;color:var(--acid);font-size:17px}
+.support-panel{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:17px;padding:26px 30px;border:1px solid #deded6;border-radius:8px;background:var(--acid)}
+.support-panel .section-kicker{color:#55651e}
+.support-panel h2{margin:7px 0 4px;font:800 20px "Sora";letter-spacing:-.05em}
+.support-panel p{margin:0;color:#464a35;font-size:10px}
+.support-link{display:flex;align-items:center;gap:18px;padding:13px 16px;border-radius:5px;background:#17181c;color:#fff;font-size:9px;font-weight:900;letter-spacing:.1em;white-space:nowrap}
+.support-link span{color:var(--acid);font-size:15px}
+#catalog{display:none!important}
+.empty{grid-column:1/-1;padding:28px;text-align:center;border:1px dashed #c7c8bd;border-radius:6px;background:#f5f5ef;color:#73746c;font-size:11px}
+footer{padding:30px 0 17px;background:#e6e6de}
+.footer-top{display:grid;grid-template-columns:1.1fr 1.1fr .7fr .7fr;gap:25px;align-items:start}
+.footer-brand img{width:117px;height:45px;object-fit:contain;object-position:left;filter:brightness(0)}
+.footer-tagline{font:800 19px/1.08 "Sora";letter-spacing:-.06em}
+.footer-tagline em{color:#718f12;font-style:normal}
+.footer-links{display:grid;gap:8px}
+.footer-links b{margin-bottom:4px;font-size:8px;letter-spacing:.14em}
+.footer-links a{color:#696a66;font-size:10px}
+.footer-links a:hover{color:#111}
+.copyright{display:flex;justify-content:space-between;margin-top:25px;padding-top:11px;border-top:1px solid #cecec5;color:#7c7d77;font-size:8px;letter-spacing:.11em}
+.overlay{display:none;position:fixed;inset:0;z-index:100;align-items:center;justify-content:center;padding:16px;background:#101116c9;backdrop-filter:blur(7px)}
+.overlay.open{display:flex}
+.modal{width:min(100%,510px);max-height:92vh;overflow:auto;padding:23px;border:1px solid #d8d8ce;border-radius:10px;background:#fafaf6;color:#17181b;box-shadow:0 30px 90px #0005}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.modal h2{margin:7px 0 2px;font:800 22px "Sora";letter-spacing:-.05em}
+.modal .eyebrow{color:#718f12}
+.modal-sub,.sum span{color:#77787b;font-size:10px}
+.close{width:32px;height:32px;border:1px solid #d6d6ce;border-radius:5px;background:#fff;color:#17181b;font-size:20px}
+.fields{display:grid;gap:11px;margin:16px 0}
+.field label{display:block;margin-bottom:5px;font-size:10px;font-weight:800}
+.field input,.field select,.track-input{width:100%;padding:12px;border:1px solid #d6d6ce;border-radius:5px;background:#fff;color:#17181b}
+.field input:focus,.field select:focus,.track-input:focus{outline:2px solid #d7ff3f}
+.summary{padding:12px;border:1px solid #e0e0d8;border-radius:6px;background:#f0f0e9}
+.sum{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:10px}
+.sum.total{margin-top:4px;padding-top:10px;border-top:1px solid #d7d7cd;font-size:12px}
+.alert,.track-result{display:none;margin:12px 0;padding:11px;border-radius:5px;background:#edf2d8;color:#444b2e;font-size:10px}
+.alert.show,.track-result.show{display:block}
+.checkout-btn{width:100%;padding:13px;border:0;border-radius:5px;background:#17181c;color:var(--acid);font-size:9px;font-weight:900;letter-spacing:.1em}
+.checkout-btn:disabled{opacity:.4;cursor:not-allowed}
+.track-row{display:flex;gap:8px;margin-top:17px}
+.track-row .track-input{flex:1;min-width:0}
+.track-row .btn-primary{min-width:95px}
+.text-link{border:1px solid #d6d6ce;border-radius:5px;background:#fff;padding:9px 11px;color:#222;font-size:9px;font-weight:900}
+@media(max-width:950px){.site-header .nav{gap:14px}.navlinks{gap:13px}.game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.game-card .cover{height:150px}.catalog-controls{align-items:flex-start;flex-direction:column}.game-category-tabs{order:1}.game-tools{order:2;max-width:none;width:100%}}
+@media(max-width:700px){.shell,.main-shell{width:calc(100% - 26px)}.announcement{padding:0 13px;font-size:7px}.announcement-right{font-size:0}.announcement-right:first-letter{font-size:10px}.site-header .nav{height:auto;min-height:62px;flex-wrap:wrap;gap:8px;padding:9px 0}.brand img{width:92px;height:37px}.header-search{order:3;flex-basis:100%;max-width:none}.navlinks{margin-left:auto;gap:11px}.navlinks a{font-size:8px}.navactions{display:none}.main-shell{padding:14px 0 45px}.welcome-strip{min-height:290px;padding:25px 19px;border-radius:9px}.welcome-copy{width:100%;max-width:100%}.welcome-strip h1{max-width:340px;font-size:36px}.welcome-strip p{max-width:300px;font-size:10px}.hero-art{width:100%;opacity:.42;mask-image:linear-gradient(90deg,#0000 0%,#000 75%)}.hero-index{right:15px;bottom:15px}.hero-index b{font-size:12px}.hero-index span,.hero-index small{font-size:6px}.hero-dots{margin-top:18px}.trust-strip{grid-template-columns:1fr;margin-bottom:27px}.trust-strip>div{padding:11px 14px}.trust-strip>div+div{border-left:0;border-top:1px solid var(--line)}.trust-icon{width:28px;height:28px}.quick-panel,.section{margin-top:27px}.section-head{align-items:flex-start;margin-bottom:15px}.section-head h2{font-size:23px}.section-head p{max-width:270px;font-size:10px}.section-index{font-size:0}.section-index b{font-size:13px}.quick-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.quick-links button{padding:10px 9px}.quick-links button:last-child{grid-column:1/-1}.quick-links b{font-size:9px}.quick-number{width:23px;height:23px}.game-section{padding:16px 12px}.catalog-heading{align-items:center}.catalog-heading h2{font-size:29px}.catalog-side-note{padding:5px 0 5px 8px;gap:6px}.catalog-side-note b{font-size:12px}.catalog-side-note span{font-size:6px}.catalog-controls{gap:11px}.game-tools{gap:6px}.game-tools select{width:104px;padding:0 6px}.category-tab{padding:8px 9px;font-size:8px}.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.game-card .cover{height:142px}.game-name{padding:10px;font-size:9px}.game-name .arrow{width:21px;height:21px}.game-card .badge{top:7px;left:7px;font-size:6px}.catalog-foot{align-items:flex-start;flex-direction:column;font-size:7px}.load-more{width:100%}.how-section{grid-template-columns:1fr;gap:17px;margin-top:27px;padding:22px 15px}.how-title h2{font-size:35px}.how-title p{max-width:320px}.step{gap:10px;padding:11px 9px}.step p{font-size:8px}.support-panel{align-items:flex-start;flex-direction:column;padding:20px 16px}.support-panel h2{font-size:17px}.footer-top{grid-template-columns:1fr 1fr;gap:20px}.footer-brand{grid-column:1/-1}.footer-tagline{font-size:16px}.footer-links{gap:6px}.copyright{font-size:7px;gap:8px}.copyright span:last-child{max-width:48%;text-align:right}.modal{padding:17px}.track-row{flex-direction:column}.track-row .btn-primary{width:100%}}
+@media(max-width:370px){.welcome-strip h1{font-size:31px}.navlinks{gap:7px}.navlinks a{font-size:7px}.game-card .cover{height:120px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
 </style>
 </head>
-<body>
+
+<body class="myrel-site">
+<div class="announcement"><span class="announcement-dot"></span> MYREL STORE <span class="announcement-sep">/</span> GAME TOP UP & DIGITAL GOODS <span class="announcement-right">DISCOVER YOUR NEXT LEVEL ↗</span></div>
 <header class="site-header"><div class="shell nav">
-<a class="brand" href="/"><img src="/myrel-topup/assets/myrel-mark.svg" alt="MYREL STORE"></a>
-<div class="header-search"><span>⌕</span><input id="headerSearch" placeholder="Cari game atau produk..." autocomplete="off"><button id="headerSearchGo">CARI</button></div>
-<nav class="navlinks"><a href="#games">Top Up</a><a href="#games">Voucher</a><a href="#trackNav" id="trackNavLink">Lacak Pesanan</a></nav>
-<div class="navactions"><button class="navbtn" id="trackNav">LACAK</button></div>
+  <a class="brand" href="/" aria-label="MYREL STORE"><img src="/myrel-topup/assets/myrel-mark.svg" alt="MYREL STORE"></a>
+  <div class="header-search"><span>⌕</span><input id="headerSearch" placeholder="Cari game, voucher, atau produk..." autocomplete="off"><button id="headerSearchGo">CARI <span>↗</span></button></div>
+  <nav class="navlinks"><a id="exploreNav" href="#games">TOP UP</a><a href="#how">CARA PESAN</a><a href="#promo">GAME PILIHAN</a></nav>
+  <div class="navactions"><button class="navbtn" id="trackNav"><span class="nav-track-icon">↗</span> LACAK PESANAN</button></div>
 </div></header>
 <main class="main-shell">
-<section class="welcome-strip" id="heroBanner">
-<div class="welcome-copy"><span class="eyebrow" id="heroEyebrow">MYREL EXCLUSIVE · GAME TOP UP</span><h1 id="heroTitle">YOUR GAME.<br><em>YOUR NEXT LEVEL.</em></h1><p id="heroText">Top up game favoritmu dengan pilihan produk dan harga yang jelas.</p><div class="hero-cta"><button class="btn-primary" id="heroExplore">JELAJAHI GAME</button><button class="btn-secondary" id="heroTrack">LACAK PESANAN</button><button id="promoTrack" style="display:none">Lacak</button></div><div id="heroDots" class="hero-dots"><button aria-label="Banner 1"></button><button aria-label="Banner 2"></button><button aria-label="Banner 3"></button></div></div>
-<img class="hero-art" id="heroArt" alt="" style="display:none"><div class="welcome-side"><b>MYREL STORE</b><span>GAME TOP UP & DIGITAL</span><small>PLAY MORE. WORRY LESS.</small></div></section>
-<section class="quick-panel" id="promo"><div class="section-head"><div><span class="section-kicker">PILIH FAVORITMU</span><h2>Game populer</h2></div><button class="text-link" id="allGames">SEMUA GAME ↗</button></div>
-<div class="quick-links"><button data-popular="Mobile Legends">Mobile Legends <span>↗</span></button><button data-popular="Free Fire">Free Fire <span>↗</span></button><button data-popular="PUBG">PUBG Mobile <span>↗</span></button><button data-popular="Genshin">Genshin Impact <span>↗</span></button><button data-popular="Roblox">Roblox <span>↗</span></button></div>
-<div class="promo-tabs"><button class="promo-tab" data-promo-filter="current">Berlangsung</button><button class="promo-tab active" data-promo-filter="all">Semua game</button></div><div class="promo-game-tabs"><button class="promo-game-tab" data-popular="Free Fire">Free Fire</button><button class="promo-game-tab" data-popular="Mobile Legends">Mobile Legends</button><button class="promo-game-tab" data-popular="PUBG">PUBG Mobile</button><button class="promo-game-tab" data-popular="Roblox">Roblox</button><button class="promo-game-tab" data-popular="Google Play">Google Play</button></div><div class="promo-cards" hidden></div></section>
-<section class="section game-section" id="games"><div class="section-head"><div><span class="section-kicker">DISCOVER · TOP UP</span><h2>Pilih game kamu</h2><p>Temukan game dan lihat pilihan nominal yang tersedia.</p></div><span class="catalog-note">KATALOG LIVE</span></div>
-<div class="game-tools"><div class="searchbox"><span>⌕</span><input id="gameSearch" placeholder="Cari game..." autocomplete="off"></div><select id="gameSort"><option value="popular">Populer</option><option value="az">Nama A–Z</option></select></div>
-<div class="game-category-tabs"><button class="category-tab active" data-game-filter="all">Semua</button><button class="category-tab" data-game-filter="popular">Populer</button><button class="category-tab" data-game-filter="voucher">Voucher</button><button class="category-tab" data-game-filter="trending">Trending</button></div>
-<div class="game-grid" id="gameGrid"><div class="empty">Menghubungkan katalog game...</div></div><button class="load-more" id="moreGames" hidden>LIHAT SEMUA GAME</button></section>
-<section class="section" id="catalog"><div class="section-head"><div><span class="section-kicker">PILIH PRODUK</span><h2 id="catalogTitle">Pilih game terlebih dahulu</h2><p id="catalogDesc">Nominal dan harga akan ditampilkan setelah game dipilih.</p></div><button class="text-link" id="resetCatalog">RESET</button></div><div class="catalog-toolbar"><span class="meta" id="catalogMeta">Belum ada game dipilih</span><select id="sort"><option value="asc">Harga terendah</option><option value="desc">Harga tertinggi</option><option value="name">Nama A–Z</option></select></div><div class="products" id="products"><div class="empty">Pilih game di atas untuk melihat produk.</div></div><button class="load-more" id="more" hidden>MUAT PRODUK LAINNYA</button></section>
-<section class="section" id="how"><div class="section-head"><div><span class="section-kicker">3 LANGKAH MUDAH</span><h2>Mulai dalam hitungan menit</h2></div></div><div class="steps"><article class="step"><b class="step-number">01</b><div><strong>Pilih game</strong><p>Temukan game favoritmu di katalog.</p></div></article><article class="step"><b class="step-number">02</b><div><strong>Pilih produk</strong><p>Masukkan data pemain dan cek detail.</p></div></article><article class="step"><b class="step-number">03</b><div><strong>Selesaikan pesanan</strong><p>Ikuti instruksi pembayaran dan lacak pesanan.</p></div></article></div></section>
+  <section class="welcome-strip" id="heroBanner">
+    <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+    <div class="welcome-copy">
+      <span class="eyebrow" id="heroEyebrow">MYREL ORIGINAL · GAME TOP UP</span>
+      <h1 id="heroTitle">LEVEL UP.<br><em>NO DISTRACTIONS.</em></h1>
+      <p id="heroText">Satu tempat untuk menemukan top up game favoritmu. Pilih game, cek produk, lalu lanjutkan pesanan dengan jelas.</p>
+      <div class="hero-cta"><button class="btn-primary" id="heroExplore">JELAJAHI GAME <span>↗</span></button><button class="btn-secondary" id="heroTrack">LACAK PESANAN</button><button id="promoTrack" hidden>Lacak</button></div>
+      <div id="heroDots" class="hero-dots"><button aria-label="Banner 1"></button><button aria-label="Banner 2"></button><button aria-label="Banner 3"></button></div>
+    </div>
+    <img class="hero-art" id="heroArt" alt="" style="display:none">
+    <div class="hero-index"><span>01 — 03</span><b>PLAY<br>YOUR WAY.</b><small>MYREL / INDONESIA</small></div>
+    <div class="hero-stamp">M<br><span>↗</span></div>
+  </section>
+
+  <section class="trust-strip" aria-label="Fitur MYREL">
+    <div><span class="trust-icon">01</span><span><b>Pilih game</b><small>Temukan katalog yang tersedia</small></span></div>
+    <div><span class="trust-icon">02</span><span><b>Harga transparan</b><small>Lihat nominal sebelum checkout</small></span></div>
+    <div><span class="trust-icon">03</span><span><b>Lacak pesanan</b><small>Pantau status dengan kode MYR</small></span></div>
+  </section>
+
+  <section class="quick-panel" id="promo">
+    <div class="section-head">
+      <div><span class="section-kicker">QUICK ACCESS / 01</span><h2>Langsung ke game.</h2><p>Pintasan ke beberapa game yang sering dicari.</p></div>
+      <span class="section-index">MYREL PICKS <b>↘</b></span>
+    </div>
+    <div class="quick-links">
+      <button data-popular="Mobile Legends"><span class="quick-number">01</span><b>Mobile Legends</b><span class="quick-arrow">↗</span></button>
+      <button data-popular="Free Fire"><span class="quick-number">02</span><b>Free Fire</b><span class="quick-arrow">↗</span></button>
+      <button data-popular="PUBG"><span class="quick-number">03</span><b>PUBG Mobile</b><span class="quick-arrow">↗</span></button>
+      <button data-popular="Genshin"><span class="quick-number">04</span><b>Genshin Impact</b><span class="quick-arrow">↗</span></button>
+      <button data-popular="Roblox"><span class="quick-number">05</span><b>Roblox</b><span class="quick-arrow">↗</span></button>
+    </div>
+  </section>
+
+  <section class="section game-section" id="games">
+    <div class="section-head catalog-heading">
+      <div><span class="section-kicker">THE GAME INDEX / 02</span><h2>Pilih permainan<span class="heading-period">.</span></h2><p>Jelajahi katalog yang tersedia dan temukan produk yang kamu butuhkan.</p></div>
+      <div class="catalog-side-note"><b>MYREL</b><span>GAME<br>DIRECTORY</span></div>
+    </div>
+    <div class="catalog-controls">
+      <div class="game-tools"><div class="searchbox"><span>⌕</span><input id="gameSearch" placeholder="Cari nama game..." autocomplete="off"></div><select id="gameSort" aria-label="Urutkan game"><option value="popular">Urutan pilihan</option><option value="az">Nama A–Z</option></select></div>
+      <div class="game-category-tabs">
+        <button class="category-tab active" data-game-filter="all">Semua game <i>↗</i></button>
+        <button class="category-tab" data-game-filter="popular">Pilihan</button>
+        <button class="category-tab" data-game-filter="voucher">Voucher</button>
+        <button class="category-tab" data-game-filter="trending">Trending</button>
+      </div>
+    </div>
+    <div class="game-grid" id="gameGrid"><div class="empty">Menghubungkan katalog game...</div></div>
+    <div class="catalog-foot"><span>DAFTAR GAME AKTIF DARI KATALOG SUPPLIER</span><button class="load-more" id="moreGames" hidden>LIHAT SEMUA GAME ↗</button></div>
+  </section>
+
+  <section class="how-section" id="how">
+    <div class="how-title"><span class="section-kicker">HOW IT WORKS / 03</span><h2>Tiga langkah.<br><em>Selesai.</em></h2><p>Alur pembelian dirancang supaya kamu tahu apa yang harus dilakukan di setiap tahap.</p></div>
+    <div class="steps">
+      <article class="step"><b class="step-number">01</b><div><strong>Pilih game</strong><p>Cari game yang ingin kamu isi dan buka katalognya.</p></div><span class="step-arrow">↗</span></article>
+      <article class="step"><b class="step-number">02</b><div><strong>Pilih produk</strong><p>Periksa nominal, isi data pemain, dan cek nickname bila tersedia.</p></div><span class="step-arrow">↗</span></article>
+      <article class="step"><b class="step-number">03</b><div><strong>Lanjutkan pesanan</strong><p>Ikuti halaman pembayaran dan simpan kode pesanan untuk pelacakan.</p></div><span class="step-arrow">↗</span></article>
+    </div>
+  </section>
+
+  <section class="support-panel">
+    <div><span class="section-kicker">NEED A HAND? / 04</span><h2>Butuh bantuan sebelum pesan?</h2><p>Hubungi MYREL untuk konsultasi. Checkout dan pemesanan tetap dilakukan melalui website.</p></div>
+    <a href="https://wa.me/" class="support-link" target="_blank" rel="noopener">KONSULTASI <span>↗</span></a>
+  </section>
+
+  <section class="section" id="catalog" aria-hidden="true"><div class="section-head"><div><span class="section-kicker">PILIH PRODUK</span><h2 id="catalogTitle">Pilih game terlebih dahulu</h2><p id="catalogDesc">Nominal dan harga akan ditampilkan setelah game dipilih.</p></div><button class="text-link" id="resetCatalog">RESET</button></div><div class="catalog-toolbar"><span class="meta" id="catalogMeta">Belum ada game dipilih</span><select id="sort"><option value="asc">Harga terendah</option><option value="desc">Harga tertinggi</option><option value="name">Nama A–Z</option></select></div><div class="products" id="products"><div class="empty">Pilih game di atas untuk melihat produk.</div></div><button class="load-more" id="more" hidden>MUAT PRODUK LAINNYA</button></section>
 </main>
-<footer><div class="shell footer-grid"><div><img src="/myrel-topup/assets/myrel-mark.svg" alt="MYREL STORE"><p>MYREL STORE · Game top up dan produk digital.</p></div><div><b>JELAJAHI</b><a href="#games">Semua game</a><a href="#how">Cara top up</a></div><div><b>BANTUAN</b><a href="#" id="footerTrack">Lacak pesanan</a><a href="mailto:support@myrelstore.my.id">Hubungi dukungan</a></div></div><div class="shell copyright">© 2026 MYREL STORE</div></footer>
-<div class="overlay" id="productModal"><div class="modal"><div class="modal-head"><div><div class="eyebrow">DETAIL PRODUK</div><h2 id="pname">Produk</h2><div class="modal-sub" id="pcat"></div></div><button class="close" data-close="productModal">×</button></div><div class="fields" id="fields"><div class="empty">Memuat form produk...</div></div><div class="summary"><div class="sum"><span>Produk</span><b id="sname">—</b></div><div class="sum"><span>Harga</span><b id="sprice">—</b></div><div class="sum total"><span>Total</span><b id="stotal">—</b></div></div><div class="alert" id="checkoutAlert">Jangan transfer sebelum instruksi pembayaran resmi muncul.</div><button class="checkout-btn" id="checkout" disabled>BUAT PESANAN</button></div></div>
-<div class="overlay" id="trackModal"><div class="modal"><div class="modal-head"><div><div class="eyebrow">ORDER TRACKING</div><h2>Lacak pesanan</h2><div class="modal-sub">Masukkan kode pesanan MYR.</div></div><button class="close" data-close="trackModal">×</button></div><div class="track-row"><input class="track-input" id="trackCode" placeholder="MYR-XXXXXXXXXXXX"><button class="btn-primary" id="trackGo">LACAK</button></div><div class="track-result" id="trackResult"></div></div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<footer><div class="shell footer-top"><a class="footer-brand" href="/"><img src="/myrel-topup/assets/myrel-mark.svg" alt="MYREL STORE"></a><div class="footer-tagline">PLAY MORE.<br><em>WORRY LESS.</em></div><div class="footer-links"><b>EXPLORE</b><a href="#games">Semua game</a><a href="#how">Cara pesan</a></div><div class="footer-links"><b>SUPPORT</b><a href="#trackNav" id="footerTrack">Lacak pesanan</a><a href="mailto:support@myrelstore.my.id">Hubungi MYREL</a></div></div><div class="shell copyright"><span>© 2026 MYREL STORE</span><span>MADE FOR PLAYERS. BUILT WITH INTENT.</span></div></footer>
+
+<div class="overlay" id="productModal"><div class="modal"><div class="modal-head"><div><div class="eyebrow">ORDER / PRODUCT DETAIL</div><h2 id="pname">Produk</h2><div class="modal-sub" id="pcat"></div></div><button class="close" data-close="productModal">×</button></div><div class="fields" id="fields"><div class="empty">Memuat form produk...</div></div><div class="summary"><div class="sum"><span>Produk</span><b id="sname">—</b></div><div class="sum"><span>Harga</span><b id="sprice">—</b></div><div class="sum total"><span>Total</span><b id="stotal">—</b></div></div><div class="alert" id="checkoutAlert">Jangan transfer sebelum instruksi pembayaran resmi muncul.</div><button class="checkout-btn" id="checkout" disabled>BUAT PESANAN</button></div></div>
+<div class="overlay" id="trackModal"><div class="modal track-modal"><div class="modal-head"><div><div class="eyebrow">ORDER TRACKING / MYREL</div><h2>Lacak pesanan.</h2><div class="modal-sub">Masukkan kode pesanan yang kamu terima.</div></div><button class="close" data-close="trackModal">×</button></div><div class="track-row"><input class="track-input" id="trackCode" placeholder="MYR-XXXXXXXXXXXX"><button class="btn-primary" id="trackGo">LACAK ↗</button></div><div class="track-result" id="trackResult"></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL="https://rwstrfuugsmsczkpuoey.supabase.co";
 const SUPABASE_KEY="sb_publishable_afcByuN5moVm0LarYIYjpA_kShaGVw0";
