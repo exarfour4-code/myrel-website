@@ -306,21 +306,40 @@ td{border-color:#39264d!important}
 .payment-tools .payment-ok{color:#91e5c3;font-size:11px;font-weight:800}
 .payment-tools .payment-wait{color:#f5d58a;font-size:11px;font-weight:800}
 .payment-tools button:disabled{opacity:.55;cursor:wait}
+
+/* MYREL STORE · COMMAND CENTER BRAND ALIGNMENT */
+:root{color-scheme:dark;--bg:#061226;--panel:#0b1d36;--panel2:#08172c;--purple:#329dff;--light:#8edcff;--text:#eef7ff;--muted:#9bb2ce;--border:#24486f;--green:#8ce8c0;--yellow:#f6d78f;--red:#ff9eae;--blue:#8edcff}
+body{background:radial-gradient(ellipse at 78% -18%,#164b7e 0,transparent 40%),radial-gradient(ellipse at 0 55%,#102a4a 0,transparent 33%),#061226!important;color:#eef7ff!important}
+header{background:rgba(5,17,36,.95)!important;border-color:#24486f!important;box-shadow:0 8px 30px #0007!important}
+.header-inner{max-width:1240px}.brand{gap:15px}.myrel-logo{width:177px!important;height:48px!important;max-width:42vw;object-fit:contain!important;filter:drop-shadow(0 0 14px #299cff42)!important;border-radius:0!important}
+header h1{color:#f2f8ff!important;font-size:15px!important;letter-spacing:.13em!important}header p,.eyebrow{color:#79cfff!important}
+.panel{background:linear-gradient(145deg,#102542,#09182d)!important;border-color:#24486f!important;box-shadow:0 16px 42px #0005!important}
+input,select{background:#07172c!important;border-color:#294d76!important;color:#f0f7ff!important}input:focus,select:focus{border-color:#39a8ff!important;box-shadow:0 0 0 3px #249cff20!important}
+button{background:linear-gradient(110deg,#277eff,#16bde7)!important;color:white!important;border:1px solid #58b7ff!important;box-shadow:0 7px 22px #178fff2c!important}button:hover{filter:brightness(1.1)!important}.secondary{background:#102946!important;color:#d8edff!important;border:1px solid #315e89!important;box-shadow:none!important}.danger{background:#562d3a!important;color:#ffe8ed!important;border:1px solid #895064!important;box-shadow:none!important}
+.stat,.order{background:linear-gradient(145deg,#102542,#09182d)!important;border-color:#24486f!important}.stat:before,.stat:after{background:#289bff16!important}.stat strong{color:#8bdcff!important}.order-code{color:#83d3ff!important}
+.status.pending{background:#45331c!important;color:#ffdfa1!important}.status.processing{background:#143954!important;color:#a5e2ff!important}.status.completed{background:#164536!important;color:#9aebc6!important}.status.cancelled{background:#492033!important;color:#ffb6cc!important}
+.empty{background:#08192e!important;border-color:#315779!important;color:#a9c0dc!important}
+.preflight-card{background:linear-gradient(145deg,#102542,#09182d)!important;border-color:#31577c!important}.preflight-head h2,#meloSandboxPanel h2,#meloStatusPanel h2{color:#d5efff!important}#preflightResult{background:#07172c!important;border-color:#315779!important;color:#c6e5ff!important}
+.melo-balance-alert.warning{background:#302511!important;border-color:#795a2c!important;color:#f8dda4!important}.melo-balance-alert.critical{background:#321522!important;border-color:#873d56!important;color:#ffc2d1!important}.melo-balance-alert.ok{background:#10271e!important;border-color:#27634a!important;color:#a8efc8!important}
+.login-wrap .panel{background:linear-gradient(145deg,#102542,#09182d)!important;border-color:#315779!important}.login-mark{gap:12px}.login-mark .myrel-logo{width:185px!important;height:55px!important;max-width:65vw;filter:drop-shadow(0 0 16px #299cff35)!important}.login-wordmark{font-size:13px!important;letter-spacing:.16em!important;color:#dff3ff!important}.login-wordmark span{color:#75cbff!important;letter-spacing:.18em!important}
+.payment-tools{background:linear-gradient(145deg,#102542,#09182d)!important;border-color:#315779!important}.payment-tools h3{color:#dff3ff!important}.payment-tools p{color:#a8bfd9!important}.payment-tools .qris-preview{background:#07172c!important;border-color:#315779!important}.payment-tools a{color:#8ddcff!important}.payment-tools input[type=text]{background:#07172c!important;border-color:#315779!important;color:#fff!important}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #8edcff!important;outline-offset:2px}
+@media(max-width:600px){.myrel-logo{width:126px!important;height:40px!important}.login-mark .myrel-logo{width:165px!important;height:49px!important}.brand{gap:9px}.header-inner>.muted{display:none}}
 </style>
 </head>
 <body>
 <header>
   <div class="header-inner">
     <div class="brand">
-      <img class="myrel-logo" src="file_00000000c3608211971a82191f50acf5.png" alt="MYREL STORE logo">
-      <div><h1>MYREL</h1><p>COMMAND CENTER / ADMINISTRATOR</p></div>
+      <img class="myrel-logo" src="/assets/myrel-header-banner-original.webp" alt="MYREL STORE logo">
+      <div><h1>MYREL ADMIN</h1><p>COMMAND CENTER / SECURE ADMINISTRATOR</p></div>
     </div>
     <span class="muted">Secure dashboard</span>
   </div>
 </header>
 <main>
 <section id="loginPanel" class="login-wrap">
-  <div class="login-mark"><img class="myrel-logo" src="file_00000000c3608211971a82191f50acf5.png" alt="MYREL STORE logo"><div class="login-wordmark">MYREL<span>COMMAND CENTER</span></div></div>
+  <div class="login-mark"><img class="myrel-logo" src="/assets/myrel-header-banner-original.webp" alt="MYREL STORE logo"><div class="login-wordmark">MYREL ADMIN<span>SECURE COMMAND CENTER</span></div></div>
   <div class="panel">
     <h2>Login Admin</h2>
     <p class="muted">Masuk menggunakan akun admin MYREL STORE.</p>
