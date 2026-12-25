@@ -27,6 +27,88 @@ main{padding:22px 0 58px}.crumb{color:#9eb5d1;font-size:10px}.crumb a{color:#74c
 footer{background:#030a15;border-top:1px solid #1c3e65;color:#9db3ce}.overlay{background:#020b18dc}.modal{background:#091b34;border:1px solid #31567f;color:#eaf4ff}.modal h2{color:#f4f8ff}.sub,.field label{color:#a9bfd9}.close{background:#112a4a;border-color:#32577e;color:#e2f2ff}.field input,.field select{background:#06152a;border-color:#294a70;color:#f0f7ff}.summary{background:#06152a;border-color:#254568}.sum{color:#9fb5cf}.sum b{color:#eaf4ff}.sum.total b{color:#7fd4ff}.alert{background:#102c48;border-color:#315c7e;color:#c8e7ff}.checkout.ready{background:linear-gradient(110deg,#2785ff,#16bde8);box-shadow:0 8px 20px #168dff3a}.fields #checkNickname{background:#0c3b60;border:1px solid #3179a4;color:#c6f2ff;box-shadow:none}.fields #checkNickname:disabled{opacity:.65}.load{background:#0d2d51;border-color:#327bb6;color:#b9e4ff}
 @media(max-width:760px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}.game-hero img{width:87%;opacity:.75}}
 @media(max-width:480px){.shell{width:calc(100% - 22px)}header{min-height:61px}.nav{min-height:61px}.brand img{width:125px;height:39px}.game-hero{min-height:194px;padding:20px 17px;border-radius:13px}.game-hero img{width:100%;opacity:.57}.game-hero h1{font-size:27px}.game-hero p{max-width:245px;font-size:9px}.section-head h2{font-size:19px}.products{gap:7px}.product{padding:10px;min-height:126px}.product .price{font-size:14px}.navlinks{gap:5px}.navlinks a{font-size:8px;padding:8px 9px}}
+
+/* MYREL · Codashop-inspired game detail catalogue */
+:root{--accent:#34aaff;--accent2:#7ad9ff}
+body{background:radial-gradient(ellipse at 50% -20%,#17477a 0,transparent 48%),linear-gradient(180deg,#07172d,#030a16 84%);color:#eaf4ff}
+.game-hero{min-height:270px;border-radius:20px;border:1px solid #31699a;background:linear-gradient(115deg,#041329,#0a3970 62%,#087ca7);box-shadow:0 22px 52px #0008}
+.game-hero:before{background:linear-gradient(90deg,#031024f5 0%,#061c38db 37%,#082b4d55 100%),radial-gradient(circle at 84% 45%,#39caff73,transparent 32%)}
+.game-hero img{width:76%;object-position:center 28%;opacity:.95;mask-image:linear-gradient(90deg,transparent 0%,#000 22%)}
+.game-hero>div{position:relative;z-index:1;max-width:590px}
+.game-hero .eyebrow{display:inline-flex;padding:7px 10px;border:1px solid #83d8ff55;border-radius:5px;background:#061c38a8;color:#a9e9ff}
+.game-hero h1{font-size:clamp(30px,4.8vw,48px);letter-spacing:-.055em;text-shadow:0 3px 24px #0008}
+.game-hero p{font-size:12px;max-width:465px;color:#d5eaff}
+.notice{background:linear-gradient(100deg,#0b2d50,#0b2541);border:1px solid #285b83;color:#c8eaff;box-shadow:0 7px 20px #0003}
+.notice b{color:#fff}
+.section-head{align-items:center;margin:30px 0 15px}
+.section-head h2{color:#f4f8ff;font-size:25px;letter-spacing:-.05em}
+.section-head p,.count{color:#9cb7d5}
+.toolbar input,.toolbar select{background:#081d39;border:1px solid #294c73;color:#edf7ff;border-radius:10px;padding:12px 14px}
+.toolbar input::placeholder{color:#819fbe}
+.toolbar input:focus,.toolbar select:focus{outline:none;border-color:#48bfff;box-shadow:0 0 0 3px #299fff22}
+.product-filters{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 12px;margin-bottom:7px;scrollbar-width:thin}
+.product-filters button{flex:none;border:1px solid #274c73;border-radius:9px;padding:9px 13px;background:#0a203c;color:#a9c4e1;font-size:9px;font-weight:900;white-space:nowrap}
+.product-filters button.active,.product-filters button:hover{background:linear-gradient(110deg,#197fe8,#12a9d6);border-color:#4abaff;color:white;box-shadow:0 7px 17px #168dff30}
+.catalog-feature{position:relative;display:flex;align-items:center;gap:15px;min-height:116px;margin:3px 0 14px;padding:14px 17px;border:1px solid #2d74a7;border-radius:14px;background:linear-gradient(105deg,#0b2a4b,#0c4671 58%,#126d8b);box-shadow:0 13px 28px #0005;overflow:hidden;cursor:pointer}
+.catalog-feature[hidden]{display:none}
+.catalog-feature:after{content:"";position:absolute;right:-25px;top:-70px;width:230px;height:230px;border:24px solid #b8edff12;border-radius:50%;pointer-events:none}
+.feature-art{width:82px;height:82px;flex:none;overflow:hidden;border-radius:10px;border:1px solid #ffffff4a;background:#09203b}
+.feature-art img{width:100%;height:100%;object-fit:cover}
+.feature-art span{height:100%;display:grid;place-items:center;color:#a7ddff;font:900 23px Sora}
+.feature-copy{display:flex;flex-direction:column;gap:3px;min-width:0;position:relative;z-index:1}
+.feature-kicker{color:#90e0ff;font-size:8px;font-weight:900;letter-spacing:.16em}
+.feature-copy b{font-size:13px;color:white;line-height:1.35}
+.feature-copy small{font-size:9px;color:#c5e4fa}
+.feature-copy strong{display:flex;align-items:center;gap:8px;margin-top:4px;font:800 17px Sora;color:#8fe2ff}
+.feature-copy del{font:600 9px "Plus Jakarta Sans",sans-serif;color:#b4c7d8;text-decoration:line-through}
+.feature-action{margin-left:auto;position:relative;z-index:1;flex:none;padding:10px 12px;background:#f4fbff;color:#07305b;border-radius:8px;font-size:8px;font-weight:900}
+.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.product{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:12px;min-width:0;min-height:126px;padding:12px;text-align:left;border:1px solid #21486e;border-radius:13px;background:linear-gradient(145deg,#102b4a,#081b32);box-shadow:0 9px 21px #0004;transition:.2s}
+.product:hover{transform:translateY(-3px);border-color:#47baff;background:linear-gradient(145deg,#123b60,#0a2542);box-shadow:0 15px 30px #0006}
+.product-art{position:relative;width:76px;height:92px;overflow:hidden;border-radius:9px;border:1px solid #315f85;background:radial-gradient(circle at 50% 40%,#1d6090,#09172d 75%);display:grid;place-items:center}
+.product-art img{width:100%;height:100%;object-fit:cover;filter:saturate(1.16)}
+.product-art:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#031124a8);pointer-events:none}
+.product-art.image-failed{background:linear-gradient(145deg,#14558b,#071a32)}
+.art-mark{color:#bdeaffaa;font:900 17px Sora;letter-spacing:-.08em}
+.product-tag{position:absolute;z-index:1;left:4px;right:4px;bottom:4px;padding:4px 2px;border-radius:4px;text-align:center;background:#09213cdd;color:#bcecff;font-size:7px;font-weight:900;letter-spacing:.04em}
+.product-tag.best{background:linear-gradient(100deg,#f5a623,#f05b38);color:#fff}
+.product-tag.promo{background:linear-gradient(100deg,#e52f65,#a42be0);color:#fff}
+.product-info{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.product-type{font-size:8px;color:#8ccfff;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
+.product b{color:#f2f8ff;font-size:11px;line-height:1.4;margin:5px 0;overflow-wrap:anywhere}
+.product-price{display:flex;flex-wrap:wrap;align-items:center;gap:7px;color:#8ce2ff;font:800 15px Sora;margin-top:2px}
+.product-price del{font:600 8px "Plus Jakarta Sans",sans-serif;color:#92a8bf}
+.product .choose{width:100%;margin-top:9px;padding-top:8px;border-top:1px solid #24496d;color:#9cb7d4;font-size:7px}
+.product .choose span:last-child{color:#72d5ff;font-size:13px}
+.empty{background:#0a1e37;border-color:#294b70;color:#a9c1db}
+.load{background:#0e2f52;border-color:#3378ae;color:#c8edff}
+footer{background:#030914;border-top:1px solid #1d4165}
+@media(max-width:900px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){
+ .shell{width:calc(100% - 22px)}
+ .game-hero{min-height:224px;padding:20px 17px;border-radius:14px}
+ .game-hero img{width:100%;opacity:.72;mask-image:linear-gradient(90deg,#0000 0%,#000 12%)}
+ .game-hero h1{font-size:29px;max-width:260px}
+ .game-hero p{font-size:10px;max-width:250px}
+ .section-head{align-items:flex-start;flex-direction:column;gap:6px}
+ .toolbar{display:grid;grid-template-columns:1fr 132px;gap:7px}
+ .toolbar input,.toolbar select{min-width:0;width:100%;padding:11px 9px;font-size:9px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .product{grid-template-columns:1fr;gap:8px;padding:9px;min-height:0;align-items:stretch}
+ .product-art{width:100%;height:96px}
+ .product-info{padding:0 2px}
+ .product b{font-size:10px;min-height:29px}
+ .product-price{font-size:13px}
+ .product .choose{margin-top:7px}
+ .catalog-feature{gap:10px;padding:10px;min-height:98px}
+ .feature-art{width:62px;height:70px}
+ .feature-copy b{font-size:10px}
+ .feature-copy strong{font-size:13px}
+ .feature-action{font-size:7px;padding:8px}
+ .product-filters button{padding:8px 10px;font-size:8px}
+}
+@media(max-width:360px){.products{grid-template-columns:1fr}.product{grid-template-columns:76px 1fr}.product-art{height:90px}}
+
 </style>
 </head>
 <body>
@@ -37,6 +119,13 @@ footer{background:#030a15;border-top:1px solid #1c3e65;color:#9db3ce}.overlay{ba
 <div class="notice"><span>✓</span><span><b>Harga mengikuti katalog Melo.</b> Nominal dan ketersediaan dapat berubah sesuai pembaruan supplier.</span></div>
 <section><div class="section-head"><div><div class="eyebrow" style="color:#e65a36">PILIH PRODUK</div><h2>Nominal tersedia</h2><p>Pilih salah satu produk untuk mengisi data akun dan melanjutkan pesanan.</p></div><span class="count" id="count">Memuat...</span></div>
 <div class="toolbar"><input id="search" placeholder="Cari nominal / paket..." autocomplete="off"><select id="sort"><option value="asc">Harga terendah</option><option value="desc">Harga tertinggi</option><option value="name">Nama A–Z</option></select></div>
+<div class="product-filters" id="categoryFilters" role="group" aria-label="Filter jenis produk">
+ <button class="active" type="button" data-product-filter="all">Semua produk</button>
+ <button type="button" data-product-filter="nominal">Top up</button>
+ <button type="button" data-product-filter="membership">Membership & pass</button>
+ <button type="button" data-product-filter="voucher">Voucher</button>
+</div>
+<div class="catalog-feature" id="catalogFeature" hidden></div>
 <div class="products" id="products"><div class="empty">Mengambil daftar produk dari katalog Melo...</div></div><button class="load" id="more" hidden>MUAT PRODUK LAINNYA</button></section>
 </main>
 <footer><div class="shell foot"><span>© 2026 MYREL STORE</span><span>WhatsApp hanya untuk konsultasi · Checkout melalui website</span></div></footer>
@@ -47,15 +136,100 @@ const SUPABASE_URL="https://rwstrfuugsmsczkpuoey.supabase.co",SUPABASE_KEY="sb_p
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id),rp=n=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(n)||0),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const params=new URLSearchParams(location.search),brandId=params.get("brand_id");
-const GAME_ART={ml:"https://play-lh.googleusercontent.com/r3VU-78TGaJWewvEll8oNl0SF-ESsOiS--jQkdcSOSblzu9fY0j3xWA49pIjsGXOfheldafcPQHV_eegp_Z-MQ=w240-h480",ff:"https://play-lh.googleusercontent.com/pcsb/AEecphahcYvDOj9TY2n_Ow0PghMcPHDcOiya9n_yZAhusS4JmV60NpgnRx7omoGLwODEObmeX7WX2lsFvhIDBE-1bPysttMqviE=w240-h480"};
-function gameArt(name){const n=String(name||"").toLowerCase();if(n.includes("mobile legends"))return GAME_ART.ml;if(n.includes("free fire"))return GAME_ART.ff;return "";}
+const GAME_ART={
+ ml:"https://play-lh.googleusercontent.com/r3VU-78TGaJWewvEll8oNl0SF-ESsOiS--jQkdcSOSblzu9fY0j3xWA49pIjsGXOfheldafcPQHV_eegp_Z-MQ=w480-h960",
+ ff:"https://play-lh.googleusercontent.com/pcsb/AEecphahcYvDOj9TY2n_Ow0PghMcPHDcOiya9n_yZAhusS4JmV60NpgnRx7omoGLwODEObmeX7WX2lsFvhIDBE-1bPysttMqviE=w480-h960",
+ pubg:"https://www.notebookcheck.biz/fileadmin/Notebooks/News/_nc5/PUBG-Mobile-4.4-Heros-Crown-launches-May-12.jpg",
+ genshin:"/myrel-topup/GEnshin-logo.png",
+ honor:"https://img.joytify.com/?f=webp&onerror=redirect&q=75&src=https%3A%2F%2Fwww.joytify.com%2Fstatic%2Fcategory%2FTop+Up+Honor+of+Kings.png&w=720",
+ roblox:"https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b4/d9/fc/b4d9fc91-b318-ab14-4d2c-f6e067afb081/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/1024x1024wd.png",
+ valorant:"https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=900&q=85",
+ cod:"https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/ce/8e/d7/ce8ed736-c2bd-2038-ddc4-313fb2ff7c02/AppIcon-1x_U007emarketing-0-9-0-85-220.png/1200x630wa.png"
+};
+function gameArt(name){
+ const n=String(name||"").toLowerCase();
+ if(n.includes("mobile legends"))return GAME_ART.ml;
+ if(n.includes("free fire"))return GAME_ART.ff;
+ if(n.includes("pubg"))return GAME_ART.pubg;
+ if(n.includes("genshin"))return GAME_ART.genshin;
+ if(n.includes("honor of kings"))return GAME_ART.honor;
+ if(n.includes("roblox"))return GAME_ART.roblox;
+ if(n.includes("valorant"))return GAME_ART.valorant;
+ if(n.includes("call of duty")||n.includes("cod mobile"))return GAME_ART.cod;
+ return "";
+}
 let brand=null,products=[],offset=0,hasMore=false,busy=false,chosen=null,formFields=[],checkoutBusy=false,requestId=null,nicknameVerified=false,verifiedIdentity="";
 async function request(fn,body,method="POST"){const opts={method,headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY}};const {data:{session}}=await supabaseClient.auth.getSession();if(session?.access_token)opts.headers.Authorization="Bearer "+session.access_token;if(method!=="GET")opts.body=JSON.stringify(body||{});const res=await fetch(API+fn,opts);let data={};try{data=await res.json()}catch{}return{ok:res.ok,data}}
 function showError(msg){$("products").innerHTML='<div class="empty">'+esc(msg)+'<br><button class="load" onclick="location.reload()">COBA LAGI</button></div>'}
-async function init(){if(!brandId){location.replace("/#games");return}try{const r=await request("melo_public_game_brands",null,"GET");if(!r.ok||!r.data.success)throw Error(r.data.error||"Katalog game tidak tersedia");brand=(r.data.brands||[]).find(x=>String(x.brand_id)===String(brandId));if(!brand)throw Error("Game tidak ditemukan dalam katalog supplier.");$("gameName").textContent=brand.name;$("crumbName").textContent=brand.name;document.title=brand.name+" — MYREL STORE";const art=gameArt(brand.name);if(art){$("gameImage").src=art;$("gameImage").hidden=false;$("gameImage").onerror=()=>{$("gameImage").hidden=true}}await loadProducts(true)}catch(e){showError(e.message);$("gameName").textContent="Game belum tersedia";$("count").textContent="Tidak tersedia"}}
+async function init(){if(!brandId){location.replace("/#games");return}try{const r=await request("melo_public_game_brands",null,"GET");if(!r.ok||!r.data.success)throw Error(r.data.error||"Katalog game tidak tersedia");brand=(r.data.brands||[]).find(x=>String(x.brand_id)===String(brandId));if(!brand)throw Error("Game tidak ditemukan dalam katalog supplier.");$("gameName").textContent=brand.name;$("crumbName").textContent=brand.name;document.title=brand.name+" — MYREL STORE";const art=gameArt(brand.name);if(art){$("gameImage").src=art;$("gameImage").hidden=false;$("gameImage").onerror=()=>{$("gameImage").hidden=true;$("gameImage").parentElement.classList.add("art-failed")}}await loadProducts(true)}catch(e){showError(e.message);$("gameName").textContent="Game belum tersedia";$("count").textContent="Tidak tersedia"}}
 async function loadProducts(reset){if(busy||!brand)return;busy=true;if(reset){offset=0;products=[];$("products").innerHTML='<div class="empty">Memuat nominal...</div>'}try{const r=await request("melo_catalog",{category:"Game",brand_id:String(brand.brand_id),limit:500,offset});if(!r.ok||!r.data.success)throw Error(r.data.error||"Produk gagal dimuat");const items=r.data.products||[];products=products.concat(items);hasMore=!!r.data.has_more;offset+=items.length;renderProducts();$("count").textContent=products.length.toLocaleString("id-ID")+" produk";$("more").hidden=!hasMore||!items.length}catch(e){showError(e.message)}finally{busy=false}}
-function renderProducts(){const q=$("search").value.trim().toLowerCase();let list=products.filter(p=>String(p.name||"").toLowerCase().includes(q));const sort=$("sort").value;if(sort==="desc")list.sort((a,b)=>Number(b.price)-Number(a.price));else if(sort==="name")list.sort((a,b)=>String(a.name).localeCompare(String(b.name)));else list.sort((a,b)=>Number(a.price)-Number(b.price));$("products").innerHTML="";if(!list.length){$("products").innerHTML='<div class="empty">Nominal tidak ditemukan atau belum tersedia.</div>';return}for(const p of list){const b=document.createElement("button");b.className="product";b.innerHTML='<span class="tag">TERSEDIA</span><b>'+esc(p.name)+'</b><small>'+esc(p.category_name||brand.name)+'</small><div class="price">'+rp(p.price)+'</div><div class="choose"><span>PILIH PRODUK</span><span>↗</span></div>';b.onclick=()=>openProduct(p);$("products").appendChild(b)}}
+let activeProductFilter="all";
+function productKind(p){
+ const s=(String(p.name||"")+" "+String(p.category_name||"")).toLowerCase();
+ if(/membership|weekly|monthly|starlight|welkin|battle.?pass|subscription|pass\b/.test(s))return "membership";
+ if(/voucher|gift.?card|google.?play|steam|garena.?shell|wallet|top.?up.?code/.test(s))return "voucher";
+ return "nominal";
+}
+function truthy(v){return v===true||v===1||String(v||"").toLowerCase()==="true"||String(v||"")==="1"}
+function productMarketing(p){
+ const price=Number(p.price)||0;
+ const previous=[p.original_price,p.price_before_discount,p.list_price,p.regular_price,p.compare_at_price,p.normal_price]
+  .map(Number).find(v=>Number.isFinite(v)&&v>price);
+ const promoFlag=["is_promo","promo","is_discounted","has_discount"].some(k=>truthy(p[k]));
+ const badgeText=String(p.badge||p.label||p.tag||"");
+ const bestFlag=["is_best_seller","best_seller","is_popular","popular"].some(k=>truthy(p[k]))||
+  /best.?seller|terlaris|paling laku/i.test(badgeText)||
+  ["sales_count","sold_count","total_sold","orders_count","purchase_count"].some(k=>Number(p[k])>0);
+ if(bestFlag)return {label:"BEST SELLER",kind:"best",previous:0};
+ if(previous||promoFlag||/promo|discount|diskon/i.test(badgeText))return {label:"PROMO",kind:"promo",previous:previous||0};
+ return {label:"PRODUK AKTIF",kind:"normal",previous:0};
+}
+function renderProducts(){
+ const q=$("search").value.trim().toLowerCase();
+ let list=products.filter(p=>String(p.name||"").toLowerCase().includes(q));
+ if(activeProductFilter!=="all")list=list.filter(p=>productKind(p)===activeProductFilter);
+ const sort=$("sort").value;
+ if(sort==="desc")list.sort((a,b)=>Number(b.price)-Number(a.price));
+ else if(sort==="name")list.sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+ else list.sort((a,b)=>Number(a.price)-Number(b.price));
+ $("products").innerHTML="";
+ const countLabel=list.length.toLocaleString("id-ID")+" dari "+products.length.toLocaleString("id-ID")+" produk";
+ $("count").textContent=countLabel;
+ const art=gameArt(brand?.name||"");
+ const feature=list.find(p=>["best","promo"].includes(productMarketing(p).kind));
+ const featureBox=$("catalogFeature");
+ if(featureBox){
+  if(feature){
+   const info=productMarketing(feature);
+   featureBox.hidden=false;
+   featureBox.innerHTML='<div class="feature-art">'+(art?'<img src="'+esc(art)+'" alt="'+esc(brand.name)+'" loading="lazy">':'<span>MYREL</span>')+'</div><div class="feature-copy"><span class="feature-kicker">'+info.label+' · '+esc(brand.name)+'</span><b>'+esc(feature.name)+'</b><small>'+esc(feature.category_name||brand.name)+'</small><strong>'+rp(feature.price)+(info.previous?'<del>'+rp(info.previous)+'</del>':"")+'</strong></div><span class="feature-action">PILIH PAKET ↗</span>';
+   featureBox.onclick=()=>openProduct(feature);
+  }else featureBox.hidden=true;
+ }
+ if(!list.length){
+  $("products").innerHTML='<div class="empty">Produk tidak ditemukan pada kategori ini. Pilih kategori lain atau ubah kata pencarian.</div>';
+  return;
+ }
+ for(const [index,p] of list.entries()){
+  const meta=productMarketing(p);
+  const b=document.createElement("button");
+  b.className="product";
+  b.setAttribute("aria-label","Pilih "+p.name+" dengan harga "+rp(p.price));
+  const artwork=art?'<img src="'+esc(art)+'" alt="'+esc(brand.name)+'" loading="lazy" decoding="async">':'<span class="art-mark">MYREL</span>';
+  const flag=meta.label==="PRODUK AKTIF"&&index===0?"HARGA TERMURAH":meta.label;
+  b.innerHTML='<div class="product-art">'+artwork+'<span class="product-tag '+meta.kind+'">'+flag+'</span></div><div class="product-info"><div class="product-type">'+esc(p.category_name||brand.name)+'</div><b>'+esc(p.name)+'</b><div class="product-price">'+rp(p.price)+(meta.previous?'<del>'+rp(meta.previous)+'</del>':"")+'</div><div class="choose"><span>PILIH NOMINAL</span><span>↗</span></div></div>';
+  const image=b.querySelector(".product-art img");
+  if(image)image.onerror=()=>{image.remove();b.querySelector(".product-art").classList.add("image-failed")};
+  b.onclick=()=>openProduct(p);
+  $("products").appendChild(b);
+ }
+}
 $("search").oninput=renderProducts;$("sort").onchange=renderProducts;$("more").onclick=()=>loadProducts(false);
+document.querySelectorAll("[data-product-filter]").forEach(btn=>btn.addEventListener("click",()=>{
+ activeProductFilter=btn.dataset.productFilter;
+ document.querySelectorAll("[data-product-filter]").forEach(x=>x.classList.toggle("active",x===btn));
+ renderProducts();
+}));
 function closeModal(){$("productModal").classList.remove("open")}$("closeModal").onclick=closeModal;$("productModal").onclick=e=>{if(e.target===$("productModal"))closeModal()};
 function identitySignature(){const controls=[...$("fields").querySelectorAll("input,select")];return controls.map(el=>String(el.value||"").trim()).join("|")}\nfunction updateButton(){const controls=[...$("fields").querySelectorAll("input,select")],ready=!!chosen&&nicknameVerified&&verifiedIdentity===identitySignature()&&controls.length>0&&!!controls[0].value.trim()&&controls.every(el=>!el.required||String(el.value||"").trim())&&!checkoutBusy;$("checkout").disabled=!ready;$("checkout").classList.toggle("ready",ready);$("checkout").textContent=checkoutBusy?"MEMBUAT PESANAN...":"BUAT PESANAN & TAMPILKAN QRIS"}
 async function openProduct(p){chosen=p;requestId=null;checkoutBusy=false;nicknameVerified=false;verifiedIdentity="";$("pname").textContent=p.name;$("pcat").textContent=brand.name+" · SKU "+p.sku_code;$("sname").textContent=p.name;$("sprice").textContent=rp(p.price);$("stotal").textContent=rp(p.price);$("fields").innerHTML='<div class="empty">Memuat form data pemain...</div>';$("alert").textContent="Pembayaran menggunakan QRIS GoPay Merchant dinamis yang dibuat admin untuk pesanan ini. Tunggu QRIS tampil di halaman pembayaran sebelum membayar.";$("checkout").disabled=true;$("productModal").classList.add("open");try{const r=await request("melo_product_form",{sku_code:p.sku_code});if(!r.ok||!r.data.success)throw Error(r.data.error||"Form tujuan tidak tersedia");formFields=r.data.fields||[];$("fields").innerHTML="";if(!formFields.length){$("fields").innerHTML='<div class="empty">Form tujuan produk belum tersedia. Checkout tidak dapat dilanjutkan.</div>';return}formFields.forEach((f,i)=>{const wrap=document.createElement("div");wrap.className="field";const label=document.createElement("label");label.textContent=f.label+(f.required?" *":"");wrap.appendChild(label);let el;if(Array.isArray(f.options)&&f.options.length){el=document.createElement("select");const first=document.createElement("option");first.value="";first.textContent="Pilih "+f.label;el.appendChild(first);f.options.forEach(o=>{const op=document.createElement("option");op.value=o.value;op.textContent=o.label;el.appendChild(op)})}else{el=document.createElement("input");el.type="text";el.placeholder=f.placeholder||f.label;el.autocomplete="off"}el.dataset.key=f.key||f.name||("field_"+i);el.required=!!f.required;el.oninput=()=>{nicknameVerified=false;verifiedIdentity="";const n=$("nicknameResult");if(n)n.textContent="ID berubah. Cek nickname kembali.";updateButton()};el.onchange=()=>{nicknameVerified=false;verifiedIdentity="";const n=$("nicknameResult");if(n)n.textContent="ID berubah. Cek nickname kembali.";updateButton()};wrap.appendChild(el);$("fields").appendChild(wrap)});const checkWrap=document.createElement("div");checkWrap.className="field";checkWrap.innerHTML='<button type="button" id="checkNickname" class="checkout ready" style="margin-top:4px">CEK NICKNAME</button><div id="nicknameResult" class="alert" style="margin-top:8px">Cek nickname sebelum melanjutkan checkout.</div>';$("fields").appendChild(checkWrap);$("checkNickname").onclick=checkNickname;updateButton()}catch(e){$("fields").innerHTML='<div class="empty">'+esc(e.message)+'</div>';updateButton()}}
