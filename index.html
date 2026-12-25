@@ -265,14 +265,14 @@ const $=id=>document.getElementById(id);
 const rp=n=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(n)||0);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const GAME_ART={
- "mobile legends":"https://egw.news/uploads/news/1/17/1766230072376_1766230072376.webp",
- "free fire":"https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/img/20228/09d54b4426b623dde923aa83beeccbe5.jpg",
- "pubg":"https://www.notebookcheck.biz/fileadmin/Notebooks/News/_nc5/PUBG-Mobile-4.4-Heros-Crown-launches-May-12.jpg",
- "genshin":"https://webstatic.hoyoverse.com/upload/uploadstatic/contentweb/20210428/2021042806290635858.jpg",
+ "mobile legends":"https://pbs.twimg.com/media/G8boRVza0AE-2Kg?format=jpg&name=large",
+ "free fire":"https://cdn.esports.id/media/article/347020250113042334.jpg",
+ "pubg":"https://www.pubgmobile.com/images/event/checkinmirrorworld/1920-600.jpg",
+ "genshin":"https://imgix.bustle.com/uploads/image/2021/4/6/0ca59474-23d9-4bac-83f3-bb0532ff7467-genshin-impact-ps5-keyart-cht.jpg",
  "honor of kings":"https://img.joytify.com/?f=webp&onerror=redirect&q=75&src=https%3A%2F%2Fwww.joytify.com%2Fstatic%2Fcategory%2FTop+Up+Honor+of+Kings.png&w=720",
- "valorant":"https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=900&q=85",
+ "valorant":"https://arc-anglerfish-washpost-prod-washpost.s3.amazonaws.com/public/IN2U44D37FCNVGP4A35WYAOCLI.jpg",
  "call of duty":"https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/ce/8e/d7/ce8ed736-c2bd-2038-ddc4-313fb2ff7c02/AppIcon-1x_U007emarketing-0-9-0-85-220.png/1200x630wa.png",
- "roblox":"https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b4/d9/fc/b4d9fc91-b318-ab14-4d2c-f6e067afb081/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/1024x1024wd.png"
+ "roblox":"https://prod.assets.earlygamecdn.com/images/RobloxActiveCodes_2023-04-03-130932_hzxi.jpg?transform=Article+Webp"
 };
 function gameArt(name){
  const n=String(name||"").toLowerCase();
@@ -388,9 +388,9 @@ $("checkout").onclick=submitManualCheckout;
 $("trackGo").onclick=async()=>{const code=$("trackCode").value.trim().toUpperCase(),box=$("trackResult");box.classList.add("show");box.textContent="Memeriksa pesanan…";if(!/^MYR-[A-Z0-9-]{8,40}$/.test(code)){box.textContent="Format kode tidak valid. Periksa kembali kode pesanan.";return}const b=$("trackGo");b.disabled=true;b.textContent="MENCARI…";try{const r=await request("melo_public_track",{order_code:code});if(!r.ok||!r.data.success)box.textContent=r.data.error||"Pesanan tidak ditemukan.";else{const d=r.data;box.innerHTML='<strong>'+esc(d.order_code||code)+'</strong><br>'+esc(d.package_name||d.product||"Produk digital")+'<br>Status pesanan: <strong>'+esc(d.status||"Belum diketahui")+'</strong>'+(d.payment_status?'<br>Status pembayaran: '+esc(d.payment_status):"")}}catch{box.textContent="Koneksi sedang bermasalah. Coba lagi."}finally{b.disabled=false;b.textContent="LACAK"}};
 $("trackCode").onkeydown=e=>{if(e.key==="Enter")$("trackGo").click()};
 let slide=0;const slideCopy=[
-{eyebrow:"FREE FIRE · EVENT & TOP UP",title:"WINTERLANDS<br><span>DIAMOND DEALS.</span>",text:"Temukan pilihan diamond Free Fire dan cek penawaran yang tersedia di MYREL.",gameName:"free fire",image:"https://dl.dir.freefiremobile.com/common/web_event/official2.ff.garena.all/202512/9873f5a8ef4571f211349fd67b593b3b.jpg",backup:"https://img2.kuybeli.com/other/2026/04/16/b0ce05f6-115b-4e60-bf9d-6f2a96d60bc7.jpg",alt:"Free Fire Winterlands promotional artwork"},
-{eyebrow:"MOBILE LEGENDS · TOP UP DIAMOND",title:"LAND OF DAWN<br><span>CALLS YOU.</span>",text:"Pilih diamond Mobile Legends sesuai kebutuhan dan lihat nominal yang tersedia.",gameName:"mobile legends",image:"https://egw.news/uploads/news/1/17/1766230072376_1766230072376.webp",backup:"https://fr.egw.news/_next/image?q=75&url=https%3A%2F%2Fegw.news%2Fuploads%2Fnews%2F1%2F17%2F1766230072376_1766230072376.webp&w=1920",alt:"Mobile Legends promotional hero artwork"},
-{eyebrow:"PUBG MOBILE · TOP UP UC",title:"DROP IN.<br><span>GEAR UP.</span>",text:"Siapkan Unknown Cash dan pilih nominal top up yang sesuai di katalog MYREL.",gameName:"pubg",image:"https://www.notebookcheck.biz/fileadmin/Notebooks/News/_nc5/PUBG-Mobile-4.4-Heros-Crown-launches-May-12.jpg",backup:"https://pbs.twimg.com/media/G-PN7qPasAQ6EfD.jpg",alt:"PUBG Mobile 2026 event promotional artwork"}
+{eyebrow:"FREE FIRE · EVENT & TOP UP",title:"WINTERLANDS<br><span>DIAMOND DEALS.</span>",text:"Temukan pilihan diamond Free Fire dan cek penawaran yang tersedia di MYREL.",gameName:"free fire",image:"https://cdn.esports.id/media/article/347020250113042334.jpg",backup:"https://img2.kuybeli.com/other/2026/04/16/b0ce05f6-115b-4e60-bf9d-6f2a96d60bc7.jpg",alt:"Free Fire Winterlands promotional artwork"},
+{eyebrow:"MOBILE LEGENDS · TOP UP DIAMOND",title:"LAND OF DAWN<br><span>CALLS YOU.</span>",text:"Pilih diamond Mobile Legends sesuai kebutuhan dan lihat nominal yang tersedia.",gameName:"mobile legends",image:"https://pbs.twimg.com/media/G8boRVza0AE-2Kg?format=jpg&name=large",backup:"https://fr.egw.news/_next/image?q=75&url=https%3A%2F%2Fegw.news%2Fuploads%2Fnews%2F1%2F17%2F1766230072376_1766230072376.webp&w=1920",alt:"Mobile Legends promotional hero artwork"},
+{eyebrow:"PUBG MOBILE · TOP UP UC",title:"DROP IN.<br><span>GEAR UP.</span>",text:"Siapkan Unknown Cash dan pilih nominal top up yang sesuai di katalog MYREL.",gameName:"pubg",image:"https://www.pubgmobile.com/images/event/checkinmirrorworld/1920-600.jpg",backup:"https://pbs.twimg.com/media/G-PN7qPasAQ6EfD.jpg",alt:"PUBG Mobile 2026 event promotional artwork"}
 ];
 function setSlide(i){slide=(i+slideCopy.length)%slideCopy.length;const s=slideCopy[slide];$("heroEyebrow").textContent=s.eyebrow;$("heroTitle").innerHTML=s.title;$("heroText").textContent=s.text;$("heroArt").dataset.backup=s.backup||"";$("heroArt").dataset.fallback="0";$("heroArt").alt=s.alt;$("heroArt").style.display="block";$("heroArt").src=s.image;[...$("heroDots").children].forEach((d,n)=>d.classList.toggle("active",n===slide))}
 $("heroArt").onerror=()=>{const backup=$("heroArt").dataset.backup;if(backup&&$("heroArt").dataset.fallback!=="1"){$("heroArt").dataset.fallback="1";$("heroArt").src=backup}else{$("heroArt").style.display="none";$("heroBanner").classList.add("hero-art-failed")}};setSlide(0);document.querySelectorAll(".step-art img,.catalog-empty-art img").forEach(img=>img.addEventListener("error",()=>{
