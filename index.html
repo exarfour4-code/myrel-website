@@ -77,24 +77,78 @@ header,footer{background:#091a30;border-color:#1d385b}
 .load-more,.load{background:#12385e;border-color:#356b9f;color:#9bd0ff}
 @media(max-width:620px){.welcome-strip{min-height:178px}.welcome-copy{max-width:100%}.hero-art{width:60%;opacity:.28;mask-image:linear-gradient(90deg,transparent 0%,#000 65%)}.welcome-strip h1{font-size:25px}.quick-links button{padding:11px 9px}}
 
+
+/* Layout rebuild — editorial game storefront, not a recolor */
+:root{--blue:#39a2ff;--blue2:#1478d4;--ink:#edf5ff;--muted:#8da6c5;--line:#1d3b60;--bg:#061326}
+body{background:#061326;color:#edf5ff;font-family:"Plus Jakarta Sans",sans-serif}
+.site-header{background:#071a31;border-bottom:1px solid #1c3d64}
+.site-header .nav{height:72px;gap:26px}
+.brand img{width:128px;height:48px}
+.header-search{max-width:none;border:1px solid #244a75;border-radius:9px;background:#0d2745;padding:7px 8px 7px 15px}
+.header-search span{color:#72baff}.header-search input{color:#eff7ff;font-size:12px}.header-search button{border-radius:7px;background:#2489e8;padding:11px 18px}
+.navlinks{gap:22px}.navlinks a{color:#afc6e2;font-size:11px}.navlinks a:hover{color:#6dbaff}
+.navbtn{border-radius:7px;background:#153c65;border:1px solid #2b659b}
+.main-shell{width:min(1160px,calc(100% - 40px));padding:24px 0 56px}
+.welcome-strip{min-height:300px;padding:36px 40px;border-radius:16px;border:1px solid #285a91;background:linear-gradient(110deg,#061a33 0%,#0b3260 52%,#0b4e8c 100%);box-shadow:0 20px 55px #020b19;isolation:isolate}
+.welcome-strip:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 82% 48%,#39a2ff42,transparent 34%),linear-gradient(90deg,transparent 45%,#0a3970aa 100%)}
+.welcome-copy{max-width:58%}
+.welcome-strip h1{font-family:"Sora",sans-serif;font-size:clamp(34px,5vw,56px);line-height:1.04;letter-spacing:-.055em;margin:12px 0}
+.welcome-strip h1 em{color:#65b8ff}
+.welcome-strip p{font-size:12px;color:#c3d9f4;max-width:390px;line-height:1.8;margin:0 0 20px}
+.hero-cta{gap:10px}.btn-primary,.btn-secondary{padding:13px 17px;border-radius:7px;font-size:10px;letter-spacing:.04em}
+.btn-primary{background:#f3f8ff;color:#0b4d89}.btn-secondary{border-color:#6bb7ff88;background:#09294b88}
+.hero-art{display:block!important;position:absolute;right:0;top:0;width:53%;height:100%;object-fit:cover;object-position:center;opacity:.86;z-index:-1;mask-image:linear-gradient(90deg,transparent 0%,#000 25%,#000 100%)}
+.welcome-side{position:absolute;right:26px;bottom:22px;margin:0;padding:10px 14px;border:1px solid #8bcaff4d;border-radius:8px;background:#04172bbd;backdrop-filter:blur(12px)}
+.welcome-side b{font:800 10px "Sora";letter-spacing:.15em;color:#eaf6ff}.welcome-side span,.welcome-side small{font-size:8px;color:#a7c9eb}
+.hero-dots{display:flex;gap:6px;margin-top:19px}.hero-dots button{width:17px;height:4px;padding:0;border:0;border-radius:5px;background:#5b82a9}.hero-dots button.active{width:32px;background:#74c2ff}
+.quick-panel,.section{margin-top:22px;padding:22px;border:1px solid #1b3a5e;border-radius:13px;background:#091d35;box-shadow:0 12px 32px #020b1855}
+.section-head{margin-bottom:17px}.section-head h2{font:700 21px "Sora";color:#f0f7ff}.section-head p,.catalog-note,.meta{color:#91abc9;font-size:10px}
+.section-kicker,.eyebrow{color:#68baff;letter-spacing:.16em}
+.text-link{border:1px solid #2b5b8a;border-radius:7px;background:#0e2b4c;color:#8bcaff;padding:10px 13px}
+.quick-links{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.quick-links button{min-height:54px;padding:12px 14px;border:1px solid #21466e;border-radius:8px;background:#0d2846;color:#e1efff;font-size:10px}
+.quick-links button:hover{background:#12385f;border-color:#4b9be0}.quick-links span{color:#65baff}
+.game-tools{margin:17px 0 13px;gap:10px}.searchbox input,.game-tools select{background:#0c2744;border:1px solid #244a73;color:#eaf5ff;border-radius:8px;padding:13px}.searchbox input::placeholder{color:#809bb9}
+.category-tab{border-radius:7px;padding:9px 14px;background:#0d2744;border-color:#24476d;color:#a9c1dd}.category-tab.active{background:#124b7e;border-color:#3c9ce9;color:#a9d9ff}
+.game-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.game-card{border:1px solid #214568;border-radius:11px;background:#0d2541;transition:transform .18s,border-color .18s,box-shadow .18s}
+.game-card:hover{transform:translateY(-3px);border-color:#4b9fe9;box-shadow:0 12px 24px #020b1977}
+.game-card .cover{height:158px;background:#0a1c32}
+.game-card .cover img{object-fit:cover;transition:transform .3s}.game-card:hover .cover img{transform:scale(1.045)}
+.game-name{padding:12px 13px;font-size:11px;color:#eaf4ff}.game-name .arrow{color:#6dbbff}
+.game-card .badge{display:none}
+.load-more{border-radius:7px;background:#10385e;border-color:#2e679b;color:#9bd2ff;padding:11px 18px}
+.steps{gap:12px}.step{padding:16px;border-radius:9px;border-color:#214568;background:#0d2744}.step-number{width:37px;height:37px;background:#123f68;color:#80c8ff;font:800 11px "Sora"}
+.step strong{color:#eaf4ff;font-size:11px}.step p{color:#91a9c5}
+#catalog{display:none}
+footer{background:#07182d;border-color:#1c3a5d}.footer-grid p,.footer-grid a,.copyright{color:#8ea8c5}.copyright{border-color:#1d3b60}
+.overlay{background:#020916e8}.modal{background:#0b2039;border:1px solid #2b527c;color:#eaf5ff;border-radius:12px}.modal-sub,.sum span{color:#9db5d0}.close{background:#102a48;border-color:#31587f;color:#eaf5ff}.field input,.field select,.track-input{background:#0d2744;border-color:#31577e;color:#eff7ff}.summary{background:#102a48;border-color:#2b4e72}.alert,.track-result{background:#12385e;color:#cce5ff}
+@media(max-width:850px){.game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.welcome-strip{min-height:255px}.welcome-side{right:16px;bottom:14px}}
+@media(max-width:620px){.site-header .nav{height:auto;min-height:60px;flex-wrap:wrap;padding:8px 0 10px;gap:8px}.brand img{width:100px;height:38px}.header-search{order:3;flex-basis:100%;max-width:none}.navlinks{display:flex;margin-left:auto;gap:12px}.navlinks a{font-size:9px}.navactions{display:none}.main-shell{width:calc(100% - 20px);padding-top:13px}.welcome-strip{min-height:235px;padding:22px 18px;border-radius:12px}.welcome-copy{max-width:100%}.welcome-strip h1{font-size:30px;max-width:300px}.welcome-strip p{font-size:10px;max-width:270px}.hero-art{width:70%;opacity:.34;mask-image:linear-gradient(90deg,transparent 0%,#000 65%)}.welcome-side{display:none}.hero-cta{gap:7px}.btn-primary,.btn-secondary{padding:11px 10px;font-size:9px}.quick-panel,.section{padding:14px;margin-top:13px;border-radius:10px}.section-head h2{font-size:18px}.quick-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.quick-links button{min-height:47px;padding:10px;font-size:9px}.quick-links button:last-child{display:flex}.game-tools{gap:7px}.game-tools select{max-width:100px;padding:11px 6px;font-size:9px}.game-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.game-card{border-radius:8px}.game-card .cover{height:clamp(88px,27vw,118px)}.game-name{padding:8px 7px;font-size:9px}.category-tab{padding:8px 10px;font-size:9px}.steps{grid-template-columns:1fr}.step{padding:12px}}
+@media(max-width:370px){.navlinks a{font-size:8px}.welcome-strip h1{font-size:26px}.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.game-card .cover{height:130px}}
+
 </style>
 </head>
 <body>
-<header><div class="shell nav">
+<header class="site-header"><div class="shell nav">
 <a class="brand" href="/"><img src="/myrel-topup/assets/myrel-mark.svg" alt="MYREL STORE"></a>
-<div class="header-search"><span>⌕</span><input id="headerSearch" placeholder="Cari game, voucher, atau produk..." autocomplete="off"><button id="headerSearchGo">Cari</button></div>
-<nav class="navlinks"><a href="#games">Semua Game</a><a href="#trackNav" id="trackNavLink">Cek Pesanan</a><a href="/myrel-topup/account/">Akun</a></nav>
-<div class="navactions"><button class="navbtn" id="trackNav">Lacak</button></div>
+<div class="header-search"><span>⌕</span><input id="headerSearch" placeholder="Cari game atau produk..." autocomplete="off"><button id="headerSearchGo">CARI</button></div>
+<nav class="navlinks"><a href="#games">Top Up</a><a href="#games">Voucher</a><a href="#trackNav" id="trackNavLink">Lacak Pesanan</a></nav>
+<div class="navactions"><button class="navbtn" id="trackNav">LACAK</button></div>
 </div></header>
 <main class="main-shell">
-<section class="welcome-strip" id="heroBanner"><div class="welcome-copy"><span class="eyebrow" id="heroEyebrow">MYREL STORE · GAME TOP UP</span><h1 id="heroTitle">Top up game favoritmu, <em>tanpa ribet.</em></h1><p id="heroText">Pilih game, pilih nominal, masukkan data pemain, lalu lanjutkan pesanan.</p><div class="hero-cta"><button class="btn-primary" id="heroExplore">PILIH GAME</button><button class="btn-secondary" id="heroTrack">CEK PESANAN</button><button id="promoTrack" style="display:none">Lacak</button></div><div id="heroDots" hidden><button></button><button></button><button></button></div></div><img class="hero-art" id="heroArt" alt="" style="display:none"><div class="welcome-side"><b>TOP UP DIGITAL</b><span>Game · Voucher · Produk digital</span><small>MYREL STORE</small></div></section>
-<section class="quick-panel" id="promo"><div class="section-head"><div><span class="section-kicker">MULAI DI SINI</span><h2>Game populer</h2></div><button class="text-link" id="allGames">LIHAT SEMUA</button></div><div class="quick-links"><button data-popular="Mobile Legends">Mobile Legends <span>›</span></button><button data-popular="Free Fire">Free Fire <span>›</span></button><button data-popular="PUBG">PUBG Mobile <span>›</span></button><button data-popular="Genshin">Genshin Impact <span>›</span></button><button data-popular="Roblox">Roblox <span>›</span></button></div><div class="promo-tabs"><button class="promo-tab" data-promo-filter="current">Berlangsung</button><button class="promo-tab active" data-promo-filter="all">Semua game</button></div><div class="promo-game-tabs"><button class="promo-game-tab" data-popular="Free Fire">Free Fire</button><button class="promo-game-tab" data-popular="Mobile Legends">Mobile Legends</button><button class="promo-game-tab" data-popular="PUBG">PUBG Mobile</button><button class="promo-game-tab" data-popular="Roblox">Roblox</button><button class="promo-game-tab" data-popular="Google Play">Google Play</button></div><div class="promo-cards" hidden></div></section>
-<section class="section game-section" id="games"><div class="section-head"><div><span class="section-kicker">KATALOG PRODUK</span><h2>Top Up Game</h2><p>Pilih game untuk melihat nominal dan harga yang tersedia.</p></div><span class="catalog-note">Katalog diperbarui dari supplier</span></div>
-<div class="game-tools"><div class="searchbox"><span>⌕</span><input id="gameSearch" placeholder="Cari nama game..." autocomplete="off"></div><select id="gameSort"><option value="popular">Paling populer</option><option value="az">Nama A–Z</option></select></div>
+<section class="welcome-strip" id="heroBanner">
+<div class="welcome-copy"><span class="eyebrow" id="heroEyebrow">MYREL EXCLUSIVE · GAME TOP UP</span><h1 id="heroTitle">YOUR GAME.<br><em>YOUR NEXT LEVEL.</em></h1><p id="heroText">Top up game favoritmu dengan pilihan produk dan harga yang jelas.</p><div class="hero-cta"><button class="btn-primary" id="heroExplore">JELAJAHI GAME</button><button class="btn-secondary" id="heroTrack">LACAK PESANAN</button><button id="promoTrack" style="display:none">Lacak</button></div><div id="heroDots" class="hero-dots"><button aria-label="Banner 1"></button><button aria-label="Banner 2"></button><button aria-label="Banner 3"></button></div></div>
+<img class="hero-art" id="heroArt" alt="" style="display:none"><div class="welcome-side"><b>MYREL STORE</b><span>GAME TOP UP & DIGITAL</span><small>PLAY MORE. WORRY LESS.</small></div></section>
+<section class="quick-panel" id="promo"><div class="section-head"><div><span class="section-kicker">PILIH FAVORITMU</span><h2>Game populer</h2></div><button class="text-link" id="allGames">SEMUA GAME ↗</button></div>
+<div class="quick-links"><button data-popular="Mobile Legends">Mobile Legends <span>↗</span></button><button data-popular="Free Fire">Free Fire <span>↗</span></button><button data-popular="PUBG">PUBG Mobile <span>↗</span></button><button data-popular="Genshin">Genshin Impact <span>↗</span></button><button data-popular="Roblox">Roblox <span>↗</span></button></div>
+<div class="promo-tabs"><button class="promo-tab" data-promo-filter="current">Berlangsung</button><button class="promo-tab active" data-promo-filter="all">Semua game</button></div><div class="promo-game-tabs"><button class="promo-game-tab" data-popular="Free Fire">Free Fire</button><button class="promo-game-tab" data-popular="Mobile Legends">Mobile Legends</button><button class="promo-game-tab" data-popular="PUBG">PUBG Mobile</button><button class="promo-game-tab" data-popular="Roblox">Roblox</button><button class="promo-game-tab" data-popular="Google Play">Google Play</button></div><div class="promo-cards" hidden></div></section>
+<section class="section game-section" id="games"><div class="section-head"><div><span class="section-kicker">DISCOVER · TOP UP</span><h2>Pilih game kamu</h2><p>Temukan game dan lihat pilihan nominal yang tersedia.</p></div><span class="catalog-note">KATALOG LIVE</span></div>
+<div class="game-tools"><div class="searchbox"><span>⌕</span><input id="gameSearch" placeholder="Cari game..." autocomplete="off"></div><select id="gameSort"><option value="popular">Populer</option><option value="az">Nama A–Z</option></select></div>
 <div class="game-category-tabs"><button class="category-tab active" data-game-filter="all">Semua</button><button class="category-tab" data-game-filter="popular">Populer</button><button class="category-tab" data-game-filter="voucher">Voucher</button><button class="category-tab" data-game-filter="trending">Trending</button></div>
 <div class="game-grid" id="gameGrid"><div class="empty">Menghubungkan katalog game...</div></div><button class="load-more" id="moreGames" hidden>LIHAT SEMUA GAME</button></section>
 <section class="section" id="catalog"><div class="section-head"><div><span class="section-kicker">PILIH PRODUK</span><h2 id="catalogTitle">Pilih game terlebih dahulu</h2><p id="catalogDesc">Nominal dan harga akan ditampilkan setelah game dipilih.</p></div><button class="text-link" id="resetCatalog">RESET</button></div><div class="catalog-toolbar"><span class="meta" id="catalogMeta">Belum ada game dipilih</span><select id="sort"><option value="asc">Harga terendah</option><option value="desc">Harga tertinggi</option><option value="name">Nama A–Z</option></select></div><div class="products" id="products"><div class="empty">Pilih game di atas untuk melihat produk.</div></div><button class="load-more" id="more" hidden>MUAT PRODUK LAINNYA</button></section>
-<section class="section" id="how"><div class="section-head"><div><span class="section-kicker">MUDAH DAN PRAKTIS</span><h2>Cara top up</h2></div></div><div class="steps"><article class="step"><b class="step-number">1</b><div><strong>Pilih game dan nominal</strong><p>Temukan produk yang ingin dibeli.</p></div></article><article class="step"><b class="step-number">2</b><div><strong>Masukkan data pemain</strong><p>Isi data sesuai petunjuk game.</p></div></article><article class="step"><b class="step-number">3</b><div><strong>Selesaikan pembayaran</strong><p>Simpan kode pesanan untuk melacak transaksi.</p></div></article></div></section>
+<section class="section" id="how"><div class="section-head"><div><span class="section-kicker">3 LANGKAH MUDAH</span><h2>Mulai dalam hitungan menit</h2></div></div><div class="steps"><article class="step"><b class="step-number">01</b><div><strong>Pilih game</strong><p>Temukan game favoritmu di katalog.</p></div></article><article class="step"><b class="step-number">02</b><div><strong>Pilih produk</strong><p>Masukkan data pemain dan cek detail.</p></div></article><article class="step"><b class="step-number">03</b><div><strong>Selesaikan pesanan</strong><p>Ikuti instruksi pembayaran dan lacak pesanan.</p></div></article></div></section>
 </main>
 <footer><div class="shell footer-grid"><div><img src="/myrel-topup/assets/myrel-mark.svg" alt="MYREL STORE"><p>MYREL STORE · Game top up dan produk digital.</p></div><div><b>JELAJAHI</b><a href="#games">Semua game</a><a href="#how">Cara top up</a></div><div><b>BANTUAN</b><a href="#" id="footerTrack">Lacak pesanan</a><a href="mailto:support@myrelstore.my.id">Hubungi dukungan</a></div></div><div class="shell copyright">© 2026 MYREL STORE</div></footer>
 <div class="overlay" id="productModal"><div class="modal"><div class="modal-head"><div><div class="eyebrow">DETAIL PRODUK</div><h2 id="pname">Produk</h2><div class="modal-sub" id="pcat"></div></div><button class="close" data-close="productModal">×</button></div><div class="fields" id="fields"><div class="empty">Memuat form produk...</div></div><div class="summary"><div class="sum"><span>Produk</span><b id="sname">—</b></div><div class="sum"><span>Harga</span><b id="sprice">—</b></div><div class="sum total"><span>Total</span><b id="stotal">—</b></div></div><div class="alert" id="checkoutAlert">Jangan transfer sebelum instruksi pembayaran resmi muncul.</div><button class="checkout-btn" id="checkout" disabled>BUAT PESANAN</button></div></div>
