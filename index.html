@@ -1689,6 +1689,48 @@ body{
  .hero-visual-mini{width:47%!important;height:39%!important}
 }
 
+
+/* TEXT-ONLY MYREL STORE HEADER BANNER */
+.brand-banner{
+ display:block!important;
+ width:min(420px,40vw)!important;
+ min-width:0!important;
+ height:86px!important;
+ padding:0!important;
+ overflow:hidden!important;
+ border:1px solid #7774df88!important;
+ border-radius:14px!important;
+ background:#03040a!important;
+ box-shadow:0 8px 26px #000a,0 0 18px #6948ff25!important;
+}
+.brand-banner-image{
+ display:block!important;
+ width:100%!important;
+ height:100%!important;
+ object-fit:cover!important;
+ object-position:center 50%!important;
+ padding:0!important;
+ border:0!important;
+ border-radius:inherit!important;
+ box-shadow:none!important;
+}
+.brand-banner:before,.brand-banner:after{display:none!important}
+@media(max-width:760px){
+ .brand-banner{
+  width:calc(100vw - 112px)!important;
+  max-width:390px!important;
+  min-width:0!important;
+  height:70px!important;
+  border-radius:12px!important;
+ }
+}
+@media(max-width:420px){
+ .brand-banner{
+  width:calc(100vw - 108px)!important;
+  height:62px!important;
+ }
+}
+
 </style>
 </head>
 <body>
@@ -1696,7 +1738,7 @@ body{
 <header class="site-header">
  <div class="header-ribbon"><div class="container ribbon-inner"><span class="ribbon-mark">◆</span><span>MYREL STORE</span><i></i><span>GAME TOP-UP & DIGITAL GOODS</span><i></i><span class="ribbon-live"><b></b> ONLINE</span><span class="ribbon-side">PLAY MORE. LEVEL UP.</span></div></div>
  <div class="container navbar">
-  <a class="brand brand-banner" href="#home" aria-label="MYREL STORE"><span class="brand-banner-emblem"><img class="brand-banner-icon" src="./myrel-store-favicon.png?v=4" alt="Lambang MYREL STORE"></span><span class="brand-banner-copy"><b>MYREL STORE</b><small>YOUR GAMING DESTINATION</small></span><span class="brand-banner-tag">OFFICIAL STORE</span></a>
+  <a class="brand brand-banner" href="#home" aria-label="MYREL STORE"><img class="brand-banner-image" src="./assets/myrel-header-banner.svg?v=1" alt="MYREL STORE"></a>
   <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
    <a href="#home">Beranda</a><a href="#kategori">Game</a><a href="#katalog">Katalog Akun</a><a href="#keunggulan">Tentang</a><a href="#kontak">Bantuan</a>
   </nav>
