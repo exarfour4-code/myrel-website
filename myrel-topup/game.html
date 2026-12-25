@@ -14,6 +14,46 @@
 @media(max-width:850px){.catalog-layout{grid-template-columns:1fr}.purchase-guide{position:static;display:grid;grid-template-columns:auto 1fr;column-gap:12px}.purchase-guide h3{margin:3px 0}.purchase-guide ol{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr);gap:3px}.guide-note,.purchase-guide>a{grid-column:1/-1}}
 @media(max-width:620px){.shell{width:calc(100% - 20px)}.nav{height:58px}.brand img{width:96px}.navlinks a{padding:8px 9px;font-size:9px}.game-hero{min-height:105px;padding:16px}.game-hero h1{font-size:23px}.game-hero img{right:8px;width:95px}.catalog-main,.purchase-guide{padding:12px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.product{min-height:100px;padding:10px}.product-info>b{font-size:10px}.product-price{font-size:13px}.choose{right:6px;top:6px;padding:4px 5px;font-size:7px}.toolbar input,.toolbar select{padding:9px 7px}.purchase-guide ol{grid-template-columns:1fr 1fr}.foot{flex-direction:column}}
 @media(max-width:360px){.products{grid-template-columns:1fr}}
+
+/* MYREL product page — matching dark-blue marketplace */
+:root{--blue:#48a4ff;--blue2:#1976d2;--ink:#eaf2ff;--muted:#91a8c5;--line:#203b60;--bg:#071426}
+body{background:#071426;color:#eaf2ff;font-family:"DM Sans",Arial,sans-serif}
+header,footer{background:#091a30;border-color:#1d385b}
+.navlinks a{background:#102640;border-color:#29496e;color:#c9ddf5}
+.navlinks .hot{background:#1976d2;border-color:#1976d2;color:white}
+.crumb{color:#91a8c5}.crumb a,.eyebrow{color:#71baff}
+.game-hero{border-color:#24518a;border-radius:11px;background:radial-gradient(ellipse at 85% 15%,#2478c966,transparent 38%),linear-gradient(112deg,#071b35,#0d3260 65%,#12549a);box-shadow:0 12px 30px #020a1680}
+.game-hero:after{border-color:#75baff33;box-shadow:0 0 0 32px #75baff0b,0 0 0 64px #75baff08}
+.game-hero h1{color:#f0f7ff;font-family:"Sora","DM Sans",sans-serif}
+.game-hero p{color:#b7cde8}
+.game-hero img{opacity:.42}
+.notice{background:#102d4d;border-color:#28527d;color:#c4dcf7}
+.catalog-main,.purchase-guide{background:#0b1d34;border-color:#1d385b;border-radius:10px}
+.section-head h2,.purchase-guide h3{color:#edf5ff}
+.section-head p,.count{color:#91a8c5}
+.toolbar input,.toolbar select{background:#102640;border-color:#29496e;color:#eaf2ff}
+.toolbar input::placeholder{color:#819bb9}
+.product-filters button{background:#102640;border-color:#29496e;color:#a9bfd9}
+.product-filters button.active{background:#123e6b;border-color:#4c9bea;color:#8dcaff}
+.product{background:#102640;border-color:#25476d;color:#eaf2ff}
+.product:hover{background:#153253;border-color:#4b9ef0;box-shadow:0 8px 22px #02091488}
+.product-type{color:#91a8c5}.product-price{color:#79bdff}
+.choose{background:#12385e;border-color:#356b9f;color:#9bd0ff}
+.purchase-guide ol{color:#b3c8e1}
+.guide-icon{background:#12385e;color:#8bc8ff}
+.guide-note{background:#102640}
+.guide-note b{color:#e8f2ff}.guide-note p{color:#9bb2cd}
+.purchase-guide>a{color:#79bdff}
+.empty{background:#0d223b;border-color:#315477;color:#a3bad5}
+.load{background:#12385e;border-color:#356b9f;color:#9bd0ff}
+.overlay{background:#020916d9}
+.modal{background:#0c2038;border-color:#2b4d73;color:#eaf2ff}
+.sub{color:#9bb2cd}.close{background:#102640;border-color:#315477;color:#eaf2ff}
+.field input,.field select{background:#102640;border-color:#315477;color:#eaf2ff}
+.summary{background:#102640;border-color:#29496e}
+.alert{background:#12385e;color:#c6e2ff}
+@media(max-width:620px){.game-hero{background:radial-gradient(ellipse at 90% 40%,#2478c955,transparent 42%),linear-gradient(112deg,#071b35,#0d3260)}}
+
 </style>
 </head>
 <body><header><div class="shell nav"><a class="brand" href="/"><img src="/myrel-topup/assets/myrel-mark.svg" alt="MYREL STORE"></a><div class="navlinks"><a href="/#games">SEMUA GAME</a><a class="hot" href="/">BERANDA</a></div></div></header>
