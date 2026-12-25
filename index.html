@@ -17,6 +17,66 @@
 @media(max-width:850px){.game-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.products{grid-template-columns:repeat(3,minmax(0,1fr))}.welcome-side{margin-right:0}}
 @media(max-width:620px){.shell,.main-shell{width:calc(100% - 20px)}.nav{height:58px;gap:8px}.brand img{width:88px}.navlinks{display:none}.header-search{gap:5px;padding-left:8px}.header-search button{padding:9px}.welcome-strip{min-height:155px;padding:18px}.welcome-strip h1{font-size:25px}.welcome-side{display:none}.quick-panel,.section{padding:12px}.quick-links{grid-template-columns:repeat(2,1fr)}.quick-links button:last-child{display:none}.game-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.game-card .cover{height:95px}.game-name{padding:7px;font-size:9px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}.catalog-note{display:none}}
 @media(max-width:370px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.products{grid-template-columns:1fr}}
+
+/* MYREL visual direction: dark-blue game marketplace */
+:root{--blue:#48a4ff;--blue2:#1976d2;--ink:#eaf2ff;--muted:#91a8c5;--line:#203b60;--bg:#071426}
+body{background:#071426;color:#eaf2ff;font-family:"DM Sans",Arial,sans-serif}
+header,footer{background:#091a30;border-color:#1d385b}
+.brand img{filter:drop-shadow(0 0 10px #2d8eff35)}
+.header-search{background:#102744;border-color:#29496e}
+.header-search input{color:#eaf2ff}
+.header-search input::placeholder,.searchbox input::placeholder{color:#819bb9}
+.navlinks a{color:#c5d8f2}
+.navlinks a:hover{color:#70baff}
+.main-shell{padding-top:17px}
+.welcome-strip{min-height:218px;border:1px solid #24518a;border-radius:12px;background:radial-gradient(ellipse at 85% 15%,#2478c966,transparent 38%),linear-gradient(112deg,#071b35 0%,#0d3260 58%,#12549a 100%);box-shadow:0 16px 40px #020a1680}
+.welcome-strip h1{font-family:"Sora","DM Sans",sans-serif;font-size:clamp(27px,4vw,42px);letter-spacing:-.045em}
+.welcome-strip h1 em{color:#70bcff}
+.welcome-strip p{color:#c5d9f2}
+.eyebrow,.section-kicker{color:#71baff}
+.welcome-side{border-color:#72baff55;background:#061a32a8;backdrop-filter:blur(8px)}
+.welcome-side b{color:#d8ebff}
+.welcome-side span,.welcome-side small{color:#9ebfe5}
+.hero-art{display:block!important;position:absolute;right:0;top:0;width:43%;height:100%;object-fit:cover;object-position:center;opacity:.72;mask-image:linear-gradient(90deg,transparent 0%,#000 40%);pointer-events:none}
+.welcome-copy{max-width:64%}
+.btn-primary{background:#f2f8ff;color:#0b4f91}
+.btn-secondary{border-color:#7dbbff88;color:#e9f4ff}
+.quick-panel,.section{background:#0b1d34;border-color:#1d385b;border-radius:10px;box-shadow:0 8px 24px #02091455}
+.section-head h2{color:#edf5ff}
+.section-head p,.catalog-note,.meta{color:#91a8c5}
+.text-link{background:#102c4b;border-color:#28517e;color:#76bdff}
+.quick-links button{background:#102640;border-color:#25476d;color:#e3efff}
+.quick-links button:hover{background:#15365d;border-color:#4b9ef0}
+.quick-links span{color:#6db8ff}
+.searchbox input,.game-tools select,.catalog-toolbar select{background:#102640;border-color:#29496e;color:#eaf2ff}
+.category-tab{background:#102640;border-color:#29496e;color:#a9bfd9}
+.category-tab.active{background:#123e6b;border-color:#4c9bea;color:#8dcaff}
+.game-card{background:#10243d;border-color:#254464;color:#eaf2ff;border-radius:9px}
+.game-card:hover{background:#142d4b;border-color:#58a8f5;box-shadow:0 8px 22px #02091488}
+.game-card .cover{background:#0a1b30}
+.game-name{color:#e9f3ff}
+.product{background:#102640;border-color:#25476d;color:#eaf2ff}
+.product:hover{background:#153253;border-color:#4b9ef0}
+.product small,.product .tag{color:#9bb4d1}
+.product .price{color:#79bdff}
+.product .choose{border-color:#2c5c8e;color:#7fc2ff}
+.step{background:#102640;border-color:#25476d}
+.step-number{background:#153c64;color:#83c4ff}
+.step strong{color:#e8f2ff}
+.step p{color:#9ab1cc}
+.footer-grid p,.footer-grid a,.copyright{color:#8ea6c3}
+.copyright{border-color:#1d385b}
+.overlay{background:#020916d9}
+.modal{background:#0c2038;border:1px solid #2b4d73;color:#eaf2ff}
+.modal-sub,.sum span{color:#9bb2cd}
+.close{background:#102640;border-color:#315477;color:#eaf2ff}
+.field input,.field select,.track-input{background:#102640;border-color:#315477;color:#eaf2ff}
+.summary{background:#102640;border-color:#29496e}
+.alert,.track-result{background:#12385e;color:#c6e2ff}
+.empty{background:#0d223b;border-color:#315477;color:#a3bad5}
+.load-more,.load{background:#12385e;border-color:#356b9f;color:#9bd0ff}
+@media(max-width:620px){.welcome-strip{min-height:178px}.welcome-copy{max-width:100%}.hero-art{width:60%;opacity:.28;mask-image:linear-gradient(90deg,transparent 0%,#000 65%)}.welcome-strip h1{font-size:25px}.quick-links button{padding:11px 9px}}
+
 </style>
 </head>
 <body>
