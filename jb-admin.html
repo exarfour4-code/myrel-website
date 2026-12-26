@@ -133,7 +133,8 @@ $("productForm").addEventListener("submit",async e=>{
  if(file&&(!["image/png","image/jpeg","image/webp"].includes(file.type)||file.size>5*1024*1024)){msg("productMsg","Gambar harus PNG/JPG/WebP maksimal 5 MB.","error");return}
  const salePrice=Number($("productPrice").value),compareRaw=$("productComparePrice").value.trim(),comparePrice=compareRaw?Number(compareRaw):null;
  if(comparePrice!==null&&(!Number.isSafeInteger(comparePrice)||comparePrice<=salePrice||comparePrice>1000000000)){msg("productMsg","Harga sebelum diskon harus lebih tinggi dari harga jual dan maksimal Rp1.000.000.000.","error");return}
- button.disabled=true;msg("productMsg",editingProductId?"Menyimpan perubahan produk...":"Mengunggah gambar dan menyimpan produk...");
+ const wasEditing=!!editingProductId;
+ button.disabled=true;msg("productMsg",wasEditing?"Menyimpan perubahan produk...":"Mengunggah gambar dan menyimpan produk...");
  try{
   let imageUrl="";
   if(file){
@@ -146,7 +147,7 @@ $("productForm").addEventListener("submit",async e=>{
   const payload={game:$("productGame").value,title:$("productTitle").value.trim(),price:salePrice,compare_at_price:comparePrice,summary:$("productSummary").value.trim()};
   if(editingProductId){await api("update_product",{account_id:editingProductId,...payload,...(imageUrl?{image_url:imageUrl}:{})});}
   else{await api("create_product",{...payload,image_url:imageUrl});}
-  resetProductEditor();msg("productMsg",editingProductId?"Produk berhasil diperbarui.":"Produk berhasil diunggah dan tampil di katalog.","success");await load();
+  resetProductEditor();msg("productMsg",wasEditing?"Produk berhasil diperbarui.":"Produk berhasil diunggah dan tampil di katalog.","success");await load();
  }catch(err){msg("productMsg",err.message,"error")}
  finally{button.disabled=false}
 });
