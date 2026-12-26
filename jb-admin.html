@@ -54,7 +54,7 @@
   <button id="productSubmit" type="submit">Upload produk</button>
   <div id="productMsg" class="msg" role="status"></div>
  </form>
- <div class="product-tools"><b>Produk aktif di katalog</b><button id="refreshProducts" class="secondary" type="button">Muat ulang produk</button></div>
+ <div class="product-tools"><b>Produk aktif di katalog</b><div class="row" style="flex:0 1 360px;align-items:end"><div><label for="productSort" style="margin-top:0">Urutkan tanggal upload</label><select id="productSort"><option value="newest">Terbaru → Terlama</option><option value="oldest">Terlama → Terbaru</option></select></div><button id="refreshProducts" class="secondary" type="button">Muat ulang</button></div></div>
  <div id="productList"><div class="muted">Memuat produk...</div></div>
 </div>
 <div class="panel top"><div><h1>Pesanan JB • Upload QRIS</h1><p class="muted">Pemesanan akun dilakukan melalui WhatsApp admin. Detail email dan password tidak ditampilkan di website; admin menyerahkannya secara pribadi setelah transaksi disepakati. Panel ini hanya menyimpan riwayat pesanan lama dari checkout website.</p></div><div class="row" style="flex:0 1 auto"><button id="refresh" class="secondary">Muat ulang</button><button id="logout" class="danger">Keluar</button></div></div><div id="listMsg" class="msg"></div><div id="orders"><div class="panel muted">Memuat pesanan...</div></div></section>
@@ -76,12 +76,20 @@ async function load(){
 }
 async function loadProducts(){
  $("productList").innerHTML='<div class="muted">Memuat produk...</div>';
- try{const d=await api("products");renderProducts(d.products||[])}
+ try{const d=await api("products");window.myrelProducts=d.products||[];renderProducts(window.myrelProducts)}
  catch(e){$("productList").innerHTML='<div class="msg error">'+esc(e.message)+'</div>'}
 }
 function renderProducts(items){
  if(!items.length){$("productList").innerHTML='<div class="muted" style="margin-top:12px">Belum ada produk aktif. Upload akun pertama melalui formulir di atas.</div>';return}
- $("productList").innerHTML='<div class="product-list">'+items.map(p=>'<article class="product-item"><img src="'+esc(p.image_url||"")+'" alt="'+esc(p.title)+'" loading="lazy"><strong>'+esc(p.title)+'</strong><div class="muted">'+esc(p.game)+' • '+rp(p.price)+'</div><div class="muted">'+esc(p.summary||"")+'</div><button class="danger" type="button" data-hide="'+esc(p.id)+'">Sembunyikan dari katalog</button></article>').join("")+'</div>';
+ const direction=$("productSort")?.value||"newest";
+ const sorted=[...items].sort((a,b)=>{
+  const ta=Date.parse(a.created_at||"")||0,tb=Date.parse(b.created_at||"")||0;
+  return direction==="oldest"?ta-tb:tb-ta;
+ });
+ $("productList").innerHTML='<div class="product-list">'+sorted.map(p=>{
+  const uploaded=p.created_at?new Date(p.created_at).toLocaleString("id-ID",{timeZone:"Asia/Jakarta",day:"2-digit",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}):"Tanggal tidak tersedia";
+  return '<article class="product-item"><img src="'+esc(p.image_url||"")+'" alt="'+esc(p.title)+'" loading="lazy"><strong>'+esc(p.title)+'</strong><div class="muted">'+esc(p.game)+' • '+rp(p.price)+'</div><div class="muted">'+esc(p.summary||"")+'</div><div class="muted" style="margin-top:9px;padding-top:9px;border-top:1px solid #ffffff18"><small style="color:#bd91ed">TANGGAL UPLOAD</small><br>'+esc(uploaded)+' WIB</div><button class="danger" type="button" data-hide="'+esc(p.id)+'">Sembunyikan dari katalog</button></article>';
+ }).join("")+'</div>';
 }
 function render(orders){if(!orders.length){$("orders").innerHTML='<div class="panel muted">Belum ada pesanan JB.</div>';return}
  $("orders").innerHTML=orders.map(o=>{const p=o.payment||{};return '<article class="order"><div class="order-head"><span class="code">'+esc(o.order_code)+'</span><span class="badge '+(o.payment_status==="paid"?"paid":"")+'">'+(o.payment_status==="paid"?"LUNAS":"MENUNGGU PEMBAYARAN")+'</span></div><div class="grid"><div><small>Produk</small>'+esc(o.game+" • "+o.account_title)+'</div><div><small>Total</small>'+rp(o.amount)+'</div><div><small>Pembeli</small>'+esc(o.buyer_name||"-")+'</div><div><small>Kontak</small>'+esc(o.buyer_contact)+'</div><div><small>Dibuat</small>'+new Date(o.created_at).toLocaleString("id-ID")+'</div><div><small>Fulfillment</small>'+esc(o.fulfillment_status)+'</div></div>'+(o.payment_status==="pending"?'<div class="actions"><b>QRIS GoPay Merchant</b><p class="muted">Buat QRIS dinamis dengan nominal '+rp(o.amount)+' di aplikasi GoPay Merchant. Unggah gambar QRIS di bawah ini agar tampil di halaman pembayaran pembeli.</p><label>Gambar QRIS</label><input type="file" accept="image/png,image/jpeg,image/webp" id="file-'+esc(o.id)+'"><button type="button" data-upload="'+esc(o.order_code)+'" data-id="'+esc(o.id)+'">Unggah & tampilkan QRIS</button>'+(p.checkout_url?'<div><img src="'+esc(p.checkout_url)+'" alt="QRIS saat ini"></div>':'')+'<label>Referensi transaksi GoPay Merchant (isi setelah pembayaran terlihat di riwayat)</label><input id="ref-'+esc(o.id)+'" maxlength="100" placeholder="Nomor referensi transaksi"><button class="secondary" type="button" data-confirm="'+esc(o.order_code)+'" data-id="'+esc(o.id)+'">Verifikasi & tandai LUNAS</button></div>':(p.checkout_url?'<div class="actions"><img src="'+esc(p.checkout_url)+'" alt="QRIS"></div>':'') )+'</article>'}).join("")}
@@ -138,6 +146,7 @@ $("productList").addEventListener("click",async e=>{
  try{await api("hide_product",{account_id:Number(button.dataset.hide)});msg("productMsg","Produk berhasil disembunyikan.","success");await loadProducts()}
  catch(err){msg("productMsg",err.message,"error");button.disabled=false}
 });
+$("productSort").addEventListener("change",()=>{if(window.myrelProducts)renderProducts(window.myrelProducts)});
 $("refreshProducts").addEventListener("click",loadProducts);
 $("refresh").addEventListener("click",load);$("logout").addEventListener("click",async()=>{try{await fetch(URL+"/auth/v1/logout",{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+token}})}catch(e){}token="";sessionStorage.removeItem("myrel_admin_token");$("dashboard").classList.add("hidden");$("login").classList.remove("hidden")});
 (async()=>{if(token){try{await verify();show()}catch(e){token="";sessionStorage.removeItem("myrel_admin_token")}}})();
