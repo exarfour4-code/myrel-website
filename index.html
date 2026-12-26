@@ -1427,7 +1427,7 @@ body{
     <div class="hero-copy-wrap">
      <span class="eyebrow">WELCOME TO MYREL STORE</span>
      <h1>AKUN GAME <em>PILIHANMU.</em></h1>
-     <p class="hero-copy">Jelajahi listing akun Free Fire dan Mobile Legends yang tersedia. Periksa foto dan detail akun, lalu hubungi admin MYREL STORE melalui WhatsApp sebelum order.</p>
+     <p class="hero-copy">Jelajahi listing akun Free Fire dan Mobile Legends yang tersedia. Lihat informasi listing, lalu tekan Pesan untuk order langsung melalui WhatsApp admin.</p>
      <div class="hero-actions"><a class="btn" href="#katalog">⚡ ORDER SEKARANG →</a><a class="btn-outline" href="#kategori">PILIH GAME</a></div>
      <div class="hero-proof"><span><b>⚡</b> Proses cepat</span><span><b>◈</b> Informasi jelas</span><span><b>☏</b> Admin responsif</span></div>
     </div>
@@ -1767,7 +1767,7 @@ function render(){
   return;
  }
  grid.innerHTML=items.map(function(a){
-  return '<article class="product-card">'+gameBrandMarkup(a.game)+imageMarkup(a)+'<div class="product-info"><span class="product-tag">'+esc(a.game)+'</span><h3>'+esc(a.title)+'</h3><div class="product-summary">'+esc(a.summary||"Tanyakan detail akun kepada admin MYREL.")+'</div><div class="product-price">'+rupiah(a.price)+'</div><div class="product-actions"><a class="btn" href="'+waUrl(a)+'" target="_blank" rel="noopener noreferrer">Pesan ↗</a><button class="btn-soft" type="button" data-open="'+esc(a.id)+'">Detail</button></div></div></article>';
+  return '<article class="product-card">'+gameBrandMarkup(a.game)+imageMarkup(a)+'<div class="product-info"><span class="product-tag">'+esc(a.game)+'</span><h3>'+esc(a.title)+'</h3><div class="product-summary">'+esc(a.summary||"Tanyakan detail akun kepada admin MYREL.")+'</div><div class="product-price">'+rupiah(a.price)+'</div><div class="product-actions"><a class="btn" href="'+waUrl(a)+'" target="_blank" rel="noopener noreferrer">Pesan ↗</a></div></div></article>';
  }).join("");
 }
 function openDetail(id){
