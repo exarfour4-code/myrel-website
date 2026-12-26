@@ -45,7 +45,8 @@
  <form id="productForm">
   <div class="product-grid">
    <div class="admin-game-field"><label id="productGameLabel">Game</label><select id="productGame" tabindex="-1" aria-hidden="true"><option value="Free Fire">Free Fire</option><option value="Mobile Legends">Mobile Legends</option></select><div class="admin-game-picker" id="adminGamePicker"><button class="admin-game-trigger" id="adminGameTrigger" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="admin-game-mark" id="adminGameMark"><b>FF</b><img src="https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/img/20228/ebcec94a33d37c7b957f9f92967e3fe8f.jpg" alt="Logo resmi Free Fire" loading="eager" onerror="this.remove()"></span><span class="admin-game-selected"><small>PILIH GAME</small><strong id="adminGameName">Free Fire</strong><em id="adminGameDesc">Battle royale · Garena</em></span><span class="admin-game-arrow">⌄</span></button><div class="admin-game-menu" id="adminGameMenu" role="listbox" aria-label="Pilih game"><button type="button" class="admin-game-option selected" role="option" aria-selected="true" data-game="Free Fire"><span class="admin-game-mark ff"><b>FF</b><img src="https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/img/20228/ebcec94a33d37c7b957f9f92967e3fe8f.jpg" alt="Logo resmi Free Fire" loading="eager" onerror="this.remove()"></span><span><strong>Free Fire</strong><small>Battle royale · Garena</small></span><b>✓</b></button><button type="button" class="admin-game-option" role="option" aria-selected="false" data-game="Mobile Legends"><span class="admin-game-mark ml"><b>MLBB</b><img src="https://en.moonton.com/upload/image/20241226/55fed3965a19e53866d0cf1279460d50.png" alt="Logo resmi Mobile Legends: Bang Bang" loading="eager" onerror="this.remove()"></span><span><strong>Mobile Legends</strong><small>5V5 MOBA · MOONTON</small></span><b>✓</b></button></div></div></div>
-   <div><label for="productPrice">Harga (Rp)</label><input id="productPrice" type="number" min="1000" max="1000000000" step="1000" placeholder="Contoh: 25000" required></div>
+   <div><label for="productPrice">Harga asli / harga jual (Rp)</label><input id="productPrice" type="number" min="1000" max="1000000000" step="1000" placeholder="Contoh: 150000" required></div>
+   <div><label for="productComparePrice">Harga sebelum diskon (opsional)</label><input id="productComparePrice" type="number" min="1000" max="1000000000" step="1000" placeholder="Contoh: 200000"><p class="muted" style="margin:6px 0 0">Isi hanya jika harga pembanding tersebut benar dan dapat dipertanggungjawabkan. Harus lebih tinggi dari harga jual.</p></div>
   </div>
   <label for="productTitle">Nama produk / judul listing</label><input id="productTitle" maxlength="120" placeholder="Contoh: Akun Sultan 150+ Skin" required>
   <label for="productSummary">Deskripsi produk</label><textarea id="productSummary" maxlength="1200" rows="3" placeholder="Jelaskan isi akun, item, rank, dan informasi penting lainnya." required></textarea>
@@ -88,7 +89,7 @@ function renderProducts(items){
  });
  $("productList").innerHTML='<div class="product-list">'+sorted.map(p=>{
   const uploaded=p.created_at?new Date(p.created_at).toLocaleString("id-ID",{timeZone:"Asia/Jakarta",day:"2-digit",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}):"Tanggal tidak tersedia";
-  return '<article class="product-item"><img src="'+esc(p.image_url||"")+'" alt="'+esc(p.title)+'" loading="lazy"><strong>'+esc(p.title)+'</strong><div class="muted">'+esc(p.game)+' • '+rp(p.price)+'</div><div class="muted">'+esc(p.summary||"")+'</div><div class="muted" style="margin-top:9px;padding-top:9px;border-top:1px solid #ffffff18"><small style="color:#bd91ed">TANGGAL UPLOAD</small><br>'+esc(uploaded)+' WIB</div><button class="danger" type="button" data-hide="'+esc(p.id)+'">Sembunyikan dari katalog</button></article>';
+  return '<article class="product-item"><img src="'+esc(p.image_url||"")+'" alt="'+esc(p.title)+'" loading="lazy"><strong>'+esc(p.title)+'</strong><div class="muted">'+esc(p.game)+' • '+(p.compare_at_price?'<span style="text-decoration:line-through;color:#9b8ba8;margin-right:6px">'+rp(p.compare_at_price)+'</span>':'')+'<strong style="color:#eadcff">'+rp(p.price)+'</strong></div><div class="muted">'+esc(p.summary||"")+'</div><div class="muted" style="margin-top:9px;padding-top:9px;border-top:1px solid #ffffff18"><small style="color:#bd91ed">TANGGAL UPLOAD</small><br>'+esc(uploaded)+' WIB</div><button class="danger" type="button" data-hide="'+esc(p.id)+'">Sembunyikan dari katalog</button></article>';
  }).join("")+'</div>';
 }
 function render(orders){if(!orders.length){$("orders").innerHTML='<div class="panel muted">Belum ada pesanan JB.</div>';return}
@@ -127,6 +128,8 @@ $("productForm").addEventListener("submit",async e=>{
  const button=$("productSubmit"),file=$("productImage").files[0];
  if(!file){msg("productMsg","Pilih gambar produk terlebih dahulu.","error");return}
  if(!["image/png","image/jpeg","image/webp"].includes(file.type)||file.size>5*1024*1024){msg("productMsg","Gambar harus PNG/JPG/WebP maksimal 5 MB.","error");return}
+ const salePrice=Number($("productPrice").value),compareRaw=$("productComparePrice").value.trim(),comparePrice=compareRaw?Number(compareRaw):null;
+ if(comparePrice!==null&&(!Number.isSafeInteger(comparePrice)||comparePrice<=salePrice||comparePrice>1000000000)){msg("productMsg","Harga sebelum diskon harus lebih tinggi dari harga jual dan maksimal Rp1.000.000.000.","error");return}
  button.disabled=true;msg("productMsg","Mengunggah gambar dan menyimpan produk...");
  try{
   const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
@@ -134,7 +137,7 @@ $("productForm").addEventListener("submit",async e=>{
   const upload=await fetch(URL+"/storage/v1/object/"+BUCKET+"/"+path,{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+token,"Content-Type":file.type},body:file});
   if(!upload.ok)throw new Error("Upload gambar gagal. Periksa koneksi atau izin penyimpanan.");
   const imageUrl=URL+"/storage/v1/object/public/"+BUCKET+"/"+path;
-  await api("create_product",{game:$("productGame").value,title:$("productTitle").value.trim(),price:Number($("productPrice").value),summary:$("productSummary").value.trim(),image_url:imageUrl});
+  await api("create_product",{game:$("productGame").value,title:$("productTitle").value.trim(),price:salePrice,compare_at_price:comparePrice,summary:$("productSummary").value.trim(),image_url:imageUrl});
   $("productForm").reset();msg("productMsg","Produk berhasil diunggah dan tampil di katalog.","success");await load();
  }catch(err){msg("productMsg",err.message,"error")}
  finally{button.disabled=false}
