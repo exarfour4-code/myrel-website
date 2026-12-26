@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4f7fc">
+  <meta name="description" content="Pilih produk top up game dari katalog aktif MYREL STORE.">
+  <link rel="icon" href="/myrel-store-favicon.png">
+  <link rel="stylesheet" href="/style.css">
+  <title>Pilih Produk — MYREL STORE</title>
+</head>
+<body data-page="game">
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="MYREL STORE Beranda">
+      <span class="brand-logo"><img src="/file_00000000c3608211971a82191f50acf5.png" alt="MYREL" onerror="this.style.display='none';this.parentElement.innerHTML='<b class=&quot;brand-fallback&quot;>M</b>'"></span>
+      <span class="brand-copy"><strong>MYREL</strong><small>DIGITAL GAME STORE</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="/">Beranda</a><a class="active" href="/">Katalog game</a><a href="/#cara-kerja">Cara kerja</a><a href="/lacak.html">Lacak pesanan</a>
+    </nav>
+    <div class="header-actions"><a class="btn btn-light" href="/lacak.html">Lacak pesanan</a></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="page-top">
+    <div class="breadcrumb"><a href="/">Beranda</a><span>›</span><span id="breadcrumbGame">Game</span></div>
+    <div class="game-heading">
+      <div class="game-heading-art" id="gameHeroImage"><span class="game-art-fallback">MY</span></div>
+      <div><div class="eyebrow"><span class="eyebrow-dot"></span> KATALOG PRODUK</div><h1 id="gameName">Memuat game…</h1><p id="gameSubtitle">Pilih produk yang tersedia.</p></div>
+    </div>
+  </section>
+  <section class="catalog-panel">
+    <div class="catalog-toolbar">
+      <div><h2>Pilih nominal</h2><div id="catalogStatus" class="game-meta" style="margin:6px 0 0">Memuat produk supplier…</div></div>
+      <label class="search-box" for="productSearch"><span aria-hidden="true">⌕</span><input id="productSearch" type="search" placeholder="Cari nominal atau produk..." autocomplete="off"></label>
+    </div>
+    <div class="product-grid" id="productGrid">
+      <div class="state-box" style="grid-column:1/-1"><strong>Memuat katalog</strong><span class="loading-dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="catalog-bottom"><button class="btn btn-light hidden" id="loadMore" type="button">Muat produk lainnya</button></div>
+  </section>
+</main>
+<footer class="site-footer"><div class="footer-inner"><div><div class="footer-brand">MYREL STORE</div><div>Digital game store.</div></div><div>© <span id="year"></span> MYREL. All rights reserved.</div><a href="/admin.html">Admin</a></div></footer>
+
+<dialog class="dialog" id="productDialog">
+  <div class="dialog-head">
+    <div><small>MYREL CHECKOUT</small><h2>Data pesanan</h2></div>
+    <button class="icon-button" id="closeDialog" type="button" aria-label="Tutup">×</button>
+  </div>
+  <div class="dialog-body">
+    <div class="selected-product"><div><span id="formProductGame">Game</span><strong id="selectedProductName">Produk</strong></div><b id="selectedProductPrice">Rp0</b></div>
+    <form id="orderForm">
+      <div class="form-fields" id="formFields"><div class="state-box">Memuat form tujuan…</div></div>
+      <p class="form-help" id="formHelp">Pastikan data pemain benar sebelum membuat pesanan.</p>
+      <div class="form-error" id="formError" role="alert"></div>
+      <button class="btn form-submit" id="submitOrder" type="submit" disabled>Memuat form…</button>
+    </form>
+  </div>
+</dialog>
+<script src="/app.js" defer></script>
+</body>
+</html>
