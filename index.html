@@ -124,7 +124,7 @@ header{padding:8px 14px}
 footer{grid-template-columns:1fr 1fr;padding:26px 18px}
 .detail img{height:220px}
 }
-.harga-stack{display:flex;flex-direction:column;gap:2px;min-width:0}.harga-coret{text-decoration:line-through;color:#a99aad;font-size:12px;font-weight:500}.harga-jual{font-weight:900;color:#f4d7ff;font-size:inherit}.detail .harga-coret{font-size:14px}
+.harga-stack{display:flex;flex-direction:column;gap:2px;min-width:0}.harga-coret{text-decoration:line-through;color:#a99aad;font-size:12px;font-weight:500}.harga .harga-jual{font-weight:900;color:#f4d7ff;font-size:21px}.detail .harga-coret{font-size:14px}
 </style>
 </head>
 <body>
@@ -292,7 +292,7 @@ const listEl=document.getElementById("daftarTerlaris");
 function renderCatalog(){jumlahFF.textContent=akun.filter(a=>a.game==="ff").length+" Akun Ready";jumlahML.textContent=akun.filter(a=>a.game==="ml").length+" Akun Ready";listEl.innerHTML=akun.length?akun.map(kartuAkun).join(""):'<p style="color:#fff;padding:18px">Belum ada akun tersedia.</p>'}
 renderCatalog();
 try{
- const response=await fetch(SUPABASE_URL+"/rest/v1/jb_account_catalog?select=id,game,title,price,summary,image_url,status&order=created_at.desc",{headers:{"apikey":SUPABASE_KEY,"Accept":"application/json"}});
+ const response=await fetch(SUPABASE_URL+"/rest/v1/jb_account_catalog?select=id,game,title,price,compare_at_price,summary,image_url,status&order=created_at.desc",{headers:{"apikey":SUPABASE_KEY,"Accept":"application/json"}});
  if(!response.ok)throw new Error("Katalog akun belum bisa dimuat.");
  const rows=await response.json();
  const uploaded=(Array.isArray(rows)?rows:[]).map(row=>({
