@@ -50,9 +50,9 @@
   </div>
   <label for="productTitle">Nama produk / judul listing</label><input id="productTitle" maxlength="120" placeholder="Contoh: Akun Sultan 150+ Skin" required>
   <label for="productSummary">Deskripsi produk</label><textarea id="productSummary" maxlength="1200" rows="3" placeholder="Jelaskan isi akun, item, rank, dan informasi penting lainnya." required></textarea>
-  <label for="productImage">Gambar produk</label><input id="productImage" type="file" accept="image/png,image/jpeg,image/webp" required>
+  <label for="productImage">Gambar produk</label><input id="productImage" type="file" accept="image/png,image/jpeg,image/webp"><p class="muted" id="productImageHint">Pilih gambar baru saat upload produk.</p>
   <p class="muted">Email dan password akun tidak dimasukkan ke website. Detail login diserahkan langsung oleh admin melalui WhatsApp setelah transaksi disepakati.</p>
-  <button id="productSubmit" type="submit">Upload produk</button>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button id="productSubmit" type="submit">Upload produk</button><button id="productCancelEdit" type="button" class="danger" hidden>Batal edit</button></div>
   <div id="productMsg" class="msg" role="status"></div>
  </form>
  <div class="product-tools"><b>Produk aktif di katalog</b><div class="row" style="flex:0 1 360px;align-items:end"><div><label for="productSort" style="margin-top:0">Urutkan tanggal upload</label><select id="productSort"><option value="newest">Terbaru → Terlama</option><option value="oldest">Terlama → Terbaru</option></select></div><button id="refreshProducts" class="secondary" type="button">Muat ulang</button></div></div>
@@ -80,6 +80,9 @@ async function loadProducts(){
  try{const d=await api("products");window.myrelProducts=d.products||[];renderProducts(window.myrelProducts)}
  catch(e){$("productList").innerHTML='<div class="msg error">'+esc(e.message)+'</div>'}
 }
+let editingProductId=null;
+function resetProductEditor(){editingProductId=null;$("productForm").reset();$("productImage").required=false;$("productImageHint").textContent="Pilih gambar baru saat upload produk; saat edit, gambar lama tetap dipakai jika tidak memilih file baru.";$("productSubmit").textContent="Upload produk";$("productCancelEdit").hidden=true;syncAdminGame();}
+function startProductEdit(p){editingProductId=Number(p.id);$("productGame").value=p.game;$("productTitle").value=p.title||"";$("productPrice").value=p.price;$("productComparePrice").value=p.compare_at_price||"";$("productSummary").value=p.summary||"";$("productImage").value="";$("productImage").required=false;$("productImageHint").textContent="Sedang edit. Pilih file hanya jika ingin mengganti foto; jika kosong foto lama dipertahankan.";$("productSubmit").textContent="Simpan perubahan";$("productCancelEdit").hidden=false;syncAdminGame();$("productForm").scrollIntoView({behavior:"smooth",block:"center"});msg("productMsg","Mode edit: "+p.title);}
 function renderProducts(items){
  if(!items.length){$("productList").innerHTML='<div class="muted" style="margin-top:12px">Belum ada produk aktif. Upload akun pertama melalui formulir di atas.</div>';return}
  const direction=$("productSort")?.value||"newest";
@@ -89,7 +92,7 @@ function renderProducts(items){
  });
  $("productList").innerHTML='<div class="product-list">'+sorted.map(p=>{
   const uploaded=p.created_at?new Date(p.created_at).toLocaleString("id-ID",{timeZone:"Asia/Jakarta",day:"2-digit",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}):"Tanggal tidak tersedia";
-  return '<article class="product-item"><img src="'+esc(p.image_url||"")+'" alt="'+esc(p.title)+'" loading="lazy"><strong>'+esc(p.title)+'</strong><div class="muted">'+esc(p.game)+' • '+(p.compare_at_price?'<span style="text-decoration:line-through;color:#9b8ba8;margin-right:6px">'+rp(p.compare_at_price)+'</span>':'')+'<strong style="color:#eadcff">'+rp(p.price)+'</strong></div><div class="muted">'+esc(p.summary||"")+'</div><div class="muted" style="margin-top:9px;padding-top:9px;border-top:1px solid #ffffff18"><small style="color:#bd91ed">TANGGAL UPLOAD</small><br>'+esc(uploaded)+' WIB</div><button class="danger" type="button" data-hide="'+esc(p.id)+'">Sembunyikan dari katalog</button></article>';
+  return '<article class="product-item"><img src="'+esc(p.image_url||"")+'" alt="'+esc(p.title)+'" loading="lazy"><strong>'+esc(p.title)+'</strong><div class="muted">'+esc(p.game)+' • '+(p.compare_at_price?'<span style="text-decoration:line-through;color:#9b8ba8;margin-right:6px">'+rp(p.compare_at_price)+'</span>':'')+'<strong style="color:#eadcff">'+rp(p.price)+'</strong></div><div class="muted">'+esc(p.summary||"")+'</div><div class="muted" style="margin-top:9px;padding-top:9px;border-top:1px solid #ffffff18"><small style="color:#bd91ed">TANGGAL UPLOAD</small><br>'+esc(uploaded)+' WIB</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" data-edit="'+esc(p.id)+'">Edit produk</button><button class="danger" type="button" data-hide="'+esc(p.id)+'">Sembunyikan dari katalog</button></div></article>';
  }).join("")+'</div>';
 }
 function render(orders){if(!orders.length){$("orders").innerHTML='<div class="panel muted">Belum ada pesanan JB.</div>';return}
@@ -126,29 +129,37 @@ function confirmDialog(code){return window.confirm("Pastikan transaksi "+code+" 
 $("productForm").addEventListener("submit",async e=>{
  e.preventDefault();
  const button=$("productSubmit"),file=$("productImage").files[0];
- if(!file){msg("productMsg","Pilih gambar produk terlebih dahulu.","error");return}
- if(!["image/png","image/jpeg","image/webp"].includes(file.type)||file.size>5*1024*1024){msg("productMsg","Gambar harus PNG/JPG/WebP maksimal 5 MB.","error");return}
+ if(!editingProductId&&!file){msg("productMsg","Pilih gambar produk terlebih dahulu.","error");return}
+ if(file&&(!["image/png","image/jpeg","image/webp"].includes(file.type)||file.size>5*1024*1024)){msg("productMsg","Gambar harus PNG/JPG/WebP maksimal 5 MB.","error");return}
  const salePrice=Number($("productPrice").value),compareRaw=$("productComparePrice").value.trim(),comparePrice=compareRaw?Number(compareRaw):null;
  if(comparePrice!==null&&(!Number.isSafeInteger(comparePrice)||comparePrice<=salePrice||comparePrice>1000000000)){msg("productMsg","Harga sebelum diskon harus lebih tinggi dari harga jual dan maksimal Rp1.000.000.000.","error");return}
- button.disabled=true;msg("productMsg","Mengunggah gambar dan menyimpan produk...");
+ button.disabled=true;msg("productMsg",editingProductId?"Menyimpan perubahan produk...":"Mengunggah gambar dan menyimpan produk...");
  try{
-  const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
-  const path="products/"+crypto.randomUUID()+"."+ext;
-  const upload=await fetch(URL+"/storage/v1/object/"+BUCKET+"/"+path,{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+token,"Content-Type":file.type},body:file});
-  if(!upload.ok)throw new Error("Upload gambar gagal. Periksa koneksi atau izin penyimpanan.");
-  const imageUrl=URL+"/storage/v1/object/public/"+BUCKET+"/"+path;
-  await api("create_product",{game:$("productGame").value,title:$("productTitle").value.trim(),price:salePrice,compare_at_price:comparePrice,summary:$("productSummary").value.trim(),image_url:imageUrl});
-  $("productForm").reset();msg("productMsg","Produk berhasil diunggah dan tampil di katalog.","success");await load();
+  let imageUrl="";
+  if(file){
+   const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+   const path="products/"+crypto.randomUUID()+"."+ext;
+   const upload=await fetch(URL+"/storage/v1/object/"+BUCKET+"/"+path,{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+token,"Content-Type":file.type},body:file});
+   if(!upload.ok)throw new Error("Upload gambar gagal. Periksa koneksi atau izin penyimpanan.");
+   imageUrl=URL+"/storage/v1/object/public/"+BUCKET+"/"+path;
+  }
+  const payload={game:$("productGame").value,title:$("productTitle").value.trim(),price:salePrice,compare_at_price:comparePrice,summary:$("productSummary").value.trim()};
+  if(editingProductId){await api("update_product",{account_id:editingProductId,...payload,...(imageUrl?{image_url:imageUrl}:{})});}
+  else{await api("create_product",{...payload,image_url:imageUrl});}
+  resetProductEditor();msg("productMsg",editingProductId?"Produk berhasil diperbarui.":"Produk berhasil diunggah dan tampil di katalog.","success");await load();
  }catch(err){msg("productMsg",err.message,"error")}
  finally{button.disabled=false}
 });
+
 $("productList").addEventListener("click",async e=>{
+ const editButton=e.target.closest("[data-edit]");if(editButton){const product=(window.myrelProducts||[]).find(p=>Number(p.id)===Number(editButton.dataset.edit));if(product)startProductEdit(product);return}
  const button=e.target.closest("[data-hide]");if(!button)return;
  if(!window.confirm("Sembunyikan produk ini dari katalog? Riwayat pesanan tidak dihapus."))return;
  button.disabled=true;
  try{await api("hide_product",{account_id:Number(button.dataset.hide)});msg("productMsg","Produk berhasil disembunyikan.","success");await loadProducts()}
  catch(err){msg("productMsg",err.message,"error");button.disabled=false}
 });
+$("productCancelEdit").addEventListener("click",()=>{resetProductEditor();msg("productMsg","Edit dibatalkan.")});
 $("productSort").addEventListener("change",()=>{if(window.myrelProducts)renderProducts(window.myrelProducts)});
 $("refreshProducts").addEventListener("click",loadProducts);
 $("refresh").addEventListener("click",load);$("logout").addEventListener("click",async()=>{try{await fetch(URL+"/auth/v1/logout",{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+token}})}catch(e){}token="";sessionStorage.removeItem("myrel_admin_token");$("dashboard").classList.add("hidden");$("login").classList.remove("hidden")});
