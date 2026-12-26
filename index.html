@@ -19,7 +19,16 @@ header{position:sticky;top:0;z-index:99;background:#06184fee;backdrop-filter:blu
 nav{display:flex;gap:20px;font-weight:700}
 .wa{margin-left:auto;background:#00a651;color:#fff;padding:11px 18px;border-radius:30px;animation:denyut 1.4s infinite}
 @keyframes denyut{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-.banner,.order{width:100%;display:block}
+.slider{position:relative;overflow:hidden}
+.slides{display:flex;transition:transform .6s ease}
+.slides img{width:100%;flex-shrink:0;display:block}
+.panah{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:#0009;color:#fff;font-size:30px;z-index:3}
+.panah.kiri{left:12px}
+.panah.kanan{right:12px}
+.titik{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
+.titik span{width:11px;height:11px;border-radius:50%;background:#fff8;cursor:pointer}
+.titik span.aktif{background:#ffc400;width:28px;border-radius:20px}
+.order{width:100%;display:block;margin-top:28px;border-radius:16px}
 .wrap{max-width:1200px;margin:auto;padding:0 18px 30px}
 .fitur{background:#fff;color:#081638;border-radius:18px;display:grid;grid-template-columns:repeat(5,1fr);padding:20px;margin:18px 0;box-shadow:0 0 30px #0057ff66}
 .fitur div{text-align:center}
@@ -55,13 +64,13 @@ nav{display:flex;gap:20px;font-weight:700}
 .detail .tombol a,.detail .tombol button{flex:1;text-align:center;padding:14px;border-radius:30px;font-weight:900}
 .tutup{background:#eee}
 footer{text-align:center;padding:28px;color:#bcd0ff;font-weight:700}
-.order{margin-top:28px;border-radius:16px}
 @media(max-width:800px){
 nav{display:none}.logo{font-size:22px}
 .fitur{grid-template-columns:repeat(2,1fr)}
 .grid{gap:12px}.card img{height:225px}
 .akunGrid{grid-template-columns:repeat(2,1fr)}
 .harga{flex-direction:column;align-items:flex-start;gap:10px}
+.panah{width:36px;height:36px;font-size:24px}
 }
 </style>
 </head>
@@ -79,7 +88,16 @@ nav{display:none}.logo{font-size:22px}
 </header>
 
 <div id="beranda">
-<img class="banner" src="IMG-20261227-WA5059.jpg" alt="MYREL STORE">
+<div class="slider" id="slider">
+<div class="slides" id="slides">
+<img src="IMG-20261227-WA8971.jpg" alt="MYREL STORE">
+<img src="IMG-20261227-WA0467.jpg" alt="MYREL STORE Promo">
+</div>
+<button class="panah kiri" onclick="geser(-1)">‹</button>
+<button class="panah kanan" onclick="geser(1)">›</button>
+<div class="titik" id="titik"></div>
+</div>
+
 <div class="wrap">
 <section class="fitur">
 <div>⚡<b>Proses Cepat</b><small>Order langsung diproses</small></div>
@@ -141,17 +159,46 @@ nav{display:none}.logo{font-size:22px}
 <script>
 const fotoFF="IMG_21cf9708-ea93-4666-9c60-d1ede959c2c3.jpg";
 const fotoML="IMG_5506806a-3ee7-4fea-a3b4-c4e45b4d3106.png";
-
-/* DAFTAR AKUN - NANTI ADMIN CHATGPT NYAMBUNG KE SINI */
 const akun=[
 {game:"ff",nama:"FF Sultan Evo Gun",harga:"Rp250.000",desk:"Level 65 • Evo Gun • Bundle langka • Siap main",foto:fotoFF},
 {game:"ff",nama:"FF Bundle Langka",harga:"Rp150.000",desk:"Bundle old • Emote banyak • Login aman",foto:fotoFF},
 {game:"ml",nama:"ML Mythic Skin Legend",harga:"Rp350.000",desk:"Mythic • Skin Legend • Hero hampir lengkap",foto:fotoML},
 {game:"ml",nama:"ML Hero Lengkap",harga:"Rp200.000",desk:"Hero lengkap • Emblem max • Siap rank",foto:fotoML}
 ];
-
 jumlahFF.textContent=akun.filter(a=>a.game==="ff").length+" Akun Ready";
 jumlahML.textContent=akun.filter(a=>a.game==="ml").length+" Akun Ready";
+
+let posisi=0;
+const total=2;
+const slidesEl=document.getElementById("slides");
+const titikEl=document.getElementById("titik");
+for(let i=0;i<total;i++){
+const t=document.createElement("span");
+t.onclick=()=>{posisi=i;tampilBanner();resetTimer()};
+titikEl.appendChild(t);
+}
+function tampilBanner(){
+slidesEl.style.transform=`translateX(-${posisi*100}%)`;
+[...titikEl.children].forEach((t,i)=>t.classList.toggle("aktif",i===posisi));
+}
+function geser(arah){
+posisi=(posisi+arah+total)%total;
+tampilBanner();resetTimer();
+}
+let timer=setInterval(()=>geser(1),3000);
+function resetTimer(){
+clearInterval(timer);
+timer=setInterval(()=>geser(1),3000);
+}
+tampilBanner();
+let sentuhX=0;
+const sliderEl=document.getElementById("slider");
+sliderEl.addEventListener("touchstart",e=>sentuhX=e.touches[0].clientX);
+sliderEl.addEventListener("touchend",e=>{
+const beda=e.changedTouches[0].clientX-sentuhX;
+if(beda>50)geser(-1);
+if(beda<-50)geser(1);
+});
 
 function bukaGame(game){
 beranda.classList.add("sembunyi");
