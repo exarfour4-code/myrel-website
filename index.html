@@ -3,48 +3,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MYREL JB - Marketplace Akun Game</title>
+<title>MYREL STORE - Marketplace Akun Game</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#edf2ff;color:#081638}
+body{background:#050d2e;color:#fff;overflow-x:hidden}
 a{text-decoration:none;color:inherit}
-header{position:sticky;top:0;z-index:99;background:#06184f;color:#fff;display:flex;align-items:center;gap:24px;padding:12px 5%}
-.logo{font-size:30px;font-weight:900;font-style:italic}
+button{cursor:pointer;border:0;font-weight:900}
+.marquee{background:linear-gradient(90deg,#d80027,#ffc400,#0057ff,#d80027);overflow:hidden;white-space:nowrap;padding:10px 0;font-weight:900;font-size:20px;font-style:italic}
+.marquee div{display:inline-block;animation:jalan 14s linear infinite}
+@keyframes jalan{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+header{position:sticky;top:0;z-index:99;background:#06184fee;backdrop-filter:blur(8px);display:flex;align-items:center;gap:22px;padding:12px 5%}
+.logo{font-size:30px;font-weight:900;font-style:italic;animation:glow 1.6s ease-in-out infinite alternate}
 .logo span{color:#ffc400}
-nav{display:flex;gap:22px;font-weight:700}
-.wa{margin-left:auto;background:#00a651;color:#fff;font-weight:900;padding:11px 18px;border-radius:30px}
+@keyframes glow{from{text-shadow:0 0 5px #0057ff}to{text-shadow:0 0 22px #ffc400}}
+nav{display:flex;gap:20px;font-weight:700}
+.wa{margin-left:auto;background:#00a651;color:#fff;padding:11px 18px;border-radius:30px;animation:denyut 1.4s infinite}
+@keyframes denyut{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 .banner,.order{width:100%;display:block}
-.fitur{max-width:1200px;margin:18px auto;background:#fff;border-radius:18px;box-shadow:0 12px 30px #0002;display:grid;grid-template-columns:repeat(5,1fr);padding:20px}
+.wrap{max-width:1200px;margin:auto;padding:0 18px 30px}
+.fitur{background:#fff;color:#081638;border-radius:18px;display:grid;grid-template-columns:repeat(5,1fr);padding:20px;margin:18px 0;box-shadow:0 0 30px #0057ff66}
 .fitur div{text-align:center}
 .fitur b{display:block;margin:5px}
 .fitur small{color:#666}
-main{max-width:1200px;margin:auto;padding:0 18px 30px}
-.judul h2{display:inline-block;background:#06184f;color:#fff;padding:11px 24px;transform:skewX(-12deg);border-radius:8px;margin-bottom:16px}
+.judul{margin:28px 0 16px}
+.judul h2{display:inline-block;background:linear-gradient(90deg,#0057ff,#d80027);padding:11px 26px;transform:skewX(-12deg);border-radius:8px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.card{border-radius:16px;overflow:hidden;box-shadow:0 8px 20px #0003;background:#fff}
-.card img{width:100%;height:420px;object-fit:cover;display:block}
-.card div{padding:16px;display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:20px}
-.card span{background:#00a651;color:#fff;padding:10px 16px;border-radius:30px;font-size:15px}
+.card{background:#fff;color:#081638;border-radius:18px;overflow:hidden;cursor:pointer;transition:.3s;position:relative}
+.card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 15px 40px #ffc40055}
+.card img{width:100%;height:360px;object-fit:cover;display:block;transition:.4s}
+.card:hover img{transform:scale(1.08)}
+.card .isi{padding:16px}
+.badge{position:absolute;top:14px;left:14px;background:#d80027;color:#fff;padding:8px 13px;border-radius:30px;font-weight:900;z-index:2;animation:denyut 1.2s infinite}
+.harga{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.harga b{color:#d80027;font-size:22px}
+.btn{background:#00a651;color:#fff;padding:12px 18px;border-radius:30px}
+.btn.biru{background:#0057ff}
+.btn.kuning{background:#ffc400;color:#111}
+.akunGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.akunGrid .card img{height:190px}
+.akunGrid h3{font-size:17px}
+.sembunyi{display:none!important}
+.kembali{background:#fff;color:#081638;padding:12px 20px;border-radius:30px;margin:22px 0 4px}
+.modal{position:fixed;inset:0;background:#000c;z-index:999;display:none;align-items:center;justify-content:center;padding:18px}
+.modal.buka{display:flex}
+.detail{background:#fff;color:#081638;max-width:520px;width:100%;border-radius:20px;overflow:hidden;animation:muncul .3s}
+@keyframes muncul{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.detail img{width:100%;height:300px;object-fit:cover}
+.detail .isi{padding:20px}
+.detail p{color:#555;margin:10px 0;line-height:1.6}
+.detail .tombol{display:flex;gap:10px;margin-top:16px}
+.detail .tombol a,.detail .tombol button{flex:1;text-align:center;padding:14px;border-radius:30px;font-weight:900}
+.tutup{background:#eee}
+footer{text-align:center;padding:28px;color:#bcd0ff;font-weight:700}
 .order{margin-top:28px;border-radius:16px}
-footer{text-align:center;padding:26px;color:#555;font-weight:700}
 @media(max-width:800px){
-nav{display:none}.logo{font-size:23px}
-.fitur{grid-template-columns:repeat(2,1fr);margin:14px}
-.grid{gap:12px}.card img{height:240px}
-.card div{font-size:15px;padding:12px}
-.card span{padding:8px 10px;font-size:12px}
+nav{display:none}.logo{font-size:22px}
+.fitur{grid-template-columns:repeat(2,1fr)}
+.grid{gap:12px}.card img{height:225px}
+.akunGrid{grid-template-columns:repeat(2,1fr)}
+.harga{flex-direction:column;align-items:flex-start;gap:10px}
 }
 </style>
 </head>
 <body>
+
+<div class="marquee"><div>
+🔥 MYREL STORE 🔥 JUAL BELI AKUN GAME 🔥 AMAN • TERPERCAYA • PROSES CEPAT 🔥 FREE FIRE 🔥 MOBILE LEGENDS 🔥
+🔥 MYREL STORE 🔥 JUAL BELI AKUN GAME 🔥 AMAN • TERPERCAYA • PROSES CEPAT 🔥 FREE FIRE 🔥 MOBILE LEGENDS 🔥
+</div></div>
+
 <header>
-<a class="logo" href="#">MYREL <span>JB</span></a>
-<nav><a href="#">🏠 Beranda</a><a href="#game">🎮 Game</a><a href="#bantuan">🎧 Bantuan</a></nav>
-<a class="wa" target="_blank" href="https://wa.me/6285196851431">Chat WA</a>
+<a class="logo" href="#" onclick="keBeranda();return false">MYREL <span>STORE</span></a>
+<nav><a href="#" onclick="keBeranda();return false">🏠 Beranda</a><a href="#game" onclick="keBeranda()">🎮 Game</a></nav>
+<a class="wa" target="_blank" href="https://wa.me/6285196851431">💬 Chat WA</a>
 </header>
 
-<img class="banner" src="IMG-20261227-WA5059.jpg" alt="MYREL JB">
-
+<div id="beranda">
+<img class="banner" src="IMG-20261227-WA5059.jpg" alt="MYREL STORE">
+<div class="wrap">
 <section class="fitur">
 <div>⚡<b>Proses Cepat</b><small>Order langsung diproses</small></div>
 <div>🛡️<b>Aman 100%</b><small>Transaksi terjamin</small></div>
@@ -53,24 +89,100 @@ nav{display:none}.logo{font-size:23px}
 <div>👑<b>Kualitas Premium</b><small>Akun pilihan terbaik</small></div>
 </section>
 
-<main id="game">
-<div class="judul"><h2>🎮 Daftar Game</h2></div>
+<section id="game">
+<div class="judul"><h2>🎮 PILIH GAME DULU</h2></div>
 <div class="grid">
-<a class="card" target="_blank" href="https://wa.me/6285196851431?text=Halo%20MYREL%20JB,%20saya%20mau%20beli%20akun%20Free%20Fire">
-<img src="IMG_21cf9708-ea93-4666-9c60-d1ede959c2c3.jpg" alt="Free Fire">
-<div>Free Fire <span>Beli →</span></div>
-</a>
-<a class="card" target="_blank" href="https://wa.me/6285196851431?text=Halo%20MYREL%20JB,%20saya%20mau%20beli%20akun%20Mobile%20Legends">
-<img src="IMG_5506806a-3ee7-4fea-a3b4-c4e45b4d3106.png" alt="Mobile Legends">
-<div>Mobile Legends <span>Beli →</span></div>
-</a>
+<div class="card" onclick="bukaGame('ff')">
+<span class="badge">🔥 HOT</span>
+<img src="IMG_21cf9708-ea93-4666-9c60-d1ede959c2c3.jpg">
+<div class="isi"><h3>FREE FIRE</h3><p>Klik buat lihat akun yang ready</p>
+<div class="harga"><b id="jumlahFF"></b><span class="btn biru">Lihat Akun →</span></div></div>
 </div>
+<div class="card" onclick="bukaGame('ml')">
+<span class="badge">⚔️ HOT</span>
+<img src="IMG_5506806a-3ee7-4fea-a3b4-c4e45b4d3106.png">
+<div class="isi"><h3>MOBILE LEGENDS</h3><p>Klik buat lihat akun yang ready</p>
+<div class="harga"><b id="jumlahML"></b><span class="btn biru">Lihat Akun →</span></div></div>
+</div>
+</div>
+</section>
 
-<a id="bantuan" target="_blank" href="https://wa.me/6285196851431?text=Halo%20MYREL%20JB,%20saya%20mau%20order%20akun">
+<a target="_blank" href="https://wa.me/6285196851431">
 <img class="order" src="IMG-20261227-WA6631.jpg" alt="Order Sekarang">
 </a>
-</main>
+</div>
+</div>
 
-<footer>© MYREL JB • Marketplace Akun Game • Aman & Terpercaya</footer>
+<div id="halamanAkun" class="sembunyi">
+<div class="wrap">
+<button class="kembali" onclick="keBeranda()">← Kembali</button>
+<div class="judul"><h2 id="judulGame"></h2></div>
+<div class="akunGrid" id="daftarAkun"></div>
+<p id="kosong" class="sembunyi" style="text-align:center;padding:40px">Belum ada akun ready. Chat admin buat tanya stok.</p>
+</div>
+</div>
+
+<div class="modal" id="modal">
+<div class="detail">
+<img id="dFoto">
+<div class="isi">
+<h2 id="dNama"></h2><p id="dDesk"></p>
+<div class="harga"><b id="dHarga"></b><span>✅ Ready</span></div>
+<div class="tombol">
+<button class="tutup" onclick="tutupDetail()">Tutup</button>
+<a class="btn" id="dWA" target="_blank">💬 Pesan via WA</a>
+</div>
+</div>
+</div>
+</div>
+
+<footer>© MYREL STORE • Aman & Terpercaya • Proses Cepat</footer>
+
+<script>
+const fotoFF="IMG_21cf9708-ea93-4666-9c60-d1ede959c2c3.jpg";
+const fotoML="IMG_5506806a-3ee7-4fea-a3b4-c4e45b4d3106.png";
+
+/* DAFTAR AKUN - NANTI ADMIN CHATGPT NYAMBUNG KE SINI */
+const akun=[
+{game:"ff",nama:"FF Sultan Evo Gun",harga:"Rp250.000",desk:"Level 65 • Evo Gun • Bundle langka • Siap main",foto:fotoFF},
+{game:"ff",nama:"FF Bundle Langka",harga:"Rp150.000",desk:"Bundle old • Emote banyak • Login aman",foto:fotoFF},
+{game:"ml",nama:"ML Mythic Skin Legend",harga:"Rp350.000",desk:"Mythic • Skin Legend • Hero hampir lengkap",foto:fotoML},
+{game:"ml",nama:"ML Hero Lengkap",harga:"Rp200.000",desk:"Hero lengkap • Emblem max • Siap rank",foto:fotoML}
+];
+
+jumlahFF.textContent=akun.filter(a=>a.game==="ff").length+" Akun Ready";
+jumlahML.textContent=akun.filter(a=>a.game==="ml").length+" Akun Ready";
+
+function bukaGame(game){
+beranda.classList.add("sembunyi");
+halamanAkun.classList.remove("sembunyi");
+judulGame.textContent=game==="ff"?"🔥 AKUN FREE FIRE":"⚔️ AKUN MOBILE LEGENDS";
+const list=akun.filter(a=>a.game===game);
+kosong.classList.toggle("sembunyi",list.length>0);
+daftarAkun.innerHTML=list.map(a=>{
+const i=akun.indexOf(a);
+return `<div class="card" onclick="lihatAkun(${i})">
+<span class="badge">READY</span><img src="${a.foto}">
+<div class="isi"><h3>${a.nama}</h3><p>${a.desk}</p>
+<div class="harga"><b>${a.harga}</b><span class="btn kuning">Lihat →</span></div></div></div>`;
+}).join("");
+window.scrollTo(0,0);
+}
+function keBeranda(){
+halamanAkun.classList.add("sembunyi");
+beranda.classList.remove("sembunyi");
+window.scrollTo(0,0);
+}
+function lihatAkun(i){
+const a=akun[i];
+dFoto.src=a.foto;dNama.textContent=a.nama;
+dDesk.textContent=a.desk;dHarga.textContent=a.harga;
+dWA.href="https://wa.me/6285196851431?text="+encodeURIComponent(
+"Halo MYREL STORE, saya mau pesan akun ini:\n\n"+a.nama+"\nHarga: "+a.harga+"\n"+a.desk+"\n\nMasih ready?");
+modal.classList.add("buka");
+}
+function tutupDetail(){modal.classList.remove("buka")}
+modal.onclick=e=>{if(e.target===modal)tutupDetail()};
+</script>
 </body>
 </html>
