@@ -1759,6 +1759,7 @@ function visibleAccounts(){
  });
 }
 function render(){
+ syncGameFilter();
  const items=visibleAccounts();
  document.getElementById("count").textContent=items.length+" akun ditemukan";
  if(!items.length){
