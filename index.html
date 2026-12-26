@@ -4,19 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MYREL STORE - Marketplace Akun Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#050d2e;color:#fff;overflow-x:hidden}
 a{text-decoration:none;color:inherit}
 button{cursor:pointer;border:0;font-weight:900}
-.marquee{background:repeating-linear-gradient(115deg,transparent 0 34px,#ffd70055 34px 37px,transparent 37px 83px,#ffbf0055 83px 88px,transparent 88px 140px),repeating-linear-gradient(63deg,transparent 0 57px,#ffe68044 57px 60px,transparent 60px 121px),linear-gradient(90deg,#03124a,#0057ff,#03124a);overflow:hidden;white-space:nowrap;padding:9px 0;font-weight:900;font-size:19px;font-style:italic;text-shadow:2px 2px 0 #000}
-.marquee div{display:inline-block;animation:jalan 15s linear infinite}
+.marquee{background:repeating-linear-gradient(115deg,transparent 0 34px,#ffd70055 34px 37px,transparent 37px 83px,#ffbf0055 83px 88px,transparent 88px 140px),repeating-linear-gradient(63deg,transparent 0 57px,#ffe68044 57px 60px,transparent 60px 121px),linear-gradient(90deg,#03124a,#0057ff,#03124a);overflow:hidden;white-space:nowrap;padding:10px 0;font-family:'Russo One',sans-serif;font-size:17px;letter-spacing:1.5px;text-shadow:2px 2px 0 #000}
+.marquee div{display:inline-block;animation:jalan 18s linear infinite}
 .marquee span{color:#ffd700}
 @keyframes jalan{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-header{position:sticky;top:0;z-index:99;background:#06184fee;backdrop-filter:blur(8px);display:flex;align-items:center;gap:20px;padding:11px 5%}
-.logo{font-size:29px;font-weight:900;font-style:italic;animation:glow 1.6s ease-in-out infinite alternate;white-space:nowrap}
-.logo span{color:#ffc400}
-@keyframes glow{from{text-shadow:0 0 5px #0057ff}to{text-shadow:0 0 20px #ffc400}}
+header{position:sticky;top:0;z-index:99;background:#06184fee;backdrop-filter:blur(8px);display:flex;align-items:center;gap:20px;padding:10px 5%}
+.logoImg{height:46px;display:block;filter:drop-shadow(0 0 8px #ffc40088)}
 nav{display:flex;gap:19px;font-weight:700}
 .wa{margin-left:auto;background:#00a651;color:#fff;padding:10px 17px;border-radius:30px;animation:denyut 1.4s infinite;white-space:nowrap}
 @keyframes denyut{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
@@ -30,14 +30,14 @@ nav{display:flex;gap:19px;font-weight:700}
 .titik span.aktif{background:#ffc400;width:27px;border-radius:20px}
 .wrap{max-width:1200px;margin:auto;padding:0 18px 30px}
 .promo{margin:18px 0;background:linear-gradient(90deg,#d80027,#7b2ff7);border-radius:16px;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-.promo h2{font-style:italic}
+.promo h2{font-family:'Russo One',sans-serif;letter-spacing:1px}
 #hitung{font-size:28px;font-weight:900;background:#0007;padding:9px 16px;border-radius:12px;color:#ffd700}
 .fitur{background:#fff;color:#081638;border-radius:18px;display:grid;grid-template-columns:repeat(5,1fr);padding:19px;box-shadow:0 0 28px #0057ff66}
 .fitur div{text-align:center;padding:5px}
 .fitur b{display:block;margin:5px}
 .fitur small{color:#666}
 .judul{margin:28px 0 15px;display:flex;justify-content:space-between;align-items:center}
-.judul h2{background:linear-gradient(90deg,#0057ff,#d80027);padding:10px 24px;transform:skewX(-12deg);border-radius:8px;font-size:23px}
+.judul h2{background:linear-gradient(90deg,#0057ff,#d80027);padding:10px 24px;transform:skewX(-12deg);border-radius:8px;font-family:'Russo One',sans-serif;font-size:21px;letter-spacing:1px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .card{background:#fff;color:#081638;border-radius:18px;overflow:hidden;cursor:pointer;transition:.3s;position:relative}
 .card:hover{transform:translateY(-7px);box-shadow:0 15px 38px #ffc40055}
@@ -90,19 +90,20 @@ footer{background:#03103a;padding:34px 5%;display:grid;grid-template-columns:2fr
 footer a,footer p{display:block;color:#c9d8ff;margin:7px 0}
 .copy{text-align:center;padding:14px;background:#020a26;color:#bcd0ff;font-weight:700;font-size:14px}
 @media(max-width:800px){
-.marquee{font-size:14px;padding:7px 0}
-nav{display:none}.logo{font-size:20px}
+.marquee{font-size:13px;padding:8px 0}
+nav{display:none}
+.logoImg{height:36px}
 .wa{padding:8px 13px;font-size:14px}
-header{padding:9px 14px}
+header{padding:8px 14px}
 .slides img{height:190px}
 .panah{width:32px;height:32px;font-size:22px}
 .panah.kiri{left:7px}.panah.kanan{right:7px}
 .wrap{padding:0 12px 24px}
-.promo{padding:14px}.promo h2{font-size:19px}
+.promo{padding:14px}.promo h2{font-size:18px}
 #hitung{font-size:21px}
 .fitur{grid-template-columns:repeat(3,1fr);padding:13px 7px}
 .fitur b{font-size:13px}.fitur small{font-size:11px}
-.judul h2{font-size:17px;padding:8px 16px}
+.judul h2{font-size:16px;padding:8px 16px}
 .grid{gap:11px}.card img{height:165px}
 .card .isi{padding:11px}.card h3{font-size:16px}.card p{font-size:13px}
 .harga{flex-direction:column;align-items:flex-start}
@@ -126,12 +127,14 @@ footer{grid-template-columns:1fr 1fr;padding:26px 18px}
 <body>
 
 <div class="marquee"><div>
-🔥 <span>MYREL STORE</span> 🔥 JUAL BELI AKUN GAME 🔥 AMAN • TERPERCAYA • PROSES CEPAT 🔥 FREE FIRE 🔥 MOBILE LEGENDS 🔥
-🔥 <span>MYREL STORE</span> 🔥 JUAL BELI AKUN GAME 🔥 AMAN • TERPERCAYA • PROSES CEPAT 🔥 FREE FIRE 🔥 MOBILE LEGENDS 🔥
+🔥 <span>MYREL STORE</span> &nbsp;•&nbsp; JUAL BELI AKUN GAME &nbsp;•&nbsp; AMAN • TERPERCAYA • PROSES CEPAT &nbsp;•&nbsp; FREE FIRE &nbsp;•&nbsp; MOBILE LEGENDS &nbsp;•&nbsp;
+🔥 <span>MYREL STORE</span> &nbsp;•&nbsp; JUAL BELI AKUN GAME &nbsp;•&nbsp; AMAN • TERPERCAYA • PROSES CEPAT &nbsp;•&nbsp; FREE FIRE &nbsp;•&nbsp; MOBILE LEGENDS &nbsp;•&nbsp;
 </div></div>
 
 <header>
-<a class="logo" href="#" onclick="keBeranda();return false">MYREL <span>STORE</span></a>
+<a href="#" onclick="keBeranda();return false">
+<img class="logoImg" src="file_0000000008209211a7ee9b002926deec.png" alt="MYREL STORE">
+</a>
 <nav><a href="#" onclick="keBeranda();return false">🏠 Beranda</a><a href="#game" onclick="keBeranda()">🎮 Game</a><a href="#terlaris" onclick="keBeranda()">🔥 Terlaris</a><a href="#faq" onclick="keBeranda()">🎧 Bantuan</a></nav>
 <a class="wa" target="_blank" href="https://wa.me/6285196851431">💬 Chat WA</a>
 </header>
@@ -141,6 +144,9 @@ footer{grid-template-columns:1fr 1fr;padding:26px 18px}
 <div class="slides" id="slides">
 <img src="IMG-20261227-WA8971.jpg" alt="MYREL STORE">
 <img src="IMG-20261227-WA0467.jpg" alt="MYREL STORE Promo">
+<img src="IMG-20261227-WA2580.jpg" alt="MYREL STORE Free Fire">
+<img src="IMG-20261227-WA7227.jpg" alt="MYREL STORE Mobile Legends">
+<img src="IMG-20261227-WA9631.jpg" alt="MYREL STORE QRIS">
 </div>
 <button class="panah kiri" onclick="geser(-1)">‹</button>
 <button class="panah kanan" onclick="geser(1)">›</button>
@@ -283,7 +289,7 @@ return `<div class="card" onclick="lihatAkun(${i})">
 <div class="harga"><b>${a.harga}</b><span class="btn kuning">Lihat →</span></div></div></div>`;
 }
 daftarTerlaris.innerHTML=akun.map(kartuAkun).join("");
-let posisi=0;const total=2;
+let posisi=0;const total=5;
 const slidesEl=document.getElementById("slides");
 const titikEl=document.getElementById("titik");
 for(let i=0;i<total;i++){
