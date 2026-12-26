@@ -33,7 +33,7 @@
 <section id="dashboard" class="hidden">
 <div class="panel" id="productPanel">
  <h2>Upload Produk Akun</h2>
- <p class="muted">Setiap produk adalah satu akun unik. Setelah lunas dikonfirmasi, listing otomatis keluar dari katalog; riwayat pesanan tetap tersimpan.</p>
+ <p class="muted">Setiap produk adalah listing akun. Pembeli menekan tombol Pesan untuk menghubungi admin melalui WhatsApp. Jangan masukkan email atau password akun ke website.</p>
  <form id="productForm">
   <div class="product-grid">
    <div class="admin-game-field"><label id="productGameLabel">Game</label><select id="productGame" tabindex="-1" aria-hidden="true"><option value="Free Fire">Free Fire</option><option value="Mobile Legends">Mobile Legends</option></select><div class="admin-game-picker" id="adminGamePicker"><button class="admin-game-trigger" id="adminGameTrigger" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="admin-game-mark" id="adminGameMark">FF</span><span class="admin-game-selected"><small>PILIH GAME</small><strong id="adminGameName">Free Fire</strong><em id="adminGameDesc">Battle royale · Garena</em></span><span class="admin-game-arrow">⌄</span></button><div class="admin-game-menu" id="adminGameMenu" role="listbox" aria-label="Pilih game"><button type="button" class="admin-game-option selected" role="option" aria-selected="true" data-game="Free Fire"><span class="admin-game-mark ff">FF</span><span><strong>Free Fire</strong><small>Battle royale · Garena</small></span><b>✓</b></button><button type="button" class="admin-game-option" role="option" aria-selected="false" data-game="Mobile Legends"><span class="admin-game-mark ml">ML</span><span><strong>Mobile Legends</strong><small>5V5 MOBA · MOONTON</small></span><b>✓</b></button></div></div></div>
@@ -42,17 +42,14 @@
   <label for="productTitle">Nama produk / judul listing</label><input id="productTitle" maxlength="120" placeholder="Contoh: Akun Sultan 150+ Skin" required>
   <label for="productSummary">Deskripsi produk</label><textarea id="productSummary" maxlength="1200" rows="3" placeholder="Jelaskan isi akun, item, rank, dan informasi penting lainnya." required></textarea>
   <label for="productImage">Gambar produk</label><input id="productImage" type="file" accept="image/png,image/jpeg,image/webp" required>
-  <div class="product-grid">
-   <div><label for="productEmail">Email akun</label><input id="productEmail" type="text" maxlength="254" autocomplete="off" placeholder="Email login akun" required></div>
-   <div><label for="productPassword">Password akun</label><input id="productPassword" type="password" maxlength="500" autocomplete="new-password" placeholder="Password login akun" required></div>
-  </div>
+  <p class="muted">Email dan password akun tidak dimasukkan ke website. Detail login diserahkan langsung oleh admin melalui WhatsApp setelah transaksi disepakati.</p>
   <button id="productSubmit" type="submit">Upload produk</button>
   <div id="productMsg" class="msg" role="status"></div>
  </form>
  <div class="product-tools"><b>Produk aktif di katalog</b><button id="refreshProducts" class="secondary" type="button">Muat ulang produk</button></div>
  <div id="productList"><div class="muted">Memuat produk...</div></div>
 </div>
-<div class="panel top"><div><h1>Pesanan JB • Upload QRIS</h1><p class="muted">QRIS diunggah per pesanan di bawah ini. Buka aplikasi GoPay Merchant, buat QRIS dinamis sesuai nominal pesanan, lalu pilih file QRIS pada kartu pesanan berstatus menunggu pembayaran dan tekan “Unggah & tampilkan QRIS”. Pembeli akan melihat QRIS di halaman pembayaran MYREL. WhatsApp hanya untuk konsultasi.</p></div><div class="row" style="flex:0 1 auto"><button id="refresh" class="secondary">Muat ulang</button><button id="logout" class="danger">Keluar</button></div></div><div id="listMsg" class="msg"></div><div id="orders"><div class="panel muted">Memuat pesanan...</div></div></section>
+<div class="panel top"><div><h1>Pesanan JB • Upload QRIS</h1><p class="muted">Pemesanan akun dilakukan melalui WhatsApp admin. Detail email dan password tidak ditampilkan di website; admin menyerahkannya secara pribadi setelah transaksi disepakati. Panel ini hanya menyimpan riwayat pesanan lama dari checkout website.</p></div><div class="row" style="flex:0 1 auto"><button id="refresh" class="secondary">Muat ulang</button><button id="logout" class="danger">Keluar</button></div></div><div id="listMsg" class="msg"></div><div id="orders"><div class="panel muted">Memuat pesanan...</div></div></section>
 </main><script>
 const URL="https://rwstrfuugsmsczkpuoey.supabase.co",KEY="sb_publishable_afcByuN5moVm0LarYIYjpA_kShaGVw0",BUCKET="myrel-jb-images";
 const $=id=>document.getElementById(id);let token=sessionStorage.getItem("myrel_admin_token")||"";
@@ -121,7 +118,7 @@ $("productForm").addEventListener("submit",async e=>{
   const upload=await fetch(URL+"/storage/v1/object/"+BUCKET+"/"+path,{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+token,"Content-Type":file.type},body:file});
   if(!upload.ok)throw new Error("Upload gambar gagal. Periksa koneksi atau izin penyimpanan.");
   const imageUrl=URL+"/storage/v1/object/public/"+BUCKET+"/"+path;
-  await api("create_product",{game:$("productGame").value,title:$("productTitle").value.trim(),price:Number($("productPrice").value),summary:$("productSummary").value.trim(),image_url:imageUrl,account_email:$("productEmail").value.trim(),account_password:$("productPassword").value});
+  await api("create_product",{game:$("productGame").value,title:$("productTitle").value.trim(),price:Number($("productPrice").value),summary:$("productSummary").value.trim(),image_url:imageUrl});
   $("productForm").reset();msg("productMsg","Produk berhasil diunggah dan tampil di katalog.","success");await load();
  }catch(err){msg("productMsg",err.message,"error")}
  finally{button.disabled=false}
