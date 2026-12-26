@@ -273,24 +273,43 @@ footer{grid-template-columns:1fr 1fr;padding:26px 18px}
 <div class="copy">© MYREL STORE • Aman & Terpercaya • Proses Cepat</div>
 
 <script>
-const fotoFF="IMG_21cf9708-ea93-4666-9c60-d1ede959c2c3.jpg";
-const fotoML="IMG_5506806a-3ee7-4fea-a3b4-c4e45b4d3106.png";
-const akun=[
-{game:"ff",nama:"FF Sultan Evo Gun",harga:"Rp250.000",desk:"Level 65 • Evo Gun • Bundle langka • Siap main",foto:fotoFF},
-{game:"ff",nama:"FF Bundle Langka",harga:"Rp150.000",desk:"Bundle old • Emote banyak • Login aman",foto:fotoFF},
-{game:"ml",nama:"ML Mythic Skin Legend",harga:"Rp350.000",desk:"Mythic • Skin Legend • Hero hampir lengkap",foto:fotoML},
-{game:"ml",nama:"ML Hero Lengkap",harga:"Rp200.000",desk:"Hero lengkap • Emblem max • Siap rank",foto:fotoML}
-];
-jumlahFF.textContent=akun.filter(a=>a.game==="ff").length+" Akun Ready";
-jumlahML.textContent=akun.filter(a=>a.game==="ml").length+" Akun Ready";
+const SUPABASE_URL="https://rwstrfuugsmsczkpuoey.supabase.co";
+const SUPABASE_KEY="sb_publishable_afcByuN5moVm0LarYIYjpA_kShaGVw0";
+let akun=[];
+const formatRupiah=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
 function kartuAkun(a){
 const i=akun.indexOf(a);
 return `<div class="card" onclick="lihatAkun(${i})">
-<span class="badge">READY</span><img src="${a.foto}">
+<span class="badge">READY</span><img src="${a.foto}" alt="${a.nama}" loading="lazy">
 <div class="isi"><h3>${a.nama}</h3><p>${a.desk}</p>
 <div class="harga"><b>${a.harga}</b><span class="btn kuning">Lihat →</span></div></div></div>`;
 }
-daftarTerlaris.innerHTML=akun.map(kartuAkun).join("");
+async function muatAkun(){
+const listEl=document.getElementById("daftarTerlaris");
+listEl.innerHTML='<p style="color:#fff;padding:18px">Memuat akun…</p>';
+try{
+ const response=await fetch(SUPABASE_URL+"/rest/v1/jb_account_catalog?select=id,game,title,price,summary,image_url,status&order=created_at.desc",{headers:{"apikey":SUPABASE_KEY,"Accept":"application/json"}});
+ if(!response.ok)throw new Error("Katalog akun belum bisa dimuat.");
+ const rows=await response.json();
+ akun=(Array.isArray(rows)?rows:[]).map(row=>({
+  id:row.id,
+  game:row.game==="Free Fire"?"ff":row.game==="Mobile Legends"?"ml":"",
+  nama:row.title,
+  harga:formatRupiah(row.price),
+  desk:row.summary||"Lihat detail akun.",
+  foto:row.image_url||""
+ })).filter(a=>a.game&&a.nama&&a.foto);
+ jumlahFF.textContent=akun.filter(a=>a.game==="ff").length+" Akun Ready";
+ jumlahML.textContent=akun.filter(a=>a.game==="ml").length+" Akun Ready";
+ listEl.innerHTML=akun.length?akun.map(kartuAkun).join(""):'<p style="color:#fff;padding:18px">Belum ada akun tersedia. Produk yang diterbitkan melalui admin akan tampil di sini.</p>';
+}catch(error){
+ jumlahFF.textContent="—";
+ jumlahML.textContent="—";
+ listEl.innerHTML='<p style="color:#ffd1d1;padding:18px">Katalog belum dapat dimuat. Coba muat ulang halaman.</p>';
+ console.error("MYREL account catalog:",error);
+}
+}
+muatAkun();
 let posisi=0;const total=5;
 const slidesEl=document.getElementById("slides");
 const titikEl=document.getElementById("titik");
