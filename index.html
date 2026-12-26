@@ -359,7 +359,7 @@ dFoto.src=a.foto;dNama.textContent=a.nama;
 dDesk.textContent=a.desk;dHarga.textContent=a.harga;
 dHargaCoret.textContent=a.hargaCoret||"";dHargaCoret.hidden=!a.hargaCoret;
 dWA.href="https://wa.me/6285196851431?text="+encodeURIComponent(
-"Halo MYREL STORE, saya mau pesan akun ini:\n\n"+a.nama+"\nHarga: "+a.harga+"\n"+a.desk+"\n\nMasih ready?");
+"Halo MYREL STORE, saya tertarik dengan akun "+(a.game==="ff"?"Free Fire":"Mobile Legends")+" ini:\nNama akun: "+a.nama+"\nHarga: "+a.harga+"\n\nApakah masih tersedia?");
 modal.classList.add("buka");
 }
 function tutupDetail(){modal.classList.remove("buka")}
