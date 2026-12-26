@@ -65,6 +65,58 @@ footer{padding:14px 0;background:#142945;color:#cbd8e8;font-size:7px;letter-spac
 .checkout-progress>b{height:1px;flex:1;min-width:10px;background:#e0e8f1}
 @media(max-width:650px){.checkout-progress{gap:6px;padding:7px 8px}.progress-step{gap:4px;font-size:7px}.progress-step i{width:17px;height:17px;font-size:7px}}
 
+
+/* MYREL product-page redesign: editorial catalog, clear supplier availability */
+:root{--blue:#ef623e;--navy:#202a38;--line:#e7e3dc}
+body{background:#f7f5f1;color:#252b35;font-family:"Plus Jakarta Sans",Arial,sans-serif}
+.announcement{background:#202a38;color:#f5f1e9}
+.announcement-dot{background:#ff8b63}
+.site-header{box-shadow:0 3px 16px #29251e0a;border-bottom-color:#e9e5de}
+.navlinks a.hot{background:#ef623e;border-color:#ef623e}
+.navlinks a span,.navlinks a:not(.hot) span{color:#ef623e}
+.main-shell{padding-top:22px}
+.game-hero{min-height:178px;border-radius:14px;background:#202a38;box-shadow:0 12px 32px #202a3818}
+.game-hero:before{background:linear-gradient(105deg,#202a38 0%,#34465a 70%,#667b8e 100%)}
+.game-hero:after{background:linear-gradient(90deg,#202a38f5 0%,#202a38c9 53%,transparent 100%)}
+.game-hero h1{font-family:"Sora","Plus Jakarta Sans",sans-serif;font-size:clamp(28px,4vw,38px)}
+.game-hero .eyebrow{color:#ffb39b}
+.hero-pills span{border-radius:30px;background:#ffffff12;border-color:#ffffff25;padding:6px 10px;font-size:7px}
+.notice{margin:14px 0 16px;border:1px solid #f3d8cc;border-radius:9px;background:#fff4ef;color:#795447;padding:11px 13px}
+.notice-icon{background:#ffe1d5;color:#d95632}
+.catalog-main{padding:23px;border:1px solid #e9e4dc;border-radius:14px;background:#fff;box-shadow:0 8px 28px #28251e08}
+.section-head h2{font-family:"Sora","Plus Jakarta Sans",sans-serif;font-size:25px;color:#252b35}
+.section-head p{font-size:10px;color:#8b8d91}
+.eyebrow{color:#e45d39;letter-spacing:.11em}
+.count{border:0;border-radius:30px;background:#fff0e9;color:#d95836;padding:8px 11px}
+.toolbar input,.toolbar select{height:42px;border-radius:8px;background:#faf9f7;border-color:#e8e3dc;font-size:10px}
+.product-filters button{border-radius:30px;padding:9px 14px;border-color:#e8e3dc;font-size:9px}
+.product-filters button.active{background:#252b35;border-color:#252b35;color:#fff}
+.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.product{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:11px;min-height:106px;padding:15px;border:1px solid #eae6df;border-radius:11px;background:#fff;box-shadow:0 2px 8px #252b3508;transition:transform .16s,border-color .16s,box-shadow .16s}
+.product:hover{transform:translateY(-2px);border-color:#f0a18a;background:#fffaf7;box-shadow:0 8px 20px #252b3510}
+.package-head{grid-column:1;grid-row:1/4;align-self:center}
+.package-icon{width:42px;height:42px;border-radius:10px;background:#fff0e9;color:#df5c38}
+.package-icon img{width:34px;height:34px;object-fit:contain}
+.package-name{grid-column:2;grid-row:1;font-family:"Sora","Plus Jakarta Sans",sans-serif;font-size:12px;font-weight:700;color:#252b35}
+.package-sub{grid-column:2;grid-row:2;margin-top:4px;color:#8d8d8b;font-size:8px;min-height:12px}
+.package-price{grid-column:2;grid-row:3;margin-top:9px;color:#df5c38;font-size:13px;font-weight:800;text-align:left}
+.package-select{grid-column:2;grid-row:4;margin-top:8px;color:#b3aaa2;font-size:7px;text-align:left;letter-spacing:.05em}
+.package-badge{top:7px;right:7px;border-radius:30px;background:#fff0e9;color:#d95836;font-size:6px;padding:4px 7px}
+.product.unavailable{background:#f8f7f5;border-style:dashed;opacity:.68;cursor:not-allowed}
+.product.unavailable .package-icon{background:#eeece8;color:#a6a19a}
+.product.unavailable .package-price{color:#aaa49c}
+.product.unavailable .package-select{color:#b17a68}
+.load{border-radius:30px;background:#fff7f3;color:#d95836;border-color:#f2d5ca;padding:10px 16px}
+.catalog-footnote{font-size:7px;color:#96918a;border-color:#eee9e2}
+.checkout-progress{border-radius:10px;border-color:#e9e4dc;background:#fff;padding:11px 14px}
+.progress-step.active{color:#d95836}.progress-step.active i{border-color:#ef623e;background:#ef623e}
+.progress-step i{border-radius:50%}
+footer{background:#202a38}
+.checkout{background:#ef623e;border-radius:8px}
+.modal{border-radius:14px}
+@media(max-width:900px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.main-shell{padding-top:13px}.game-hero{min-height:145px;border-radius:10px;padding:16px 14px}.game-hero h1{font-size:25px}.catalog-main{padding:15px 11px 12px;border-radius:11px}.section-head h2{font-size:20px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.product{grid-template-columns:30px minmax(0,1fr);min-height:100px;padding:10px 8px;column-gap:7px;border-radius:9px}.package-icon{width:30px;height:30px;border-radius:8px}.package-icon img{width:25px;height:25px}.package-name{font-size:10px}.package-sub{font-size:7px}.package-price{font-size:11px;margin-top:7px}.package-select{font-size:6px;margin-top:6px}.package-badge{top:5px;right:5px;font-size:5px}.toolbar input,.toolbar select{height:37px}.notice{font-size:8px}}
+
 </style>
 </head>
 
@@ -148,18 +200,14 @@ function productGroups(){
   const groups=[];
   for(const qty of CODASHOP_PACKS[String(brandId)]){
    const matches=products.filter(p=>diamondQuantity(p)===qty);
-   if(!matches.length)continue;
-   // Melo supplies multiple active SKUs for one nominal; keep the cheapest live route.
-   const product=matches.reduce((best,p)=>!best||Number(p.price)<Number(best.price)?p:best,null);
+   const product=matches.length?matches.reduce((best,p)=>!best||Number(p.price)<Number(best.price)?p:best,null):null;
    const label=qty.toLocaleString("en-US")+" Diamonds";
-   groups.push({key:"diamond-"+qty,kind:"diamonds",name:label,product:{...product,_displayName:label},price:Number(product.price),bonus:String(brandId)==="1"?(ML_BONUS[qty]||""):"",variants:matches.length,qty});
+   groups.push({key:"diamond-"+qty,kind:"diamonds",name:label,product:product?{...product,_displayName:label}:null,price:product?Number(product.price):null,bonus:String(brandId)==="1"?(ML_BONUS[qty]||""):"",variants:matches.length,qty,available:!!product});
   }
   if(String(brandId)==="1"){
    const passes=products.filter(p=>String(p.type_name||"").trim().toLowerCase()==="weekly diamond pass"&&String(p.name||"").trim().toLowerCase()==="weekly diamond pass");
-   if(passes.length){
-    const product=passes.reduce((best,p)=>!best||Number(p.price)<Number(best.price)?p:best,null);
-    groups.push({key:"weekly-pass",kind:"weekly",name:"Weekly Diamond Pass",product:{...product,_displayName:"Weekly Diamond Pass"},price:Number(product.price),bonus:"",variants:passes.length});
-   }
+   const product=passes.length?passes.reduce((best,p)=>!best||Number(p.price)<Number(best.price)?p:best,null):null;
+   groups.push({key:"weekly-pass",kind:"weekly",name:"Weekly Diamond Pass",product:product?{...product,_displayName:"Weekly Diamond Pass"}:null,price:product?Number(product.price):null,bonus:"",variants:passes.length,available:!!product});
   }
   return groups;
  }
@@ -168,7 +216,7 @@ function productGroups(){
   const name=String(p.name||"").trim(),type=String(p.type_name||p.category_name||"Produk").trim();
   const key=(type+"|"+name).toLowerCase();if(!name)continue;
   const current=byKey.get(key);
-  if(!current){byKey.set(key,{key,kind:type.toLowerCase(),name,product:p,price:Number(p.price),variants:1});continue}
+  if(!current){byKey.set(key,{key,kind:type.toLowerCase(),name,product:p,price:Number(p.price),variants:1,available:true});continue}
   current.variants++;
   if(Number(p.price)<current.price){current.product=p;current.price=Number(p.price)}
  }
@@ -207,7 +255,7 @@ function renderTypeFilters(){
 function renderProducts(){
  const q=$("search").value.trim().toLowerCase();let list=productGroups();
  if(isCodashopPackMode()){
-  list=list.filter(g=>(activeProductFilter==="all"||g.kind===activeProductFilter)&&(!q||g.name.toLowerCase().includes(q)||String(g.product.sku_code||"").toLowerCase().includes(q)));
+  list=list.filter(g=>(activeProductFilter==="all"||g.kind===activeProductFilter)&&(!q||g.name.toLowerCase().includes(q)||String(g.product?.sku_code||"").toLowerCase().includes(q)));
  }else{
   list=list.filter(g=>(activeProductFilter==="all"||String(g.product.type_name||"").trim()===activeProductFilter)&&(!q||[g.name,g.product.type_name,g.product.server_name,g.product.sku_code].filter(Boolean).join(" ").toLowerCase().includes(q)));
   const sort=$("sort").value;
@@ -216,17 +264,18 @@ function renderProducts(){
   else list.sort((a,b)=>a.price-b.price);
  }
  $("products").innerHTML="";
- $("count").textContent=list.length.toLocaleString("id-ID")+(isCodashopPackMode()?" pilihan":" produk unik");
+ const availableCount=list.filter(g=>g.available!==false).length;
+ $("count").textContent=isCodashopPackMode()?availableCount+" dari "+list.length+" pilihan":" "+list.length+" produk";
  if(!list.length){$("products").innerHTML='<div class="empty">Pilihan produk tersebut belum tersedia dari supplier aktif.</div>';return}
  for(const group of list){
   const p=group.product,diamond=group.kind==="diamonds",weekly=group.kind==="weekly";
-  const b=document.createElement("button");b.type="button";b.className="product";
-  const icon=diamond||weekly?"◆":"↗";
-  const sub=weekly?"Keanggotaan mingguan":diamond?(group.bonus||"Paket diamond"):(p.type_name||p.category_name||"Produk aktif");
-  const badge=String(brandId)==="5249"&&[12,355].includes(group.qty)?"BEST SELLER":"";
-  b.innerHTML='<span class="package-head"><span class="package-icon">'+(diamond||weekly?'<img src="https://cdn1.codashop.com/images/6583_5e7a01a7-89b9-4b13-a512-a3e72f63f0d1_50ab62aa5929eef8f50d24746baadc4a_image/45961225bdca355e8ee46ce7296ce0c0.png" alt="Diamond">':icon)+'</span>'+(badge?'<span class="package-badge">'+badge+'</span>':'')+'</span><span class="package-name">'+esc(group.name)+'</span><span class="package-sub">'+esc(sub)+'</span><span class="package-price">'+rp(group.price)+'</span><span class="package-select">PILIH NOMINAL <span>↗</span></span>';
-  b.setAttribute("aria-label","Pilih "+group.name+" "+rp(group.price));
-  b.onclick=()=>openProduct(p);$("products").appendChild(b);
+  const b=document.createElement("button");b.type="button";b.className="product"+(p?"":" unavailable");b.disabled=!p;
+  const sub=!p?"Belum tersedia dari supplier":weekly?"Keanggotaan mingguan":diamond?(group.bonus||"Paket diamond"):(p.type_name||p.category_name||"Produk aktif");
+  const badge=(String(brandId)==="5249"&&[12,355].includes(group.qty))||(String(brandId)==="1"&&group.qty===408)?"BEST SELLER":"";
+  b.innerHTML='<span class="package-head"><span class="package-icon">'+(diamond||weekly?'<img src="https://cdn1.codashop.com/images/6583_5e7a01a7-89b9-4b13-a512-a3e72f63f0d1_50ab62aa5929eef8f50d24746baadc4a_image/45961225bdca355e8ee46ce7296ce0c0.png" alt="Diamond">':"↗")+'</span>'+(badge?'<span class="package-badge">'+badge+'</span>':'')+'</span><span class="package-name">'+esc(group.name)+'</span><span class="package-sub">'+esc(sub)+'</span><span class="package-price">'+(p?rp(group.price):"—")+'</span><span class="package-select">'+(p?"PILIH PAKET ↗":"STOK BELUM ADA")+'</span>';
+  b.setAttribute("aria-label",p?"Pilih "+group.name+" "+rp(group.price):group.name+" belum tersedia dari supplier");
+  if(p)b.onclick=()=>openProduct(p);
+  $("products").appendChild(b);
  }
 }
 $("categoryFilters").addEventListener("click",e=>{
