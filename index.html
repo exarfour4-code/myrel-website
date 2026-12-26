@@ -124,6 +124,7 @@ header{padding:8px 14px}
 footer{grid-template-columns:1fr 1fr;padding:26px 18px}
 .detail img{height:220px}
 }
+.harga-stack{display:flex;flex-direction:column;gap:2px;min-width:0}.harga-coret{text-decoration:line-through;color:#a99aad;font-size:12px;font-weight:500}.harga-jual{font-weight:900;color:#f4d7ff;font-size:inherit}.detail .harga-coret{font-size:14px}
 </style>
 </head>
 <body>
@@ -255,7 +256,7 @@ footer{grid-template-columns:1fr 1fr;padding:26px 18px}
 <img id="dFoto">
 <div class="isi">
 <h2 id="dNama"></h2><p id="dDesk"></p>
-<div class="harga"><b id="dHarga"></b><span>✅ Ready</span></div>
+<div class="harga"><span class="harga-stack"><small id="dHargaCoret" class="harga-coret" hidden></small><b id="dHarga" class="harga-jual"></b></span><span>✅ Ready</span></div>
 <div class="tombol">
 <button class="tutup" onclick="tutupDetail()">Tutup</button>
 <a class="btn" id="dWA" target="_blank">💬 Pesan via WA</a>
@@ -284,7 +285,7 @@ const i=akun.indexOf(a);
 return `<div class="card" onclick="lihatAkun(${i})">
 <span class="badge">READY</span><img src="${escapeHTML(a.foto)}" alt="${escapeHTML(a.nama)}" loading="lazy">
 <div class="isi"><h3>${escapeHTML(a.nama)}</h3><p>${escapeHTML(a.desk)}</p>
-<div class="harga"><b>${escapeHTML(a.harga)}</b><span class="btn kuning">Lihat →</span></div></div></div>`;
+<div class="harga"><span class="harga-stack">${a.hargaCoret?`<small class="harga-coret">${escapeHTML(a.hargaCoret)}</small>`:""}<b class="harga-jual">${escapeHTML(a.harga)}</b></span><span class="btn kuning">Lihat →</span></div></div></div>`;
 }
 async function muatAkun(){
 const listEl=document.getElementById("daftarTerlaris");
@@ -299,6 +300,7 @@ try{
   game:row.game==="Free Fire"?"ff":row.game==="Mobile Legends"?"ml":"",
   nama:row.title,
   harga:formatRupiah(row.price),
+  hargaCoret:row.compare_at_price&&Number(row.compare_at_price)>Number(row.price)?formatRupiah(row.compare_at_price):"",
   desk:row.summary||"Lihat detail akun.",
   foto:safeImage(row.image_url)
  })).filter(a=>a.game&&a.nama&&a.foto);
@@ -355,6 +357,7 @@ function lihatAkun(i){
 const a=akun[i];
 dFoto.src=a.foto;dNama.textContent=a.nama;
 dDesk.textContent=a.desk;dHarga.textContent=a.harga;
+dHargaCoret.textContent=a.hargaCoret||"";dHargaCoret.hidden=!a.hargaCoret;
 dWA.href="https://wa.me/6285196851431?text="+encodeURIComponent(
 "Halo MYREL STORE, saya mau pesan akun ini:\n\n"+a.nama+"\nHarga: "+a.harga+"\n"+a.desk+"\n\nMasih ready?");
 modal.classList.add("buka");
