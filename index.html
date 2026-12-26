@@ -108,6 +108,81 @@ footer{background:#202a38}
 .modal{border-radius:14px}.checkout-btn{border-radius:8px;background:#ef623e}
 @media(max-width:650px){.main-shell{padding-top:13px}.welcome-strip{min-height:215px;border-radius:11px;padding:19px 15px}.welcome-strip h1{font-size:28px}.quick-links button,.game-card{border-radius:9px}}
 
+
+/* MYREL redesign v3 — monochrome command-center */
+:root{--blue:#b8ff3b;--navy:#080a08;--line:#30352d}
+html{scroll-behavior:smooth}
+body.myrel-site,body{background:#0b0d0b!important;color:#f1f3ec!important;font-family:"DM Sans",Arial,sans-serif!important}
+.site-header{background:#0b0d0b!important;border-bottom:1px solid #33392f!important;box-shadow:none!important}
+.site-header .nav{min-height:74px}
+.brand img{filter:grayscale(1) brightness(0) invert(1);width:118px}
+.header-search{background:#151815!important;border:1px solid #3a4035!important;border-radius:2px!important;padding:5px 6px 5px 14px}
+.header-search input{color:#f5f6ef!important}
+.header-search button,.nav-track-icon,.btn-primary,.support-link,.checkout-btn{background:#b8ff3b!important;color:#090b08!important;border-radius:2px!important}
+.navlinks a{color:#b9c0b1!important;text-transform:uppercase;letter-spacing:.08em;font-size:9px}
+.navlinks a:hover{color:#b8ff3b!important}
+.navbtn{background:#151815!important;color:#caff72!important;border:1px solid #4b5839!important;border-radius:2px!important}
+.main-shell{padding-top:26px!important}
+.welcome-strip{min-height:390px!important;padding:46px!important;border-radius:2px!important;background:#141814!important;border:1px solid #41483a!important;box-shadow:none!important}
+.welcome-strip:before{background:linear-gradient(110deg,#141814 0%,#1d241a 70%,#303c22 100%)!important}
+.welcome-strip:after{background:linear-gradient(90deg,#10130ff2 0%,#10130fc9 48%,transparent 100%)!important}
+.welcome-strip .eyebrow,.section-kicker{color:#b8ff3b!important;letter-spacing:.18em!important}
+.welcome-strip h1{font-family:"Sora",Arial,sans-serif!important;font-size:clamp(44px,6vw,76px)!important;line-height:.98!important;letter-spacing:-.075em!important;text-transform:uppercase}
+.welcome-strip h1 em,.welcome-strip h1 span{color:#b8ff3b!important}
+.welcome-strip p{max-width:440px!important;color:#c0c7b8!important;font-size:13px!important}
+.hero-art{opacity:.48!important;filter:grayscale(1) contrast(1.25)!important;mask-image:linear-gradient(90deg,transparent,#000 35%)!important}
+.btn-primary,.btn-secondary{min-height:44px!important;padding:0 20px!important;font-size:10px!important;font-weight:900!important;text-transform:uppercase;letter-spacing:.08em}
+.btn-secondary{background:transparent!important;border:1px solid #77806b!important;color:#f2f5eb!important;border-radius:2px!important}
+.quick-panel,.section{margin-top:42px!important}
+.section-head{border-bottom:1px solid #343a30;padding-bottom:14px!important;margin-bottom:17px!important}
+.section-head h2{color:#f2f4ec!important;font-family:"Sora",Arial,sans-serif!important;font-size:27px!important;text-transform:uppercase;letter-spacing:-.05em!important}
+.section-head p,.section-index{color:#969e8d!important}
+.section-index b{background:#b8ff3b!important;color:#080a08!important;border-radius:0!important}
+.quick-links{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:1px!important;background:#3c4435!important;border:1px solid #3c4435!important}
+.quick-links button{background:#111410!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.quick-links .quick-art{height:135px!important;filter:grayscale(1) contrast(1.15)!important;opacity:.78}
+.quick-links b{padding:14px!important;color:#f3f5ed!important;text-transform:uppercase;letter-spacing:.05em}
+.quick-links button:hover{background:#20271a!important;transform:none!important}
+.catalog-side-note,.searchbox input,.game-tools select{background:#141814!important;border:1px solid #41483a!important;border-radius:2px!important;color:#f1f3e9!important}
+.catalog-side-note b,.catalog-side-note button{color:#b8ff3b!important}
+.searchbox input::placeholder{color:#879080}
+.category-tab{background:#111410!important;border:1px solid #41483a!important;border-radius:2px!important;color:#aeb6a3!important;text-transform:uppercase;letter-spacing:.06em}
+.category-tab.active{background:#b8ff3b!important;border-color:#b8ff3b!important;color:#090b08!important}
+.game-grid{gap:1px!important;background:#3c4435!important;border:1px solid #3c4435!important}
+.game-card{background:#111410!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#f3f5ed!important}
+.game-card .cover{height:150px!important;background:#1a2017!important}
+.game-card .cover img{filter:grayscale(1) contrast(1.2)!important;opacity:.8}
+.game-card .badge{background:#b8ff3b!important;color:#080a08!important;border-radius:0!important}
+.game-name{padding:13px 13px 3px!important;color:#f4f6ef!important;text-transform:uppercase}
+.game-name .arrow{color:#b8ff3b!important}
+.game-category{padding:0 13px 14px!important;color:#929b88!important}
+.how-section{margin-top:40px!important;background:#111410!important;border:1px solid #3b4234!important;border-radius:2px!important;color:#f2f4ec!important;padding:28px!important}
+.how-title h2{color:#f2f4ec!important;font-family:"Sora",Arial,sans-serif!important;text-transform:uppercase}
+.how-title h2 em{color:#b8ff3b!important}
+.how-title p,.step p{color:#9ca592!important}
+.step{background:#151a13!important;border:1px solid #343c2c!important;border-radius:2px!important}
+.step-number{background:#b8ff3b!important;color:#080a08!important;border-radius:0!important}
+.step strong{color:#f2f4ec!important}
+.step-arrow{color:#b8ff3b!important}
+.support-panel{background:#111410!important;border:1px solid #3b4234!important;border-radius:2px!important;color:#f3f5ed!important}
+.support-panel p{color:#9ca592!important}
+footer{background:#080a08!important;border-top:1px solid #353b30!important}
+.footer-tagline em{color:#b8ff3b!important}
+.footer-links a,.copyright{color:#9da594!important}
+.modal{background:#111410!important;color:#f1f3eb!important;border:1px solid #4a533e!important;border-radius:2px!important}
+.modal-head{border-color:#353c30!important}.modal h2{color:#f1f3eb!important}
+.field label{color:#dce2d3!important}.field input,.field select,.track-input{background:#090c09!important;border:1px solid #41483a!important;color:#f2f4ec!important;border-radius:2px!important}
+.summary{background:#171c14!important;border:1px solid #3c4435!important}.sum span{color:#9ca592!important}
+.checkout-btn{background:#b8ff3b!important;color:#080a08!important}
+@media(max-width:650px){
+.site-header .nav{padding:10px 0!important}.brand img{width:96px!important}
+.welcome-strip{min-height:300px!important;padding:24px 17px!important}
+.welcome-strip h1{font-size:39px!important}.welcome-strip p{font-size:10px!important;max-width:75%}
+.quick-panel,.section{margin-top:30px!important}.quick-links{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.quick-links .quick-art{height:90px!important}.game-card .cover{height:112px!important}
+.section-head h2{font-size:21px!important}.how-section{padding:17px!important}
+}
+
 </style>
 </head>
 
