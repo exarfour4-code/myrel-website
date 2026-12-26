@@ -23,7 +23,7 @@
   }
   function renderGameCard(brand) {
     const image = safeImage(brand.image);
-    const params = new URLSearchParams({brand_id:String(brand.brand_id),name:String(brand.name || "Game"),slug:String(brand.slug || brand.game_key || "")});
+    const params = new URLSearchParams({brand_id:String(brand.brand_id),name:String(brand.name || "Game"),slug:String(brand.slug || brand.game_key || ""),image:safeImage(brand.image)});
     return '<a class="game-card" href="/game.html?' + params.toString() + '">' +
       '<div class="game-card-art">' + (image ? '<img src="' + esc(image) + '" alt="' + esc(brand.name) + '" loading="lazy" onerror="this.style.display=\'none\'">' : '<span class="game-art-fallback">' + esc(initials(brand.name)) + '</span>') + '</div>' +
       '<div class="game-card-body"><small>' + esc(brand.type || brand.category || "Game digital") + '</small><h3>' + esc(brand.name) + '</h3><p>Pilih nominal top up</p>' +
@@ -355,6 +355,8 @@
     try { await navigator.clipboard.writeText(value); btn.textContent = "Tersalin"; }
     catch (_) { btn.textContent = value; }
   });
+  const yearNode = $("year");
+  if (yearNode) yearNode.textContent = String(new Date().getFullYear());
   const page = document.body && document.body.dataset.page;
   if (page === "home") initHome();
   if (page === "game") initGame();
