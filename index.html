@@ -277,12 +277,14 @@ const SUPABASE_URL="https://rwstrfuugsmsczkpuoey.supabase.co";
 const SUPABASE_KEY="sb_publishable_afcByuN5moVm0LarYIYjpA_kShaGVw0";
 let akun=[];
 const formatRupiah=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
+const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeImage=value=>{try{const url=new URL(String(value||""));return url.protocol==="https:"?url.href:""}catch{return ""}};
 function kartuAkun(a){
 const i=akun.indexOf(a);
 return `<div class="card" onclick="lihatAkun(${i})">
-<span class="badge">READY</span><img src="${a.foto}" alt="${a.nama}" loading="lazy">
-<div class="isi"><h3>${a.nama}</h3><p>${a.desk}</p>
-<div class="harga"><b>${a.harga}</b><span class="btn kuning">Lihat →</span></div></div></div>`;
+<span class="badge">READY</span><img src="${escapeHTML(a.foto)}" alt="${escapeHTML(a.nama)}" loading="lazy">
+<div class="isi"><h3>${escapeHTML(a.nama)}</h3><p>${escapeHTML(a.desk)}</p>
+<div class="harga"><b>${escapeHTML(a.harga)}</b><span class="btn kuning">Lihat →</span></div></div></div>`;
 }
 async function muatAkun(){
 const listEl=document.getElementById("daftarTerlaris");
@@ -297,7 +299,7 @@ try{
   nama:row.title,
   harga:formatRupiah(row.price),
   desk:row.summary||"Lihat detail akun.",
-  foto:row.image_url||""
+  foto:safeImage(row.image_url)
  })).filter(a=>a.game&&a.nama&&a.foto);
  jumlahFF.textContent=akun.filter(a=>a.game==="ff").length+" Akun Ready";
  jumlahML.textContent=akun.filter(a=>a.game==="ml").length+" Akun Ready";
