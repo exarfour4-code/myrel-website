@@ -28,6 +28,14 @@
 .admin-game-option.selected>b{display:grid}
 .admin-game-option .admin-game-mark.ff{border-color:#b87b6b80;background:linear-gradient(145deg,#9d573c55,#6940aa55);color:#ffc5a2}
 
+
+/* Official publisher logos for admin game picker */
+.admin-game-mark{position:relative;flex:0 0 78px;width:78px;height:44px;overflow:hidden;border-radius:10px}
+.admin-game-mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:4px}
+.admin-game-mark b{font-size:9px;letter-spacing:.08em}
+.admin-game-mark.ff{flex-basis:78px;width:78px;height:44px}
+.admin-game-mark.ml{flex-basis:78px;width:78px;height:44px;background:#070a12}
+
 </style></head><body><header><div class="wrap" style="margin:0 auto"><div class="brand">MYREL STORE</div><div class="sub">JB MARKETPLACE • ADMIN OPERATIONS</div></div></header><main class="wrap">
 <section id="login" class="panel"><h1>Login admin</h1><p class="muted">Masuk menggunakan akun administrator MYREL yang sudah terdaftar.</p><form id="loginForm"><label>Email admin</label><input id="email" type="email" autocomplete="username" required><label>Password</label><input id="password" type="password" autocomplete="current-password" required><button id="loginBtn" style="width:100%">Masuk</button><div id="loginMsg" class="msg"></div></form></section>
 <section id="dashboard" class="hidden">
@@ -36,7 +44,7 @@
  <p class="muted">Setiap produk adalah listing akun. Pembeli menekan tombol Pesan untuk menghubungi admin melalui WhatsApp. Jangan masukkan email atau password akun ke website.</p>
  <form id="productForm">
   <div class="product-grid">
-   <div class="admin-game-field"><label id="productGameLabel">Game</label><select id="productGame" tabindex="-1" aria-hidden="true"><option value="Free Fire">Free Fire</option><option value="Mobile Legends">Mobile Legends</option></select><div class="admin-game-picker" id="adminGamePicker"><button class="admin-game-trigger" id="adminGameTrigger" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="admin-game-mark" id="adminGameMark">FF</span><span class="admin-game-selected"><small>PILIH GAME</small><strong id="adminGameName">Free Fire</strong><em id="adminGameDesc">Battle royale · Garena</em></span><span class="admin-game-arrow">⌄</span></button><div class="admin-game-menu" id="adminGameMenu" role="listbox" aria-label="Pilih game"><button type="button" class="admin-game-option selected" role="option" aria-selected="true" data-game="Free Fire"><span class="admin-game-mark ff">FF</span><span><strong>Free Fire</strong><small>Battle royale · Garena</small></span><b>✓</b></button><button type="button" class="admin-game-option" role="option" aria-selected="false" data-game="Mobile Legends"><span class="admin-game-mark ml">ML</span><span><strong>Mobile Legends</strong><small>5V5 MOBA · MOONTON</small></span><b>✓</b></button></div></div></div>
+   <div class="admin-game-field"><label id="productGameLabel">Game</label><select id="productGame" tabindex="-1" aria-hidden="true"><option value="Free Fire">Free Fire</option><option value="Mobile Legends">Mobile Legends</option></select><div class="admin-game-picker" id="adminGamePicker"><button class="admin-game-trigger" id="adminGameTrigger" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="admin-game-mark" id="adminGameMark"><b>FF</b><img src="https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/img/20228/ebcec94a33d37c7b957f9f92967e3fe8f.jpg" alt="Logo resmi Free Fire" loading="eager" onerror="this.remove()"></span><span class="admin-game-selected"><small>PILIH GAME</small><strong id="adminGameName">Free Fire</strong><em id="adminGameDesc">Battle royale · Garena</em></span><span class="admin-game-arrow">⌄</span></button><div class="admin-game-menu" id="adminGameMenu" role="listbox" aria-label="Pilih game"><button type="button" class="admin-game-option selected" role="option" aria-selected="true" data-game="Free Fire"><span class="admin-game-mark ff"><b>FF</b><img src="https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/img/20228/ebcec94a33d37c7b957f9f92967e3fe8f.jpg" alt="Logo resmi Free Fire" loading="eager" onerror="this.remove()"></span><span><strong>Free Fire</strong><small>Battle royale · Garena</small></span><b>✓</b></button><button type="button" class="admin-game-option" role="option" aria-selected="false" data-game="Mobile Legends"><span class="admin-game-mark ml"><b>MLBB</b><img src="https://en.moonton.com/upload/image/20241226/55fed3965a19e53866d0cf1279460d50.png" alt="Logo resmi Mobile Legends: Bang Bang" loading="eager" onerror="this.remove()"></span><span><strong>Mobile Legends</strong><small>5V5 MOBA · MOONTON</small></span><b>✓</b></button></div></div></div>
    <div><label for="productPrice">Harga (Rp)</label><input id="productPrice" type="number" min="1000" max="1000000000" step="1000" placeholder="Contoh: 25000" required></div>
   </div>
   <label for="productTitle">Nama produk / judul listing</label><input id="productTitle" maxlength="120" placeholder="Contoh: Akun Sultan 150+ Skin" required>
@@ -84,7 +92,7 @@ function confirmDialog(code){return window.confirm("Pastikan transaksi "+code+" 
  const gamePicker=$("adminGamePicker"),gameTrigger=$("adminGameTrigger"),gameMenu=$("adminGameMenu"),gameSelect=$("productGame");
  function syncAdminGame(){
   const value=gameSelect.value,isML=value==="Mobile Legends";
-  $("adminGameMark").textContent=isML?"ML":"FF";
+  $("adminGameMark").innerHTML=isML?'<b>MLBB</b><img src="https://en.moonton.com/upload/image/20241226/55fed3965a19e53866d0cf1279460d50.png" alt="Logo resmi Mobile Legends: Bang Bang" onerror="this.remove()">':'<b>FF</b><img src="https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/img/20228/ebcec94a33d37c7b957f9f92967e3fe8f.jpg" alt="Logo resmi Free Fire" onerror="this.remove()">';
   $("adminGameMark").className="admin-game-mark"+(isML?" ml":"");
   $("adminGameName").textContent=value;
   $("adminGameDesc").textContent=isML?"5V5 MOBA · MOONTON":"Battle royale · Garena";
