@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4f7fc">
+  <meta name="description" content="Lacak status pembayaran dan pesanan MYREL STORE menggunakan kode pesanan.">
+  <link rel="icon" href="/myrel-store-favicon.png">
+  <link rel="stylesheet" href="/style.css">
+  <title>Lacak Pesanan — MYREL STORE</title>
+</head>
+<body data-page="track">
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="MYREL STORE Beranda">
+      <span class="brand-logo"><img src="/file_00000000c3608211971a82191f50acf5.png" alt="MYREL" onerror="this.style.display='none';this.parentElement.innerHTML='<b class=&quot;brand-fallback&quot;>M</b>'"></span>
+      <span class="brand-copy"><strong>MYREL</strong><small>DIGITAL GAME STORE</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="/">Beranda</a><a href="/#catalog">Katalog game</a><a href="/#cara-kerja">Cara kerja</a><a class="active" href="/lacak.html">Lacak pesanan</a>
+    </nav>
+    <div class="header-actions"><a class="btn btn-light" href="/">Kembali ke toko</a></div>
+  </div>
+</header>
+<main class="wrap track-wrap">
+  <section class="track-hero">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> ORDER TRACKER</div>
+    <h1>Lacak pesananmu.</h1>
+    <p>Masukkan kode MYREL untuk memeriksa pembayaran dan perkembangan pesanan.</p>
+  </section>
+  <section class="track-card">
+    <form class="track-form" id="trackForm">
+      <input id="trackCode" name="order_code" type="text" placeholder="Contoh: MYR-XXXXXXXXXXXX" maxlength="40" autocomplete="off" autocapitalize="characters" required>
+      <button class="btn" id="trackSubmit" type="submit">Lacak pesanan</button>
+    </form>
+    <div class="payment-error" id="trackError" role="alert"></div>
+  </section>
+  <section class="track-result hidden" id="trackResult" aria-live="polite"></section>
+  <div class="notice-strip">
+    <div><strong>Belum punya kode pesanan?</strong><p>Pilih game dari katalog MYREL untuk membuat pesanan baru.</p></div>
+    <a href="/#catalog">Jelajahi katalog →</a>
+  </div>
+</main>
+<footer class="site-footer"><div class="footer-inner"><div><div class="footer-brand">MYREL STORE</div><div>Digital game store.</div></div><div>© <span id="year"></span> MYREL. All rights reserved.</div><a href="/admin.html">Admin</a></div></footer>
+<script src="/app.js" defer></script>
+</body>
+</html>
