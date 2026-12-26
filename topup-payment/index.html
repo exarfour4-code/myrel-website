@@ -1,76 +1,57 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#061226"><meta name="robots" content="noindex,nofollow">
-<title>Pembayaran & Pelacakan — MYREL STORE</title>
-<link rel="icon" href="../myrel-topup/assets/myrel-mark.svg">
-<style>
-:root{color-scheme:dark;font-family:Arial,sans-serif;background:#061226;color:#eaf4ff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#174477,transparent 55%),#061226;min-height:100vh}.nav{height:68px;border-bottom:1px solid #24466b;background:#06152bf2;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 850px)/2))}.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;letter-spacing:.08em}.brand img{width:38px;height:38px;object-fit:contain}.brand span{color:#63d4ff}.nav>a:last-child{font-size:12px;color:#b7cce4;text-decoration:none}.wrap{width:min(720px,calc(100% - 28px));margin:30px auto 60px}.eyebrow{font-size:10px;letter-spacing:.18em;color:#70d9ff;font-weight:900}.heading h1{font-size:clamp(25px,5vw,36px);margin:8px 0}.heading p{color:#a8bfd9;font-size:13px}.card{background:linear-gradient(145deg,#0d2341,#091a31);border:1px solid #254b73;border-radius:15px;padding:20px;margin:16px 0;box-shadow:0 16px 40px #0004}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.code{font-size:13px;font-weight:900;overflow-wrap:anywhere}.status{font-size:11px;padding:7px 11px;border-radius:30px;background:#3a2d16;color:#ffd48b;font-weight:800}.status.paid{background:#123b30;color:#8df0c7}.status.failed{background:#482626;color:#ffb1b1}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.item{padding:12px;background:#07172b;border:1px solid #1d3b5d;border-radius:9px;min-width:0}.item small{display:block;color:#8ea9c8;font-size:9px;text-transform:uppercase;letter-spacing:.1em}.item strong{display:block;margin-top:5px;font-size:13px;overflow-wrap:anywhere}.total{grid-column:1/-1}.total strong{font-size:23px;color:#7ddcff}.panel{padding:18px;border:1px solid #28577d;background:#071b32;border-radius:12px;text-align:center}.panel h2{font-size:17px;margin:0 0 7px}.panel p{font-size:12px;line-height:1.6;color:#a9c0da}.btn{display:inline-block;border:0;border-radius:9px;padding:13px 17px;background:linear-gradient(110deg,#2785ff,#16bde8);color:#fff;text-decoration:none;font-weight:900;font-size:12px;cursor:pointer}.btn:disabled{opacity:.55}.secondary{background:#153251;border:1px solid #31577d}.note{margin-top:13px;padding:12px;border-radius:9px;background:#102b45;color:#c3e7ff;font-size:11px;line-height:1.6}.error{color:#ffb1b1;background:#3b2028;border:1px solid #743a49;padding:12px;border-radius:9px;font-size:12px}.hidden{display:none!important}.qris-image{display:block;width:min(100%,320px);max-height:360px;object-fit:contain;margin:16px auto;background:#fff;padding:10px;border-radius:10px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.foot{text-align:center;color:#718ba8;font-size:10px;margin:24px 0}.muted{color:#9cb5d1;font-size:11px}@media(max-width:500px){.card{padding:15px}.nav{height:60px}.grid{gap:7px}.item{padding:10px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4f7fc">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="/myrel-store-favicon.png">
+  <link rel="stylesheet" href="/style.css">
+  <title>Pembayaran Pesanan — MYREL STORE</title>
 </head>
-<body>
-<header class="nav"><a class="brand" href="/"><img src="../myrel-topup/assets/myrel-mark.svg" alt="">MYREL <span>STORE</span></a><a href="/myrel-topup/">Kembali ke toko</a></header>
-<main class="wrap">
-<div class="heading"><div class="eyebrow">MYREL CHECKOUT</div><h1>Pembayaran pesanan</h1><p>Bayar melalui QRIS GoPay Merchant MYREL dan pantau status pesanan di sini.</p></div>
-<section class="card">
-<div class="top"><span class="code" id="orderCode">Memuat kode pesanan…</span><span class="status" id="status">Memuat…</span></div>
-<div class="grid"><div class="item"><small>Game</small><strong id="game">—</strong></div><div class="item"><small>Produk</small><strong id="product">—</strong></div><div class="item total"><small>Total</small><strong id="amount">—</strong></div></div>
-<div class="actions"><button class="btn secondary" id="copy" type="button">SALIN KODE PESANAN</button></div>
-</section>
-<section class="card">
-<div class="panel"><h2 id="payTitle">Memeriksa pesanan…</h2><p id="payText">Tunggu sebentar. MYREL sedang mengambil status pembayaran.</p><img id="qrisImage" class="qris-image hidden" alt="QRIS GoPay Merchant MYREL"><a class="btn hidden" id="payLink" target="_blank" rel="noopener noreferrer">LANJUTKAN PEMBAYARAN</a></div>
-<div class="note" id="notice">Bayar hanya melalui QRIS GoPay Merchant yang tampil di halaman pesanan ini. Jangan transfer ke QR lain.</div>
-<div id="error" class="error hidden" style="margin-top:12px"></div>
-<div class="actions"><button class="btn secondary" id="refresh" type="button">PERBARUI STATUS</button><a class="btn secondary" href="/myrel-topup/">KEMBALI KE TOKO</a></div>
-</section>
-<div class="foot">MYREL STORE · Simpan kode pesanan untuk pelacakan.</div>
+<body data-page="payment">
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="MYREL STORE Beranda">
+      <span class="brand-logo"><img src="/file_00000000c3608211971a82191f50acf5.png" alt="MYREL" onerror="this.style.display='none';this.parentElement.innerHTML='<b class=&quot;brand-fallback&quot;>M</b>'"></span>
+      <span class="brand-copy"><strong>MYREL</strong><small>DIGITAL GAME STORE</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama"><a href="/">Beranda</a><a href="/#catalog">Katalog game</a><a href="/lacak.html">Lacak pesanan</a></nav>
+    <div class="header-actions"><a class="btn btn-light" href="/lacak.html">Lacak pesanan</a></div>
+  </div>
+</header>
+<main class="payment-wrap">
+  <section class="payment-intro">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> MYREL CHECKOUT</div>
+    <h1>Pembayaran pesanan</h1>
+    <p>Simpan kode pesanan ini untuk memeriksa status pembayaran dan proses top up.</p>
+  </section>
+  <section class="payment-card">
+    <div class="payment-card-top"><div class="payment-code" id="paymentCode">Memuat kode pesanan…</div><span class="status-pill" id="paymentBadge">Memeriksa…</span></div>
+    <div class="payment-summary">
+      <div class="result-item"><small>Game</small><strong id="paymentGame">—</strong></div>
+      <div class="result-item"><small>Produk</small><strong id="paymentProduct">—</strong></div>
+      <div class="result-item"><small>Status pesanan</small><strong id="paymentOrderStatus">—</strong></div>
+      <div class="result-item"><small>Dibuat</small><strong id="paymentCreated">—</strong></div>
+      <div class="result-item total"><small>Total pembayaran</small><strong id="paymentAmount">—</strong></div>
+    </div>
+    <div class="payment-panel">
+      <h2 id="paymentTitle">Memeriksa pesanan…</h2>
+      <p id="paymentText">MYREL sedang mengambil status pembayaran.</p>
+      <img id="paymentQr" class="qris-image hidden" alt="QRIS GoPay Merchant MYREL">
+      <a class="btn hidden" id="paymentLink" target="_blank" rel="noopener noreferrer">Buka halaman pembayaran</a>
+    </div>
+    <div class="payment-notice" id="paymentNotice">Bayar hanya melalui instruksi resmi yang tampil pada halaman ini. Jangan transfer ke QR atau rekening lain.</div>
+    <div class="payment-error" id="paymentError" role="alert"></div>
+    <div class="payment-actions">
+      <button class="btn" id="paymentRefresh" type="button">Perbarui status</button>
+      <button class="btn btn-light" id="copyPaymentCode" type="button">Salin kode pesanan</button>
+      <a class="btn btn-light" href="/lacak.html">Lacak pesanan</a>
+      <a class="btn btn-light" href="/">Kembali ke toko</a>
+    </div>
+  </section>
 </main>
-<script>
-"use strict";
-const SUPABASE_URL="https://rwstrfuugsmsczkpuoey.supabase.co";
-const SUPABASE_KEY="sb_publishable_afcByuN5moVm0LarYIYjpA_kShaGVw0";
-const code=(new URLSearchParams(location.search).get("order")||"").trim().toUpperCase();
-const $=id=>document.getElementById(id);
-const money=n=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(n)||0);
-const paymentNames={pending:"Menunggu pembayaran",paid:"Pembayaran diterima",failed:"Pembayaran gagal",expired:"Kedaluwarsa",refunded:"Dana dikembalikan",not_configured:"Menunggu QRIS"};
-let busy=false;
-async function refresh(){
- if(busy)return;busy=true;$("refresh").disabled=true;$("refresh").textContent="MEMERIKSA…";$("error").classList.add("hidden");
- try{
-  const res=await fetch(SUPABASE_URL+"/functions/v1/melo_public_track",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY},body:JSON.stringify({order_code:code})});
-  const data=await res.json().catch(()=>({}));
-  if(!res.ok)throw new Error(data.error||"Pesanan tidak dapat ditemukan.");
-  $("orderCode").textContent=data.order_code||code;$("game").textContent=data.game||"—";$("product").textContent=data.package_name||"—";$("amount").textContent=money(data.price);
-  const ps=data.payment_status||"not_configured";const paid=ps==="paid";const failed=["failed","expired","refunded"].includes(ps);
-  $("status").textContent=paymentNames[ps]||ps;$("status").className="status"+(paid?" paid":failed?" failed":"");
-  $("payLink").classList.add("hidden");$("qrisImage").classList.add("hidden");
-  if(paid){
-   $("payTitle").textContent="Pembayaran sudah diterima";
-   $("payText").textContent=data.status==="completed"?"Top-up berhasil diselesaikan.":"Pembayaran terverifikasi. Pesanan sedang diproses atau menunggu pembaruan supplier.";
-   $("notice").textContent="Jangan melakukan pembayaran ulang. Status pesanan akan diperbarui otomatis saat diperiksa kembali.";
-  }else if(failed){
-   $("payTitle").textContent="Invoice tidak aktif";
-   $("payText").textContent="Status invoice: "+(paymentNames[ps]||ps)+". Jangan melakukan pembayaran.";
-   $("notice").textContent="Jika merasa sudah membayar, hubungi admin MYREL melalui kanal konsultasi resmi dan sertakan kode pesanan.";
-  }else if(ps==="pending"&&typeof data.payment_qr_url==="string"&&data.payment_qr_url.startsWith(SUPABASE_URL+"/storage/v1/object/public/myrel-jb-images/topup-qris/")){
-   $("payTitle").textContent="QRIS GoPay Merchant siap";
-   $("payText").textContent="Scan QRIS ini melalui aplikasi pembayaran yang mendukung QRIS. Masukkan nominal PERSIS seperti total pesanan di atas, lalu selesaikan pembayaran.";
-   $("qrisImage").src=data.payment_qr_url;$("qrisImage").classList.remove("hidden");
-   $("notice").textContent="Pastikan nama merchant sesuai dengan merchant MYREL/GoPay Merchant dan nominal tepat. Simpan bukti pembayaran. Pesanan baru diproses setelah admin memeriksa transaksi di GoPay Merchant.";
-  }else if(ps==="pending"){
-   $("payTitle").textContent="Menunggu QRIS dari admin";
-   $("payText").textContent="Pesanan sudah tersimpan. QRIS belum dipasang admin. Jangan transfer ke mana pun. Muat ulang halaman setelah QRIS tersedia.";
-  }else{
-   $("payTitle").textContent="Instruksi pembayaran belum tersedia";
-   $("payText").textContent="Status pembayaran belum dikonfigurasi untuk pesanan ini. Jangan melakukan transfer.";
-  }
- }catch(e){$("error").textContent=e.message;$("error").classList.remove("hidden");$("payTitle").textContent="Belum dapat memuat pesanan";$("payText").textContent="Periksa koneksi lalu coba perbarui status.";}
- finally{busy=false;$("refresh").disabled=false;$("refresh").textContent="PERBARUI STATUS";}
-}
-$("refresh").addEventListener("click",refresh);
-$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(code);$("copy").textContent="KODE TERSALIN";}catch{$("copy").textContent=code;}});
-if(!/^MYR-[A-Z0-9-]{8,40}$/.test(code)){$("payTitle").textContent="Kode pesanan tidak valid";$("payText").textContent="Buka halaman ini melalui proses checkout MYREL.";$("refresh").disabled=true;}else{refresh();setInterval(refresh,15000);}
-</script>
+<footer class="site-footer"><div class="footer-inner"><div><div class="footer-brand">MYREL STORE</div><div>Digital game store.</div></div><div>© <span id="year"></span> MYREL. All rights reserved.</div></div></footer>
+<script src="/app.js" defer></script>
 </body>
 </html>
