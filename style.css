@@ -182,7 +182,7 @@ img{max-width:100%}
 .qris-image{display:block;width:min(100%,330px);max-height:380px;object-fit:contain;margin:17px auto 0;padding:10px;border:1px solid #e3e8f0;border-radius:13px;background:#fff}
 .payment-notice{margin-top:15px;padding:13px 14px;border-radius:13px;background:#fff5df;color:#805c15;font-size:11px;line-height:1.7}
 .payment-error{display:none;margin-top:13px;padding:12px;border-radius:12px;background:#fff0f1;color:var(--red);font-size:11px}
-.payment-error.show{display:block}
+.payment-error.show{display:block}.payment-error:not(.hidden){display:block}
 .payment-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
 .hidden{display:none!important}
 .loading-dots{display:inline-flex;gap:5px;align-items:center}
