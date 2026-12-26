@@ -9,81 +9,137 @@
 body{background:#050d2e;color:#fff;overflow-x:hidden}
 a{text-decoration:none;color:inherit}
 button{cursor:pointer;border:0;font-weight:900}
-.marquee{background:linear-gradient(90deg,#d80027,#ffc400,#0057ff,#d80027);overflow:hidden;white-space:nowrap;padding:10px 0;font-weight:900;font-size:20px;font-style:italic}
-.marquee div{display:inline-block;animation:jalan 14s linear infinite}
+
+/* TULISAN JALAN BIRU GARIS EMAS ACAK */
+.marquee{
+background:
+repeating-linear-gradient(115deg,transparent 0 34px,#ffd70055 34px 37px,transparent 37px 83px,#ffbf0055 83px 88px,transparent 88px 140px),
+repeating-linear-gradient(63deg,transparent 0 57px,#ffe68044 57px 60px,transparent 60px 121px),
+linear-gradient(90deg,#03124a,#0057ff,#03124a);
+overflow:hidden;white-space:nowrap;padding:9px 0;font-weight:900;font-size:19px;font-style:italic;color:#fff;text-shadow:2px 2px 0 #000}
+.marquee div{display:inline-block;animation:jalan 15s linear infinite}
+.marquee span{color:#ffd700}
 @keyframes jalan{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-header{position:sticky;top:0;z-index:99;background:#06184fee;backdrop-filter:blur(8px);display:flex;align-items:center;gap:22px;padding:12px 5%}
-.logo{font-size:30px;font-weight:900;font-style:italic;animation:glow 1.6s ease-in-out infinite alternate}
+
+header{position:sticky;top:0;z-index:99;background:#06184fee;backdrop-filter:blur(8px);display:flex;align-items:center;gap:20px;padding:11px 5%}
+.logo{font-size:29px;font-weight:900;font-style:italic;animation:glow 1.6s ease-in-out infinite alternate;white-space:nowrap}
 .logo span{color:#ffc400}
-@keyframes glow{from{text-shadow:0 0 5px #0057ff}to{text-shadow:0 0 22px #ffc400}}
-nav{display:flex;gap:20px;font-weight:700}
-.wa{margin-left:auto;background:#00a651;color:#fff;padding:11px 18px;border-radius:30px;animation:denyut 1.4s infinite}
-@keyframes denyut{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-.slider{position:relative;overflow:hidden}
+@keyframes glow{from{text-shadow:0 0 5px #0057ff}to{text-shadow:0 0 20px #ffc400}}
+nav{display:flex;gap:19px;font-weight:700}
+.wa{margin-left:auto;background:#00a651;color:#fff;padding:10px 17px;border-radius:30px;animation:denyut 1.4s infinite;white-space:nowrap}
+@keyframes denyut{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+
+.slider{position:relative;overflow:hidden;background:#03124a}
 .slides{display:flex;transition:transform .6s ease}
-.slides img{width:100%;flex-shrink:0;display:block}
-.panah{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:#0009;color:#fff;font-size:30px;z-index:3}
-.panah.kiri{left:12px}
-.panah.kanan{right:12px}
-.titik{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
-.titik span{width:11px;height:11px;border-radius:50%;background:#fff8;cursor:pointer}
-.titik span.aktif{background:#ffc400;width:28px;border-radius:20px}
-.order{width:100%;display:block;margin-top:28px;border-radius:16px}
+.slides img{width:100%;height:430px;object-fit:cover;flex-shrink:0;display:block}
+.panah{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:#0009;color:#fff;font-size:29px;z-index:3}
+.panah.kiri{left:12px}.panah.kanan{right:12px}
+.titik{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
+.titik span{width:10px;height:10px;border-radius:50%;background:#fff8;cursor:pointer}
+.titik span.aktif{background:#ffc400;width:27px;border-radius:20px}
+
 .wrap{max-width:1200px;margin:auto;padding:0 18px 30px}
-.fitur{background:#fff;color:#081638;border-radius:18px;display:grid;grid-template-columns:repeat(5,1fr);padding:20px;margin:18px 0;box-shadow:0 0 30px #0057ff66}
-.fitur div{text-align:center}
+.promo{margin:18px 0;background:linear-gradient(90deg,#d80027,#7b2ff7);border-radius:16px;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.promo h2{font-style:italic}
+#hitung{font-size:28px;font-weight:900;background:#0007;padding:9px 16px;border-radius:12px;color:#ffd700}
+.fitur{background:#fff;color:#081638;border-radius:18px;display:grid;grid-template-columns:repeat(5,1fr);padding:19px;box-shadow:0 0 28px #0057ff66}
+.fitur div{text-align:center;padding:5px}
 .fitur b{display:block;margin:5px}
 .fitur small{color:#666}
-.judul{margin:28px 0 16px}
-.judul h2{display:inline-block;background:linear-gradient(90deg,#0057ff,#d80027);padding:11px 26px;transform:skewX(-12deg);border-radius:8px}
+.judul{margin:28px 0 15px;display:flex;justify-content:space-between;align-items:center}
+.judul h2{background:linear-gradient(90deg,#0057ff,#d80027);padding:10px 24px;transform:skewX(-12deg);border-radius:8px;font-size:23px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .card{background:#fff;color:#081638;border-radius:18px;overflow:hidden;cursor:pointer;transition:.3s;position:relative}
-.card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 15px 40px #ffc40055}
-.card img{width:100%;height:360px;object-fit:cover;display:block;transition:.4s}
-.card:hover img{transform:scale(1.08)}
-.card .isi{padding:16px}
-.badge{position:absolute;top:14px;left:14px;background:#d80027;color:#fff;padding:8px 13px;border-radius:30px;font-weight:900;z-index:2;animation:denyut 1.2s infinite}
-.harga{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
-.harga b{color:#d80027;font-size:22px}
-.btn{background:#00a651;color:#fff;padding:12px 18px;border-radius:30px}
-.btn.biru{background:#0057ff}
-.btn.kuning{background:#ffc400;color:#111}
-.akunGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.akunGrid .card img{height:190px}
-.akunGrid h3{font-size:17px}
+.card:hover{transform:translateY(-7px);box-shadow:0 15px 38px #ffc40055}
+.card img{width:100%;height:340px;object-fit:cover;display:block;transition:.4s}
+.card:hover img{transform:scale(1.07)}
+.card .isi{padding:15px}
+.badge{position:absolute;top:13px;left:13px;background:#d80027;color:#fff;padding:7px 12px;border-radius:30px;font-weight:900;z-index:2;animation:denyut 1.2s infinite;font-size:13px}
+.harga{display:flex;justify-content:space-between;align-items:center;margin-top:11px;gap:8px}
+.harga b{color:#d80027;font-size:21px}
+.btn{background:#00a651;color:#fff;padding:11px 17px;border-radius:30px;display:inline-block}
+.btn.biru{background:#0057ff}.btn.kuning{background:#ffc400;color:#111}
+.geser{display:flex;gap:15px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
+.geser .card{min-width:255px;scroll-snap-align:start}
+.geser .card img{height:175px}
+.akunGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.akunGrid .card img{height:185px}
+.akunGrid h3{font-size:16px}
+.boxGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.box{background:#fff;color:#081638;border-radius:16px;padding:21px;text-align:center}
+.box i{font-size:36px;font-style:normal}
+.box b{display:block;margin:9px 0 5px}
+.box p{color:#666}
+.bayar{grid-template-columns:repeat(5,1fr)}
+.bayar .box{font-weight:900;font-size:19px}
+.testi{grid-template-columns:repeat(3,1fr)}
+.testi .box{text-align:left}
+.bintang{color:#ffc400;font-size:19px}
+details{background:#fff;color:#081638;border-radius:14px;padding:16px 19px;margin-bottom:10px;font-weight:700;cursor:pointer}
+details p{font-weight:400;color:#555;margin-top:9px}
+.order{width:100%;display:block;margin-top:27px;border-radius:16px}
 .sembunyi{display:none!important}
-.kembali{background:#fff;color:#081638;padding:12px 20px;border-radius:30px;margin:22px 0 4px}
-.modal{position:fixed;inset:0;background:#000c;z-index:999;display:none;align-items:center;justify-content:center;padding:18px}
+.kembali{background:#fff;color:#081638;padding:11px 19px;border-radius:30px;margin:20px 0 2px}
+.modal{position:fixed;inset:0;background:#000c;z-index:999;display:none;align-items:center;justify-content:center;padding:16px}
 .modal.buka{display:flex}
-.detail{background:#fff;color:#081638;max-width:520px;width:100%;border-radius:20px;overflow:hidden;animation:muncul .3s}
-@keyframes muncul{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
-.detail img{width:100%;height:300px;object-fit:cover}
-.detail .isi{padding:20px}
-.detail p{color:#555;margin:10px 0;line-height:1.6}
-.detail .tombol{display:flex;gap:10px;margin-top:16px}
-.detail .tombol a,.detail .tombol button{flex:1;text-align:center;padding:14px;border-radius:30px;font-weight:900}
+.detail{background:#fff;color:#081638;max-width:500px;width:100%;border-radius:20px;overflow:hidden;animation:muncul .3s}
+@keyframes muncul{from{transform:scale(.86);opacity:0}to{transform:scale(1);opacity:1}}
+.detail img{width:100%;height:270px;object-fit:cover}
+.detail .isi{padding:19px}
+.detail p{color:#555;margin:9px 0;line-height:1.55}
+.detail .tombol{display:flex;gap:10px;margin-top:15px}
+.detail .tombol a,.detail .tombol button{flex:1;text-align:center;padding:13px;border-radius:30px;font-weight:900}
 .tutup{background:#eee}
-footer{text-align:center;padding:28px;color:#bcd0ff;font-weight:700}
+footer{background:#03103a;padding:34px 5%;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px;margin-top:30px}
+footer a,footer p{display:block;color:#c9d8ff;margin:7px 0}
+.copy{text-align:center;padding:14px;background:#020a26;color:#bcd0ff;font-weight:700;font-size:14px}
+
+/* KHUSUS HP */
 @media(max-width:800px){
-nav{display:none}.logo{font-size:22px}
-.fitur{grid-template-columns:repeat(2,1fr)}
-.grid{gap:12px}.card img{height:225px}
-.akunGrid{grid-template-columns:repeat(2,1fr)}
-.harga{flex-direction:column;align-items:flex-start;gap:10px}
-.panah{width:36px;height:36px;font-size:24px}
+.marquee{font-size:14px;padding:7px 0}
+nav{display:none}
+.logo{font-size:20px}
+.wa{padding:8px 13px;font-size:14px}
+header{padding:9px 14px}
+.slides img{height:190px}
+.panah{width:32px;height:32px;font-size:22px}
+.panah.kiri{left:7px}.panah.kanan{right:7px}
+.wrap{padding:0 12px 24px}
+.promo{padding:14px}
+.promo h2{font-size:19px}
+#hitung{font-size:21px}
+.fitur{grid-template-columns:repeat(3,1fr);padding:13px 7px}
+.fitur b{font-size:13px}.fitur small{font-size:11px}
+.judul h2{font-size:17px;padding:8px 16px}
+.grid{gap:11px}
+.card img{height:165px}
+.card .isi{padding:11px}
+.card h3{font-size:16px}
+.card p{font-size:13px}
+.harga{flex-direction:column;align-items:flex-start}
+.harga b{font-size:16px}
+.btn{padding:9px 13px;font-size:13px}
+.geser .card{min-width:205px}
+.geser .card img{height:145px}
+.akunGrid{grid-template-columns:repeat(2,1fr);gap:11px}
+.akunGrid .card img{height:145px}
+.boxGrid,.bayar,.testi{grid-template-columns:repeat(2,1fr);gap:11px}
+.box{padding:16px 12px}
+footer{grid-template-columns:1fr 1fr;padding:26px 18px}
+.detail img{height:220px}
 }
 </style>
 </head>
 <body>
 
 <div class="marquee"><div>
-🔥 MYREL STORE 🔥 JUAL BELI AKUN GAME 🔥 AMAN • TERPERCAYA • PROSES CEPAT 🔥 FREE FIRE 🔥 MOBILE LEGENDS 🔥
-🔥 MYREL STORE 🔥 JUAL BELI AKUN GAME 🔥 AMAN • TERPERCAYA • PROSES CEPAT 🔥 FREE FIRE 🔥 MOBILE LEGENDS 🔥
+🔥 <span>MYREL STORE</span> 🔥 JUAL BELI AKUN GAME 🔥 AMAN • TERPERCAYA • PROSES CEPAT 🔥 FREE FIRE 🔥 MOBILE LEGENDS 🔥
+🔥 <span>MYREL STORE</span> 🔥 JUAL BELI AKUN GAME 🔥 AMAN • TERPERCAYA • PROSES CEPAT 🔥 FREE FIRE 🔥 MOBILE LEGENDS 🔥
 </div></div>
 
 <header>
 <a class="logo" href="#" onclick="keBeranda();return false">MYREL <span>STORE</span></a>
-<nav><a href="#" onclick="keBeranda();return false">🏠 Beranda</a><a href="#game" onclick="keBeranda()">🎮 Game</a></nav>
+<nav><a href="#" onclick="keBeranda();return false">🏠 Beranda</a><a href="#game" onclick="keBeranda()">🎮 Game</a><a href="#terlaris" onclick="keBeranda()">🔥 Terlaris</a><a href="#faq" onclick="keBeranda()">🎧 Bantuan</a></nav>
 <a class="wa" target="_blank" href="https://wa.me/6285196851431">💬 Chat WA</a>
 </header>
 
@@ -99,6 +155,11 @@ nav{display:none}.logo{font-size:22px}
 </div>
 
 <div class="wrap">
+<section class="promo">
+<div><h2>⚡ FLASH SALE AKUN SULTAN!</h2><p>Stok terbatas, siapa cepat dia dapat.</p></div>
+<div id="hitung">23:59:59</div>
+</section>
+
 <section class="fitur">
 <div>⚡<b>Proses Cepat</b><small>Order langsung diproses</small></div>
 <div>🛡️<b>Aman 100%</b><small>Transaksi terjamin</small></div>
@@ -113,16 +174,56 @@ nav{display:none}.logo{font-size:22px}
 <div class="card" onclick="bukaGame('ff')">
 <span class="badge">🔥 HOT</span>
 <img src="IMG_21cf9708-ea93-4666-9c60-d1ede959c2c3.jpg">
-<div class="isi"><h3>FREE FIRE</h3><p>Klik buat lihat akun yang ready</p>
+<div class="isi"><h3>FREE FIRE</h3><p>Klik buat lihat akun ready</p>
 <div class="harga"><b id="jumlahFF"></b><span class="btn biru">Lihat Akun →</span></div></div>
 </div>
 <div class="card" onclick="bukaGame('ml')">
 <span class="badge">⚔️ HOT</span>
 <img src="IMG_5506806a-3ee7-4fea-a3b4-c4e45b4d3106.png">
-<div class="isi"><h3>MOBILE LEGENDS</h3><p>Klik buat lihat akun yang ready</p>
+<div class="isi"><h3>MOBILE LEGENDS</h3><p>Klik buat lihat akun ready</p>
 <div class="harga"><b id="jumlahML"></b><span class="btn biru">Lihat Akun →</span></div></div>
 </div>
 </div>
+</section>
+
+<section id="terlaris">
+<div class="judul"><h2>🔥 AKUN TERLARIS</h2><small>Geser →</small></div>
+<div class="geser" id="daftarTerlaris"></div>
+</section>
+
+<section>
+<div class="judul"><h2>🛒 CARA ORDER</h2></div>
+<div class="boxGrid">
+<div class="box"><i>🎮</i><b>1. Pilih Akun</b><p>Pilih game lalu akunnya.</p></div>
+<div class="box"><i>👀</i><b>2. Lihat Detail</b><p>Cek harga dan spek akun.</p></div>
+<div class="box"><i>💬</i><b>3. Pesan via WA</b><p>Klik pesan, langsung ke admin.</p></div>
+<div class="box"><i>✅</i><b>4. Akun Dikirim</b><p>Bayar, akun langsung dikirim.</p></div>
+</div>
+</section>
+
+<section>
+<div class="judul"><h2>💳 PEMBAYARAN</h2></div>
+<div class="boxGrid bayar">
+<div class="box">DANA</div><div class="box">OVO</div><div class="box">GoPay</div>
+<div class="box">QRIS</div><div class="box">Transfer Bank</div>
+</div>
+</section>
+
+<section>
+<div class="judul"><h2>⭐ TESTIMONI</h2></div>
+<div class="boxGrid testi">
+<div class="box"><div class="bintang">★★★★★</div><b>Proses cepat</b><p>Baru bayar langsung dikirim akunnya.</p></div>
+<div class="box"><div class="bintang">★★★★★</div><b>Admin ramah</b><p>Fast respon, ditanya apa aja dijawab.</p></div>
+<div class="box"><div class="bintang">★★★★★</div><b>Sesuai deskripsi</b><p>Akunnya beneran kayak yang ditampilin.</p></div>
+</div>
+</section>
+
+<section id="faq">
+<div class="judul"><h2>❓ TANYA JAWAB</h2></div>
+<details><summary>Apakah aman?</summary><p>Aman, dibantu admin sampai akun kamu terima.</p></details>
+<details><summary>Prosesnya berapa lama?</summary><p>Umumnya 5-15 menit setelah pembayaran.</p></details>
+<details><summary>Bisa nego?</summary><p>Bisa, langsung chat admin aja.</p></details>
+<details><summary>Akun bermasalah gimana?</summary><p>Hubungi admin, dibantu sampai beres.</p></details>
 </section>
 
 <a target="_blank" href="https://wa.me/6285196851431">
@@ -136,7 +237,7 @@ nav{display:none}.logo{font-size:22px}
 <button class="kembali" onclick="keBeranda()">← Kembali</button>
 <div class="judul"><h2 id="judulGame"></h2></div>
 <div class="akunGrid" id="daftarAkun"></div>
-<p id="kosong" class="sembunyi" style="text-align:center;padding:40px">Belum ada akun ready. Chat admin buat tanya stok.</p>
+<p id="kosong" class="sembunyi" style="text-align:center;padding:38px">Belum ada akun ready.</p>
 </div>
 </div>
 
@@ -154,7 +255,13 @@ nav{display:none}.logo{font-size:22px}
 </div>
 </div>
 
-<footer>© MYREL STORE • Aman & Terpercaya • Proses Cepat</footer>
+<footer>
+<div><h3>MYREL STORE</h3><p>Marketplace akun game aman, terpercaya, proses cepat.</p></div>
+<div><h3>Menu</h3><a href="#game">Daftar Game</a><a href="#terlaris">Akun Terlaris</a></div>
+<div><h3>Bantuan</h3><a href="#faq">Tanya Jawab</a><a href="https://wa.me/6285196851431">Hubungi Admin</a></div>
+<div><h3>Kontak</h3><p>WhatsApp<br>085196851431</p><p>Online 24/7</p></div>
+</footer>
+<div class="copy">© MYREL STORE • Aman & Terpercaya • Proses Cepat</div>
 
 <script>
 const fotoFF="IMG_21cf9708-ea93-4666-9c60-d1ede959c2c3.jpg";
@@ -168,8 +275,16 @@ const akun=[
 jumlahFF.textContent=akun.filter(a=>a.game==="ff").length+" Akun Ready";
 jumlahML.textContent=akun.filter(a=>a.game==="ml").length+" Akun Ready";
 
-let posisi=0;
-const total=2;
+function kartuAkun(a){
+const i=akun.indexOf(a);
+return `<div class="card" onclick="lihatAkun(${i})">
+<span class="badge">READY</span><img src="${a.foto}">
+<div class="isi"><h3>${a.nama}</h3><p>${a.desk}</p>
+<div class="harga"><b>${a.harga}</b><span class="btn kuning">Lihat →</span></div></div></div>`;
+}
+daftarTerlaris.innerHTML=akun.map(kartuAkun).join("");
+
+let posisi=0;const total=2;
 const slidesEl=document.getElementById("slides");
 const titikEl=document.getElementById("titik");
 for(let i=0;i<total;i++){
@@ -181,24 +296,26 @@ function tampilBanner(){
 slidesEl.style.transform=`translateX(-${posisi*100}%)`;
 [...titikEl.children].forEach((t,i)=>t.classList.toggle("aktif",i===posisi));
 }
-function geser(arah){
-posisi=(posisi+arah+total)%total;
-tampilBanner();resetTimer();
-}
+function geser(arah){posisi=(posisi+arah+total)%total;tampilBanner();resetTimer()}
 let timer=setInterval(()=>geser(1),3000);
-function resetTimer(){
-clearInterval(timer);
-timer=setInterval(()=>geser(1),3000);
-}
+function resetTimer(){clearInterval(timer);timer=setInterval(()=>geser(1),3000)}
 tampilBanner();
 let sentuhX=0;
-const sliderEl=document.getElementById("slider");
-sliderEl.addEventListener("touchstart",e=>sentuhX=e.touches[0].clientX);
-sliderEl.addEventListener("touchend",e=>{
+slider.addEventListener("touchstart",e=>sentuhX=e.touches[0].clientX);
+slider.addEventListener("touchend",e=>{
 const beda=e.changedTouches[0].clientX-sentuhX;
-if(beda>50)geser(-1);
-if(beda<-50)geser(1);
+if(beda>50)geser(-1);if(beda<-50)geser(1);
 });
+
+setInterval(()=>{
+const now=new Date(),akhir=new Date();
+akhir.setHours(23,59,59,999);
+let s=Math.max(0,Math.floor((akhir-now)/1000));
+const j=String(Math.floor(s/3600)).padStart(2,"0");
+const m=String(Math.floor(s%3600/60)).padStart(2,"0");
+const d=String(s%60).padStart(2,"0");
+hitung.textContent=`${j}:${m}:${d}`;
+},1000);
 
 function bukaGame(game){
 beranda.classList.add("sembunyi");
@@ -206,19 +323,12 @@ halamanAkun.classList.remove("sembunyi");
 judulGame.textContent=game==="ff"?"🔥 AKUN FREE FIRE":"⚔️ AKUN MOBILE LEGENDS";
 const list=akun.filter(a=>a.game===game);
 kosong.classList.toggle("sembunyi",list.length>0);
-daftarAkun.innerHTML=list.map(a=>{
-const i=akun.indexOf(a);
-return `<div class="card" onclick="lihatAkun(${i})">
-<span class="badge">READY</span><img src="${a.foto}">
-<div class="isi"><h3>${a.nama}</h3><p>${a.desk}</p>
-<div class="harga"><b>${a.harga}</b><span class="btn kuning">Lihat →</span></div></div></div>`;
-}).join("");
+daftarAkun.innerHTML=list.map(kartuAkun).join("");
 window.scrollTo(0,0);
 }
 function keBeranda(){
 halamanAkun.classList.add("sembunyi");
 beranda.classList.remove("sembunyi");
-window.scrollTo(0,0);
 }
 function lihatAkun(i){
 const a=akun[i];
