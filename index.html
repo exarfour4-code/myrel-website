@@ -1404,6 +1404,17 @@ body{
 @media(max-width:760px){.catalog-toolbar{grid-template-columns:1fr!important;gap:10px!important}.game-filter-trigger{min-height:64px;border-radius:14px;padding:10px 12px}.game-filter-menu{border-radius:15px}.game-filter-option{min-height:59px}}
 @media(prefers-reduced-motion:reduce){.game-filter-trigger,.game-filter-chevron,.game-filter-menu,.game-filter-option{transition:none!important}}
 
+
+/* Official publisher game logos in the custom filter menu */
+.game-option-art{position:relative;flex:0 0 78px;width:78px;height:44px;display:grid;place-items:center;overflow:hidden;border:1px solid #7769c6a3;border-radius:9px;background:linear-gradient(135deg,#171a2e,#080d1a);box-shadow:inset 0 1px 0 #ffffff12}
+.game-option-art b{color:#d7ceff;font-size:10px;font-weight:1000;letter-spacing:.1em}
+.game-option-art img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;padding:4px;transition:transform .2s}
+.game-option-option:hover .game-option-art img,.game-filter-option:hover .game-option-art img{transform:scale(1.06)}
+.game-option-art.free-fire{border-color:#b88970a8;background:linear-gradient(135deg,#21171c,#11101c)}
+.game-option-art.mobile-legends{border-color:#718bd1a8;background:#070a12}
+.game-filter-option.is-selected .game-option-art{border-color:#a99aff;box-shadow:0 0 0 2px #927cff22,0 0 18px #927cff22}
+@media(max-width:390px){.game-option-art{flex-basis:68px;width:68px;height:40px}}
+
 </style>
 </head>
 <body>
@@ -1491,10 +1502,10 @@ body{
        <span class="game-option-icon all-games" aria-hidden="true">▦</span><span class="game-option-copy"><strong>Semua game</strong><small>Gabungkan seluruh listing aktif</small></span><span class="game-option-count" data-game-count>0 akun</span><span class="game-option-check" aria-hidden="true">✓</span>
       </button>
       <button class="game-filter-option" type="button" role="option" aria-selected="false" data-filter="Free Fire">
-       <span class="game-option-icon free-fire" aria-hidden="true">FF</span><span class="game-option-copy"><strong>Free Fire</strong><small>Battle royale · Garena</small></span><span class="game-option-count" data-game-count>0 akun</span><span class="game-option-check" aria-hidden="true">✓</span>
+       <span class="game-option-art free-fire" aria-hidden="true"><b>FF</b><img src="https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/img/20228/ebcec94a33d37c7b957f9f92967e3fe8f.png" alt="Logo resmi Free Fire" loading="eager" decoding="async" onerror="this.remove()"></span><span class="game-option-copy"><strong>Free Fire</strong><small>Battle royale · Garena</small></span><span class="game-option-count" data-game-count>0 akun</span><span class="game-option-check" aria-hidden="true">✓</span>
       </button>
       <button class="game-filter-option" type="button" role="option" aria-selected="false" data-filter="Mobile Legends">
-       <span class="game-option-icon mobile-legends" aria-hidden="true">ML</span><span class="game-option-copy"><strong>Mobile Legends</strong><small>5V5 MOBA · MOONTON</small></span><span class="game-option-count" data-game-count>0 akun</span><span class="game-option-check" aria-hidden="true">✓</span>
+       <span class="game-option-art mobile-legends" aria-hidden="true"><b>MLBB</b><img src="https://en.moonton.com/upload/image/20241226/55fed3965a19e53866d0cf1279460d50.png" alt="Logo resmi Mobile Legends: Bang Bang" loading="eager" decoding="async" onerror="this.remove()"></span><span class="game-option-copy"><strong>Mobile Legends</strong><small>5V5 MOBA · MOONTON</small></span><span class="game-option-count" data-game-count>0 akun</span><span class="game-option-check" aria-hidden="true">✓</span>
       </button>
      </div>
     </div>
