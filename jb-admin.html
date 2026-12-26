@@ -2,6 +2,32 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100819"><title>JB Orders — MYREL Admin</title>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 0,#321052,transparent 38%),#09060f;color:#f7f1ff;font-family:Inter,system-ui,Arial,sans-serif}header{padding:20px;border-bottom:1px solid #4a285f;background:#0d0715;position:sticky;top:0}.wrap{width:min(1100px,calc(100% - 28px));margin:24px auto 60px}.brand{font-weight:900;letter-spacing:.22em}.sub{color:#c18aff;font-size:10px;letter-spacing:.2em;margin-top:5px}.panel,.order{padding:21px;border:1px solid #563174;border-radius:18px;background:linear-gradient(145deg,#1b1028,#100a19);margin:16px 0;box-shadow:0 18px 50px #0004}h1{font-size:24px;margin:0 0 8px}h2{font-size:18px;margin:0 0 8px}.muted{color:#bcaaca;font-size:13px;line-height:1.55}label{display:block;margin:12px 0 6px;font-size:12px;color:#d9c8e9}input{width:100%;padding:12px;border:1px solid #563174;border-radius:10px;background:#0b0711;color:white;font:inherit}button{border:0;border-radius:10px;padding:12px 15px;background:linear-gradient(110deg,#e7d4ff,#a344ff 60%,#7626e9);color:#10071d;font-weight:850;cursor:pointer;margin-top:12px}button:disabled{opacity:.5}.secondary{background:#261433;border:1px solid #704398;color:#eadcff}.danger{background:#632542;color:#ffe7f0}.hidden{display:none!important}.msg{font-size:13px;margin-top:10px;line-height:1.5}.error{color:#ffb6ca}.success{color:#9aebc6}.order-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}.code{color:#dfc0ff;font-weight:900;overflow-wrap:anywhere}.badge{border-radius:30px;padding:6px 10px;font-size:11px;background:#3a2b18;color:#f7d99d}.badge.paid{background:#164536;color:#9aebc6}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.grid div{padding:11px;border-radius:10px;background:#ffffff08;font-size:13px;overflow-wrap:anywhere}.grid small{display:block;color:#aa9ab9;font-size:10px;text-transform:uppercase;margin-bottom:5px}.actions{border-top:1px solid #ffffff18;padding-top:14px;margin-top:14px}.actions img{width:140px;max-height:140px;object-fit:contain;background:white;border-radius:10px;padding:5px;margin-top:10px}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.top button{margin:0}.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid #ffffff18;padding-top:16px;margin-top:20px}.product-tools button{margin:0}.product-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.product-item{border:1px solid #563174;border-radius:14px;padding:12px;background:#0d0715;min-width:0}.product-item img{width:100%;height:150px;object-fit:cover;border-radius:10px;background:#21132f}.product-item strong{display:block;margin-top:8px}.product-item .muted{margin-top:4px}.product-item button{width:100%}textarea,select{width:100%;padding:12px;border:1px solid #563174;border-radius:10px;background:#0b0711;color:white;font:inherit}textarea{resize:vertical}@media(max-width:650px){.wrap{margin:18px auto}.panel,.order{padding:16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product-grid,.product-list{grid-template-columns:1fr}}
+
+/* Admin game picker matching MYREL storefront */
+.admin-game-field{position:relative;min-width:0}
+.admin-game-field>select{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;opacity:0!important;pointer-events:none!important}
+.admin-game-picker{position:relative;z-index:25}
+.admin-game-trigger{width:100%;min-height:68px;display:flex;align-items:center;gap:12px;margin:0;padding:11px 13px;border:1px solid #8064b5;border-radius:14px;background:linear-gradient(145deg,#21152f,#100a19);color:#f7f1ff;text-align:left;box-shadow:inset 0 1px #ffffff0d,0 10px 25px #0004;transition:.2s}
+.admin-game-trigger:hover,.admin-game-picker.open .admin-game-trigger{border-color:#c18aff;box-shadow:0 0 0 3px #b36aff20,0 12px 28px #0005}
+.admin-game-mark{flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;border:1px solid #a879e477;border-radius:12px;background:linear-gradient(145deg,#9b62d65a,#4e78c04a);color:#e5ceff;font-size:12px;font-weight:1000}
+.admin-game-mark.ml{border-color:#6c9fe0aa;background:linear-gradient(145deg,#386ab077,#7550a877);color:#d8e8ff}
+.admin-game-selected{display:grid;gap:3px;min-width:0;flex:1}
+.admin-game-selected small{color:#bd91ed;font-size:8px;font-weight:950;letter-spacing:.18em}
+.admin-game-selected strong{color:#fff;font-size:14px;font-weight:900}
+.admin-game-selected em{color:#bcaaca;font-size:9px;font-style:normal}
+.admin-game-arrow{width:30px;height:30px;display:grid;place-items:center;border:1px solid #ffffff1c;border-radius:9px;color:#d7b5ff;font-size:22px;transition:transform .2s}
+.admin-game-picker.open .admin-game-arrow{transform:rotate(180deg)}
+.admin-game-menu{position:absolute;top:calc(100% + 8px);left:0;right:0;display:grid;gap:5px;padding:7px;border:1px solid #76549d;border-radius:15px;background:linear-gradient(155deg,#21152f,#100a19);box-shadow:0 20px 45px #000b;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px);transition:.18s}
+.admin-game-picker.open .admin-game-menu{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+.admin-game-option{display:flex;align-items:center;gap:10px;width:100%;min-height:60px;margin:0;padding:9px 10px;border:1px solid transparent;border-radius:11px;background:transparent;color:#fff;text-align:left}
+.admin-game-option:hover,.admin-game-option.selected{border-color:#a879e477;background:#a879e41b}
+.admin-game-option>span:nth-child(2){display:grid;gap:4px;flex:1}
+.admin-game-option strong{font-size:12px;font-weight:850}
+.admin-game-option small{color:#bcaaca;font-size:9px}
+.admin-game-option>b{display:none;width:20px;height:20px;place-items:center;border-radius:50%;background:#c18aff;color:#170b22;font-size:11px}
+.admin-game-option.selected>b{display:grid}
+.admin-game-option .admin-game-mark.ff{border-color:#b87b6b80;background:linear-gradient(145deg,#9d573c55,#6940aa55);color:#ffc5a2}
+
 </style></head><body><header><div class="wrap" style="margin:0 auto"><div class="brand">MYREL STORE</div><div class="sub">JB MARKETPLACE • ADMIN OPERATIONS</div></div></header><main class="wrap">
 <section id="login" class="panel"><h1>Login admin</h1><p class="muted">Masuk menggunakan akun administrator MYREL yang sudah terdaftar.</p><form id="loginForm"><label>Email admin</label><input id="email" type="email" autocomplete="username" required><label>Password</label><input id="password" type="password" autocomplete="current-password" required><button id="loginBtn" style="width:100%">Masuk</button><div id="loginMsg" class="msg"></div></form></section>
 <section id="dashboard" class="hidden">
@@ -10,7 +36,7 @@
  <p class="muted">Setiap produk adalah satu akun unik. Setelah lunas dikonfirmasi, listing otomatis keluar dari katalog; riwayat pesanan tetap tersimpan.</p>
  <form id="productForm">
   <div class="product-grid">
-   <div><label for="productGame">Game</label><select id="productGame" required><option value="Free Fire">Free Fire</option><option value="Mobile Legends">Mobile Legends</option></select></div>
+   <div class="admin-game-field"><label id="productGameLabel">Game</label><select id="productGame" tabindex="-1" aria-hidden="true"><option value="Free Fire">Free Fire</option><option value="Mobile Legends">Mobile Legends</option></select><div class="admin-game-picker" id="adminGamePicker"><button class="admin-game-trigger" id="adminGameTrigger" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="admin-game-mark" id="adminGameMark">FF</span><span class="admin-game-selected"><small>PILIH GAME</small><strong id="adminGameName">Free Fire</strong><em id="adminGameDesc">Battle royale · Garena</em></span><span class="admin-game-arrow">⌄</span></button><div class="admin-game-menu" id="adminGameMenu" role="listbox" aria-label="Pilih game"><button type="button" class="admin-game-option selected" role="option" aria-selected="true" data-game="Free Fire"><span class="admin-game-mark ff">FF</span><span><strong>Free Fire</strong><small>Battle royale · Garena</small></span><b>✓</b></button><button type="button" class="admin-game-option" role="option" aria-selected="false" data-game="Mobile Legends"><span class="admin-game-mark ml">ML</span><span><strong>Mobile Legends</strong><small>5V5 MOBA · MOONTON</small></span><b>✓</b></button></div></div></div>
    <div><label for="productPrice">Harga (Rp)</label><input id="productPrice" type="number" min="1000" max="1000000000" step="1000" placeholder="Contoh: 25000" required></div>
   </div>
   <label for="productTitle">Nama produk / judul listing</label><input id="productTitle" maxlength="120" placeholder="Contoh: Akun Sultan 150+ Skin" required>
@@ -57,6 +83,32 @@ function render(orders){if(!orders.length){$("orders").innerHTML='<div class="pa
 $("orders").addEventListener("click",async e=>{const up=e.target.closest("[data-upload]");if(up){const id=up.dataset.id,file=$("file-"+id).files[0];if(!file){msg("listMsg","Pilih file gambar QRIS terlebih dahulu.","error");return}if(!["image/png","image/jpeg","image/webp"].includes(file.type)||file.size>5*1024*1024){msg("listMsg","File harus PNG/JPG/WebP maksimal 5 MB.","error");return}up.disabled=true;try{const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg",path="qris/"+up.dataset.upload+"."+ext;const r=await fetch(URL+"/storage/v1/object/"+BUCKET+"/"+path,{method:"POST",headers:{"apikey":KEY,"Authorization":"Bearer "+token,"Content-Type":file.type,"x-upsert":"true"},body:file});if(!r.ok){const t=await r.text();throw new Error("Upload gagal: "+t)}const imageUrl=URL+"/storage/v1/object/public/"+BUCKET+"/"+path+"?v="+Date.now();await api("set_qris",{order_code:up.dataset.upload,qris_image_url:imageUrl});msg("listMsg","QRIS berhasil dipasang untuk "+up.dataset.upload,"success");await load()}catch(err){msg("listMsg",err.message,"error")}finally{up.disabled=false}return}
  const confirm=e.target.closest("[data-confirm]");if(confirm){const id=confirm.dataset.id,ref=$("ref-"+id).value.trim();if(ref.length<4){msg("listMsg","Isi referensi transaksi GoPay Merchant yang sudah terlihat di riwayat.","error");return}if(!confirmDialog(confirm.dataset.confirm))return;confirm.disabled=true;try{await api("confirm",{order_code:confirm.dataset.confirm,merchant_reference:ref});msg("listMsg","Pembayaran "+confirm.dataset.confirm+" berhasil dikonfirmasi. Status akun sudah ditandai terjual.","success");await load()}catch(err){msg("listMsg",err.message,"error")}finally{confirm.disabled=false}}});
 function confirmDialog(code){return window.confirm("Pastikan transaksi "+code+" sudah terlihat di aplikasi GoPay Merchant dan nominalnya cocok. Tandai LUNAS?")}
+
+ const gamePicker=$("adminGamePicker"),gameTrigger=$("adminGameTrigger"),gameMenu=$("adminGameMenu"),gameSelect=$("productGame");
+ function syncAdminGame(){
+  const value=gameSelect.value,isML=value==="Mobile Legends";
+  $("adminGameMark").textContent=isML?"ML":"FF";
+  $("adminGameMark").className="admin-game-mark"+(isML?" ml":"");
+  $("adminGameName").textContent=value;
+  $("adminGameDesc").textContent=isML?"5V5 MOBA · MOONTON":"Battle royale · Garena";
+  gameMenu.querySelectorAll("[data-game]").forEach(option=>{
+   const active=option.dataset.game===value;
+   option.classList.toggle("selected",active);option.setAttribute("aria-selected",String(active));
+  });
+ }
+ gameTrigger.addEventListener("click",()=>{
+  const open=!gamePicker.classList.contains("open");
+  gamePicker.classList.toggle("open",open);gameTrigger.setAttribute("aria-expanded",String(open));
+ });
+ gameMenu.addEventListener("click",event=>{
+  const option=event.target.closest("[data-game]");if(!option)return;
+  gameSelect.value=option.dataset.game;syncAdminGame();
+  gamePicker.classList.remove("open");gameTrigger.setAttribute("aria-expanded","false");
+ });
+ document.addEventListener("pointerdown",event=>{if(!gamePicker.contains(event.target)){gamePicker.classList.remove("open");gameTrigger.setAttribute("aria-expanded","false")}});
+ gamePicker.addEventListener("keydown",event=>{if(event.key==="Escape"){gamePicker.classList.remove("open");gameTrigger.setAttribute("aria-expanded","false");gameTrigger.focus()}});
+ syncAdminGame();
+
 $("productForm").addEventListener("submit",async e=>{
  e.preventDefault();
  const button=$("productSubmit"),file=$("productImage").files[0];
